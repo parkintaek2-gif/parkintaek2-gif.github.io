@@ -166,7 +166,7 @@ async function 본() {
   const 새사진 = 인자('사진'); const 새설명 = 인자('사진설명');
   if (!새사진 || !새설명) { console.log('🔴 오늘 새 사진이 없다 — --사진 <파일> --사진설명 "<설명 / 출처>" 를 준다. 지난 날씨 사진은 다시 쓰지 않는다'); process.exit(1); }
   /* 🔴 사장님 2026-12-06 「뉴시스 사진 못씀」 — 날씨 사진은 연합뉴스만 */
-  if (/뉴시스|newsis|NISI\d/i.test(새설명 + ' ' + 새사진 + ' ' + (인자('사진출처') || ''))) { console.log('🔴 뉴시스 사진은 쓸 수 없다 — 연합뉴스 사진으로'); process.exit(1); }
+  if (/뉴시스|newsis|NISI\d/i.test(새설명 + ' ' + 새사진 + ' ' + (인자('사진출처') || '')) || !/\/\s*연합뉴스\s*$/.test(새설명.trim())) { console.log('🔴 연합뉴스 사진만 쓴다(사장님 2026-12-06 「연합뉴스 사진만 씀」) — 설명이 「… / 연합뉴스」여야 한다'); process.exit(1); }
   const 해시 = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.resolve(뿌리, f))).digest('hex');
   const 새해시 = 해시(새사진);
   for (const 이름 of fs.readdirSync(자국방).filter((x) => /날씨/.test(x) && x.endsWith('.json') && x !== 기록이름)) {

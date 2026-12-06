@@ -244,6 +244,10 @@ if (process.argv.includes('--본다')) {
 if (process.argv.includes('--첫걸음')) {
   const 원고탈 = 원고검사(기사);
   if (원고탈.length) { console.error('🔴 원고 검사에 걸렸다 — 번호를 잡지 않았다\n  · ' + 원고탈.join('\n  · ')); process.exit(1); }
+  /* 🔴 사장님 2026-12-06 「뉴시스 사진 못씀」 「연합뉴스 사진만 씀」 — 사진설명 출처가 연합뉴스가 아니면 번호를 잡지 않는다 */
+  for (const 장 of 기사.사진) {
+    if (!/\/\s*연합뉴스\s*$/.test(String(장.설명 || '').trim())) { console.error('🔴 연합뉴스 사진이 아니다 — 「… / 연합뉴스」 사진만 쓴다: ' + String(장.설명 || '').slice(-40)); process.exit(1); }
+  }
   for (const 장 of 기사.사진) {
     if (!fs.existsSync(path.resolve(뿌리, 장.파일))) { console.error('🔴 사진 파일이 없다 — ' + 장.파일); process.exit(1); }
   }
