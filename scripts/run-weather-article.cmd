@@ -12,7 +12,7 @@ REM   "write a weather article, [tomorrow's weather] at the front of the headlin
 REM    keywords must include Daejeon weather and Cheongju weather,
 REM    schedule it so I get the article every day at 10"
 REM
-REM Runs at 09:20 so the desk pass finishes before 10:00.
+REM 2026-12-06 boss: weather and yesterday-game articles must be in by 09:00. Account round now starts 08:30, this task runs 08:33.
 REM It does NOT send -- a human looks at it first (owner's standing rule).
 REM
 REM ASCII ONLY -- Korean arguments get mangled to CP949.
