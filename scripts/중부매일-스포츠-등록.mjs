@@ -727,6 +727,53 @@ if (process.argv.includes('--날짜고치고승인')) {
   console.log(JSON.stringify(결과, null, 1));
 }
 
+/* ── 사진지우기: 미승인 기사의 사진을 사진 칸과 본문에서 모두 걷고 미승인으로 저장한다 (2026-12-06) ──
+   사장님 2026-12-06 「연합뉴스 사진만 씀」 — 그 전에 KOVO·대회 주최사 사진으로 올린 기사의 사진을 바꾸려고 만들었다.
+   이어서 --사진넣기 로 연합뉴스 사진을 넣는다. ⛔ 사진 말고는 건드리지 않는다. 승인된 기사에는 쓰지 않는다. */
+if (process.argv.includes('--사진지우기')) {
+  const 번호 = 인자('번호');
+  if (!/^[0-9]{6,9}$/.test(번호)) { console.error('⛔ --번호= 를 준다'); process.exit(1); }
+  const 결과 = await 새탭에서(수정주소(번호), async (붙음) => {
+    대화상자받기(붙음);
+    await 자리잡기(붙음, { 최대: 45000 });
+    if (!(await 편집기기다린다(붙음))) return { 멈춤: '편집기가 안 떴다' };
+    await 재기(붙음, 사진펼치기, 20000);
+    await 쉰다(2500);
+    const 앞 = JSON.parse(String(await 재기(붙음, 상태읽기, 25000)));
+    if (앞.번호 !== 번호 || 앞.제목 !== 기사.제목) return { 멈춤: '열린 기사가 다르다', 앞 };
+    for (let 번 = 0; 번 < 5; 번 += 1) {
+      const 남음 = Number(await 재기(붙음, 'document.querySelectorAll(".library-photo").length', 10000));
+      if (!남음) break;
+      await 재기(붙음, '(() => { const b = document.querySelector(".library-photo .photo-action-btn[data-tp=dlt]"); if (b) b.click(); return "눌렀다"; })()', 15000);
+      await 쉰다(4000);
+    }
+    const 남은사진 = Number(await 재기(붙음, 'document.querySelectorAll(".library-photo").length', 10000));
+    if (남은사진) return { 멈춤: '사진 칸에 ' + 남은사진 + '장이 남았다 — 저장하지 않았다' };
+    const 글 = String(await 재기(붙음, 'CKEDITOR.instances.FCKeditor1.getData() || ""', 20000));
+    const 새글 = 글.replace(/<figure[\s\S]*?<\/figure>\s*/g, '');
+    await 재기(붙음, '(() => new Promise((끝) => { CKEDITOR.instances.FCKeditor1.setData(' + JSON.stringify(새글) + ', { callback: () => 끝("적었다") }); }))()', 40000);
+    await 쉰다(1500);
+    await 재기(붙음, [
+      '(() => { const d = document; const r = d.querySelector("#recog-c"); if (!r) return "미승인 칸이 없다";',
+      '  r.click(); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); const lb = d.querySelector("label[for=recog-c]"); if (lb) lb.click(); return "눌렀다"; })()',
+    ].join('\n'), 20000);
+    await 쉰다(1500);
+    const 저장전 = JSON.parse(String(await 재기(붙음, 상태읽기, 25000)));
+    const 지금글 = String(await 재기(붙음, 'CKEDITOR.instances.FCKeditor1.getData() || ""', 20000));
+    const 맞나 = 저장전.번호 === 번호 && /^recog-c=/.test(저장전.상태) && 저장전.user_id === 앞.user_id && 저장전.노출날 === 앞.노출날
+      && 저장전.노출시각 === 앞.노출시각 && !/<img/.test(지금글) && (지금글.match(/<p>/g) || []).length === 기사.문단.length;
+    if (!맞나) return { 멈춤: '저장 전 확인이 안 맞는다 — 저장하지 않았다', 저장전 };
+    const 누름 = String(await 재기(붙음, [
+      '(() => { const b = document.querySelectorAll("button");',
+      '  for (let i = 0; i < b.length; i++) if ((b[i].innerText || "").trim() === "저장") { b[i].click(); return "눌렀다"; }',
+      '  return "저장 단추를 못 찾았다"; })()',
+    ].join('\n'), 20000));
+    await 쉰다(10000);
+    return { 지웠다: true, 저장: 누름, 뒤주소: String(await 재기(붙음, 'location.href', 20000)) };
+  });
+  console.log(JSON.stringify(결과, null, 1));
+}
+
 /* ── 사진넣기: 이미 저장된 미승인 기사에 사진 한 장을 올려 본문 맨 위에 가운데로 넣고, 사진 밑 칸에 설명을 적는다 ──
    사장님 2026-11-26 「사진 박스에서 사진 바로 밑을 클릭하면 사진설명 넣을 수 있다. 앞으로 그렇게 해」
    ⛔ 설명은 받은 글 그대로 넣는다. 상태는 미승인으로 둔다. 노출날짜가 바뀌면 저장하지 않는다. */
