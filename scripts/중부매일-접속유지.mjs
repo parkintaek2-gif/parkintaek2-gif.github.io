@@ -26,7 +26,10 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
-import { 탭들, 탭붙기, 기본뿌리 } from './lib/cdp.mjs';
+import { 탭들, 탭붙기 } from './lib/cdp.mjs';
+// 🔴 2026-12-06 — 127.0.0.1:9222 는 다른 크롬(ClaudeWorkChrome)이다. CMS 크롬(klm-cms-chrome)은 [::1]:9222.
+//   기본값을 쓰다가 살아 있는 접속을 「끊겼다」로 재서 사장님께 거짓 경보를 보냈다.
+const 기본뿌리 = process.env.CDP_ROOT || 'http://[::1]:9222';
 import { 크롬실행, 통보주소, 시각문자열 } from './중부매일-별자리-등록.mjs';
 
 const 여기 = path.dirname(fileURLToPath(import.meta.url));
@@ -279,7 +282,7 @@ if (!직접실행인가()) {
   }
 
   await new Promise((s) => setTimeout(s, 6000));
-  const 탭 = (await 탭들()).find((x) => x.id === 새탭);
+  const 탭 = (await 탭들(기본뿌리)).find((x) => x.id === 새탭);
   let 종료코드 = 1;
 
   if (!탭) {
