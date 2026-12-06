@@ -361,7 +361,8 @@ if (process.argv.includes('--둘째걸음')) {
   const 사진창주소 = (것) => 'https://cms.jbnews.com/news/photoWriteForm.html?mode=modify&idxno=' + encodeURIComponent(것.사진번호)
     + '&article_idxno=' + encodeURIComponent(것.기사번호) + '&subUploadDir=' + encodeURIComponent(것.방)
     + '&image=' + encodeURIComponent(것.그림) + '&step=' + encodeURIComponent(것.걸음) + '&representation=' + encodeURIComponent(것.대표);
-  const 설명꼴 = (장) => '▲ ' + 장.설명;
+  /* 🔴 2026-12-06 — 원고 설명이 이미 ▲ 로 시작하면 「▲ ▲」가 됐다(1517677). 앞의 ▲ 를 걷고 하나만 붙인다 */
+  const 설명꼴 = (장) => '▲ ' + String(장.설명).replace(/^\s*▲\s*/, '');
 
   const 결과 = await 새탭에서(수정주소(번호), async (붙음) => {
     대화상자받기(붙음);
@@ -588,6 +589,45 @@ if (process.argv.includes('--셋째걸음')) {
     await 쉰다(10000);
     await 자리잡기(붙음, { 최대: 30000 });
     return { 뒤주소: String(await 재기(붙음, 'location.href', 20000)), 관련기사: 관련결과 };
+  });
+  console.log(JSON.stringify(결과, null, 1));
+}
+
+/* ── 본문 사진설명의 「▲ ▲」를 「▲」 하나로 고치고 미승인으로 저장한다 (2026-12-06, 1517677) ──
+   ⛔ 다른 글자는 건드리지 않는다. 고칠 것이 없으면 저장하지 않는다. */
+if (process.argv.includes('--세모고치기')) {
+  const 번호 = 인자('번호');
+  if (!/^[0-9]{6,9}$/.test(번호)) { console.error('⛔ --번호= 를 준다'); process.exit(1); }
+  const 결과 = await 새탭에서(수정주소(번호), async (붙음) => {
+    대화상자받기(붙음);
+    await 자리잡기(붙음, { 최대: 45000 });
+    if (!(await 편집기기다린다(붙음))) return { 멈춤: '편집기가 안 떴다' };
+    const 앞글 = String(await 재기(붙음, 'CKEDITOR.instances.FCKeditor1.getData() || ""', 20000));
+    const 겹침 = /▲(\s|&nbsp;)*▲/g;
+    const 몇 = (앞글.match(겹침) || []).length;
+    if (!몇) return { 할것없음: '겹친 ▲ 가 없다 — 저장하지 않았다' };
+    const 뒤글 = 앞글.replace(겹침, '▲');
+    await 재기(붙음, '(() => new Promise((끝) => { CKEDITOR.instances.FCKeditor1.setData(' + JSON.stringify(뒤글) + ', { callback: () => 끝("적었다") }); }))()', 40000);
+    await 쉰다(1500);
+    await 재기(붙음, [
+      '(() => { const d = document; const r = d.querySelector("#recog-c"); if (!r) return "미승인 칸이 없다";',
+      '  r.click(); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); const lb = d.querySelector("label[for=recog-c]"); if (lb) lb.click(); return "눌렀다"; })()',
+    ].join('\n'), 20000);
+    await 쉰다(1500);
+    const 저장전 = JSON.parse(String(await 재기(붙음, 상태읽기, 25000)));
+    const 지금글 = String(await 재기(붙음, 'CKEDITOR.instances.FCKeditor1.getData() || ""', 20000));
+    const 맞나 = 저장전.번호 === 번호 && 저장전.user_id === 기사.기자.user_id && /^recog-c=/.test(저장전.상태)
+      && 저장전.제목 === 기사.제목 && !겹침.test(지금글) && (지금글.match(/<img/g) || []).length === 기사.사진.length;
+    겹침.lastIndex = 0;
+    if (!맞나) return { 멈춤: '저장 전 확인이 안 맞는다 — 저장하지 않았다', 저장전 };
+    const 누름 = String(await 재기(붙음, [
+      '(() => { const b = document.querySelectorAll("button");',
+      '  for (let i = 0; i < b.length; i++) if ((b[i].innerText || "").trim() === "저장") { b[i].click(); return "눌렀다"; }',
+      '  return "저장 단추를 못 찾았다"; })()',
+    ].join('\n'), 20000));
+    await 쉰다(10000);
+    await 자리잡기(붙음, { 최대: 30000 });
+    return { 고친것: 몇, 저장: 누름, 뒤주소: String(await 재기(붙음, 'location.href', 20000)) };
   });
   console.log(JSON.stringify(결과, null, 1));
 }
