@@ -452,6 +452,11 @@ export const GET: APIRoute = () => {
     { path: '/nps-birth-credit', priority: '0.7', changefreq: 'yearly' },
     { path: '/nps-military-credit', priority: '0.7', changefreq: 'yearly' },
     { path: '/nps-unemployment-credit', priority: '0.7', changefreq: 'yearly' },
+    { path: '/nps-retroactive-payment', priority: '0.7', changefreq: 'yearly' },
+    { path: '/nps-disability-pension-grade', priority: '0.7', changefreq: 'yearly' },
+    { path: '/nps-lump-sum-refund', priority: '0.7', changefreq: 'yearly' },
+    { path: '/nps-survivor-pension-rate', priority: '0.7', changefreq: 'yearly' },
+    { path: '/nps-survivor-pension-spouse', priority: '0.7', changefreq: 'yearly' },
     { path: '/pension-amount-by-age-region', priority: '0.7', changefreq: 'yearly' },
     /* 2026-11-29 — 시군구 학교 수·학생 수 지면 6장, 증여재산공제 1장(네이버 자동완성 근거 확인분) */
     { path: '/high-school-count-by-area', priority: '0.7', changefreq: 'yearly' },
