@@ -15,11 +15,20 @@ if (process.argv.includes('--자가시험')) {
 }
 const 번호 = 인자('번호'); const 앞뺌 = 인자('제목앞뺌');
 if (!/^[0-9]{6,9}$/.test(번호)) { console.error('--번호= 를 준다'); process.exit(1); }
+/* 🔴 [2026-12-07] 승인된 기사는 손대지 않는다 — 사장님이 승인하신 GS칼텍스 기사를 이 도구가 미승인으로 되돌린 사고.
+   수정 화면의 상태 표시는 믿을 수 없어, 공개 주소의 제목이 비었는지와 수정 화면의 미승인 선택을 둘 다 본다. */
+export const 공개제목 = (html) => ((String(html).match(/<title>([^<]*)<\/title>/i) || [])[1] || '').trim();
+if (!process.argv.includes('--자가시험')) {
+  const 공개 = await fetch('https://www.jbnews.com/news/articleView.html?idxno=' + 번호, { headers: { 'user-agent': 'Mozilla/5.0' } }).then((r) => r.text()).catch(() => null);
+  if (공개 === null) { console.error('🔴 공개 여부를 확인하지 못했다 — 손대지 않는다'); process.exit(1); }
+  if (공개제목(공개)) { console.error('🔴 이미 공개(승인)된 기사다 — 손대지 않는다: ' + 공개제목(공개)); process.exit(1); }
+}
 const 결과 = await 새탭에서('https://cms.jbnews.com/news/adminArticleWriteForm.html?mode=modify&idxno=' + 번호, async (c) => {
   c.듣기('Page.javascriptDialogOpening', () => c.보내기('Page.handleJavaScriptDialog', { accept: true }).catch(() => {}));
   await c.보내기('Page.enable').catch(() => {});
   await 자리잡기(c, { 최대: 45000 });
   for (let i = 0; i < 20; i++) { if (String(await 재기(c, 'typeof CKEDITOR !== "undefined" && CKEDITOR.instances.FCKeditor1 && CKEDITOR.instances.FCKeditor1.status === "ready" ? "y" : "n"', 10000)) === 'y') break; await 쉰다(1500); }
+  if (String(await 재기(c, '(document.querySelector("#recog-c") || {}).checked ? "y" : "n"', 10000)) !== 'y') return { 멈춤: '수정 화면에서 미승인이 아니다 — 손대지 않았다' };
   const 앞 = JSON.parse(String(await 재기(c, 'JSON.stringify({ 제목: document.querySelector("[name=title]").value, 부제: (document.querySelector("[name=sub_title]")||{}).value || "", 글: CKEDITOR.instances.FCKeditor1.getData() })', 20000)));
   let 새제목 = 점수고침(앞.제목); if (앞뺌) 새제목 = 새제목.replace(new RegExp('^' + 앞뺌 + '\s*'), '');
   const 새부제 = 점수고침(앞.부제);
