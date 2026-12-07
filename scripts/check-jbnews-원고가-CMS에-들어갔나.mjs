@@ -10,7 +10,7 @@
  *   ⇒ 원고(계정 메일함의 보낸 편지)와 CMS 기사(이장희·박인택 기자 목록)를 제목으로 맞대어 본다.
  *
  *   node scripts/check-jbnews-원고가-CMS에-들어갔나.mjs            화면에만 찍는다
- *   node scripts/check-jbnews-원고가-CMS에-들어갔나.mjs --알린다    빠진 것이 있으면 사장님께 메일
+ *   node scripts/check-jbnews-원고가-CMS에-들어갔나.mjs --알린다    빠진 것을 기록 파일에만 남긴다(사장님께 메일 안 보냄)
  *   CDP_ROOT=http://[::1]:9222 (CMS·메일함이 로그인된 업무용 크롬). MAIL_USER 기본 1(중부매일 계정 메일함)
  * ⛔ 읽기만 한다. CMS 에 아무것도 저장하지 않는다.
  */
@@ -112,10 +112,8 @@ for (const w of 원) {
   else { 빠진.push({ 제목: w.제, 때: w.때 }); console.log('  🔴 CMS에 없다 — ' + w.제 + ' (' + w.때 + ')'); }
 }
 if (!빠진.length) { console.log('✅ 계정 원고가 모두 CMS에 들어갔다'); process.exit(0); }
-if (!process.argv.includes('--알린다')) process.exit(1);
-const 쪽지 = path.join('archive', 'tmp-원고-CMS-빠짐.txt');
-fs.writeFileSync(쪽지, '사장님, 중부매일 계정이 보낸 원고 가운데 아직 CMS에 입력되지 않은 것이 있습니다.\n\n'
-  + 빠진.map((x) => '· ' + x.제목 + ' (' + x.때 + ' 도착)').join('\n') + '\n\n바로 미승인으로 입력하고 다시 알려 드리겠습니다.\n\n— 5번\n', 'utf8');
-execFileSync(process.execPath, ['scripts/send-mail.mjs', '--받는곳=parkintaek2@gmail.com',
-  '--제목=[중부매일] CMS 미입력 원고 ' + 빠진.length + '건', '--글=' + 쪽지, '--보낸다'], { stdio: 'inherit' });
+/* 🔴 사장님 2026-12-06 「미입력 원고있다고 왜 메일보내나?」 — 빠진 원고는 5번이 입력할 일이지 사장님께 알릴 일이 아니다.
+   ⛔ 이 검사는 사장님께 메일을 보내지 않는다. 기록 파일에만 남기고 5번이 보고 입력한다.
+   사장님이 「늦었다·올리지 마」 하신 원고는 docs/중부매일-원고-입력안함.txt 에 넣어 다시 잡지 않는다. */
+fs.writeFileSync(path.join('archive', 'tmp-원고-CMS-빠짐.txt'), 빠진.map((x) => x.제목 + ' (' + x.때 + ' 도착)').join('\n') + '\n', 'utf8');
 process.exit(1);

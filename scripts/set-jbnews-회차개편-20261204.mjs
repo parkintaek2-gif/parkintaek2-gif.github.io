@@ -38,12 +38,16 @@ const 스토브 = (시) => 머리('이 회차는 «스토브리그» ' + 시 + '
   '- 기사거리가 있으면 그 소식 기사를 쓴다(소식 하나에 한 건, 같은 팀 여러 발표는 한 건으로 묶는다). 없으면 쓰지 않는다.',
   '- 경기 결과 기사(여자배구·프로농구·축구·e스포츠 경기)는 이 회차에서 쓰지 않는다. 그것은 9시·10시 회차 몫이다.',
   '- 이미 쓴 소식은 다시 쓰지 않는다(jbnews.com 과 보낸 편지함에서 확인). 소문(협상 중·관심·유력)은 쓰지 않는다.',
+  '- 🔴 같은 선수·같은 계약이면 제목이 달라도 이미 쓴 것이다. 보낸 편지함에서 선수 이름으로 찾아본다(최근 7일). 중부매일 지면에 안 보여도 보낸 편지함에 있으면 다시 쓰지 않는다.',
+  '- 🔴 늦은 소식은 쓰지 않는다 — 실제로 있었던 일(2026-12-06): 원태인 삼성 FA 잔류 기사는 다른 언론이 이미 다 보도한 뒤에 들어가 사장님이 「너무 늦었다」며 쓰지 않으셨다. 21시 회차가 같은 소식을 다시 써서 더 늦은 기사가 됐다.',
+  '  ⇒ 쓰기 전에 구단·팀 «공식 발표 시각»을 확인하고 기사 첫머리에 적는다. 지난 스토브리그 회차 시각 이후에 나온 발표만 쓴다. 그보다 앞선 발표, 다른 언론이 몇 시간 전에 이미 보도한 소식은 늦은 기사이므로 쓰지 않는다.',
   '- 쓸 거리가 없으면 아무 메일도 보내지 않는다.',
 ]);
 export const 개편 = [
   { 옛이름: /^스포츠 09시/, 새이름: '스포츠 09시 — 전날 경기 종합 (매일)', cron: 'CRON_TZ=Asia/Seoul 0 9 * * *', 칸: 머리('이 회차는 «스포츠 전날 경기 종합» 9시 회차다', [
     '- 맡은 일: 어제 열린 경기(여자배구·프로농구·프로야구 시즌 중·축구 대표팀·국제대회 등) 결과 기사. 일정표로 어제 경기를 먼저 확인한다.',
     '- e스포츠 경기는 10시 회차, 스토브리그(FA·이적 소식)는 12시·17시·21시 회차가 쓴다. 이 회차에서는 쓰지 않는다.',
+    '- 🔴 제목에 「여자배구」를 넣지 않는다(사장님 2026-12-07). 제목은 팀 이름으로 시작한다. 예: 「GS칼텍스, 실바 27점·도로공사 꺾고 선두 등극」. 종목은 부제목의 [V리그-여자부]로 알린다.',
   ]) },
   { 옛이름: /^날씨 10시/, 새이름: '날씨 10시 — 충청권 중심 (매일 9시 실행)', cron: 'CRON_TZ=Asia/Seoul 0 9 * * *', 칸: null },
   { 옛이름: /^스포츠 11시/, 새이름: 'e스포츠 10시 — 전날 경기 (매일)', cron: 'CRON_TZ=Asia/Seoul 0 10 * * *', 칸: 머리('이 회차는 «e스포츠 전날 경기» 10시 회차다', [
@@ -66,23 +70,30 @@ await 새탭에서('https://claude.ai/scheduled-task/trig_01GeyrdjqmGjtu3cCt6ynZ
   await 자리잡기(c, { 최대: 45000 }); await 쉰다(4000);
   const 목록 = JSON.parse(String(await 재기(c, '(async () => { const r = await fetch("/api/organizations/' + 조직 + '/cowork/scheduled_tasks", { headers: { accept: "application/json" } }); const j = await r.json(); const a = Array.isArray(j) ? j : (j.data || j.scheduled_tasks || j.items || []); return JSON.stringify(a.map((t) => ({ id: t.id || t.uuid, 이름: t.name || "", cron: t.cron_expression || "" }))); })()', 60000)));
   for (const 할 of 개편) {
-    const t = 목록.find((x) => 할.옛이름.test(x.이름) || x.이름 === 할.새이름);
+    const t = 목록.find((x) => 할.옛이름.test(x.이름) || x.이름 === 할.새이름 || x.이름.startsWith(할.새이름.split(' (')[0]));
     if (!t) { console.log('🔴 못 찾았다 — ' + 할.새이름); continue; }
     const 받은 = JSON.parse(String(await 재기(c, 가져온다(t.id), 60000)));
     fs.writeFileSync(path.join(되돌릴방, t.id + '-회차개편전.json'), 받은.t, 'utf8');
     const 트 = JSON.parse(받은.t).trigger;
     const 옛글 = 트.derived_state?.prompt || '';
     const 몸 = {};
-    if (트.name !== 할.새이름) 몸.name = 할.새이름;
-    if (트.cron_expression !== 할.cron) 몸.cron_expression = 할.cron;
+    /* --칸만: 이름·시각은 건드리지 않는다(12-04 밤 월~토로 바꾼 시각을 되돌리지 않게). 맡은 일 칸만 새 글로 갈아 끼운다 */
+    const 칸만 = process.argv.includes('--칸만');
+    if (!칸만 && 트.name !== 할.새이름) 몸.name = 할.새이름;
+    if (!칸만 && 트.cron_expression !== 할.cron) 몸.cron_expression = 할.cron;
     if (할.칸 && !옛글.includes(표시)) 몸.prompt = 할.칸 + 옛글;
+    else if (할.칸 && !옛글.includes(할.칸)) {
+      /* 칸이 지시문 중간에 있어도(앞에 다른 머리절이 붙은 경우) 그 칸만 갈아 끼운다 */
+      const 시작 = 옛글.indexOf('## 🔴🔴🔴 ' + 표시); const 끝 = 시작 >= 0 ? 옛글.indexOf('\n---\n', 시작) : -1;
+      if (시작 >= 0 && 끝 > 시작) 몸.prompt = 옛글.slice(0, 시작) + 할.칸 + 옛글.slice(끝 + 5).replace(/^\n/, '');
+    }
     if (!Object.keys(몸).length) { console.log('⬜ ' + 할.새이름 + ' — 이미 맞다'); continue; }
     console.log('🟡 ' + 트.name + ' → ' + 할.새이름 + ' · ' + 트.cron_expression + ' → ' + 할.cron + (몸.prompt ? ' · 맡은 일 칸' : ''));
     if (!적는다) continue;
     const 답 = JSON.parse(String(await 재기(c, '(async () => { const r = await fetch("/api/organizations/' + 조직 + '/cowork/scheduled_tasks/' + t.id + '", { method: "PATCH", headers: { accept: "application/json", "content-type": "application/json" }, body: ' + JSON.stringify(JSON.stringify(몸)) + ' }); return JSON.stringify({ s: r.status, t: (await r.text()).slice(0, 200) }); })()', 60000)));
     if (답.s !== 200) { console.log('   🔴 못 썼다 ' + 답.s + ' ' + 답.t); continue; }
     const 뒤 = JSON.parse(JSON.parse(String(await 재기(c, 가져온다(t.id), 60000))).t).trigger;
-    const 맞다 = 뒤.name === 할.새이름 && 뒤.cron_expression === 할.cron && (!할.칸 || String(뒤.derived_state?.prompt || '').startsWith(할.칸.trim().slice(0, 40)));
+    const 맞다 = (process.argv.includes('--칸만') || (뒤.name === 할.새이름 && 뒤.cron_expression === 할.cron)) && (!할.칸 || String(뒤.derived_state?.prompt || '').includes(할.칸.trim()));
     console.log('   ' + (맞다 ? '✅' : '🔴') + ' 이름 「' + 뒤.name + '」 · ' + 뒤.cron_expression + ' · 다음 ' + String(뒤.next_run_at || '').slice(0, 16) + ' · 켜짐=' + 뒤.enabled);
     await 쉰다(1500);
   }

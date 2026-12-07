@@ -158,7 +158,8 @@ if (내가진입점) {
       `--받는곳=${받는곳}`,
       `--제목=[23시 업무보고] ${날} · 5번(총괄)`,
       `--글=${path.relative(뿌리, 원고)}`,
-      `--첨부=${path.relative(뿌리, 워드)}`,
+      /* 🔴 사장님 2026-11-26 「업무보고 슬라이드 양식에 해」 — 슬라이드가 있으면 그것을 붙인다. 없으면 send-mail 의 업무보고 자물쇠가 막는다(2026-12-06) */
+      `--첨부=${fs.existsSync(path.join(뿌리, 'docs', '보고', `업무보고-5번-${날.replace(/-/g, '')}-밤.pptx`)) ? path.join('docs', '보고', `업무보고-5번-${날.replace(/-/g, '')}-밤.pptx`) : path.relative(뿌리, 워드)}`,
       '--흐르게', '--봤다', '--보낸다',
     ], { cwd: 뿌리, encoding: 'utf8' });
     console.log(글.split(/\r?\n/).filter((l) => l.trim()).slice(-4).join('\n'));
