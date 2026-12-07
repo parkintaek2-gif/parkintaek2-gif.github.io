@@ -1,0 +1,129 @@
+---
+/**
+ * /100y/out-of-pocket-cap-by-decile — 본인부담상한제 — 건강보험료 분위별 연간 상한액(2023~2026년)
+ *
+ * 출처  국민건강보험공단 「본인부담상한제」(https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?mode=view&articleNo=10946900)
+ *       2026-12-08 직접 열어 확인한 「진료연도별 본인부담상한액(2023~2026년)」 표.
+ * 2023년 대비 2026년 증가액·증가율은 공단 표의 값을 이 글에서 빼고 나눈 계산이다(계산). 공식 값과 섞지 않는다.
+ * 근거표 docs/근거-20261208-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "본인부담상한제 — 2026년 건강보험료 1분위 90만 원부터 10분위 843만 원까지 분위별 상한액";
+const desc = "국민건강보험공단 안내(2026-12-08 확인): 2026년 본인부담상한액은 연평균 건강보험료 분위에 따라 1분위 90만 원, 2~3분위 112만 원, 4~5분위 173만 원, 6~7분위 326만 원, 8분위 446만 원, 9분위 536만 원, 10분위 843만 원입니다. 요양병원 120일 초과 입원은 143만~1,096만 원이며 2023년부터 4년 표를 놓았습니다.";
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: "본인부담상한제 2026년 상한액은 얼마인가요?",
+        acceptedAnswer: { '@type': 'Answer', text: "국민건강보험공단 안내(2026-12-08 확인)에 따르면 건강보험료 1분위 90만 원, 2~3분위 112만 원, 4~5분위 173만 원, 6~7분위 326만 원, 8분위 446만 원, 9분위 536만 원, 10분위 843만 원입니다." },
+      },
+      {
+        '@type': 'Question',
+        name: "요양병원에 오래 입원하면 상한액이 다른가요?",
+        acceptedAnswer: { '@type': 'Answer', text: "120일을 넘겨 요양병원에 입원한 경우 2026년 상한액은 1분위 143만 원부터 10분위 1,096만 원까지로 따로 정해져 있습니다." },
+      },
+      {
+        '@type': 'Question',
+        name: "본인부담상한제로 돌려받으려면 어떻게 하나요?",
+        acceptedAnswer: { '@type': 'Answer', text: "같은 요양기관에서 최고상한액을 넘으면 요양기관이 공단에 청구하는 사전급여로 처리되고, 여러 곳에서 낸 합계가 개인별 상한액을 넘으면 공단이 초과액을 환자에게 직접 지급합니다(사후환급)." },
+      },
+    ],
+  },
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>본인부담상한제<br class="pcbr" /> 건강보험료 분위별로 1년 상한액은 얼마인가</h1>
+  <p class="sub">
+    국민건강보험공단 화면(2026-12-08 확인)의 진료연도별 상한액을 건강보험료 분위 구간별로 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">2026년, 건강보험료 10분위(고소득) 가입자</p>
+    <p class="answer-num">연간 상한액 843만 원</p>
+    <p class="answer-sub">1분위(저소득)는 90만 원입니다. 요양병원 120일 초과 입원이면 1분위 143만 원, 10분위 1,096만 원입니다.</p>
+  </div>
+
+  <h2>2026년 분위별 연간 본인부담상한액 (공단 표)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>건강보험료 분위</th><th>그 밖의 경우</th><th>요양병원 120일 초과 입원</th></tr></thead>
+      <tbody>
+        <tr><th>1분위</th><td>90만 원</td><td>143만 원</td></tr>
+        <tr><th>2~3분위</th><td>112만 원</td><td>181만 원</td></tr>
+        <tr><th>4~5분위</th><td>173만 원</td><td>245만 원</td></tr>
+        <tr><th>6~7분위</th><td>326만 원</td><td>404만 원</td></tr>
+        <tr><th>8분위</th><td>446만 원</td><td>580만 원</td></tr>
+        <tr><th>9분위</th><td>536만 원</td><td>698만 원</td></tr>
+        <tr><th>10분위</th><td>843만 원</td><td>1,096만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>「연평균 건강보험료 분위」는 저소득에서 고소득 순으로 1~10분위로 나눈 것이고, 상한액 기준 보험료 구간은 진료연도의 건강보험료로 정하며 다음 해 고시 개정으로 결정된다고 공단 화면에 적혀 있습니다.</p>
+
+  <h2>진료연도별 상한액 — 그 밖의 경우 (공단 표)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>진료연도</th><th>1분위</th><th>2~3분위</th><th>4~5분위</th><th>6~7분위</th><th>8분위</th><th>9분위</th><th>10분위</th></tr></thead>
+      <tbody>
+        <tr><th>2023년</th><td>87만 원</td><td>108만 원</td><td>162만 원</td><td>303만 원</td><td>414만 원</td><td>497만 원</td><td>780만 원</td></tr>
+        <tr><th>2024년</th><td>87만 원</td><td>108만 원</td><td>167만 원</td><td>313만 원</td><td>428만 원</td><td>514만 원</td><td>808만 원</td></tr>
+        <tr><th>2025년</th><td>89만 원</td><td>110만 원</td><td>170만 원</td><td>320만 원</td><td>437만 원</td><td>525만 원</td><td>826만 원</td></tr>
+        <tr><th>2026년</th><td>90만 원</td><td>112만 원</td><td>173만 원</td><td>326만 원</td><td>446만 원</td><td>536만 원</td><td>843만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2023년에서 2026년까지 얼마나 올랐나 (계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>분위</th><th>2023년</th><th>2026년</th><th>증가액 (계산)</th><th>증가율 (계산)</th></tr></thead>
+      <tbody>
+        <tr><th>1분위</th><td>87만 원</td><td>90만 원</td><td>+3만 원</td><td>+3.4%</td></tr>
+        <tr><th>2~3분위</th><td>108만 원</td><td>112만 원</td><td>+4만 원</td><td>+3.7%</td></tr>
+        <tr><th>4~5분위</th><td>162만 원</td><td>173만 원</td><td>+11만 원</td><td>+6.8%</td></tr>
+        <tr><th>6~7분위</th><td>303만 원</td><td>326만 원</td><td>+23만 원</td><td>+7.6%</td></tr>
+        <tr><th>8분위</th><td>414만 원</td><td>446만 원</td><td>+32만 원</td><td>+7.7%</td></tr>
+        <tr><th>9분위</th><td>497만 원</td><td>536만 원</td><td>+39만 원</td><td>+7.8%</td></tr>
+        <tr><th>10분위</th><td>780만 원</td><td>843만 원</td><td>+63만 원</td><td>+8.1%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>이 표는 공단 표의 숫자를 이 글에서 빼고 나눈 값입니다. 공단 화면은 본인부담상한액이 매년 1월경 전년도 전국소비자물가변동률을 고려해 결정된다고 적습니다.</p>
+
+  <h2>상한을 넘으면 어떻게 돌려받나 (공단 화면)</h2>
+  <ul>
+    <li>사전급여: 같은 요양기관에서 한 해 본인일부부담금이 최고상한액(2026년 843만 원)을 넘으면 환자는 843만 원까지만 내고 넘는 금액은 요양기관이 공단에 청구합니다.</li>
+    <li>사후환급: 여러 병·의원(약국 포함)에서 낸 한 해 본인일부부담금이 개인별 상한액을 넘으면 넘는 금액을 공단이 환자에게 직접 지급합니다.</li>
+    <li>비급여, 선별급여, 전액본인부담금, 임플란트, 상급병실(2~3인실) 입원료, 추나요법 본인일부부담금 등은 계산에서 빠집니다.</li>
+  </ul>
+
+  <h2>⚠ 이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>내가 몇 분위인지, 올해 얼마를 돌려받는지는 이 글에서 알 수 없습니다. 공단(1577-1000)이나 공단 누리집에서 확인해야 합니다.</li>
+    <li>분위를 나누는 건강보험료 금액 구간은 이 글에 옮기지 않았습니다.</li>
+    <li>표는 2026-12-08에 연 공단 화면 기준이며 금액은 매년 바뀝니다. 증가액·증가율은 계산한 값입니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국민건강보험공단 「본인부담상한제」(nhis.or.kr/nhis/minwon/wbhapa01000m01.do?mode=view&amp;articleNo=10946900). 2026-12-08 확인. 증가액·증가율 표는 같은 표의 값으로 계산한 것입니다.
+  </p>
+
+  <p class="note">
+    <a href="/medical-cost">→ 나이대별 1인당 진료비, 얼마나 벌어질까</a>
+    <br />
+    <a href="/health-checkup-rate">→ 건강검진 수검률</a>
+    <br />
+    <a href="/cancer-death-by-age">→ 암 사망, 나이별</a>
+  </p>
+
+  <HundredAgeWalk 키="out-of-pocket-cap-by-decile" />
+  <NextQuestionBrief 모은것="국민건강보험공단 안내의 본인부담상한제 분위별 상한액(2023~2026년)" />
+</HundredYear>

@@ -1,0 +1,144 @@
+---
+/**
+ * /100y/brokerage-fee-seoul — 부동산 중개보수(중개수수료) — 서울 주택 거래금액 구간별 상한요율과 한도액
+ *
+ * 출처  서울부동산정보광장 「부동산 중개보수 요율표」(https://land.seoul.go.kr/land/broker/brokerageCommission.do) — 서울특별시 주택중개보수 등에 관한 조례 제2조 별표1(2021.12.30. 시행)
+ *       국토교통부 부동산거래 전자계약시스템 「중개보수 요율표」(https://irts.molit.go.kr/com/cmn/popup/fee/rtecsFeeRtoPopup.do) — 월세 거래금액 환산식
+ *       2026-12-08 직접 열어 확인.
+ * 예시 거래금액별 중개보수는 상한요율 × 거래금액(한도액이 있으면 한도액 이내)으로 이 글에서 계산한 값이다(계산). 상한이며 실제 금액은 협의로 더 낮을 수 있다.
+ * 근거표 docs/근거-20261208-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "부동산 중개수수료 — 서울 주택 매매 5천만 원 미만 0.6%부터 15억 원 이상 0.7%까지 상한요율";
+const desc = "서울시 주택중개보수 조례(2021.12.30. 시행, 2026-12-08 확인): 매매·교환은 5천만 원 미만 0.6%(한도 25만 원), 5천만~2억 원 미만 0.5%(한도 80만 원), 2억~9억 원 미만 0.4%, 9억~12억 원 미만 0.5%, 12억~15억 원 미만 0.6%, 15억 원 이상 0.7%입니다. 거래금액별 상한 금액은 계산한 값입니다.";
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: "서울 주택 매매 중개수수료 상한요율은 얼마인가요?",
+        acceptedAnswer: { '@type': 'Answer', text: "서울부동산정보광장(2026-12-08 확인)에 따르면 5천만 원 미만 0.6%(한도 25만 원), 5천만 원 이상 2억 원 미만 0.5%(한도 80만 원), 2억 원 이상 9억 원 미만 0.4%, 9억 원 이상 12억 원 미만 0.5%, 12억 원 이상 15억 원 미만 0.6%, 15억 원 이상 0.7%입니다." },
+      },
+      {
+        '@type': 'Question',
+        name: "전세·월세 중개수수료 상한요율은 얼마인가요?",
+        acceptedAnswer: { '@type': 'Answer', text: "서울 조례는 5천만 원 미만 0.5%(한도 20만 원), 5천만 원 이상 1억 원 미만 0.4%(한도 30만 원), 1억 원 이상 6억 원 미만 0.3%, 6억 원 이상 12억 원 미만 0.4%, 12억 원 이상 15억 원 미만 0.5%, 15억 원 이상 0.6%입니다." },
+      },
+      {
+        '@type': 'Question',
+        name: "월세의 거래금액은 어떻게 계산하나요?",
+        acceptedAnswer: { '@type': 'Answer', text: "국토교통부 화면에 따르면 보증금 + (월 차임 × 100)이고, 이 값이 5천만 원 미만이면 보증금 + (월 차임 × 70)입니다." },
+      },
+    ],
+  },
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>부동산 중개수수료(중개보수)<br class="pcbr" /> 거래금액 구간별 상한요율은 얼마인가</h1>
+  <p class="sub">
+    서울부동산정보광장(2026-12-08 확인)의 서울 주택 중개보수 요율표를 거래금액 구간별로 놓았습니다. 서울 조례 기준이며 다른 시·도는 조례가 다를 수 있습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">서울 주택 매매, 거래금액 3억 원이면 (계산)</p>
+    <p class="answer-num">상한요율 0.4% · 중개보수 최대 120만 원</p>
+    <p class="answer-sub">거래금액 2억 원 이상 9억 원 미만 구간은 한도액이 없습니다. 이 금액은 상한이며 중개사와 협의해 더 낮게 정할 수 있습니다.</p>
+  </div>
+
+  <h2>주택 매매·교환 (서울 조례)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>거래금액</th><th>상한요율</th><th>한도액</th></tr></thead>
+      <tbody>
+        <tr><th>5천만 원 미만</th><td>거래금액의 1천분의 6</td><td>25만 원</td></tr>
+        <tr><th>5천만 원 이상 ~ 2억 원 미만</th><td>거래금액의 1천분의 5</td><td>80만 원</td></tr>
+        <tr><th>2억 원 이상 ~ 9억 원 미만</th><td>거래금액의 1천분의 4</td><td>없음</td></tr>
+        <tr><th>9억 원 이상 ~ 12억 원 미만</th><td>거래금액의 1천분의 5</td><td>없음</td></tr>
+        <tr><th>12억 원 이상 ~ 15억 원 미만</th><td>거래금액의 1천분의 6</td><td>없음</td></tr>
+        <tr><th>15억 원 이상</th><td>거래금액의 1천분의 7</td><td>없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>주택 임대차 등 — 전세·월세 (서울 조례)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>거래금액</th><th>상한요율</th><th>한도액</th></tr></thead>
+      <tbody>
+        <tr><th>5천만 원 미만</th><td>거래금액의 1천분의 5</td><td>20만 원</td></tr>
+        <tr><th>5천만 원 이상 ~ 1억 원 미만</th><td>거래금액의 1천분의 4</td><td>30만 원</td></tr>
+        <tr><th>1억 원 이상 ~ 6억 원 미만</th><td>거래금액의 1천분의 3</td><td>없음</td></tr>
+        <tr><th>6억 원 이상 ~ 12억 원 미만</th><td>거래금액의 1천분의 4</td><td>없음</td></tr>
+        <tr><th>12억 원 이상 ~ 15억 원 미만</th><td>거래금액의 1천분의 5</td><td>없음</td></tr>
+        <tr><th>15억 원 이상</th><td>거래금액의 1천분의 6</td><td>없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>월세가 있는 임대차의 거래금액은 「보증금 + (월 차임 × 100)」이고, 이 값이 5천만 원 미만이면 「보증금 + (월 차임 × 70)」으로 한다고 국토교통부 화면에 적혀 있습니다.</p>
+
+  <h2>거래금액별 상한 금액 — 매매 (계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>거래금액</th><th>해당 상한요율</th><th>중개보수 상한 (계산)</th></tr></thead>
+      <tbody>
+        <tr><th>3,000만 원</th><td>0.6%</td><td>18만 원</td></tr>
+        <tr><th>1억 원</th><td>0.5%</td><td>50만 원</td></tr>
+        <tr><th>3억 원</th><td>0.4%</td><td>120만 원</td></tr>
+        <tr><th>6억 원</th><td>0.4%</td><td>240만 원</td></tr>
+        <tr><th>10억 원</th><td>0.5%</td><td>500만 원</td></tr>
+        <tr><th>13억 원</th><td>0.6%</td><td>780만 원</td></tr>
+        <tr><th>20억 원</th><td>0.7%</td><td>1,400만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>거래금액별 상한 금액 — 임대차 (계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>거래금액</th><th>해당 상한요율</th><th>중개보수 상한 (계산)</th></tr></thead>
+      <tbody>
+        <tr><th>3,000만 원</th><td>0.5%</td><td>15만 원</td></tr>
+        <tr><th>8,000만 원</th><td>0.4%</td><td>30만 원 (한도액 적용)</td></tr>
+        <tr><th>3억 원</th><td>0.3%</td><td>90만 원</td></tr>
+        <tr><th>8억 원</th><td>0.4%</td><td>320만 원</td></tr>
+        <tr><th>13억 원</th><td>0.5%</td><td>650만 원</td></tr>
+        <tr><th>20억 원</th><td>0.6%</td><td>1,200만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>두 표는 거래금액에 해당 구간의 상한요율을 곱해 이 글에서 계산한 값이고, 한도액이 있는 구간은 한도액을 넘지 못하게 했습니다. 부가가치세는 넣지 않았습니다.</p>
+
+  <h2>주택 말고 다른 경우 (서울 화면)</h2>
+  <ul>
+    <li>오피스텔: 전용면적 85㎡ 이하에 전용 입식 부엌·수세식 화장실·목욕시설 등을 갖춘 경우 매매·교환 1천분의 5, 임대차 등 1천분의 4. 그 밖의 경우 1천분의 9 이내.</li>
+    <li>토지·상가 등 주택·오피스텔 외: 거래금액의 1천분의 9 이내.</li>
+  </ul>
+
+  <h2>⚠ 이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>이 글은 서울 조례 기준입니다. 서울 밖의 시·도 요율과 한도액은 이 글에서 확인하지 못했습니다.</li>
+    <li>표의 요율은 상한입니다. 실제 중개보수는 상한 안에서 중개의뢰인과 개업공인중개사가 협의해 정합니다. 부가가치세 여부는 이 글에서 다루지 않았습니다.</li>
+    <li>내가 낼 금액은 거래 조건에 따라 달라집니다. 2026-12-08에 연 화면 기준이며 조례는 바뀔 수 있습니다. 금액 표는 계산한 예시입니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 서울부동산정보광장 「부동산 중개보수」(land.seoul.go.kr/land/broker/brokerageCommission.do), 국토교통부 부동산거래 전자계약시스템 「중개보수 요율표」(irts.molit.go.kr/com/cmn/popup/fee/rtecsFeeRtoPopup.do). 2026-12-08 확인. 금액 표는 같은 요율로 계산한 값입니다.
+  </p>
+
+  <p class="note">
+    <a href="/high-value-home-age">→ 고가 주택은 몇 살이 사나</a>
+    <br />
+    <a href="/ranking-apartment-value">→ 아파트 가격 순위</a>
+    <br />
+    <a href="/property-tax">→ 재산세, 주택 가격 구간별</a>
+  </p>
+
+  <HundredAgeWalk 키="brokerage-fee-seoul" />
+  <NextQuestionBrief 모은것="서울시 조례의 주택 중개보수 상한요율과 한도액" />
+</HundredYear>

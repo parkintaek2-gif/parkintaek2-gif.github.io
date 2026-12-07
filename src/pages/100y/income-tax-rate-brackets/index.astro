@@ -1,0 +1,111 @@
+---
+/**
+ * /100y/income-tax-rate-brackets — 종합소득세율 — 과세표준 구간별 세율 8단계
+ *
+ * 출처  국세청 누리집 「종합소득세 · 항목별 설명 · 세율」(https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6535&cntntsId=7873)
+ *       2026-12-08 직접 열어 확인한 「과세표준과 기본세율의 표」.
+ * 구간 끝 지점의 평균 세율 열은 공식 표의 금액을 과세표준으로 나눈 값이다(계산). 공식 값과 섞지 않고 「계산」이라고 밝힌다.
+ * 근거표 docs/근거-20261208-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "종합소득세율 — 과세표준 1,400만 원 이하 6%부터 10억 원 초과 45%까지 8구간";
+const desc = "국세청 안내(2026-12-08 확인)의 종합소득세 기본세율입니다. 과세표준이 1,400만 원 이하이면 6%, 5,000만 원 이하 15%, 8,800만 원 이하 24%, 1억 5천만 원 이하 35%, 3억 원 이하 38%, 5억 원 이하 40%, 10억 원 이하 42%, 10억 원 초과 45%이며 구간마다 쌓아 올리는 방식입니다.";
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: "종합소득세율은 몇 %인가요?",
+        acceptedAnswer: { '@type': 'Answer', text: "국세청 안내(2026-12-08 확인)에 따르면 과세표준 1,400만 원 이하 6%, 5,000만 원 이하 15%, 8,800만 원 이하 24%, 1억 5천만 원 이하 35%, 3억 원 이하 38%, 5억 원 이하 40%, 10억 원 이하 42%, 10억 원 초과 45%의 8구간입니다." },
+      },
+      {
+        '@type': 'Question',
+        name: "과세표준이 2,000만 원이면 세금은 얼마인가요?",
+        acceptedAnswer: { '@type': 'Answer', text: "국세청 사례는 84만 원 + (2,000만 원 − 1,400만 원) × 15% = 1,740,000원입니다. 이는 세액공제 등을 반영하기 전의 산출세액입니다." },
+      },
+      {
+        '@type': 'Question',
+        name: "소득이 높으면 번 돈 전체에 높은 세율이 붙나요?",
+        acceptedAnswer: { '@type': 'Answer', text: "아닙니다. 국세청 표는 각 구간의 초과 금액에만 그 구간의 세율을 적용하는 방식입니다." },
+      },
+    ],
+  },
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>종합소득세율<br class="pcbr" /> 과세표준 구간별로 몇 %인가</h1>
+  <p class="sub">
+    국세청 누리집(2026-12-08 확인)의 「과세표준과 기본세율의 표」를 구간별로 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">과세표준 2,000만 원이면 (국세청 사례)</p>
+    <p class="answer-num">산출세액 174만 원</p>
+    <p class="answer-sub">84만 원 + (2,000만 원 − 1,400만 원) × 15% = 1,740,000원. 과세표준 전체에 15%가 붙는 것이 아니라 1,400만 원을 넘는 부분에만 15%가 붙습니다.</p>
+  </div>
+
+  <h2>과세표준 구간별 세율 (국세청 표)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>과세표준</th><th>세율(구간 안의 금액에 적용)</th><th>구간 시작 지점까지의 세액</th></tr></thead>
+      <tbody>
+        <tr><th>1,400만 원 이하</th><td>6%</td><td>0</td></tr>
+        <tr><th>1,400만 원 초과 ~ 5,000만 원 이하</th><td>15%</td><td>84만 원</td></tr>
+        <tr><th>5,000만 원 초과 ~ 8,800만 원 이하</th><td>24%</td><td>624만 원</td></tr>
+        <tr><th>8,800만 원 초과 ~ 1억 5천만 원 이하</th><td>35%</td><td>1,536만 원</td></tr>
+        <tr><th>1억 5천만 원 초과 ~ 3억 원 이하</th><td>38%</td><td>3,706만 원</td></tr>
+        <tr><th>3억 원 초과 ~ 5억 원 이하</th><td>40%</td><td>9,406만 원</td></tr>
+        <tr><th>5억 원 초과 ~ 10억 원 이하</th><td>42%</td><td>1억 7,406만 원</td></tr>
+        <tr><th>10억 원 초과</th><td>45%</td><td>3억 8,406만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>국세청 표는 「산출세액 = 과세표준 × 기본세율」이라고 설명하고, 두 번째 구간부터는 「84만 원 + (1,400만 원 초과 금액의 15%)」처럼 앞 구간까지의 세액에 초과분의 세율을 더하는 식으로 적습니다. 세 번째 열은 그 앞 구간까지의 세액으로, 국세청 표의 숫자 그대로입니다.</p>
+
+  <h2>구간 끝 지점의 평균 세율 (계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>과세표준(구간 끝)</th><th>산출세액(국세청 표)</th><th>세액 ÷ 과세표준 (계산)</th></tr></thead>
+      <tbody>
+        <tr><th>1,400만 원</th><td>84만 원</td><td>6.0%</td></tr>
+        <tr><th>5,000만 원</th><td>624만 원</td><td>12.5%</td></tr>
+        <tr><th>8,800만 원</th><td>1,536만 원</td><td>17.5%</td></tr>
+        <tr><th>1억 5,000만 원</th><td>3,706만 원</td><td>24.7%</td></tr>
+        <tr><th>3억 원</th><td>9,406만 원</td><td>31.4%</td></tr>
+        <tr><th>5억 원</th><td>1억 7,406만 원</td><td>34.8%</td></tr>
+        <tr><th>10억 원</th><td>3억 8,406만 원</td><td>38.4%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>세 번째 열은 이 글에서 나눗셈으로 계산한 값입니다. 최고 구간 세율이 45%여도 과세표준 10억 원 전체에 45%가 붙지 않으므로, 구간 끝에서의 평균은 38.4%로 낮게 나옵니다.</p>
+
+  <h2>⚠ 이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>과세표준은 수입에서 필요경비·소득공제 등을 뺀 뒤의 금액입니다. 연봉이나 매출을 그대로 대입하는 값이 아닙니다. 이 글은 공제를 계산하지 않았습니다.</li>
+    <li>세액공제, 지방소득세, 가산세는 이 글에 담지 않았습니다. 국세청 표에 없는 값은 쓰지 않았습니다.</li>
+    <li>내가 낼 세금이 얼마인지, 어떻게 줄이는지는 이 글이 말하지 않습니다. 홈택스나 국세청(126)에서 확인해야 합니다.</li>
+    <li>제도는 바뀔 수 있습니다. 위 내용은 2026-12-08에 연 국세청 화면 기준입니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국세청 「종합소득세 항목별 설명」 중 세율(nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6535&amp;cntntsId=7873). 2026-12-08 확인. 세 번째 표의 마지막 열은 같은 화면의 금액으로 계산한 값입니다.
+  </p>
+
+  <p class="note">
+    <a href="/tax-vs-wage">→ 세금과 임금, 같이 보기</a>
+    <br />
+    <a href="/wage-distribution">→ 임금은 어디에 몰려 있나, 구간별 분포</a>
+    <br />
+    <a href="/gift-tax-allowance">→ 증여세 면제한도와 세율표</a>
+  </p>
+
+  <HundredAgeWalk 키="income-tax-rate-brackets" />
+  <NextQuestionBrief 모은것="국세청 안내의 종합소득세 기본세율 8구간" />
+</HundredYear>

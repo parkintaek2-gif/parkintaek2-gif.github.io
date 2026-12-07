@@ -1,0 +1,104 @@
+---
+/**
+ * /100y/inheritance-tax-rate-brackets — 상속세율 — 과세표준 5구간(10~50%)과 누진공제
+ *
+ * 출처  국세청 누리집 「상속세 · 항목별 설명 · 세율」(https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6535&cntntsId=7957)
+ *       2026-12-08 직접 열어 확인한 「과세표준, 세율, 누진공제」 표.
+ * 구간 끝 지점의 세액은 과세표준 × 세율 − 누진공제로 이 글에서 계산한 값이다(계산). 공식 값과 섞지 않는다.
+ * 근거표 docs/근거-20261208-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "상속세율 — 과세표준 1억 원 이하 10%부터 30억 원 초과 50%까지 5구간과 누진공제";
+const desc = "국세청 안내(2026-12-08 확인)의 상속세 세율입니다. 과세표준 1억 원 이하 10%, 5억 원 이하 20%, 10억 원 이하 30%, 30억 원 이하 40%, 30억 원 초과 50%의 5단계 초과누진세율이며 구간별 누진공제액이 있습니다. 구간 끝 지점의 세액을 계산했습니다.";
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: "상속세율은 몇 %인가요?",
+        acceptedAnswer: { '@type': 'Answer', text: "국세청 안내(2026-12-08 확인)에 따르면 과세표준 1억 원 이하 10%, 1억 원 초과 5억 원 이하 20%, 5억 원 초과 10억 원 이하 30%, 10억 원 초과 30억 원 이하 40%, 30억 원 초과 50%입니다." },
+      },
+      {
+        '@type': 'Question',
+        name: "상속세 누진공제는 얼마인가요?",
+        acceptedAnswer: { '@type': 'Answer', text: "국세청 표는 20% 구간 1천만 원, 30% 구간 6천만 원, 40% 구간 1억 6천만 원, 50% 구간 4억 6천만 원이고 10% 구간은 없습니다." },
+      },
+      {
+        '@type': 'Question',
+        name: "과세표준 10억 원이면 상속세는 얼마인가요?",
+        acceptedAnswer: { '@type': 'Answer', text: "국세청 표의 30% 구간과 누진공제 6천만 원을 적용하면 10억 원 × 30% − 6천만 원 = 2억 4천만 원입니다(계산). 공제와 세액공제를 반영하기 전의 산출세액입니다." },
+      },
+    ],
+  },
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>상속세율<br class="pcbr" /> 과세표준 구간별로 몇 %인가</h1>
+  <p class="sub">
+    국세청 누리집(2026-12-08 확인)의 상속세 세율표를 구간별로 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">상속세 세율 구조 (국세청)</p>
+    <p class="answer-num">최저 10% ~ 최고 50%, 5단계</p>
+    <p class="answer-sub">국세청은 상속세 산출세액을 「과세표준에 세율을 곱하여 계산」하며 5단계 초과누진세율 구조라고 적습니다.</p>
+  </div>
+
+  <h2>과세표준 구간별 세율과 누진공제 (국세청 표)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>과세표준</th><th>세율</th><th>누진공제</th></tr></thead>
+      <tbody>
+        <tr><th>1억 원 이하</th><td>10%</td><td>없음</td></tr>
+        <tr><th>1억 원 초과 ~ 5억 원 이하</th><td>20%</td><td>1천만 원</td></tr>
+        <tr><th>5억 원 초과 ~ 10억 원 이하</th><td>30%</td><td>6천만 원</td></tr>
+        <tr><th>10억 원 초과 ~ 30억 원 이하</th><td>40%</td><td>1억 6천만 원</td></tr>
+        <tr><th>30억 원 초과</th><td>50%</td><td>4억 6천만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>누진공제는 「과세표준 × 세율」에서 빼는 금액입니다. 국세청 표의 숫자를 그대로 옮겼습니다.</p>
+
+  <h2>구간 끝 지점의 세액 (계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>과세표준(구간 끝)</th><th>세액 = 과세표준 × 세율 − 누진공제 (계산)</th><th>세액 ÷ 과세표준 (계산)</th></tr></thead>
+      <tbody>
+        <tr><th>1억 원</th><td>1,000만 원</td><td>10.0%</td></tr>
+        <tr><th>5억 원</th><td>9,000만 원</td><td>18.0%</td></tr>
+        <tr><th>10억 원</th><td>2억 4,000만 원</td><td>24.0%</td></tr>
+        <tr><th>30억 원</th><td>10억 4,000만 원</td><td>34.7%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>이 표는 국세청 표의 세율과 누진공제를 이 글에서 계산한 값입니다. 30억 원 초과 구간은 끝이 없어 계산하지 않았습니다.</p>
+
+  <h2>⚠ 이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>과세표준은 상속재산에서 각종 공제를 뺀 뒤의 금액입니다. 어떤 공제가 얼마인지는 이 글에서 다루지 않았습니다. 공제 내용은 국세청 화면에서 확인하지 못해 적지 않았습니다.</li>
+    <li>내가 낼 상속세가 얼마인지는 이 글이 말하지 않습니다. 국세상담센터(126)나 홈택스에서 확인해야 합니다.</li>
+    <li>증여세 세율표는 별도 글(/gift-tax-allowance)에 있습니다. 제도는 바뀔 수 있고, 위 내용은 2026-12-08에 연 국세청 화면 기준입니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국세청 「상속세 항목별 설명」 중 세율(nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6535&amp;cntntsId=7957). 2026-12-08 확인. 두 번째 표는 같은 화면의 세율과 누진공제로 계산한 값입니다.
+  </p>
+
+  <p class="note">
+    <a href="/gift-tax-allowance">→ 증여세는 얼마까지 면제되나, 관계별 공제와 세율표</a>
+    <br />
+    <a href="/networth-lifecycle">→ 나이별 순자산은 얼마인가</a>
+    <br />
+    <a href="/property-tax">→ 재산세, 주택 가격 구간별</a>
+  </p>
+
+  <HundredAgeWalk 키="inheritance-tax-rate-brackets" />
+  <NextQuestionBrief 모은것="국세청 안내의 상속세 세율 5구간과 누진공제" />
+</HundredYear>
