@@ -1,0 +1,111 @@
+---
+/**
+ * /100y/acquisition-tax-rates — 취득세율 — 상속 2.8%·증여 3.5%·주택 매매 6억 이하 1%, 9억 초과 3%
+ *
+ * 출처  국가법령정보센터 지방세법 제11조·제12조 (https://www.law.go.kr/법령/지방세법) [시행 2026. 7. 1.]
+ *       2026-12-09 직접 열어 확인. 표의 «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261209-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "취득세율 — 상속 2.8%·증여 3.5%·주택 매매 6억 이하 1%, 9억 초과 3%";
+const desc = "지방세법 제11조·제12조(시행 2026-07-01, 2026-12-09 확인): 취득세 표준세율은 상속 농지 외 2.8%, 무상취득 3.5%, 그 밖의 취득 농지 외 4%이며 주택 유상취득은 6억 원 이하 1%, 9억 원 초과 3%입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "주택을 살 때 취득세율은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "지방세법 제11조 제1항 제8호에 따르면 유상거래로 주택을 취득할 때 취득당시가액 6억 원 이하는 1천분의 10(1%), 9억 원 초과는 1천분의 30(3%)입니다. 6억 원 초과 9억 원 이하는 조문의 계산식으로 정하며 이 계산식은 확인한 화면 텍스트에 나오지 않았습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "상속받을 때 취득세율은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "상속으로 인한 취득은 농지 1천분의 23(2.3%), 농지 외 1천분의 28(2.8%)입니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>취득세율<br class="pcbr" /> 취득 원인과 주택 가격 구간별로 몇 %인가</h1>
+  <p class="sub">
+    지방세법(국가법령정보센터, 2026-12-09 확인, 시행 2026-07-01) 제11조·제12조의 표준세율을 구간별로 놓았습니다. 조문의 1천분의 N은 N÷10 %로 바꿨습니다(계산).
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">주택을 매매로 사는데 취득당시가액이 6억 원 이하</p>
+    <p class="answer-num">1%</p>
+    <p class="answer-sub">9억 원을 넘으면 3%이고, 6억 원 초과 9억 원 이하는 계산식으로 정한 세율입니다.</p>
+  </div>
+
+  <h2>부동산 취득 원인별 표준세율 (제11조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>취득 원인</th><th>세율(조문)</th><th>세율(계산)</th></tr></thead>
+      <tbody>
+        <tr><th>상속 · 농지</th><td>1천분의 23</td><td>2.3%</td></tr>
+        <tr><th>상속 · 농지 외</th><td>1천분의 28</td><td>2.8%</td></tr>
+        <tr><th>상속 외 무상취득(증여 등)</th><td>1천분의 35 (대통령령 정한 비영리사업자는 1천분의 28)</td><td>3.5% (비영리사업자 2.8%)</td></tr>
+        <tr><th>원시취득</th><td>1천분의 28</td><td>2.8%</td></tr>
+        <tr><th>공유물 분할 등</th><td>1천분의 23</td><td>2.3%</td></tr>
+        <tr><th>그 밖의 원인(유상 포함) · 농지</th><td>1천분의 30</td><td>3.0%</td></tr>
+        <tr><th>그 밖의 원인 · 농지 외</th><td>1천분의 40</td><td>4.0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>유상거래로 주택을 취득할 때 (제11조 제1항 제8호)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>취득당시가액</th><th>세율</th></tr></thead>
+      <tbody>
+        <tr><th>6억 원 이하</th><td>1천분의 10 (1%)</td></tr>
+        <tr><th>6억 원 초과 9억 원 이하</th><td>계산식에 따라 산출한 세율(소수점 넷째자리까지). 계산식은 확인한 화면 텍스트에 없어 적지 않음</td></tr>
+        <tr><th>9억 원 초과</th><td>1천분의 30 (3%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>부동산 외 취득 (제12조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>대상</th><th>세율</th></tr></thead>
+      <tbody>
+        <tr><th>비영업용 승용자동차</th><td>1천분의 70 (7%), 경자동차 1천분의 40 (4%)</td></tr>
+        <tr><th>이륜자동차(대통령령 정한 것)</th><td>1천분의 20 (2%)</td></tr>
+        <tr><th>기계장비</th><td>1천분의 30 (3%), 건설기계 등록대상이 아니면 1천분의 20</td></tr>
+        <tr><th>골프·승마·콘도·종합체육시설·요트 회원권</th><td>1천분의 20 (2%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>다주택·법인·과밀억제권역 중과(제13조 이하)와 감면은 적지 않았습니다. 해당 조문이 별도로 있습니다.</li>
+    <li>농어촌특별세·지방교육세 등 함께 붙는 세금은 이 글에서 확인하지 못했습니다.</li>
+    <li>실제 세액은 위택스나 관할 지방자치단체에서 확인해야 합니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 지방세법 제11조·제12조 (https://www.law.go.kr/법령/지방세법) [시행 2026. 7. 1.]. 2026-12-09 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/gift-tax-allowance">→ 증여재산공제와 증여세율</a>
+    <br />
+    <a href="/brokerage-fee-seoul">→ 서울 중개수수료</a>
+  </p>
+
+  <HundredAgeWalk 키="acquisition-tax-rates" />
+  <NextQuestionBrief 모은것="지방세법의 취득세 표준세율" />
+</HundredYear>

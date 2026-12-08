@@ -1,0 +1,95 @@
+---
+/**
+ * /100y/weekly-holiday-pay-rules — 주휴수당 조건 — 주 15시간 이상, 소정근로일 개근, 사업장 규모별 공휴일 시행일
+ *
+ * 출처  국가법령정보센터 근로기준법 제55조·제18조 제3항, 같은 법 시행령 제30조 (https://www.law.go.kr/법령/근로기준법 , https://www.law.go.kr/법령/근로기준법시행령) [시행 2026. 12. 8.]
+ *       2026-12-09 직접 열어 확인. 표의 «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261209-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "주휴수당 조건 — 주 15시간 이상, 소정근로일 개근, 사업장 규모별 공휴일 시행일";
+const desc = "근로기준법 제55조·제18조·시행령 제30조(시행 2026-12-08, 2026-12-09 확인): 1주 평균 1회 이상 유급휴일을 보장하며 소정근로일을 개근해야 하고, 4주 평균 주 15시간 미만 근로자에게는 적용하지 않습니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "주휴수당은 주 몇 시간부터 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "근로기준법 제18조 제3항에 따르면 4주 동안 평균해 1주 소정근로시간이 15시간 미만이면 제55조(유급휴일)를 적용하지 않습니다. 15시간 이상이면 적용 대상입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "주휴일을 받으려면 무엇을 채워야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "시행령 제30조 제1항에 따라 유급휴일은 1주 동안의 소정근로일을 개근한 사람에게 줍니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>주휴수당 조건<br class="pcbr" /> 주 몇 시간 일해야 유급휴일이 생기나</h1>
+  <p class="sub">
+    근로기준법·시행령(국가법령정보센터, 2026-12-09 확인, 시행 2026-12-08)에서 유급휴일이 적용되는 구간을 조문 그대로 놓았습니다. 주휴수당 금액 산식은 확인하지 못했습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">4주 평균 1주 소정근로시간 15시간 이상</p>
+    <p class="answer-num">유급휴일 적용</p>
+    <p class="answer-sub">15시간 미만이면 제55조가 적용되지 않고, 적용 대상이라도 1주 소정근로일을 개근해야 합니다.</p>
+  </div>
+
+  <h2>주 소정근로시간 구간별 적용 (제18조 제3항, 제55조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>4주 평균 1주 소정근로시간</th><th>제55조(유급휴일)</th><th>시행령 제30조 조건</th></tr></thead>
+      <tbody>
+        <tr><th>15시간 미만</th><td>적용하지 않음</td><td>해당 없음</td></tr>
+        <tr><th>15시간 이상 (1주 40시간 이내)</th><td>1주 평균 1회 이상 유급휴일 보장</td><td>1주 소정근로일 개근</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>1주 근로시간 상한은 휴게시간 제외 40시간입니다(제50조 제1항).</p>
+  <h2>공휴일 유급 보장 시행일 (제55조 제2항, 시행령 제30조 제2항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>사업장 규모</th><th>시행일</th></tr></thead>
+      <tbody>
+        <tr><th>상시 300명 이상, 공공기관 등</th><td>2020년 1월 1일</td></tr>
+        <tr><th>상시 30명 이상 300명 미만</th><td>2021년 1월 1일</td></tr>
+        <tr><th>상시 5인 이상 30명 미만</th><td>2022년 1월 1일</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>대통령령으로 정하는 휴일은 「관공서의 공휴일에 관한 규정」 제2조 각 호(제1호 제외)의 공휴일과 대체공휴일입니다. 근로자대표와 서면 합의하면 특정 근로일로 대체할 수 있습니다.</p>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>주휴수당 금액을 구하는 식(시간급 × 주휴시간 등)은 이 글에서 열어 확인한 조문에 없어 적지 않았습니다.</li>
+    <li>5인 미만 사업장 적용과 개근 판단의 세부는 다루지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 근로기준법 제55조·제18조 제3항, 같은 법 시행령 제30조 (https://www.law.go.kr/법령/근로기준법 , https://www.law.go.kr/법령/근로기준법시행령) [시행 2026. 12. 8.]. 2026-12-09 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/annual-leave-days-by-tenure">→ 연차휴가 일수</a>
+    <br />
+    <a href="/overtime-premium-rates">→ 연장·야간·휴일 가산율</a>
+  </p>
+
+  <HundredAgeWalk 키="weekly-holiday-pay-rules" />
+  <NextQuestionBrief 모은것="근로기준법의 주휴 유급휴일 적용 구간" />
+</HundredYear>

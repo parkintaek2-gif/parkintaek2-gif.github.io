@@ -1,0 +1,90 @@
+---
+/**
+ * /100y/maternity-leave-days — 출산휴가 일수 — 90일(미숙아 100일, 쌍둥이 이상 120일)과 유급 기간
+ *
+ * 출처  국가법령정보센터 근로기준법 제74조 (https://www.law.go.kr/법령/근로기준법) [시행 2026. 12. 8.]
+ *       2026-12-09 직접 열어 확인. 표의 «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261209-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "출산휴가 일수 — 90일(미숙아 100일, 쌍둥이 이상 120일)과 유급 기간";
+const desc = "근로기준법 제74조(시행 2026-12-08, 2026-12-09 확인): 출산전후휴가는 90일, 미숙아 100일, 둘 이상 자녀 임신 120일이며 출산 후 45일(다태아 60일) 이상이어야 하고 최초 60일(다태아 75일)은 유급입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "출산휴가는 며칠인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "근로기준법 제74조 제1항에 따르면 90일이며 미숙아를 출산한 경우 100일, 한 번에 둘 이상 자녀를 임신한 경우 120일입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "출산휴가 중 유급은 며칠인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제74조 제4항에 따라 최초 60일(둘 이상 자녀 임신은 75일)은 유급입니다. 출산전후휴가급여가 지급된 경우 그 한도에서 사용자의 지급 책임을 면합니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>출산전후휴가 일수<br class="pcbr" /> 아이 수와 출산 시기별로 며칠인가</h1>
+  <p class="sub">
+    근로기준법 제74조(국가법령정보센터, 2026-12-09 확인, 시행 2026-12-08)를 구간별로 놓았습니다. 출산 전 최대 일수는 계산입니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">한 명을 임신한 경우</p>
+    <p class="answer-num">90일</p>
+    <p class="answer-sub">미숙아를 출산하면 100일, 한 번에 둘 이상 자녀를 임신한 경우 120일입니다.</p>
+  </div>
+
+  <h2>유형별 출산전후휴가 (제74조 제1·4항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>유형</th><th>총 휴가</th><th>출산 후 최소</th><th>유급 기간</th><th>출산 전 최대(계산)</th></tr></thead>
+      <tbody>
+        <tr><th>한 명 임신</th><td>90일</td><td>45일</td><td>최초 60일</td><td>45일</td></tr>
+        <tr><th>미숙아 출산</th><td>100일</td><td>45일(제1항 문언 기준)</td><td>최초 60일</td><td>55일</td></tr>
+        <tr><th>둘 이상 임신</th><td>120일</td><td>60일</td><td>최초 75일</td><td>60일</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>출산 전 최대 일수는 총 휴가에서 출산 후 최소 일수를 뺀 값입니다. 미숙아의 출산 후 최소 일수는 제1항이 따로 정하지 않아 단태 기준 45일로 계산했습니다. 유산 경험 등 대통령령 사유가 있으면 출산 전 어느 때라도 나누어 쓸 수 있고, 출산 후는 연속 45일(다태아 60일) 이상이어야 합니다(제2항).</p>
+  <h2>함께 정한 것</h2>
+  <ul>
+    <li>유산·사산 휴가는 청구하면 대통령령에 따라 줍니다(제3항). 일수는 이 글에서 확인하지 못했습니다.</li>
+    <li>임신 12주 이내 또는 32주 이후는 1일 2시간 근로시간 단축을 신청할 수 있습니다(제7항).</li>
+    <li>휴가 후에는 같은 업무 또는 동등한 수준의 임금을 주는 직무로 복귀시켜야 합니다(제6항).</li>
+  </ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>출산전후휴가급여의 월 상한액은 고용노동부 고시 사항이어서 확인하지 못해 적지 않았습니다.</li>
+    <li>배우자 출산휴가 일수는 다른 법령이어서 다루지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 근로기준법 제74조 (https://www.law.go.kr/법령/근로기준법) [시행 2026. 12. 8.]. 2026-12-09 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/parental-leave-pay-by-month">→ 육아휴직 급여, 휴직 개월별</a>
+    <br />
+    <a href="/child-benefit-by-age">→ 부모급여·아동수당, 아이 나이별</a>
+  </p>
+
+  <HundredAgeWalk 키="maternity-leave-days" />
+  <NextQuestionBrief 모은것="근로기준법 제74조의 출산전후휴가 일수" />
+</HundredYear>
