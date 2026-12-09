@@ -1,0 +1,75 @@
+=== build-korea-ownership-tape.mjs --적는다 07:57
+■ 자가시험 21/21
+
+■ Korea Ownership Ledger — filings: korea-ownership-ledger-filings-2026-09-11.csv · 21785줄
+   general 15631 · abbreviated 6154 · unmapped 0
+■ Korea Ownership Ledger — executives: korea-ownership-ledger-executives-2026-09-11.csv · 32535줄
+   registered 8848 · unregistered 17579 · 주요주주뿐 6108
+
+📁 적었다 — src/data/korea-ownership-filings-tape.json
+📁 적었다 — src/data/korea-ownership-executives-tape.json
+종료 0
+=== build-korea-mezzanine-tape.mjs --적는다 07:57
+■ 자가시험 17/17
+
+■ Korea Mezzanine Tape — korea-mezzanine-book-2026-09-11.csv · 5084줄
+   CB 4324 · BW 332 · EB 428
+   리픽싱 하한 있음 2034 · 해당없음 428 · 못잼 2622
+
+📁 적었다 — src/data/korea-mezzanine-tape.json
+종료 0
+=== build-korea-people-tape.mjs --적는다 07:57
+■ 자가시험 19/19
+
+■ Korea People Tape — korea-people-panel-2026-09-11.csv · 2924줄
+   급여비율 있음 2641 · 해당없음 283 · 못잼 0
+
+📁 적었다 — src/data/korea-people-tape.json
+종료 0
+=== build-japan-companies-tape.mjs --적는다 07:57
+원자료 20261111.json → 상장 3816개사 · 업종 34갈래
+자본금 최대 (3500000백만엔)
+✅ C:\Users\User\Documents\GitHub\dataeconomics\src\data\japan-listed-companies.json 에 적었다
+종료 0
+=== build-v1-financials-tape.mjs 07:57
+✅ 자가시험 18/18
+✅ C:\Users\User\Documents\GitHub\dataeconomics\src\data\korea-financials-tape.json
+   줄 13545 · 해 2025(2577/2709) · 2024(2528/2709) · 2023(2395/2709) · 2022(2187/2709) · 2021(2094/2709)
+종료 0
+=== build-v1-indices-tape.mjs 07:57
+✅ 자가시험 28/28
+✅ C:\Users\User\Documents\GitHub\dataeconomics\src\data\korea-indices-history.json
+   줄 12771 · 날 75일(2026-08-18 ~ 2026-12-04) · 지수 151가지(영문 148)
+종료 0
+=== collect-korea-markets-research.mjs 07:57
+
+■ 자가시험 34/34
+
+■ OpenAlex — 물음 넷 × 차례 둘 = 여덟 번만 부른다 (무료 몫 안에서)
+   ✅ KOSPI                  cited_by_count     200편 (전체 3,018)
+   ✅ KOSPI                  publication_date   200편 (전체 3,018)
+   ✅ KOSDAQ                 cited_by_count     200편 (전체 1,554)
+   ✅ KOSDAQ                 publication_date   200편 (전체 1,554)
+   ✅ Korean stock market    cited_by_count     200편 (전체 1,726)
+   ✅ Korean stock market    publication_date   200편 (전체 1,726)
+   ✅ Korean won (FX)        cited_by_count     200편 (전체 1,228)
+   ✅ Korean won (FX)        publication_date   200편 (전체 1,228)
+   ✅ KOSPI                  해별 «진짜» 곡선 31해 · 합 3,017
+   ✅ KOSDAQ                 해별 «진짜» 곡선 29해 · 합 1,554
+   ✅ Korean stock market    해별 «진짜» 곡선 47해 · 합 1,724
+   ✅ Korean won (FX)        해별 «진짜» 곡선 41해 · 합 1,228
+
+   쌓았다 2026-12-10.json · 1415편 (겹침 없앤 뒤) · 실패 0
+   로컬 ✅ · R2 ✅
+
+■ 대장 — src/data/korea-markets-research.json
+   편수 1,415 · 주제 90가지 · 해 38가지 (해 없음 0)
+   본문 쓸 수 있는 것 235 · 안 되는 것 157 · 못 쟀다 1023
+   ⛔ 「오픈액세스」와 「본문을 써도 되나」는 다른 말이다 — 라이선스 칸으로만 갈랐다
+   KOSPI                  전체 3,018편
+   KOSDAQ                 전체 1,554편
+   Korean stock market    전체 1,726편
+   Korean won (FX)        전체 1,228편
+
+⭐ 다음 — 이 대장으로 무료 영문 지면을 짓는다(깔때기). 상품은 영어판 FnGuide 쪽이다.
+종료 0

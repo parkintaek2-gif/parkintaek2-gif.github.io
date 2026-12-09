@@ -1,19 +1,19 @@
 {
- "생성일": "2026. 10. 28. 오후 5:24:45",
- "EDINET실행일": "20 September 2026",
+ "생성일": "2026. 12. 10. 오전 7:57:31",
+ "EDINET실행일": "11 November 2026",
  "출처": "EDINET 코드리스트 — 금융청(Financial Services Agency)",
  "출처주소": "https://disclosure2.edinet-fsa.go.jp/weee0010.aspx",
  "라이선스": "CC BY (PDL1.0) — 가공물엔 출처+가공 사실 표기 필요. 상세: docs/일본-데이터-출처-라이선스.md",
- "전체건수": 11386,
- "상장건수": 3818,
+ "전체건수": 11463,
+ "상장건수": 3816,
  "업종별": [
   {
    "업종": "Information & Communication",
-   "건수": 617
+   "건수": 619
   },
   {
    "업종": "Services",
-   "건수": 564
+   "건수": 566
   },
   {
    "업종": "Retail Trade",
@@ -21,7 +21,7 @@
   },
   {
    "업종": "Wholesale Trade",
-   "건수": 301
+   "건수": 300
   },
   {
    "업종": "Electric Appliances",
@@ -29,7 +29,7 @@
   },
   {
    "업종": "Machinery",
-   "건수": 213
+   "건수": 212
   },
   {
    "업종": "Chemicals",
@@ -37,7 +37,7 @@
   },
   {
    "업종": "Construction",
-   "건수": 151
+   "건수": 150
   },
   {
    "업종": "Real Estate",
@@ -56,16 +56,16 @@
    "건수": 88
   },
   {
+   "업종": "Pharmaceutical",
+   "건수": 83
+  },
+  {
    "업종": "Banks",
    "건수": 83
   },
   {
-   "업종": "Pharmaceutical",
-   "건수": 82
-  },
-  {
    "업종": "Transportation Equipment",
-   "건수": 81
+   "건수": 80
   },
   {
    "업종": "Land Transportation",
@@ -85,11 +85,11 @@
   },
   {
    "업종": "Other Financing Business",
-   "건수": 44
+   "건수": 43
   },
   {
    "업종": "Iron & Steel",
-   "건수": 38
+   "건수": 36
   },
   {
    "업종": "Warehousing & Harbor Transportation Services",
@@ -394,7 +394,7 @@
    "name": "三井不動産株式会社",
    "industry": "Real Estate",
    "industryJa": "不動産業",
-   "capitalMillionYen": 340162,
+   "capitalMillionYen": 342463,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "6010001034957"
   },
@@ -575,15 +575,15 @@
    "corporateNumber": "6010401045208"
   },
   {
-   "edinetCode": "E04506",
-   "securitiesCode": "95080",
-   "nameEn": "Kyushu Electric Power Company, Incorporated",
-   "name": "九州電力株式会社",
+   "edinetCode": "E41694",
+   "securitiesCode": "642A0",
+   "nameEn": "KYUDEN Holdings inc.",
+   "name": "キューデンホールディングス株式会社",
    "industry": "Electric Power & Gas",
    "industryJa": "電気・ガス業",
    "capitalMillionYen": 237304,
    "fiscalYearEnd": "3月31日",
-   "corporateNumber": "4290001007004"
+   "corporateNumber": ""
   },
   {
    "edinetCode": "E02528",
@@ -707,6 +707,17 @@
    "corporateNumber": "3010401046159"
   },
   {
+   "edinetCode": "E00751",
+   "securitiesCode": "40040",
+   "nameEn": "Resonac Holdings Corporation",
+   "name": "株式会社レゾナック・ホールディングス",
+   "industry": "Chemicals",
+   "industryJa": "化学",
+   "capitalMillionYen": 197756,
+   "fiscalYearEnd": "12月31日",
+   "corporateNumber": "9010401014548"
+  },
+  {
    "edinetCode": "E04504",
    "securitiesCode": "95040",
    "nameEn": "The Chugoku Electric Power Company, Incorporated",
@@ -716,17 +727,6 @@
    "capitalMillionYen": 197024,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "4240001006753"
-  },
-  {
-   "edinetCode": "E00751",
-   "securitiesCode": "40040",
-   "nameEn": "Resonac Holdings Corporation",
-   "name": "株式会社レゾナック・ホールディングス",
-   "industry": "Chemicals",
-   "industryJa": "化学",
-   "capitalMillionYen": 196246,
-   "fiscalYearEnd": "12月31日",
-   "corporateNumber": "9010401014548"
   },
   {
    "edinetCode": "E01892",
@@ -1494,7 +1494,7 @@
    "name": "住友化学株式会社",
    "industry": "Chemicals",
    "industryJa": "化学",
-   "capitalMillionYen": 90179,
+   "capitalMillionYen": 90298,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "2010001071327"
   },
@@ -1538,7 +1538,7 @@
    "name": "ローム株式会社",
    "industry": "Electric Appliances",
    "industryJa": "電気機器",
-   "capitalMillionYen": 86969,
+   "capitalMillionYen": 86979,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "9130001000052"
   },
@@ -2528,20 +2528,9 @@
    "name": "ＰＨＣホールディングス株式会社",
    "industry": "Electric Appliances",
    "industryJa": "電気機器",
-   "capitalMillionYen": 49114,
+   "capitalMillionYen": 49117,
    "fiscalYearEnd": "3月末日",
    "corporateNumber": "6010001155349"
-  },
-  {
-   "edinetCode": "E03552",
-   "securitiesCode": "83380",
-   "nameEn": "Tsukuba Bank, Ltd.",
-   "name": "株式会社筑波銀行",
-   "industry": "Banks",
-   "industryJa": "銀行業",
-   "capitalMillionYen": 48868,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "4050001009057"
   },
   {
    "edinetCode": "E03554",
@@ -3305,8 +3294,8 @@
   {
    "edinetCode": "E04806",
    "securitiesCode": "85950",
-   "nameEn": "JAFCO Group Co., Ltd.",
-   "name": "ジャフコ　グループ株式会社",
+   "nameEn": "JAFCO Co., Ltd.",
+   "name": "株式会社ＪＡＦＣＯ",
    "industry": "Securities & Commodity Futures",
    "industryJa": "証券、商品先物取引業",
    "capitalMillionYen": 33251,
@@ -3408,7 +3397,7 @@
    "name": "楽天銀行株式会社",
    "industry": "Banks",
    "industryJa": "銀行業",
-   "capitalMillionYen": 32668,
+   "capitalMillionYen": 32678,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "5010701022527"
   },
@@ -3499,6 +3488,17 @@
    "capitalMillionYen": 31642,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "6140001006951"
+  },
+  {
+   "edinetCode": "E03552",
+   "securitiesCode": "83380",
+   "nameEn": "Tsukuba Bank, Ltd.",
+   "name": "株式会社筑波銀行",
+   "industry": "Banks",
+   "industryJa": "銀行業",
+   "capitalMillionYen": 31368,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "4050001009057"
   },
   {
    "edinetCode": "E35948",
@@ -4414,17 +4414,6 @@
    "corporateNumber": "2500001000533"
   },
   {
-   "edinetCode": "E02176",
-   "securitiesCode": "72400",
-   "nameEn": "NOK CORPORATION",
-   "name": "ＮＯＫ株式会社",
-   "industry": "Transportation Equipment",
-   "industryJa": "輸送用機器",
-   "capitalMillionYen": 23335,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "1010401004837"
-  },
-  {
    "edinetCode": "E03116",
    "securitiesCode": "82140",
    "nameEn": "AOKI Holdings Inc.",
@@ -5151,6 +5140,17 @@
    "corporateNumber": "7320001000084"
   },
   {
+   "edinetCode": "E03969",
+   "securitiesCode": "46810",
+   "nameEn": "RESORTTRUST,INC.",
+   "name": "リゾートトラスト株式会社",
+   "industry": "Services",
+   "industryJa": "サービス業",
+   "capitalMillionYen": 19590,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "5180001041871"
+  },
+  {
    "edinetCode": "E01929",
    "securitiesCode": "69250",
    "nameEn": "USHIO INC.",
@@ -5791,8 +5791,8 @@
   {
    "edinetCode": "E02403",
    "securitiesCode": "64120",
-   "nameEn": "Heiwa Corporation",
-   "name": "株式会社平和",
+   "nameEn": "HEIWA HOLDINGS INC.",
+   "name": "株式会社平和ホールディングス",
    "industry": "Machinery",
    "industryJa": "機械",
    "capitalMillionYen": 16755,
@@ -6469,17 +6469,6 @@
    "capitalMillionYen": 14270,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "1010401009745"
-  },
-  {
-   "edinetCode": "E03969",
-   "securitiesCode": "46810",
-   "nameEn": "RESORTTRUST,INC.",
-   "name": "リゾートトラスト株式会社",
-   "industry": "Services",
-   "industryJa": "サービス業",
-   "capitalMillionYen": 14258,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "5180001041871"
   },
   {
    "edinetCode": "E37488",
@@ -7639,8 +7628,8 @@
   {
    "edinetCode": "E01354",
    "securitiesCode": "59020",
-   "nameEn": "HOKKAN HOLDINGS LIMITED",
-   "name": "ホッカンホールディングス株式会社",
+   "nameEn": "HOKKAN LIMITED",
+   "name": "ホッカン株式会社",
    "industry": "Metal Products",
    "industryJa": "金属製品",
    "capitalMillionYen": 11086,
@@ -7921,17 +7910,6 @@
    "capitalMillionYen": 10517,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "8020001019484"
-  },
-  {
-   "edinetCode": "E01414",
-   "securitiesCode": "64860",
-   "nameEn": "EAGLE INDUSTRY CO.,LTD.",
-   "name": "イーグル工業株式会社",
-   "industry": "Machinery",
-   "industryJa": "機械",
-   "capitalMillionYen": 10490,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "2010401002451"
   },
   {
    "edinetCode": "E40985",
@@ -8816,8 +8794,8 @@
   {
    "edinetCode": "E03367",
    "securitiesCode": "26810",
-   "nameEn": "GEO HOLDINGS CORPORATION",
-   "name": "株式会社ゲオホールディングス",
+   "nameEn": "2nd RETAILING Co., Ltd.",
+   "name": "株式会社セカンドリテイリング",
    "industry": "Retail Trade",
    "industryJa": "小売業",
    "capitalMillionYen": 9317,
@@ -9344,8 +9322,8 @@
   {
    "edinetCode": "E00355",
    "securitiesCode": "21080",
-   "nameEn": "Nippon Beet Sugar Manufacturing Co.,Ltd.",
-   "name": "日本甜菜製糖株式会社",
+   "nameEn": "Nitten Co.,Ltd.",
+   "name": "株式会社ニッテン",
    "industry": "Foods",
    "industryJa": "食料品",
    "capitalMillionYen": 8279,
@@ -9549,17 +9527,6 @@
    "capitalMillionYen": 8070,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "5020001074318"
-  },
-  {
-   "edinetCode": "E01282",
-   "securitiesCode": "56600",
-   "nameEn": "KOBELCO WIRE COMPANY, LTD.",
-   "name": "神鋼鋼線工業株式会社",
-   "industry": "Iron & Steel",
-   "industryJa": "鉄鋼",
-   "capitalMillionYen": 8062,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "2140001049112"
   },
   {
    "edinetCode": "E01111",
@@ -9945,6 +9912,17 @@
    "capitalMillionYen": 7679,
    "fiscalYearEnd": "9月30日",
    "corporateNumber": "4011001034156"
+  },
+  {
+   "edinetCode": "E25156",
+   "securitiesCode": "58420",
+   "nameEn": "",
+   "name": "インテグラル・グループ株式会社",
+   "industry": "Other Financing Business",
+   "industryJa": "その他金融業",
+   "capitalMillionYen": 7634,
+   "fiscalYearEnd": "12月31日",
+   "corporateNumber": "9010001097340"
   },
   {
    "edinetCode": "E04509",
@@ -10662,17 +10640,6 @@
    "corporateNumber": "9030001006415"
   },
   {
-   "edinetCode": "E25156",
-   "securitiesCode": "58420",
-   "nameEn": "",
-   "name": "インテグラル株式会社",
-   "industry": "Other Financing Business",
-   "industryJa": "その他金融業",
-   "capitalMillionYen": 6880,
-   "fiscalYearEnd": "12月31日",
-   "corporateNumber": "9010001097340"
-  },
-  {
    "edinetCode": "E00841",
    "securitiesCode": "40990",
    "nameEn": "SHIKOKU KASEI HOLDINGS CORPOLATION",
@@ -10907,7 +10874,7 @@
    "edinetCode": "E00543",
    "securitiesCode": "31040",
    "nameEn": "Fujibo Holdings, Inc.",
-   "name": "富士紡ホールディングス株式会社",
+   "name": "フジボウホールディングス株式会社",
    "industry": "Textiles & Apparels",
    "industryJa": "繊維製品",
    "capitalMillionYen": 6673,
@@ -11122,17 +11089,6 @@
    "capitalMillionYen": 6495,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "2120001036970"
-  },
-  {
-   "edinetCode": "E00609",
-   "securitiesCode": "99800",
-   "nameEn": "MRK HOLDINGS INC.",
-   "name": "ＭＲＫホールディングス株式会社",
-   "industry": "Retail Trade",
-   "industryJa": "小売業",
-   "capitalMillionYen": 6491,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "1120001120362"
   },
   {
    "edinetCode": "E05351",
@@ -12664,17 +12620,6 @@
    "corporateNumber": "9010001048632"
   },
   {
-   "edinetCode": "E34318",
-   "securitiesCode": "45980",
-   "nameEn": "Delta-Fly Pharma, Inc.",
-   "name": "ＤｅｌｔａーＦｌｙ　Ｐｈａｒｍａ株式会社",
-   "industry": "Pharmaceutical",
-   "industryJa": "医薬品",
-   "capitalMillionYen": 5113,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "6480001006521"
-  },
-  {
    "edinetCode": "E01142",
    "securitiesCode": "52690",
    "nameEn": "NIPPON CONCRETE INDUSTRIES CO.,LTD.",
@@ -12917,17 +12862,6 @@
    "corporateNumber": "2120001093269"
   },
   {
-   "edinetCode": "E01300",
-   "securitiesCode": "57210",
-   "nameEn": "S Crypto Energy Inc.",
-   "name": "エスクリプトエナジー株式会社",
-   "industry": "Nonferrous Metals",
-   "industryJa": "非鉄金属",
-   "capitalMillionYen": 5000,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "6010001084903"
-  },
-  {
    "edinetCode": "E01773",
    "securitiesCode": "67530",
    "nameEn": "Sharp Corporation",
@@ -13069,6 +13003,17 @@
    "capitalMillionYen": 5000,
    "fiscalYearEnd": "12月31日",
    "corporateNumber": "9120001240871"
+  },
+  {
+   "edinetCode": "E41829",
+   "securitiesCode": "641A0",
+   "nameEn": "NOK Group  Corporation",
+   "name": "ＮＯＫ　Ｇｒｏｕｐ株式会社",
+   "industry": "Transportation Equipment",
+   "industryJa": "輸送用機器",
+   "capitalMillionYen": 5000,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": ""
   },
   {
    "edinetCode": "E42000",
@@ -13982,17 +13927,6 @@
    "capitalMillionYen": 4324,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "5120001083408"
-  },
-  {
-   "edinetCode": "E25148",
-   "securitiesCode": "34800",
-   "nameEn": "J.S.B.Co.,Ltd.",
-   "name": "株式会社ジェイ・エス・ビー",
-   "industry": "Real Estate",
-   "industryJa": "不動産業",
-   "capitalMillionYen": 4315,
-   "fiscalYearEnd": "10月31日",
-   "corporateNumber": "2130001017499"
   },
   {
    "edinetCode": "E27305",
@@ -16967,8 +16901,8 @@
   {
    "edinetCode": "E37740",
    "securitiesCode": "92270",
-   "nameEn": "Microwave Chemical Co., Ltd.",
-   "name": "マイクロ波化学株式会社",
+   "nameEn": "MWCC Inc.",
+   "name": "ＭＷＣＣ株式会社",
    "industry": "Services",
    "industryJa": "サービス業",
    "capitalMillionYen": 2882,
@@ -18217,6 +18151,17 @@
    "capitalMillionYen": 2410,
    "fiscalYearEnd": "12月31日",
    "corporateNumber": "4011001018621"
+  },
+  {
+   "edinetCode": "E01300",
+   "securitiesCode": "57210",
+   "nameEn": "S Crypto Energy Inc.",
+   "name": "エスクリプトエナジー株式会社",
+   "industry": "Nonferrous Metals",
+   "industryJa": "非鉄金属",
+   "capitalMillionYen": 2406,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "6010001084903"
   },
   {
    "edinetCode": "E04519",
@@ -19497,8 +19442,8 @@
   {
    "edinetCode": "E31640",
    "securitiesCode": "39180",
-   "nameEn": "PCI Holdings, Inc.",
-   "name": "ＰＣＩホールディングス株式会社",
+   "nameEn": "PCI Solutions Inc.",
+   "name": "ＰＣＩソリューションズ株式会社",
    "industry": "Information & Communication",
    "industryJa": "情報・通信業",
    "capitalMillionYen": 2091,
@@ -20276,17 +20221,6 @@
    "corporateNumber": "1270001000483"
   },
   {
-   "edinetCode": "E04855",
-   "securitiesCode": "96910",
-   "nameEn": "RYOMO SYSTEMS CO.,LTD.",
-   "name": "株式会社両毛システムズ",
-   "industry": "Information & Communication",
-   "industryJa": "情報・通信業",
-   "capitalMillionYen": 1966,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "2070001016771"
-  },
-  {
    "edinetCode": "E05379",
    "securitiesCode": "27960",
    "nameEn": "Pharmarise Holdings Corporation",
@@ -20747,6 +20681,17 @@
    "capitalMillionYen": 1847,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "9150001013309"
+  },
+  {
+   "edinetCode": "E40130",
+   "securitiesCode": "276A0",
+   "nameEn": "",
+   "name": "ククレブ・アドバイザーズ株式会社",
+   "industry": "Real Estate",
+   "industryJa": "不動産業",
+   "capitalMillionYen": 1847,
+   "fiscalYearEnd": "8月31日",
+   "corporateNumber": "2010001202336"
   },
   {
    "edinetCode": "E01798",
@@ -21222,6 +21167,17 @@
    "corporateNumber": "5011101033882"
   },
   {
+   "edinetCode": "E39018",
+   "securitiesCode": "58450",
+   "nameEn": "",
+   "name": "全保連株式会社",
+   "industry": "Other Financing Business",
+   "industryJa": "その他金融業",
+   "capitalMillionYen": 1733,
+   "fiscalYearEnd": "3月末日",
+   "corporateNumber": "9360001002793"
+  },
+  {
    "edinetCode": "E05556",
    "securitiesCode": "33950",
    "nameEn": "Saint Marc Holdings Co.,Ltd.",
@@ -21231,17 +21187,6 @@
    "capitalMillionYen": 1731,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "4260001004499"
-  },
-  {
-   "edinetCode": "E39018",
-   "securitiesCode": "58450",
-   "nameEn": "",
-   "name": "全保連株式会社",
-   "industry": "Other Financing Business",
-   "industryJa": "その他金融業",
-   "capitalMillionYen": 1731,
-   "fiscalYearEnd": "3月末日",
-   "corporateNumber": "9360001002793"
   },
   {
    "edinetCode": "E01855",
@@ -22377,17 +22322,6 @@
    "corporateNumber": "4080101012395"
   },
   {
-   "edinetCode": "E02569",
-   "securitiesCode": "19480",
-   "nameEn": "The Kodensha,Co.,Ltd.",
-   "name": "株式会社弘電社",
-   "industry": "Construction",
-   "industryJa": "建設業",
-   "capitalMillionYen": 1520,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "3010001034778"
-  },
-  {
    "edinetCode": "E03202",
    "securitiesCode": "99500",
    "nameEn": "HACHI-BAN CO.,LTD.",
@@ -23224,6 +23158,17 @@
    "corporateNumber": "5010001068254"
   },
   {
+   "edinetCode": "E22995",
+   "securitiesCode": "31540",
+   "nameEn": "MEDIUS HOLDINGS Co.,Ltd.",
+   "name": "メディアスホールディングス株式会社",
+   "industry": "Wholesale Trade",
+   "industryJa": "卸売業",
+   "capitalMillionYen": 1380,
+   "fiscalYearEnd": "6月30日",
+   "corporateNumber": "3010001135832"
+  },
+  {
    "edinetCode": "E00566",
    "securitiesCode": "34090",
    "nameEn": "KITABO CO.,Ltd",
@@ -23387,17 +23332,6 @@
    "capitalMillionYen": 1347,
    "fiscalYearEnd": "6月30日",
    "corporateNumber": "3180001094120"
-  },
-  {
-   "edinetCode": "E22995",
-   "securitiesCode": "31540",
-   "nameEn": "MEDIUS HOLDINGS Co.,Ltd.",
-   "name": "メディアスホールディングス株式会社",
-   "industry": "Wholesale Trade",
-   "industryJa": "卸売業",
-   "capitalMillionYen": 1344,
-   "fiscalYearEnd": "6月30日",
-   "corporateNumber": "3010001135832"
   },
   {
    "edinetCode": "E05018",
@@ -23972,6 +23906,17 @@
    "corporateNumber": "6010701012329"
   },
   {
+   "edinetCode": "E37986",
+   "securitiesCode": "58340",
+   "nameEn": "",
+   "name": "ＳＢＩリーシングサービス株式会社",
+   "industry": "Other Financing Business",
+   "industryJa": "その他金融業",
+   "capitalMillionYen": 1256,
+   "fiscalYearEnd": "3月末日",
+   "corporateNumber": "4010401130688"
+  },
+  {
    "edinetCode": "E31575",
    "securitiesCode": "62390",
    "nameEn": "NAGAOKA INTERNATIONAL CORPORATION",
@@ -23981,17 +23926,6 @@
    "capitalMillionYen": 1253,
    "fiscalYearEnd": "6月30日",
    "corporateNumber": "5120101043534"
-  },
-  {
-   "edinetCode": "E37986",
-   "securitiesCode": "58340",
-   "nameEn": "",
-   "name": "ＳＢＩリーシングサービス株式会社",
-   "industry": "Other Financing Business",
-   "industryJa": "その他金融業",
-   "capitalMillionYen": 1253,
-   "fiscalYearEnd": "3月末日",
-   "corporateNumber": "4010401130688"
   },
   {
    "edinetCode": "E38689",
@@ -25017,17 +24951,6 @@
    "corporateNumber": "4013301002222"
   },
   {
-   "edinetCode": "E02798",
-   "securitiesCode": "74260",
-   "nameEn": "Yamadai Corporation",
-   "name": "株式会社　山大",
-   "industry": "Wholesale Trade",
-   "industryJa": "卸売業",
-   "capitalMillionYen": 1103,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "6370301001357"
-  },
-  {
    "edinetCode": "E00480",
    "securitiesCode": "29070",
    "nameEn": "ahjikanco.,ltd",
@@ -25125,17 +25048,6 @@
    "capitalMillionYen": 1092,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "5010001023358"
-  },
-  {
-   "edinetCode": "E05143",
-   "securitiesCode": "48000",
-   "nameEn": "Oricon Inc.",
-   "name": "オリコン株式会社",
-   "industry": "Information & Communication",
-   "industryJa": "情報・通信業",
-   "capitalMillionYen": 1092,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "5010401038988"
   },
   {
    "edinetCode": "E05274",
@@ -26174,8 +26086,8 @@
   {
    "edinetCode": "E03003",
    "securitiesCode": "30550",
-   "nameEn": "HOKUYAKU TAKEYAMA Holdings,Inc.",
-   "name": "株式会社ほくやく・竹山ホールディングス",
+   "nameEn": "TSUMUGU Holdings, Inc.",
+   "name": "株式会社ＴＳＵＭＵＧＵ　ＨＯＬＤＩＮＧＳ",
    "industry": "Wholesale Trade",
    "industryJa": "卸売業",
    "capitalMillionYen": 1000,
@@ -27290,7 +27202,7 @@
    "industry": "Services",
    "industryJa": "サービス業",
    "capitalMillionYen": 872,
-   "fiscalYearEnd": "3月末日",
+   "fiscalYearEnd": "2月末日",
    "corporateNumber": "7010401074016"
   },
   {
@@ -27481,6 +27393,17 @@
    "corporateNumber": "2020001021033"
   },
   {
+   "edinetCode": "E22024",
+   "securitiesCode": "45760",
+   "nameEn": "D.Western Therapeutics Institute, Inc.",
+   "name": "株式会社デ・ウエスタン・セラピテクス研究所",
+   "industry": "Pharmaceutical",
+   "industryJa": "医薬品",
+   "capitalMillionYen": 850,
+   "fiscalYearEnd": "12月31日",
+   "corporateNumber": "5180001055013"
+  },
+  {
    "edinetCode": "E23288",
    "securitiesCode": "31570",
    "nameEn": "GEOLIVE Group Corporation",
@@ -27523,17 +27446,6 @@
    "capitalMillionYen": 849,
    "fiscalYearEnd": "12月31日",
    "corporateNumber": "6011001059993"
-  },
-  {
-   "edinetCode": "E22024",
-   "securitiesCode": "45760",
-   "nameEn": "D.Western Therapeutics Institute, Inc.",
-   "name": "株式会社デ・ウエスタン・セラピテクス研究所",
-   "industry": "Pharmaceutical",
-   "industryJa": "医薬品",
-   "capitalMillionYen": 848,
-   "fiscalYearEnd": "12月31日",
-   "corporateNumber": "5180001055013"
   },
   {
    "edinetCode": "E35488",
@@ -27743,17 +27655,6 @@
    "capitalMillionYen": 828,
    "fiscalYearEnd": "6月30日",
    "corporateNumber": "9011101027286"
-  },
-  {
-   "edinetCode": "E01245",
-   "securitiesCode": "54840",
-   "nameEn": "Tohoku Steel Co.,Ltd.",
-   "name": "東北特殊鋼株式会社",
-   "industry": "Iron & Steel",
-   "industryJa": "鉄鋼",
-   "capitalMillionYen": 827,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "2370001002444"
   },
   {
    "edinetCode": "E02856",
@@ -28361,6 +28262,17 @@
    "corporateNumber": "5012401001942"
   },
   {
+   "edinetCode": "E36133",
+   "securitiesCode": "49350",
+   "nameEn": "",
+   "name": "株式会社リベルタ",
+   "industry": "Chemicals",
+   "industryJa": "化学",
+   "capitalMillionYen": 780,
+   "fiscalYearEnd": "12月31日",
+   "corporateNumber": "4011001034965"
+  },
+  {
    "edinetCode": "E27016",
    "securitiesCode": "49290",
    "nameEn": "ADJUVANT HOLDINGS CO.,LTD.",
@@ -28671,8 +28583,8 @@
   {
    "edinetCode": "E00558",
    "securitiesCode": "33060",
-   "nameEn": "THE NIHON SEIMA CO.,LTD",
-   "name": "日本製麻株式会社",
+   "nameEn": "THE SEIMA HOLDINGS CO.,LTD.",
+   "name": "ＳＥＩＭＡホールディングス株式会社",
    "industry": "Wholesale Trade",
    "industryJa": "卸売業",
    "capitalMillionYen": 743,
@@ -29307,17 +29219,6 @@
    "corporateNumber": "6013201013986"
   },
   {
-   "edinetCode": "E31905",
-   "securitiesCode": "71830",
-   "nameEn": "Anshin Guarantor Service Co.,Ltd.",
-   "name": "あんしん保証株式会社",
-   "industry": "Other Financing Business",
-   "industryJa": "その他金融業",
-   "capitalMillionYen": 680,
-   "fiscalYearEnd": "3月末日",
-   "corporateNumber": "9010401049214"
-  },
-  {
    "edinetCode": "E38667",
    "securitiesCode": "55320",
    "nameEn": "",
@@ -29472,6 +29373,17 @@
    "corporateNumber": "9240001003119"
   },
   {
+   "edinetCode": "E36406",
+   "securitiesCode": "73430",
+   "nameEn": "",
+   "name": "ブロードマインド株式会社",
+   "industry": "Other Financing Business",
+   "industryJa": "その他金融業",
+   "capitalMillionYen": 662,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "6011001066916"
+  },
+  {
    "edinetCode": "E01629",
    "securitiesCode": "63460",
    "nameEn": "KIKUKAWA ENTERPRISE,INC.",
@@ -29503,17 +29415,6 @@
    "capitalMillionYen": 657,
    "fiscalYearEnd": "9月30日",
    "corporateNumber": "4180001036617"
-  },
-  {
-   "edinetCode": "E36406",
-   "securitiesCode": "73430",
-   "nameEn": "",
-   "name": "ブロードマインド株式会社",
-   "industry": "Other Financing Business",
-   "industryJa": "その他金融業",
-   "capitalMillionYen": 657,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "6011001066916"
   },
   {
    "edinetCode": "E41152",
@@ -30660,17 +30561,6 @@
    "corporateNumber": "9011001045578"
   },
   {
-   "edinetCode": "E36697",
-   "securitiesCode": "49370",
-   "nameEn": "",
-   "name": "株式会社Ｗａｑｏｏ",
-   "industry": "Chemicals",
-   "industryJa": "化学",
-   "capitalMillionYen": 570,
-   "fiscalYearEnd": "9月末日",
-   "corporateNumber": "9010901023800"
-  },
-  {
    "edinetCode": "E02847",
    "securitiesCode": "75000",
    "nameEn": "nishikawa keisoku co.,ltd.",
@@ -31043,17 +30933,6 @@
    "capitalMillionYen": 547,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "7021001019772"
-  },
-  {
-   "edinetCode": "E21381",
-   "securitiesCode": "21800",
-   "nameEn": "SUNNY SIDE UP GROUP Inc.",
-   "name": "株式会社サニーサイドアップグループ",
-   "industry": "Services",
-   "industryJa": "サービス業",
-   "capitalMillionYen": 547,
-   "fiscalYearEnd": "6月末日",
-   "corporateNumber": "1011001044042"
   },
   {
    "edinetCode": "E26821",
@@ -31476,8 +31355,8 @@
   {
    "edinetCode": "E05694",
    "securitiesCode": "38500",
-   "nameEn": "NTT DATA INTRAMART CORPORATION",
-   "name": "株式会社エヌ・ティ・ティ・データ・イントラマート",
+   "nameEn": "INTRAMART CORPORATION",
+   "name": "株式会社イントラマート",
    "industry": "Information & Communication",
    "industryJa": "情報・通信業",
    "capitalMillionYen": 516,
@@ -31782,17 +31661,6 @@
    "corporateNumber": "1011001032872"
   },
   {
-   "edinetCode": "E05713",
-   "securitiesCode": "38560",
-   "nameEn": "Abalance Corporation",
-   "name": "Ａｂａｌａｎｃｅ株式会社",
-   "industry": "Information & Communication",
-   "industryJa": "情報・通信業",
-   "capitalMillionYen": 500,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "9010501023597"
-  },
-  {
    "edinetCode": "E02953",
    "securitiesCode": "27510",
    "nameEn": "TENPOS HOLDINGS Co.,Ltd",
@@ -31802,17 +31670,6 @@
    "capitalMillionYen": 499,
    "fiscalYearEnd": "4月30日",
    "corporateNumber": "5010801007634"
-  },
-  {
-   "edinetCode": "E34722",
-   "securitiesCode": "70580",
-   "nameEn": "Kyoei Security Service Co., Ltd.",
-   "name": "共栄セキュリティーサービス株式会社",
-   "industry": "Services",
-   "industryJa": "サービス業",
-   "capitalMillionYen": 498,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "8010001088704"
   },
   {
    "edinetCode": "E38512",
@@ -31905,8 +31762,8 @@
   {
    "edinetCode": "E27059",
    "securitiesCode": "60720",
-   "nameEn": "Jibannet Holdings Co., Ltd.",
-   "name": "地盤ネットホールディングス株式会社",
+   "nameEn": "ERTH group Co., Ltd.",
+   "name": "株式会社ＥＲＴＨ　Ｇｒｏｕｐ",
    "industry": "Services",
    "industryJa": "サービス業",
    "capitalMillionYen": 491,
@@ -32066,17 +31923,6 @@
    "capitalMillionYen": 479,
    "fiscalYearEnd": "10月20日",
    "corporateNumber": "2110001001637"
-  },
-  {
-   "edinetCode": "E40130",
-   "securitiesCode": "276A0",
-   "nameEn": "",
-   "name": "ククレブ・アドバイザーズ株式会社",
-   "industry": "Real Estate",
-   "industryJa": "不動産業",
-   "capitalMillionYen": 479,
-   "fiscalYearEnd": "8月31日",
-   "corporateNumber": "2010001202336"
   },
   {
    "edinetCode": "E05631",
@@ -33047,6 +32893,17 @@
    "corporateNumber": "9450001002677"
   },
   {
+   "edinetCode": "E34318",
+   "securitiesCode": "45980",
+   "nameEn": "Delta-Fly Pharma, Inc.",
+   "name": "ＤｅｌｔａーＦｌｙ　Ｐｈａｒｍａ株式会社",
+   "industry": "Pharmaceutical",
+   "industryJa": "医薬品",
+   "capitalMillionYen": 421,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "6480001006521"
+  },
+  {
    "edinetCode": "E36368",
    "securitiesCode": "66140",
    "nameEn": "",
@@ -33344,6 +33201,17 @@
    "corporateNumber": "9011001050405"
   },
   {
+   "edinetCode": "E39645",
+   "securitiesCode": "197A0",
+   "nameEn": "TAUNS Laboratories, Inc.",
+   "name": "株式会社タウンズ",
+   "industry": "Pharmaceutical",
+   "industryJa": "医薬品",
+   "capitalMillionYen": 401,
+   "fiscalYearEnd": "6月30日",
+   "corporateNumber": "4010001175101"
+  },
+  {
    "edinetCode": "E24536",
    "securitiesCode": "31660",
    "nameEn": "OCHI HOLDINGS CO.,LTD.",
@@ -33617,17 +33485,6 @@
    "capitalMillionYen": 387,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "9130001033317"
-  },
-  {
-   "edinetCode": "E02628",
-   "securitiesCode": "81070",
-   "nameEn": "KIMURATAN CORPORATION",
-   "name": "株式会社キムラタン",
-   "industry": "Textiles & Apparels",
-   "industryJa": "繊維製品",
-   "capitalMillionYen": 386,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "8140001007130"
   },
   {
    "edinetCode": "E34018",
@@ -35172,8 +35029,8 @@
   {
    "edinetCode": "E34974",
    "securitiesCode": "44440",
-   "nameEn": "infoNet inc.",
-   "name": "株式会社インフォネット",
+   "nameEn": "INFONET GROUP inc.",
+   "name": "株式会社インフォネットグループ",
    "industry": "Information & Communication",
    "industryJa": "情報・通信業",
    "capitalMillionYen": 294,
@@ -35775,17 +35632,6 @@
    "corporateNumber": "2011001127358"
   },
   {
-   "edinetCode": "E35797",
-   "securitiesCode": "92230",
-   "nameEn": "",
-   "name": "株式会社ＡＳＮＯＶＡ",
-   "industry": "Services",
-   "industryJa": "サービス業",
-   "capitalMillionYen": 247,
-   "fiscalYearEnd": "3月末日",
-   "corporateNumber": "6210001015400"
-  },
-  {
    "edinetCode": "E37192",
    "securitiesCode": "42600",
    "nameEn": "Hybrid Technologies Co., Ltd.",
@@ -35795,6 +35641,17 @@
    "capitalMillionYen": 247,
    "fiscalYearEnd": "9月30日",
    "corporateNumber": "4012401031387"
+  },
+  {
+   "edinetCode": "E41786",
+   "securitiesCode": "640A0",
+   "nameEn": "ASNOVA Companies Inc.",
+   "name": "株式会社ＡＳＮＯＶＡ　Ｃｏｍｐａｎｉｅｓ",
+   "industry": "Services",
+   "industryJa": "サービス業",
+   "capitalMillionYen": 247,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "9180001173760"
   },
   {
    "edinetCode": "E35284",
@@ -36248,17 +36105,6 @@
    "corporateNumber": "1120001170275"
   },
   {
-   "edinetCode": "E41753",
-   "securitiesCode": "584A0",
-   "nameEn": "LiNKX, Inc.",
-   "name": "ＬｉＮＫＸ株式会社",
-   "industry": "Information & Communication",
-   "industryJa": "情報・通信業",
-   "capitalMillionYen": 213,
-   "fiscalYearEnd": "6月30日",
-   "corporateNumber": "3010401154102"
-  },
-  {
    "edinetCode": "E05011",
    "securitiesCode": "47050",
    "nameEn": "CLIP Corporation",
@@ -36422,6 +36268,17 @@
    "capitalMillionYen": 195,
    "fiscalYearEnd": "3月末日",
    "corporateNumber": "2122001021985"
+  },
+  {
+   "edinetCode": "E41918",
+   "securitiesCode": "604A0",
+   "nameEn": "",
+   "name": "株式会社ビーエイブル",
+   "industry": "Construction",
+   "industryJa": "建設業",
+   "capitalMillionYen": 194,
+   "fiscalYearEnd": "7月31日",
+   "corporateNumber": "5380001016457"
   },
   {
    "edinetCode": "E36420",
@@ -36655,17 +36512,6 @@
    "corporateNumber": "1030001054909"
   },
   {
-   "edinetCode": "E04990",
-   "securitiesCode": "46790",
-   "nameEn": "TAYA CO.,Ltd.",
-   "name": "株式会社　田　谷",
-   "industry": "Services",
-   "industryJa": "サービス業",
-   "capitalMillionYen": 175,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "7011001013925"
-  },
-  {
    "edinetCode": "E26446",
    "securitiesCode": "60610",
    "nameEn": "UNIVERSAL ENGEISHA CO.,LTD",
@@ -36721,6 +36567,17 @@
    "corporateNumber": "9030001073546"
   },
   {
+   "edinetCode": "E35470",
+   "securitiesCode": "70870",
+   "nameEn": "",
+   "name": "株式会社ウイルテック",
+   "industry": "Services",
+   "industryJa": "サービス業",
+   "capitalMillionYen": 168,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "3120001157048"
+  },
+  {
    "edinetCode": "E04077",
    "securitiesCode": "32480",
    "nameEn": "EARLY AGE CO., Ltd.",
@@ -36743,15 +36600,15 @@
    "corporateNumber": "1010901034004"
   },
   {
-   "edinetCode": "E35470",
-   "securitiesCode": "70870",
-   "nameEn": "",
-   "name": "株式会社ウイルテック",
+   "edinetCode": "E39406",
+   "securitiesCode": "143A0",
+   "nameEn": "Ishin Co., Ltd.",
+   "name": "イシン株式会社",
    "industry": "Services",
    "industryJa": "サービス業",
-   "capitalMillionYen": 166,
+   "capitalMillionYen": 165,
    "fiscalYearEnd": "3月31日",
-   "corporateNumber": "3120001157048"
+   "corporateNumber": "6011101062914"
   },
   {
    "edinetCode": "E31594",
@@ -37348,6 +37205,17 @@
    "corporateNumber": "6011001046711"
   },
   {
+   "edinetCode": "E42118",
+   "securitiesCode": "656A0",
+   "nameEn": "",
+   "name": "Ａｌｌｇａｎｉｚｅ　Ｈｏｌｄｉｎｇｓ株式会社",
+   "industry": "Information & Communication",
+   "industryJa": "情報・通信業",
+   "capitalMillionYen": 112,
+   "fiscalYearEnd": "9月30日",
+   "corporateNumber": "8010701041763"
+  },
+  {
    "edinetCode": "E33880",
    "securitiesCode": "43820",
    "nameEn": "",
@@ -37371,7 +37239,7 @@
   },
   {
    "edinetCode": "E42126",
-   "securitiesCode": "00000",
+   "securitiesCode": "646A0",
    "nameEn": "Crasus Chemical Inc.",
    "name": "クラサスケミカル株式会社",
    "industry": "Chemicals",
@@ -37500,6 +37368,17 @@
    "capitalMillionYen": 101,
    "fiscalYearEnd": "1月31日",
    "corporateNumber": "4020001076372"
+  },
+  {
+   "edinetCode": "E42190",
+   "securitiesCode": "658A0",
+   "nameEn": "estie, inc.",
+   "name": "株式会社ｅｓｔｉｅ",
+   "industry": "Information & Communication",
+   "industryJa": "情報・通信業",
+   "capitalMillionYen": 101,
+   "fiscalYearEnd": "12月31日",
+   "corporateNumber": "9010001197108"
   },
   {
    "edinetCode": "E00007",
@@ -37634,6 +37513,17 @@
    "corporateNumber": "7010001076098"
   },
   {
+   "edinetCode": "E00609",
+   "securitiesCode": "99800",
+   "nameEn": "MRK HOLDINGS INC.",
+   "name": "ＭＲＫホールディングス株式会社",
+   "industry": "Retail Trade",
+   "industryJa": "小売業",
+   "capitalMillionYen": 100,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "1120001120362"
+  },
+  {
    "edinetCode": "E00711",
    "securitiesCode": "79460",
    "nameEn": "KOYOSHA INC.",
@@ -37731,17 +37621,6 @@
    "capitalMillionYen": 100,
    "fiscalYearEnd": "12月31日",
    "corporateNumber": "5120001108081"
-  },
-  {
-   "edinetCode": "E01644",
-   "securitiesCode": "72550",
-   "nameEn": "SAKURAI LTD.",
-   "name": "株式会社　桜井製作所",
-   "industry": "Transportation Equipment",
-   "industryJa": "輸送用機器",
-   "capitalMillionYen": 100,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "9080401001936"
   },
   {
    "edinetCode": "E01648",
@@ -38426,17 +38305,6 @@
    "corporateNumber": "5011101038048"
   },
   {
-   "edinetCode": "E05445",
-   "securitiesCode": "37870",
-   "nameEn": "Techno Mathematical Co.,Ltd.",
-   "name": "株式会社テクノマセマティカル",
-   "industry": "Information & Communication",
-   "industryJa": "情報・通信業",
-   "capitalMillionYen": 100,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "6010701012444"
-  },
-  {
    "edinetCode": "E05456",
    "securitiesCode": "24400",
    "nameEn": "Gurunavi, Inc.",
@@ -38701,6 +38569,17 @@
    "corporateNumber": "5010401081443"
   },
   {
+   "edinetCode": "E34722",
+   "securitiesCode": "70580",
+   "nameEn": "Kyoei Security Service Co., Ltd.",
+   "name": "共栄セキュリティーサービス株式会社",
+   "industry": "Services",
+   "industryJa": "サービス業",
+   "capitalMillionYen": 100,
+   "fiscalYearEnd": "7月31日",
+   "corporateNumber": "8010001088704"
+  },
+  {
    "edinetCode": "E34943",
    "securitiesCode": "76790",
    "nameEn": "YAKUODO HOLDINGS Co.,Ltd.",
@@ -38763,7 +38642,7 @@
    "industry": "Pharmaceutical",
    "industryJa": "医薬品",
    "capitalMillionYen": 100,
-   "fiscalYearEnd": "2月末日",
+   "fiscalYearEnd": "12月31日",
    "corporateNumber": "5013401006469"
   },
   {
@@ -39029,17 +38908,6 @@
    "capitalMillionYen": 100,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "9011001102783"
-  },
-  {
-   "edinetCode": "E39645",
-   "securitiesCode": "197A0",
-   "nameEn": "TAUNS Laboratories, Inc.",
-   "name": "株式会社タウンズ",
-   "industry": "Pharmaceutical",
-   "industryJa": "医薬品",
-   "capitalMillionYen": 100,
-   "fiscalYearEnd": "6月30日",
-   "corporateNumber": "4010001175101"
   },
   {
    "edinetCode": "E39668",
@@ -39350,6 +39218,17 @@
    "corporateNumber": "6010401113988"
   },
   {
+   "edinetCode": "E41715",
+   "securitiesCode": "634A0",
+   "nameEn": "LAYERED Inc.",
+   "name": "株式会社レイヤード",
+   "industry": "Information & Communication",
+   "industryJa": "情報・通信業",
+   "capitalMillionYen": 100,
+   "fiscalYearEnd": "6月30日",
+   "corporateNumber": "2290001018911"
+  },
+  {
    "edinetCode": "E41784",
    "securitiesCode": "581A0",
    "nameEn": "GO Inc.",
@@ -39603,6 +39482,17 @@
    "corporateNumber": "1010001110481"
   },
   {
+   "edinetCode": "E40405",
+   "securitiesCode": "624A0",
+   "nameEn": "",
+   "name": "かがやきホールディングス株式会社",
+   "industry": "Services",
+   "industryJa": "サービス業",
+   "capitalMillionYen": 92,
+   "fiscalYearEnd": "6月30日",
+   "corporateNumber": "5011101091121"
+  },
+  {
    "edinetCode": "E34704",
    "securitiesCode": "76780",
    "nameEn": "",
@@ -39779,6 +39669,17 @@
    "corporateNumber": "7010401121809"
   },
   {
+   "edinetCode": "E42213",
+   "securitiesCode": "653A0",
+   "nameEn": "MabGenesis Inc.",
+   "name": "ＭａｂＧｅｎｅｓｉｓ株式会社",
+   "industry": "Pharmaceutical",
+   "industryJa": "医薬品",
+   "capitalMillionYen": 90,
+   "fiscalYearEnd": "3月末日",
+   "corporateNumber": "5010001201475"
+  },
+  {
    "edinetCode": "E31382",
    "securitiesCode": "45920",
    "nameEn": "SanBio Company Limited",
@@ -39865,6 +39766,17 @@
    "capitalMillionYen": 80,
    "fiscalYearEnd": "12月31日",
    "corporateNumber": "1370201003004"
+  },
+  {
+   "edinetCode": "E02628",
+   "securitiesCode": "81070",
+   "nameEn": "KIMURATAN CORPORATION",
+   "name": "株式会社キムラタン",
+   "industry": "Textiles & Apparels",
+   "industryJa": "繊維製品",
+   "capitalMillionYen": 80,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "8140001007130"
   },
   {
    "edinetCode": "E32664",
@@ -40010,6 +39922,17 @@
    "corporateNumber": "6010401083620"
   },
   {
+   "edinetCode": "E27280",
+   "securitiesCode": "36720",
+   "nameEn": "AltPlus Holdings Inc.",
+   "name": "株式会社オルトプラスホールディングス",
+   "industry": "Information & Communication",
+   "industryJa": "情報・通信業",
+   "capitalMillionYen": 70,
+   "fiscalYearEnd": "9月30日",
+   "corporateNumber": "6011001065018"
+  },
+  {
    "edinetCode": "E34238",
    "securitiesCode": "70350",
    "nameEn": "",
@@ -40074,6 +39997,17 @@
    "capitalMillionYen": 65,
    "fiscalYearEnd": "12月末日",
    "corporateNumber": "9430001030028"
+  },
+  {
+   "edinetCode": "E36697",
+   "securitiesCode": "49370",
+   "nameEn": "",
+   "name": "株式会社Ｗａｑｏｏ",
+   "industry": "Chemicals",
+   "industryJa": "化学",
+   "capitalMillionYen": 64,
+   "fiscalYearEnd": "9月30日",
+   "corporateNumber": "9010901023800"
   },
   {
    "edinetCode": "E36886",
@@ -40824,6 +40758,17 @@
    "corporateNumber": "9011001107163"
   },
   {
+   "edinetCode": "E42195",
+   "securitiesCode": "652A0",
+   "nameEn": "",
+   "name": "トグルホールディングス株式会社",
+   "industry": "Real Estate",
+   "industryJa": "不動産業",
+   "capitalMillionYen": 50,
+   "fiscalYearEnd": "9月30日",
+   "corporateNumber": "8010401153446"
+  },
+  {
    "edinetCode": "E39708",
    "securitiesCode": "198A0",
    "nameEn": "PostPrime Inc.",
@@ -40833,6 +40778,17 @@
    "capitalMillionYen": 49,
    "fiscalYearEnd": "5月31日",
    "corporateNumber": "7010401155402"
+  },
+  {
+   "edinetCode": "E42121",
+   "securitiesCode": "93340",
+   "nameEn": "IBIS HOLDINGS Co.,Ltd",
+   "name": "株式会社アイビスホールディングス",
+   "industry": "Services",
+   "industryJa": "サービス業",
+   "capitalMillionYen": 49,
+   "fiscalYearEnd": "10月31日",
+   "corporateNumber": "5180001143461"
   },
   {
    "edinetCode": "E31291",
@@ -40879,17 +40835,6 @@
    "corporateNumber": "1010001168883"
   },
   {
-   "edinetCode": "E40405",
-   "securitiesCode": "624A0",
-   "nameEn": "",
-   "name": "かがやきホールディングス株式会社",
-   "industry": "Services",
-   "industryJa": "サービス業",
-   "capitalMillionYen": 45,
-   "fiscalYearEnd": "6月30日",
-   "corporateNumber": "5011101091121"
-  },
-  {
    "edinetCode": "E40917",
    "securitiesCode": "428A0",
    "nameEn": "",
@@ -40921,6 +40866,17 @@
    "capitalMillionYen": 43,
    "fiscalYearEnd": "12月31日",
    "corporateNumber": "6010401005715"
+  },
+  {
+   "edinetCode": "E00521",
+   "securitiesCode": "30100",
+   "nameEn": "Polaris Holdings Co., Ltd.",
+   "name": "ポラリス・ホールディングス株式会社",
+   "industry": "Services",
+   "industryJa": "サービス業",
+   "capitalMillionYen": 42,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "5010001128140"
   },
   {
    "edinetCode": "E33025",
@@ -41031,17 +40987,6 @@
    "capitalMillionYen": 36,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "7013301029898"
-  },
-  {
-   "edinetCode": "E41918",
-   "securitiesCode": "604A0",
-   "nameEn": "",
-   "name": "株式会社ビーエイブル",
-   "industry": "Construction",
-   "industryJa": "建設業",
-   "capitalMillionYen": 36,
-   "fiscalYearEnd": "7月31日",
-   "corporateNumber": "5380001016457"
   },
   {
    "edinetCode": "E36757",
@@ -41163,6 +41108,17 @@
    "capitalMillionYen": 30,
    "fiscalYearEnd": "2月末日",
    "corporateNumber": "9240001010841"
+  },
+  {
+   "edinetCode": "E04990",
+   "securitiesCode": "46790",
+   "nameEn": "TAYA CO.,Ltd.",
+   "name": "株式会社　田　谷",
+   "industry": "Services",
+   "industryJa": "サービス業",
+   "capitalMillionYen": 30,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "7011001013925"
   },
   {
    "edinetCode": "E30466",
@@ -41308,6 +41264,28 @@
    "corporateNumber": "7011001072459"
   },
   {
+   "edinetCode": "E42099",
+   "securitiesCode": "622A0",
+   "nameEn": "Techno Craft Corporation",
+   "name": "株式会社テクノクラフト",
+   "industry": "Services",
+   "industryJa": "サービス業",
+   "capitalMillionYen": 30,
+   "fiscalYearEnd": "9月30日",
+   "corporateNumber": "8110001008288"
+  },
+  {
+   "edinetCode": "E42147",
+   "securitiesCode": "648A0",
+   "nameEn": "LECRE Inc.",
+   "name": "株式会社ルクレ",
+   "industry": "Information & Communication",
+   "industryJa": "情報・通信業",
+   "capitalMillionYen": 30,
+   "fiscalYearEnd": "9月30日",
+   "corporateNumber": "6011001037859"
+  },
+  {
    "edinetCode": "E40715",
    "securitiesCode": "378A0",
    "nameEn": "Hit Co., Ltd.",
@@ -41350,17 +41328,6 @@
    "capitalMillionYen": 27,
    "fiscalYearEnd": "6月30日",
    "corporateNumber": "6011101046603"
-  },
-  {
-   "edinetCode": "E00521",
-   "securitiesCode": "30100",
-   "nameEn": "Polaris Holdings Co., Ltd.",
-   "name": "ポラリス・ホールディングス株式会社",
-   "industry": "Services",
-   "industryJa": "サービス業",
-   "capitalMillionYen": 26,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "5010001128140"
   },
   {
    "edinetCode": "E05544",
@@ -41539,17 +41506,6 @@
    "corporateNumber": "3010001193533"
   },
   {
-   "edinetCode": "E36133",
-   "securitiesCode": "49350",
-   "nameEn": "",
-   "name": "株式会社リベルタ",
-   "industry": "Chemicals",
-   "industryJa": "化学",
-   "capitalMillionYen": 18,
-   "fiscalYearEnd": "12月31日",
-   "corporateNumber": "4011001034965"
-  },
-  {
    "edinetCode": "E36130",
    "securitiesCode": "41690",
    "nameEn": "ENECHANGE Ltd.",
@@ -41616,6 +41572,17 @@
    "corporateNumber": "5010401163051"
   },
   {
+   "edinetCode": "E41753",
+   "securitiesCode": "584A0",
+   "nameEn": "LiNKX, Inc.",
+   "name": "ＬｉＮＫＸ株式会社",
+   "industry": "Information & Communication",
+   "industryJa": "情報・通信業",
+   "capitalMillionYen": 12,
+   "fiscalYearEnd": "6月30日",
+   "corporateNumber": "3010401154102"
+  },
+  {
    "edinetCode": "E32405",
    "securitiesCode": "61950",
    "nameEn": "HOPE, INC.",
@@ -41625,6 +41592,17 @@
    "capitalMillionYen": 11,
    "fiscalYearEnd": "3月31日",
    "corporateNumber": "3290001029577"
+  },
+  {
+   "edinetCode": "E42192",
+   "securitiesCode": "660A0",
+   "nameEn": "",
+   "name": "株式会社ＲＥＣＥＰＴＩＯＮＩＳＴ",
+   "industry": "Information & Communication",
+   "industryJa": "情報・通信業",
+   "capitalMillionYen": 11,
+   "fiscalYearEnd": "10月31日",
+   "corporateNumber": "4011001109271"
   },
   {
    "edinetCode": "E03404",
@@ -41713,17 +41691,6 @@
    "capitalMillionYen": 10,
    "fiscalYearEnd": "12月31日",
    "corporateNumber": "1011101062869"
-  },
-  {
-   "edinetCode": "E27280",
-   "securitiesCode": "36720",
-   "nameEn": "AltPlusInc.",
-   "name": "株式会社オルトプラス",
-   "industry": "Information & Communication",
-   "industryJa": "情報・通信業",
-   "capitalMillionYen": 10,
-   "fiscalYearEnd": "9月30日",
-   "corporateNumber": "6011001065018"
   },
   {
    "edinetCode": "E30118",
@@ -42056,6 +42023,28 @@
    "corporateNumber": "7010001177714"
   },
   {
+   "edinetCode": "E42057",
+   "securitiesCode": "618A0",
+   "nameEn": "KOMPEITO Inc.",
+   "name": "株式会社ＫＯＭＰＥＩＴＯ",
+   "industry": "Services",
+   "industryJa": "サービス業",
+   "capitalMillionYen": 10,
+   "fiscalYearEnd": "8月31日",
+   "corporateNumber": "1010401101634"
+  },
+  {
+   "edinetCode": "E42211",
+   "securitiesCode": "655A0",
+   "nameEn": "",
+   "name": "株式会社ＬＴＶ－Ｘ",
+   "industry": "Information & Communication",
+   "industryJa": "情報・通信業",
+   "capitalMillionYen": 10,
+   "fiscalYearEnd": "3月31日",
+   "corporateNumber": "6120001146122"
+  },
+  {
    "edinetCode": "E41257",
    "securitiesCode": "500A0",
    "nameEn": "",
@@ -42065,17 +42054,6 @@
    "capitalMillionYen": 9,
    "fiscalYearEnd": "4月30日",
    "corporateNumber": "3011001100140"
-  },
-  {
-   "edinetCode": "E39406",
-   "securitiesCode": "143A0",
-   "nameEn": "Ishin Co., Ltd.",
-   "name": "イシン株式会社",
-   "industry": "Services",
-   "industryJa": "サービス業",
-   "capitalMillionYen": 8,
-   "fiscalYearEnd": "3月31日",
-   "corporateNumber": "6011101062914"
   },
   {
    "edinetCode": "E05951",
