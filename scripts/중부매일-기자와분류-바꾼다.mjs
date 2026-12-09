@@ -183,6 +183,13 @@ const 쉰다 = (밀리) => new Promise((끝) => setTimeout(끝, 밀리));
  * 바랄것 = { 기자?: {id,이름,메일}, 섹션1?, 섹션2?, 연재? }
  * ⛔ 1차섹션을 바꾸면 2차 목록이 «다시 그려진다» — 사이를 두고 차례로 넣는다.
  */
+/* 참조섹션(추가 섹션) — 사장님 2026-12-09 「보도자료로 재분류할 때 참조섹션 반드시 없애」 */
+export const 참조읽는글 = "(() => JSON.stringify([...document.querySelectorAll('#refer-section-list-div .refer-section-div')].map((d) => [...d.querySelectorAll('select')].map((s) => ((s.selectedOptions[0] || {}).text || '').trim()).join(' > '))))()";
+export const 참조지우는글 = "(() => { let n = 0; for (let i = 0; i < 10; i++) { const b = document.querySelector('#refer-section-list-div .refer-section-div .refer-section-del-button'); if (!b) break; b.click(); n++; } return String(n); })()";
+
+/** 고르지 않은 빈 줄(1차섹션 > 2차섹션 > 연재)은 참조섹션이 아니다 */
+export const 참조진짜 = (줄들) => (줄들 || []).filter((t) => !/^1차섹션/.test(String(t)));
+
 export async function 한건바꾸기(번호, 바랄것) {
   return 새탭에서(서식주소(번호), async (붙음) => {
     붙음.듣기('Page.javascriptDialogOpening', () => {
@@ -240,6 +247,21 @@ export async function 한건바꾸기(번호, 바랄것) {
       await 쉰다(1500);
     }
 
+    /* 참조섹션을 지운다 — 줄이 남으면 저장하지 않는다 */
+    let 참조전 = null;
+    if (바랄것.참조지움) {
+      try { 참조전 = JSON.parse(String(await 재기(붙음, 참조읽는글, 25000))); } catch { 참조전 = null; }
+      if (!참조전) return { 된것: false, 전, 말: '🔴 참조섹션을 못 읽었다 — 저장하지 않았다' };
+      if (참조전.length) {   /* 빈 줄이어도 줄이 있으면 모두 지운다 */
+        await 재기(붙음, 참조지우는글, 25000);
+        await 쉰다(1200);
+        let 남은 = null;
+        try { 남은 = JSON.parse(String(await 재기(붙음, 참조읽는글, 25000))); } catch { 남은 = null; }
+        if (!남은 || 참조진짜(남은).length) return { 된것: false, 전, 말: '🔴 화면에서 참조섹션 줄이 안 지워졌다 — 저장하지 않았다' };
+      }
+      한말.push('참조섹션 ' + (참조전.length ? 참조전.length + '줄 삭제' : '원래 없음'));
+    }
+
     /* 승인 — 수정으로 열면 미승인으로 떨어질 수 있다. 다시 켠다 */
     한말.push('승인 ' + String(await 재기(붙음, 승인고르기글, 25000)));
 
@@ -287,13 +309,21 @@ export async function 한건바꾸기(번호, 바랄것) {
     if (뒤.노출날 !== 전.노출날 || 뒤.노출시각 !== 전.노출시각) {
       어긋남.push('🔴 노출시간이 바뀌었다 ' + 전.노출날 + ' ' + 전.노출시각 + ' → ' + 뒤.노출날 + ' ' + 뒤.노출시각);
     }
+    let 참조말 = '';
+    if (바랄것.참조지움) {
+      let 참조뒤 = null;
+      try { 참조뒤 = JSON.parse(String(await 재기(붙음, 참조읽는글, 25000))); } catch { 참조뒤 = null; }
+      if (!참조뒤) 어긋남.push('🔴 저장 뒤 참조섹션을 못 읽었다');
+      else if (참조진짜(참조뒤).length) 어긋남.push('🔴 참조섹션이 남았다 ' + 참조진짜(참조뒤).join(' / '));
+      else 참조말 = ' · 참조섹션 ' + (참조전 && 참조전.length ? 참조전.length + '줄 삭제' : '없음');
+    }
     if (!뒤.승인) 어긋남.push('🔴 미승인으로 떨어졌다');
 
     return {
       된것: 어긋남.length === 0,
       전, 뒤,
       말: (어긋남.length ? '🔴 ' + 어긋남.join(' · ')
-        : '됐다 · ' + 뒤.기자명 + ' · ' + 뒤.섹션1글 + ' > ' + 뒤.섹션2글 + ' > ' + 뒤.연재글 + 본문말),
+        : '됐다 · ' + 뒤.기자명 + ' · ' + 뒤.섹션1글 + ' > ' + 뒤.섹션2글 + ' > ' + 뒤.연재글 + 본문말 + 참조말),
       본문몇곳,
     };
   });

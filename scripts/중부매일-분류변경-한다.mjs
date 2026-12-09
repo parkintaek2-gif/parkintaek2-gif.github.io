@@ -16,14 +16,17 @@
  *   node scripts/중부매일-분류변경-한다.mjs --누계                  (전체 누계. 기록 파일만 읽는다)
  */
 import fs from 'node:fs';
-import { 한건바꾸기, 서식주소, 상태글 } from './중부매일-기자와분류-바꾼다.mjs';
+import { 한건바꾸기, 서식주소, 상태글, 참조읽는글, 참조진짜 } from './중부매일-기자와분류-바꾼다.mjs';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 
-export const 대상파일 = 'docs/자국/중부매일-분류변경-대상-20261204.json';
-export const 기록파일 = (날) => 'docs/자국/중부매일-분류변경-기록-' + 날 + '.json';
+/* JB_TARGET·JB_LOGTAG: 월 70건 초과분 대상과 섞지 않고 다른 묶음(네이버 5개 영역 재분류, 사장님 2026-12-08)을 돌릴 때 쓴다 */
+export const 대상파일 = process.env.JB_TARGET || 'docs/자국/중부매일-분류변경-대상-20261204.json';
+export const 기록파일 = (날) => 'docs/자국/중부매일-분류변경-기록-' + (process.env.JB_LOGTAG ? process.env.JB_LOGTAG + '-' : '') + 날 + '.json';
 /** 분류 이름 → CMS 섹션 값. 2차가 없는 분류는 1차만 넣는다(2026-12-04 서식에서 읽음) */
 export const 분류값 = {
   보도자료: { 섹션1: 'S1N31' },                 /* 보도자료에는 2차 섹션이 없다 */
+  스포츠: { 섹션1: 'S1N10', 섹션2: 'S2N82' },    /* 스포츠·연예 > 스포츠 (2026-12-08 네이버 5개 영역 재분류) */
+  문화: { 섹션1: 'S1N4', 섹션2: 'S2N22' },       /* 문화 > 일반·문화 */
   사람들: { 섹션1: 'S1N30' },                   /* 2차는 제목 머리로 정한다 — 아래 사람들2차 */
   오피니언: { 섹션1: 'S1N7', 섹션2: 'S2N148' },   /* 기자가 쓴 신년특집이라 내부칼럼 */
   /* 이잎새 기자 파일(2026-12-04)의 「보도자료→다른 섹션」 복구 요청. 값은 같은 섹션 기사 서식에서 읽었다 */
@@ -80,10 +83,10 @@ if (process.argv.includes('--확인')) {
   for (const x of 오늘것) {
     const s = await 새탭에서(서식주소(x.번호), async (c) => {
       await 자리잡기(c, { 최대: 45000 }); await 쉰다(3500);
-      try { return JSON.parse(String(await 재기(c, 상태글, 25000))); } catch { return null; }
+      try { const o = JSON.parse(String(await 재기(c, 상태글, 25000))); o.참조 = 참조진짜(JSON.parse(String(await 재기(c, 참조읽는글, 25000)))); return o; } catch { return null; }
     });
     const 바랄 = 분류값[x.분류];
-    if (s && s.섹션1 === 바랄.섹션1 && (!바랄.섹션2 || s.섹션2 === 바랄.섹션2)) 맞다 += 1; else 틀림.push(x.번호 + ' ' + (s ? s.섹션1글 : '못 읽음') + ' ' + x.제목.slice(0, 24));
+    if (s && s.섹션1 === 바랄.섹션1 && (!바랄.섹션2 || s.섹션2 === 바랄.섹션2) && !(x.분류 === '보도자료' && s.참조 && s.참조.length)) 맞다 += 1; else 틀림.push(x.번호 + ' ' + (s ? s.섹션1글 + (s.참조 && s.참조.length ? ' · 참조섹션 남음 ' + s.참조.join(' / ') : '') : '못 읽음') + ' ' + x.제목.slice(0, 24));
   }
   console.log('■ 확인 — 바뀐 것 ' + 맞다 + ' / ' + 오늘것.length);
   for (const t of 틀림) console.log('  🔴 ' + t);
@@ -100,7 +103,7 @@ for (const x of 오늘것) {
   if (!바랄) { console.log('🔴 정하지 못한 분류 ' + x.분류 + ' ' + x.번호 + ' ' + x.제목); 안됐다 += 1; continue; }
   let r = null;
   for (let k = 0; k < 2 && !(r && r.된것); k += 1) {
-    try { r = await 한건바꾸기(x.번호, { ...바랄, 승인일때만: true }); }
+    try { r = await 한건바꾸기(x.번호, { ...바랄, 승인일때만: true, 참조지움: x.분류 === '보도자료' });   /* 사장님 2026-12-09 — 보도자료로 바꿀 때 참조섹션을 반드시 없앤다 */ }
     catch (탈) { r = { 된것: false, 말: '🔴 ' + String(탈.message).slice(0, 90) }; }
     if (!r.된것 && /못 읽었다/.test(r.말)) await 쉰다(8000); else break;
   }
