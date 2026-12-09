@@ -95,7 +95,7 @@ export const AI크롤러 = [
 ];
 
 export const 사이트들 = [
-  { 딱지: 'kcw', 집: 'www.kculturewire.com' },
+  /* 🔴 [2026-12-10 · 5번] K Culture Wire 는 2026-11-22 사장님 지시로 접었다 — 검사 대상에서 뺀다(접은 사이트의 llms·사이트맵 없음이 배포를 막았다) */
   { 딱지: 'klifemap', 집: 'klifemap.ai' },
   { 딱지: '100y', 집: '100yearmap.com' },
   { 딱지: 'seoulmarkets', 집: 'seoulmarkets.com' },
@@ -208,7 +208,7 @@ export function 자가시험() {
 
   T('AI 크롤러 목록에 주요한 것이 다 있다',
     ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'].every((x) => AI크롤러.includes(x)));
-  T('네 사이트가 다 들어 있다', 사이트들.length === 4);
+  T('운영하는 세 사이트가 다 들어 있다', 사이트들.length === 3 && !사이트들.some((x) => /kculturewire/.test(x.집)));
 
   /* 🔴 [2026-10-06] 합계 하나로 보다가 거짓으로 막은 자리 — 여기를 지킨다 */
   T('🔴 못 박은 수를 사이트마다 따로 둔다',
