@@ -1,0 +1,93 @@
+---
+/**
+ * /100y/forced-heirship-share-by-heir — 유류분 비율 — 직계비속·배우자 2분의 1, 직계존속 3분의 1, 형제자매 폐지
+ *
+ * 출처  국가법령정보센터 민법 제1112조~제1115조 [시행 2026. 3. 17.] 2026-12-10 직접 열어 확인. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261210-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "유류분 비율 — 직계비속·배우자 2분의 1, 직계존속 3분의 1, 형제자매 폐지";
+const desc = "민법 제1112조(시행 2026-03-17, 2026-12-10 확인): 유류분은 직계비속·배우자는 법정상속분의 2분의 1, 직계존속은 3분의 1입니다. 형제자매 유류분은 2024-09-20 삭제됐습니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "유류분 비율은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "민법 제1112조에 따라 직계비속과 배우자는 법정상속분의 2분의 1, 직계존속은 법정상속분의 3분의 1입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "형제자매도 유류분이 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제1112조 제4호는 2024년 4월 25일 헌법재판소 위헌 결정에 따라 2024-09-20 삭제됐습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "유류분 산정에 들어가는 증여는 언제까지인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제1114조에 따라 상속개시 전 1년간의 증여가 산입되며, 쌍방이 유류분권리자에 손해를 가할 것을 알고 한 증여는 1년 전의 것도 같습니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>유류분 비율<br class="pcbr" /> 상속인별로 법정상속분의 얼마인가</h1>
+  <p class="sub">
+    민법(국가법령정보센터, 2026-12-10 확인, 시행 2026-03-17) 제1112조의 상속인별 유류분 비율을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">유류분</p>
+    <p class="answer-num">직계비속·배우자 2분의 1 · 직계존속 3분의 1</p>
+    <p class="answer-sub">기준은 «법정상속분» 대비 비율입니다. 형제자매의 유류분은 2024-09-20 삭제됐습니다.</p>
+  </div>
+
+  <h2>상속인별 유류분 (제1112조)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>상속인</th><th>유류분</th><th>계산 예(법정상속분이 1일 때)</th></tr></thead>
+      <tbody>
+        <tr><th>피상속인의 직계비속</th><td>법정상속분의 2분의 1</td><td>0.5</td></tr>
+        <tr><th>피상속인의 배우자</th><td>법정상속분의 2분의 1</td><td>0.5</td></tr>
+        <tr><th>피상속인의 직계존속</th><td>법정상속분의 3분의 1</td><td>약 0.33</td></tr>
+        <tr><th>피상속인의 형제자매</th><td>2024-09-20 삭제(해당 조항 없음)</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>산정과 보전 (제1113조~제1115조)</h2><ul><li>산정(제1113조): 상속개시 때의 재산 가액에 증여재산의 가액을 더하고 채무 전액을 뺍니다.</li><li>산입 증여(제1114조): 상속개시 전 1년간의 증여. 쌍방이 유류분권리자에게 손해를 가할 것을 알고 한 증여는 1년 전의 것도 같습니다.</li><li>보전(제1115조): 유류분이 부족하면 부족한 한도에서 가액의 지급을 청구할 수 있고, 청구한 날부터 이자를 더합니다.</li></ul><p>조문 끝에는 2026-03-17 개정 조문이 헌법재판소 헌법불합치 결정의 취지를 반영했다는 표시가 있습니다. 이 글은 확인한 화면의 조문 문구를 그대로 옮겼습니다.</p>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>제1113조 산정 방식의 세부(증여 평가 시점 등)와 소멸시효는 이 글에서 확인하지 못했습니다.</li>
+    <li>법정상속분 자체는 /inheritance-priority-and-share 에서 다룹니다.</li>
+    <li>실제 청구 가능 금액은 재산·증여 내역에 따라 달라 계산하지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 민법 제1112조~제1115조 (https://www.law.go.kr/법령/민법) [시행 2026. 3. 17.]. 2026-12-10 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/inheritance-priority-and-share">→ 상속순위와 법정상속분</a>
+    <br />
+    <a href="/inheritance-tax-rate-brackets">→ 상속세율 구간</a>
+  </p>
+
+  <HundredAgeWalk 키="forced-heirship-share-by-heir" />
+  <NextQuestionBrief 모은것="민법 제1112조의 유류분 비율" />
+</HundredYear>

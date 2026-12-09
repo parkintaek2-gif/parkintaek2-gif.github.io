@@ -1,0 +1,93 @@
+---
+/**
+ * /100y/spouse-childbirth-leave-days — 배우자 출산휴가 20일 — 사용 가능 기간과 분할 횟수
+ *
+ * 출처  국가법령정보센터 남녀고용평등과 일·가정 양립 지원에 관한 법률 제18조의2 [시행 2026. 11. 27.] 2026-12-10 직접 열어 확인. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261210-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "배우자 출산휴가 20일 — 사용 가능 기간과 분할 횟수";
+const desc = "남녀고용평등법 제18조의2(시행 2026-11-27, 2026-12-10 확인): 배우자 출산전후휴가는 20일, 유급이며, 출산예정일 50일 전부터 출산 후 120일까지 사용하고 3회까지 나눌 수 있습니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "배우자 출산휴가는 며칠인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "남녀고용평등법 제18조의2 제1항에 따라 20일이며 사용한 휴가기간은 유급입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "배우자 출산휴가는 언제까지 쓸 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제3항에 따라 배우자 출산예정일 50일 전부터 사용할 수 있고, 배우자가 출산한 날부터 120일이 지나면 사용할 수 없습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "배우자 출산휴가를 나누어 쓸 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제4항에 따라 3회에 한정하여 나누어 사용할 수 있습니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>배우자 출산휴가 20일<br class="pcbr" /> 언제부터 언제까지 쓰나</h1>
+  <p class="sub">
+    남녀고용평등과 일·가정 양립 지원에 관한 법률(국가법령정보센터, 2026-12-10 확인, 시행 2026-11-27) 제18조의2의 일수와 사용 기간 구간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">배우자 출산전후휴가</p>
+    <p class="answer-num">20일 · 유급</p>
+    <p class="answer-sub">출산예정일 50일 전부터 배우자가 출산한 날부터 120일이 지나기 전까지 쓰고, 3회까지 나눌 수 있습니다.</p>
+  </div>
+
+  <h2>시기 구간별 사용 가능 여부 (제18조의2 제3항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>시기</th><th>사용 가능 여부</th></tr></thead>
+      <tbody>
+        <tr><th>출산예정일 50일 전보다 앞</th><td>사용할 수 없음(계산: 조문이 «50일 전부터»라고 정함)</td></tr>
+        <tr><th>출산예정일 50일 전 ~ 출산한 날</th><td>사용 가능</td></tr>
+        <tr><th>출산한 날부터 120일 이내</th><td>사용 가능</td></tr>
+        <tr><th>출산한 날부터 120일이 지난 뒤</th><td>사용할 수 없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>일수와 방식 (제18조의2)</h2><ul><li>일수: 20일(제1항)</li><li>급여: 사용한 휴가기간은 유급. 출산전후휴가급여등이 지급된 경우 그 금액 한도에서 사업주는 지급 책임을 면합니다(제1·2항).</li><li>분할: 3회에 한정(제4항)</li><li>불이익 금지: 배우자 출산전후휴가를 이유로 해고나 그 밖의 불리한 처우를 할 수 없습니다(제5항).</li></ul><p>20일이 휴일을 포함하는지 근무일인지는 확인한 조문에 적혀 있지 않아 적지 않았습니다.</p>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>20일이 근무일 기준인지 휴일 포함인지는 이 글에서 확인하지 못했습니다.</li>
+    <li>신청 방법과 절차는 대통령령(제6항)으로 정해 이 글에서 다루지 않았습니다.</li>
+    <li>근로기준법상 여성 근로자의 출산전후휴가(90일 등)는 /maternity-leave-days 에서 다룹니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 남녀고용평등과 일·가정 양립 지원에 관한 법률 제18조의2 (https://www.law.go.kr/법령/남녀고용평등과일·가정양립지원에관한법률) [시행 2026. 11. 27.]. 2026-12-10 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/maternity-leave-days">→ 출산전후휴가 일수</a>
+    <br />
+    <a href="/parental-leave-pay-by-month">→ 육아휴직급여</a>
+  </p>
+
+  <HundredAgeWalk 키="spouse-childbirth-leave-days" />
+  <NextQuestionBrief 모은것="남녀고용평등법 제18조의2의 배우자 출산전후휴가" />
+</HundredYear>

@@ -472,6 +472,12 @@ export const GET: APIRoute = () => {
     { path: '/maternity-leave-days', priority: '0.7', changefreq: 'yearly' },
     { path: '/overtime-premium-rates', priority: '0.7', changefreq: 'yearly' },
     { path: '/weekly-holiday-pay-rules', priority: '0.7', changefreq: 'yearly' },
+    { path: '/teen-work-rules-by-age', priority: '0.7', changefreq: 'yearly' },
+    { path: '/forced-heirship-share-by-heir', priority: '0.7', changefreq: 'yearly' },
+    { path: '/inheritance-priority-and-share', priority: '0.7', changefreq: 'yearly' },
+    { path: '/spouse-childbirth-leave-days', priority: '0.7', changefreq: 'yearly' },
+    { path: '/dismissal-notice-period-rules', priority: '0.7', changefreq: 'yearly' },
+    { path: '/rest-break-minutes-by-work-hours', priority: '0.7', changefreq: 'yearly' },
     { path: '/pension-amount-by-age-region', priority: '0.7', changefreq: 'yearly' },
     /* 2026-11-29 — 시군구 학교 수·학생 수 지면 6장, 증여재산공제 1장(네이버 자동완성 근거 확인분) */
     { path: '/high-school-count-by-area', priority: '0.7', changefreq: 'yearly' },

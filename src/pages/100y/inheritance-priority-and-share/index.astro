@@ -1,0 +1,93 @@
+---
+/**
+ * /100y/inheritance-priority-and-share — 상속순위와 법정상속분 — 직계비속·직계존속·형제자매·4촌, 배우자 5할 가산
+ *
+ * 출처  국가법령정보센터 민법 제1000조·제1003조·제1009조 [시행 2026. 3. 17.] 2026-12-10 직접 열어 확인. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261210-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "상속순위와 법정상속분 — 직계비속·직계존속·형제자매·4촌, 배우자 5할 가산";
+const desc = "민법 제1000조·제1003조·제1009조(시행 2026-03-17, 2026-12-10 확인): 상속 순위는 직계비속, 직계존속, 형제자매, 4촌 이내 방계혈족 순이며, 배우자는 1순위·2순위와 같은 순위로 상속하고 상속분은 5할을 더합니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "상속 순위는 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "민법 제1000조 제1항에 따라 1순위 직계비속, 2순위 직계존속, 3순위 형제자매, 4순위 4촌 이내의 방계혈족입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "배우자는 몇 순위인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제1003조 제1항에 따라 직계비속·직계존속 상속인이 있으면 그 상속인과 동순위로 공동상속인이 되고, 그 상속인이 없으면 단독상속인이 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "배우자의 법정상속분은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제1009조 제2항에 따라 직계비속과 공동으로 상속할 때는 직계비속 상속분의 5할을, 직계존속과 공동으로 상속할 때는 직계존속 상속분의 5할을 더합니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>상속순위 4단계<br class="pcbr" /> 배우자는 어디에 들어가나</h1>
+  <p class="sub">
+    민법(국가법령정보센터, 2026-12-10 확인, 시행 2026-03-17) 제1000조·제1003조·제1009조의 상속 순위와 법정상속분을 순위 구간별로 놓았습니다. 비율 숫자는 계산입니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">상속 순위</p>
+    <p class="answer-num">1순위 직계비속 · 2순위 직계존속 · 3순위 형제자매 · 4순위 4촌 이내 방계혈족</p>
+    <p class="answer-sub">배우자는 직계비속(1순위)·직계존속(2순위)이 있으면 그 상속인과 같은 순위로 공동상속인이 되고, 없으면 단독상속인입니다.</p>
+  </div>
+
+  <h2>상속 순위 (제1000조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>순위</th><th>상속인</th><th>배우자와의 관계 (제1003조)</th></tr></thead>
+      <tbody>
+        <tr><th>1순위</th><td>피상속인의 직계비속</td><td>배우자와 동순위 공동상속</td></tr>
+        <tr><th>2순위</th><td>피상속인의 직계존속</td><td>배우자와 동순위 공동상속(1순위가 없을 때 이 순위가 상속)</td></tr>
+        <tr><th>3순위</th><td>피상속인의 형제자매</td><td>1·2순위 상속인이 없으면 배우자가 단독상속인</td></tr>
+        <tr><th>4순위</th><td>4촌 이내의 방계혈족</td><td>1·2순위 상속인이 없으면 배우자가 단독상속인</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>법정상속분 (제1009조)</h2><ul><li>같은 순위 상속인이 여럿이면 균분(제1항).</li><li>배우자: 직계비속과 같이 상속하면 직계비속 한 사람 몫의 1.5배, 직계존속과 같이 상속하면 직계존속 한 사람 몫의 1.5배(제2항 «5할 가산», 계산).</li></ul><h2>가까운 사람이 먼저 (제1000조 제2항·제3항)</h2><ul><li>같은 순위 안에서는 촌수가 가까운 사람(최근친)이 먼저입니다.</li><li>태아는 상속 순위에서 이미 태어난 것으로 봅니다.</li></ul><p>예시(계산): 배우자와 자녀 2명이 상속하면 자녀 한 사람 몫을 1로 볼 때 배우자 1.5, 자녀 각 1이라 합계 3.5이고 배우자 몫은 3.5분의 1.5입니다.</p>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>대습상속(제1001조·제1010조), 상속 결격과 포기, 기여분은 다루지 않았습니다.</li>
+    <li>상속세는 /inheritance-tax-rate-brackets 에서 다룹니다.</li>
+    <li>실제 분배는 유언·협의·법원 판단에 따라 달라질 수 있어 이 글은 조문의 법정상속분만 적었습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 민법 제1000조·제1003조·제1009조 (https://www.law.go.kr/법령/민법) [시행 2026. 3. 17.]. 2026-12-10 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/inheritance-tax-rate-brackets">→ 상속세율 구간</a>
+    <br />
+    <a href="/gift-tax-allowance">→ 증여세 공제</a>
+  </p>
+
+  <HundredAgeWalk 키="inheritance-priority-and-share" />
+  <NextQuestionBrief 모은것="민법의 상속 순위와 법정상속분" />
+</HundredYear>

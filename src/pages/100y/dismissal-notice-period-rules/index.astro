@@ -1,0 +1,91 @@
+---
+/**
+ * /100y/dismissal-notice-period-rules — 해고예고 — 30일 전 예고, 안 하면 30일분 통상임금
+ *
+ * 출처  국가법령정보센터 근로기준법 제26조·제27조 [시행 2026. 12. 10.] 2026-12-10 직접 열어 확인. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261210-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "해고예고 — 30일 전 예고, 안 하면 30일분 통상임금";
+const desc = "근로기준법 제26조(시행 2026-12-10 확인): 해고하려면 적어도 30일 전에 예고하고, 예고하지 않으면 30일분 이상의 통상임금을 지급합니다. 계속 근로 3개월 미만 등은 적용 제외입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "해고예고는 며칠 전에 해야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "근로기준법 제26조에 따라 적어도 30일 전에 예고해야 합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "30일 전에 예고하지 않으면 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "30일분 이상의 통상임금을 지급해야 합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "근무한 지 3개월이 안 됐으면 해고예고 대상인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제26조 제1호에 따라 계속 근로한 기간이 3개월 미만이면 예고와 지급 의무가 적용되지 않습니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>해고예고 30일 전<br class="pcbr" /> 근속기간별로 달라지나</h1>
+  <p class="sub">
+    근로기준법(국가법령정보센터, 2026-12-10 확인, 시행 2026-12-10) 제26조·제27조의 해고예고를 근속 구간과 예외로 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">해고예고</p>
+    <p class="answer-num">30일 전 예고 또는 30일분 이상 통상임금</p>
+    <p class="answer-sub">계속 근로한 기간이 3개월 미만이면 이 조문의 예고 의무가 적용되지 않습니다.</p>
+  </div>
+
+  <h2>계속 근로 기간별 해고예고 (제26조)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>계속 근로한 기간</th><th>해고예고 / 대신 지급</th></tr></thead>
+      <tbody>
+        <tr><th>3개월 미만</th><td>적용 제외(제1호)</td></tr>
+        <tr><th>3개월 이상</th><td>30일 전 예고, 하지 않으면 30일분 이상의 통상임금</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>적용 제외 3가지 (제26조 각 호)</h2><ul><li>1호: 계속 근로한 기간이 3개월 미만인 경우</li><li>2호: 천재·사변, 그 밖의 부득이한 사유로 사업을 계속하는 것이 불가능한 경우</li><li>3호: 근로자가 고의로 사업에 막대한 지장을 초래하거나 재산상 손해를 끼친 경우로서 고용노동부령으로 정하는 사유에 해당하는 경우</li></ul><h2>서면 통지 (제27조)</h2><ul><li>해고하려면 해고사유와 해고시기를 서면으로 통지해야 하고, 서면으로 통지해야 효력이 있습니다(제1·2항).</li><li>해고예고를 해고사유와 해고시기를 명시해 서면으로 했다면 제1항의 통지를 한 것으로 봅니다(제3항).</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>30일분 통상임금의 구체 금액 계산식은 이 글에서 확인하지 못했습니다.</li>
+    <li>5인 미만 사업장 적용 여부, 일용직·기간제의 예외는 이 글에서 확인하지 못했습니다.</li>
+    <li>부당해고 여부의 판단과 구제신청(제28조)은 다루지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 근로기준법 제26조·제27조 (https://www.law.go.kr/법령/근로기준법) [시행 2026. 12. 10.]. 2026-12-10 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/weekly-holiday-pay-rules">→ 주휴 유급휴일 적용 기준</a>
+    <br />
+    <a href="/overtime-premium-rates">→ 연장·야간·휴일근로 가산율</a>
+  </p>
+
+  <HundredAgeWalk 키="dismissal-notice-period-rules" />
+  <NextQuestionBrief 모은것="근로기준법 제26조의 해고예고" />
+</HundredYear>

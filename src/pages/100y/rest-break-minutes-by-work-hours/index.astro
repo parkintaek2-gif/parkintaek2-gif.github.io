@@ -1,0 +1,91 @@
+---
+/**
+ * /100y/rest-break-minutes-by-work-hours — 휴게시간 기준 — 근로시간 4시간 30분, 8시간 1시간 이상
+ *
+ * 출처  국가법령정보센터 근로기준법 제54조 [시행 2026. 12. 10.] 2026-12-10 직접 열어 확인. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261210-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "휴게시간 기준 — 근로시간 4시간 30분, 8시간 1시간 이상";
+const desc = "근로기준법 제54조(시행 2026-12-10 확인): 근로시간이 4시간이면 30분 이상, 8시간이면 1시간 이상의 휴게시간을 근로시간 도중에 줍니다. 휴게시간은 근로자가 자유롭게 이용할 수 있습니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "근로시간이 4시간이면 휴게시간은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "근로기준법 제54조 제1항에 따라 근로시간이 4시간인 경우 30분 이상의 휴게시간을 근로시간 도중에 주어야 합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "근로시간이 8시간이면 휴게시간은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제54조 제1항에 따라 8시간인 경우 1시간 이상입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "4시간 근로에서 휴게시간을 쓰지 않을 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제54조 제1항 단서(2026-06-09 개정)에 따라 근로시간이 4시간인 경우로서 근로자가 휴게시간을 이용하지 아니할 것을 명시적으로 요청한 때에는 주지 않아도 됩니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>휴게시간 기준<br class="pcbr" /> 근로시간별로 몇 분을 주나</h1>
+  <p class="sub">
+    근로기준법(국가법령정보센터, 2026-12-10 확인, 시행 2026-12-10) 제54조에 적힌 근로시간 구간별 휴게시간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">근로시간 8시간</p>
+    <p class="answer-num">휴게시간 1시간 이상</p>
+    <p class="answer-sub">근로시간이 4시간이면 30분 이상입니다. 휴게는 근로시간 도중에 주어야 합니다.</p>
+  </div>
+
+  <h2>근로시간별 휴게시간 (제54조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>근로시간</th><th>휴게시간</th><th>예외</th></tr></thead>
+      <tbody>
+        <tr><th>4시간인 경우</th><td>30분 이상</td><td>근로자가 이용하지 않겠다고 명시적으로 요청하면 적용하지 않음</td></tr>
+        <tr><th>8시간인 경우</th><td>1시간 이상</td><td>조문에 예외 없음</td></tr>
+        <tr><th>4시간과 8시간 사이, 8시간 초과</th><td>확인한 조문에 구간이 적혀 있지 않음</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>휴게시간은 근로시간 «도중»에 줍니다(제1항). 제2항은 휴게시간을 근로자가 자유롭게 이용할 수 있다고 정합니다. 휴게시간이 급여를 받는 시간인지는 이 조문에 적혀 있지 않아 적지 않았습니다.</p>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>4시간과 8시간 사이 근로시간(예: 6시간)의 휴게시간은 확인한 조문 텍스트에 숫자가 없어 적지 않았습니다.</li>
+    <li>휴게시간 급여 포함 여부, 휴게시간을 못 쉬었을 때의 처리는 이 글에서 확인하지 못했습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 근로기준법 제54조 (https://www.law.go.kr/법령/근로기준법) [시행 2026. 12. 10.]. 2026-12-10 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/weekly-holiday-pay-rules">→ 주휴 유급휴일 적용 기준</a>
+    <br />
+    <a href="/overtime-premium-rates">→ 연장·야간·휴일근로 가산율</a>
+  </p>
+
+  <HundredAgeWalk 키="rest-break-minutes-by-work-hours" />
+  <NextQuestionBrief 모은것="근로기준법 제54조의 휴게시간" />
+</HundredYear>
