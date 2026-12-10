@@ -74,11 +74,11 @@ export const SITE = {
  *      1번이 매체별 분기를 넣은 뒤에 화면에 올린다.
  */
 /* 🔴 2026-12-10 사장님 — 바이라인(모든 콘텐트, 이미 나간 것 포함)
-   · 서울마켓츠: 「치프애널리스트 박인택, 애널리스트 박주미를 기자 바이라인처럼 다 넣어」
+   · 서울마켓츠: 「치프애널리스트 박인택(→ 박범진으로 수정), 애널리스트 박주미를 기자 바이라인처럼 다 넣어」
    · 백년지도: 「김미희 대표기자, 박주하 기자 바이라인을 모든 콘텐트에 넣어」
    로마자는 저장소에 이미 쓰던 표기(Park In-taek · Kim Mi-hee)를 따른다. */
 export const BYLINE = [
-  { name: 'Park In-taek', title: 'Chief Analyst' },
+  { name: 'Park Beom-jin', title: 'Chief Analyst' },   /* 2026-12-10 사장님 「박인택 > 박범진으로 수정」 */
   { name: 'Park Ju-mi', title: 'Analyst' },
 ];
 export const BYLINE_100Y = [
