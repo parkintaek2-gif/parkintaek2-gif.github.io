@@ -80,6 +80,7 @@ export const SITE = {
 export const BYLINE = [
   { name: 'Park Beom-jin', title: 'Chief Analyst' },   /* 2026-12-10 사장님 「박인택 > 박범진으로 수정」 */
   { name: 'Park Ju-mi', title: 'Analyst' },
+  { name: 'Park Ju-seong', title: 'Analyst' },   /* 2026-12-10 사장님 「애널리스트 박주성 추가해」 */
 ];
 export const BYLINE_100Y = [
   { name: '김미희', title: '대표기자' },
