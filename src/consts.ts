@@ -85,6 +85,8 @@ export const BYLINE = [
 export const BYLINE_100Y = [
   { name: '김미희', title: '대표기자' },
   { name: '박주하', title: '기자' },
+  { name: '박경주', title: '기자' },   /* 2026-12-10 사장님 「백년지도에는 박경주 기자, 이주신 기자 추가해」 */
+  { name: '이주신', title: '기자' },
 ];
 
 export const PUBLISHER = {
