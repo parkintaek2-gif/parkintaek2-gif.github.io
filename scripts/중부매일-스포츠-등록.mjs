@@ -841,23 +841,27 @@ if (process.argv.includes('--사진넣기')) {
       '  const 앞 = 글.lastIndexOf("<figure", 자리); const 뒤 = 글.indexOf("</figure>", 자리); if (앞 < 0 || 뒤 < 0) return ""; return 글.slice(앞, 뒤 + 9); })()',
     ].join('\n'), 20000));
     console.log('■ 가운데 정렬 — ' + 누름 + ' · ' + (태그 ? 태그.slice(0, 330) : '태그를 못 받았다'));
-    if (!태그 || !/<figcaption><\/figcaption>/.test(태그)) return { 멈춤: '사진 태그를 못 받았다 — 저장하지 않았다' };
+    /* 2026-12-10 — 이미 설명이 들어 있는 사진(둘째걸음에서 설명을 넣은 것)은 figcaption 이 비어 있지 않다. 내용째 갈아 끼운다 */
+    if (!태그 || !/<figcaption>[^<]*<\/figcaption>/.test(태그)) return { 멈춤: '사진 태그를 못 받았다 — 저장하지 않았다' };
 
     const 글자 = 설명.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const 새태그 = 태그.replace('<figcaption></figcaption>', '<figcaption>' + 글자 + '</figcaption>')
-      .replace('alt=""', 'alt="' + 글자.replace(/"/g, '&quot;') + '"');
+    const 새태그 = 태그.replace(/<figcaption>[^<]*<\/figcaption>/, '<figcaption>' + 글자 + '</figcaption>')
+      .replace(/alt="[^"]*"/, 'alt="' + 글자.replace(/"/g, '&quot;') + '"');
     await 재기(붙음, 적는다글(새태그 + '\n' + 앞본문), 40000);
     await 쉰다(2500);
 
+    /* 🔴 2026-12-10 — 사장님이 이미 승인하신 기사(1518026)에 사진만 넣으라 하셨다. 승인된 기사는 승인을 그대로 둔다(미승인으로 떨어뜨리지 않는다) */
+    const 승인이었다 = /^recog-e=/.test(String(앞.상태 || ''));
+    const 고를칸 = 승인이었다 ? 'recog-e' : 'recog-c';
     await 재기(붙음, [
-      '(() => { const d = document; const r = d.querySelector("#recog-c"); if (!r) return "미승인 칸이 없다";',
-      '  r.click(); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); const lb = d.querySelector("label[for=recog-c]"); if (lb) lb.click(); return "눌렀다"; })()',
+      '(() => { const d = document; const r = d.querySelector("#' + 고를칸 + '"); if (!r) return "상태 칸이 없다";',
+      '  r.click(); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); const lb = d.querySelector("label[for=' + 고를칸 + ']"); if (lb) lb.click(); return "눌렀다"; })()',
     ].join('\n'), 20000);
     await 쉰다(1500);
     const 저장전 = JSON.parse(String(await 재기(붙음, 상태읽기, 25000)));
     const 센것 = JSON.parse(String(await 재기(붙음, '(() => { const 글 = CKEDITOR.instances.FCKeditor1.getData() || ""; const m = 글.match(/<figcaption>([^<]*)<\\/figcaption>/); return JSON.stringify({ 그림: (글.match(/<img/g) || []).length, 문단: (글.match(/<p>/g) || []).length, 설명: m ? m[1] : "" }); })()', 15000)));
-    console.log('■ 저장 전 — ' + JSON.stringify(센것) + ' · ' + JSON.stringify(저장전));
-    const 맞나 = 저장전.번호 === 번호 && /^recog-c=/.test(저장전.상태) && 저장전.user_id === 앞.user_id && 저장전.user_name === 앞.user_name
+    console.log('■ 저장 전 — ' + JSON.stringify(센것) + ' · ' + JSON.stringify(저장전) + ' · 상태 유지 ' + 고를칸);
+    const 맞나 = 저장전.번호 === 번호 && new RegExp('^' + 고를칸 + '=').test(저장전.상태) && 저장전.user_id === 앞.user_id && 저장전.user_name === 앞.user_name
       && 저장전.노출날 === 앞.노출날 && 저장전.노출시각 === 앞.노출시각 && 저장전.큰섹션 === 앞.큰섹션 && 저장전.작은섹션 === 앞.작은섹션
       && 센것.그림 === 1 && 센것.문단 === 기사.문단.length && 센것.설명.replace(/&amp;/g, '&') === 설명;
     if (!맞나) return { 멈춤: '저장 전 확인이 안 맞는다 — 저장하지 않았다', 저장전 };
