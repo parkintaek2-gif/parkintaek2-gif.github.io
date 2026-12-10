@@ -290,15 +290,26 @@ export function 문서만들기(글, { 제목 = '' } = {}) {
 
     if (d.갈래 === '표') {
       const 폭들 = 칸폭나누기(d.머리, d.몸);
-      const 칸 = (글, c, { 머리 = false, 홀 = false } = {}) => new D.TableCell({
-        width: { size: 폭들[c] ?? Math.floor(본문폭 / d.머리.length), type: D.WidthType.DXA },
-        shading: { type: D.ShadingType.CLEAR, fill: 머리 ? '1C2330' : (홀 ? 'F5F7FA' : 'FFFFFF') },
-        margins: { top: 60, bottom: 60, left: 90, right: 90 },
-        children: [new D.Paragraph({
-          children: 글조각(D, 토막내기(글), { 굵게: 머리, 크기: 19, 색: 머리 ? 'FFFFFF' : '1C2330' }),
-          spacing: { before: 0, after: 0 },
-        })],
-      });
+      /* ⭐ [2026-12-10 · 사장님이 손수 고치신 중부매일 CP 보고 양식]
+         · 표 칸은 가로 가운데 맞춤
+         · 칸 글 앞에 [빨강] → 빨간 글씨(5% 미달 수치·핵심 열 머리)
+         · 줄 첫 칸 앞에 [노랑] → 그 줄 전체 노란 바탕(핵심 결과 줄)  */
+      const 빨강표 = '[빨강]'; const 노랑표 = '[노랑]';
+      const 칸 = (글, c, { 머리 = false, 홀 = false, 노랑 = false } = {}) => {
+        let 글씨 = String(글 ?? '');
+        const 빨강 = 글씨.startsWith(빨강표); if (빨강) 글씨 = 글씨.slice(빨강표.length);
+        return new D.TableCell({
+          width: { size: 폭들[c] ?? Math.floor(본문폭 / d.머리.length), type: D.WidthType.DXA },
+          shading: { type: D.ShadingType.CLEAR, fill: 노랑 ? 'FFFF00' : (머리 ? '1C2330' : (홀 ? 'F5F7FA' : 'FFFFFF')) },
+          margins: { top: 60, bottom: 60, left: 90, right: 90 },
+          verticalAlign: D.VerticalAlign.CENTER,
+          children: [new D.Paragraph({
+            children: 글조각(D, 토막내기(글씨), { 굵게: 머리, 크기: 19, 색: 빨강 ? 'FF0000' : (머리 ? 'FFFFFF' : '1C2330') }),
+            alignment: D.AlignmentType.CENTER,
+            spacing: { before: 0, after: 0 },
+          })],
+        });
+      };
       몸통.push(new D.Table({
         width: { size: 본문폭, type: D.WidthType.DXA },
         columnWidths: 폭들,
@@ -309,10 +320,14 @@ export function 문서만들기(글, { 제목 = '' } = {}) {
             tableHeader: true, cantSplit: true,
             children: d.머리.map((h, c) => 칸(h, c, { 머리: true })),
           }),
-          ...d.몸.map((r, i) => new D.TableRow({
-            cantSplit: true,
-            children: d.머리.map((_, c) => 칸(r[c] ?? '', c, { 홀: i % 2 === 1 })),
-          })),
+          ...d.몸.map((r, i) => {
+            const 노랑 = String(r[0] ?? '').startsWith(노랑표);
+            const 줄칸 = 노랑 ? [String(r[0]).slice(노랑표.length), ...r.slice(1)] : r;
+            return new D.TableRow({
+              cantSplit: true,
+              children: d.머리.map((_, c) => 칸(줄칸[c] ?? '', c, { 홀: i % 2 === 1, 노랑 })),
+            });
+          }),
         ],
       }));
       몸통.push(new D.Paragraph({ children: [], spacing: { after: 120 } }));
