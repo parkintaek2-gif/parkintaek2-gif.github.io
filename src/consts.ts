@@ -79,8 +79,8 @@ export const SITE = {
    로마자는 저장소에 이미 쓰던 표기(Park In-taek · Kim Mi-hee)를 따른다. */
 export const BYLINE = [
   { name: 'Park Beom-jin', title: 'Chief Analyst' },   /* 2026-12-10 사장님 「박인택 > 박범진으로 수정」 */
-  { name: 'Park Ju-mi', title: 'Analyst' },
-  { name: 'Park Ju-seong', title: 'Analyst' },   /* 2026-12-10 사장님 「애널리스트 박주성 추가해」 */
+  { name: 'Lee Ju-mi', title: 'Analyst' },   /* 2026-12-10 사장님 「박주미는 이주미로 수정」 */
+  { name: 'Kim Seong-ju', title: 'Analyst' },   /* 2026-12-10 사장님 「애널리스트 박주성 추가해」→「박주성은 김성주로 수정」 */
 ];
 export const BYLINE_100Y = [
   { name: '김미희', title: '대표기자' },
