@@ -73,12 +73,27 @@ export const SITE = {
  *   ⛔ **아직 어느 지면에도 쓰지 않는다.** 지금 걸면 klifemap 전용 ARS 만 나온다.
  *      1번이 매체별 분기를 넣은 뒤에 화면에 올린다.
  */
+/* 🔴 2026-12-10 사장님 — 바이라인(모든 콘텐트, 이미 나간 것 포함)
+   · 서울마켓츠: 「치프애널리스트 박인택, 애널리스트 박주미를 기자 바이라인처럼 다 넣어」
+   · 백년지도: 「김미희 대표기자, 박주하 기자 바이라인을 모든 콘텐트에 넣어」
+   로마자는 저장소에 이미 쓰던 표기(Park In-taek · Kim Mi-hee)를 따른다. */
+export const BYLINE = [
+  { name: 'Park In-taek', title: 'Chief Analyst' },
+  { name: 'Park Ju-mi', title: 'Analyst' },
+];
+export const BYLINE_100Y = [
+  { name: '김미희', title: '대표기자' },
+  { name: '박주하', title: '기자' },
+];
+
 export const PUBLISHER = {
   /* 🔴 2026-08-07 — 등기사항전부증명서를 실제로 받아 대조했다. **등기부에 영문 상호가 있다.**
      「KLifeDesign InC.」 — 우리가 정해 쓰던 「K Life Design Co., Ltd.」는 등기부에 없는 표기였다.
      ⚠ 등기부 표기를 그대로 쓴다. 대문자·띄어쓰기까지 등기부 글자다(InC. 도 그대로다). */
   legalName: 'KLifeDesign InC.',
   legalNameKo: '주식회사 케이라이프디자인',      /* 🔴 등기부 글자 그대로. 「K라이프디자인」 아니다 */
+  /* 🔴 2026-12-10 사장님 「세 사이트 모두에 상호: 주식회사 케이라이프디자인에 https://www.klifedesign.net 링크 입력해」 */
+  homepage: 'https://www.klifedesign.net',
   /* 법인등록번호는 공개 정보다(등기부 첫 줄). 사업자등록번호와 다른 번호다 */
   corpRegNo: '164711-0015700',
   representative: 'Kim Mi-hee',

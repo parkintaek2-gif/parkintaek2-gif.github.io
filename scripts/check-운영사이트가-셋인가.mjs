@@ -140,23 +140,17 @@ console.log('━━━ 운영하는 사이트가 셋인가 ━━━━━━━
     + (걸린것.length ? ' — ' + 걸린것.slice(0, 5).join(' · ') : ''));
 }
 
-/* ⑥ klifedesign.net 홈페이지 링크가 없나 */
+/* ⑥ 🔴 2026-12-10 뒤집혔다 — 회사 홈페이지가 열렸고 사장님 지시
+   「세 사이트 모두에 상호: 주식회사 케이라이프디자인에 https://www.klifedesign.net 링크 입력해」.
+   (그 전 11-22 지시는 「홈페이지 자체가 없잖아 — 링크걸지마」였다. 홈페이지가 생겨 조건이 풀렸다.)
+   ⇒ 이제는 «링크가 있어야» 한다: 서울마켓츠·백년지도는 consts.ts PUBLISHER.homepage, 케이라이프맵은 footer.js. */
 {
-  const 걸린것 = [];
-  for (const 밑 of [path.join(뿌리, 'src'), path.join(뿌리, 'public'),
-    path.join(klifemap뿌리, 'public')]) {
-    for (const f of 훑는다(밑)) {
-      /* 2026-11-27 — 회사 홈페이지 자신(src/pages/klifedesign, public/klifedesign)은 뺀다.
-         사장님이 B안을 고르셔서 만드는 중이다. 다른 사이트가 klifedesign.net 으로 링크를 거는 것은 홈페이지가 열릴 때까지 계속 막는다 */
-      if (/[\\/](src[\\/]pages|public)[\\/]klifedesign[\\/]/.test(f)) continue;
-      let 글; try { 글 = fs.readFileSync(f, 'utf8'); } catch (e) { continue; }
-      for (const 줄 of 글.split('\n')) {
-        if (홈페이지링크인가(줄)) { 걸린것.push(path.basename(f)); break; }
-      }
-    }
-  }
-  알린다(걸린것.length === 0, '⑥ klifedesign.net 홈페이지 링크가 없다 (홈페이지가 없다)'
-    + (걸린것.length ? ' — ' + [...new Set(걸린것)].slice(0, 5).join(' · ') : ''));
+  const 없는곳 = [];
+  const 읽는다 = (p) => { try { return fs.readFileSync(p, 'utf8'); } catch (e) { return ''; } };
+  if (!/homepage:\s*'https:\/\/www\.klifedesign\.net'/.test(읽는다(path.join(뿌리, 'src', 'consts.ts')))) 없는곳.push('consts.ts PUBLISHER.homepage');
+  if (!홈페이지링크인가(읽는다(path.join(klifemap뿌리, 'public', 'footer.js')))) 없는곳.push('klifemap footer.js');
+  알린다(없는곳.length === 0, '⑥ 세 사이트 상호에 klifedesign.net 링크가 있다'
+    + (없는곳.length ? ' — 빠진 곳 ' + 없는곳.join(' · ') : ''));
 }
 
 /* ⑦ CLAUDE.md 에 적혀 있나 */

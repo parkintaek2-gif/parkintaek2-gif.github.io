@@ -79,7 +79,7 @@ const 스타일판 = (() => {
  * ⚠ 그리고 `sitemap.xml.ts` 에서 **noindex 인 지면을 빼야 한다** —
  *   사이트맵에 넣어 놓고 noindex 를 걸면 구글에 모순된 신호를 준다.
  */
-import { PUBLISHER } from '../consts';
+import { PUBLISHER, BYLINE_100Y } from '../consts';
 
 interface Props {
   title: string;
@@ -212,6 +212,7 @@ const 광고요청 =
   <link rel="canonical" href={canonical} />
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={FULL} />
+  <meta name="author" content={BYLINE_100Y.map((p) => `${p.name} ${p.title}`).join(', ')} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="백년지도" />
@@ -475,6 +476,20 @@ const 광고요청 =
     <div class="wrap--crail">
       <div class="col-main">
         <slot />
+        {/* 🔴 2026-12-10 사장님 「김미희 대표기자, 박주하 기자 바이라인을 모든 콘텐트에 넣어」
+            ⇒ 이 틀 한 곳에서 백년지도 모든 지면(이미 나간 것 포함)에 넣는다. 제목(h1) 바로 밑으로 옮기고, 못 옮기면 본문 끝에 남는다. */}
+        <p class="hy-byline" id="hyByline">{BYLINE_100Y.map((p) => `${p.name} ${p.title}`).join(' · ')}</p>
+        <script is:inline>
+          (function () {
+            var b = document.getElementById('hyByline'); if (!b) return;
+            var m = b.closest('.col-main'); var h = m && m.querySelector('h1'); if (!h) return;
+            h.insertAdjacentElement('afterend', b); b.classList.add('hy-byline--top');
+          })();
+        </script>
+        <style>
+          .hy-byline { margin: 14px 0 10px; font-size: 14px; color: #555; letter-spacing: 0; }
+          .hy-byline--top { margin: 6px 0 14px; }
+        </style>
         {/* 🔴 [2026-11-10 · 5번 · 사장님 「광고 게재해」] 광고는 **본문 아래**다.
             ⛔ 본문 위에 두지 않는다 — 2026-09-14 에 서울마켓츠에서 겪었다. 폰에서는
               광고가 먼저 나오고 읽을 것이 아래로 밀려 손님이 그대로 나간다.
@@ -517,7 +532,7 @@ const 광고요청 =
       </p>
       {/* ⚠ YMYL — 발행 주체가 없으면 아무리 좋은 글도 검색에 안 올라온다 (스토리보드 §11) */}
       <p>
-        <strong>{PUBLISHER.legalNameKo}</strong> · 대표 {PUBLISHER.representativeKo}<br />
+        <strong><a href={PUBLISHER.homepage} rel="noopener">{PUBLISHER.legalNameKo}</a></strong> · 대표 {PUBLISHER.representativeKo}<br />
         {PUBLISHER.addressKo}<br />
         사업자등록번호 {PUBLISHER.bizRegNo} · <a href={`mailto:${PUBLISHER.email}`}>{PUBLISHER.email}</a><br />
         {/* 🔴 [2026-08-28] 통신판매업 신고번호 — 사장님이 신고를 마치시고 신고증을 주셨다.

@@ -108,7 +108,7 @@ const year = new Date().getFullYear();
       <div>
         <h2>Published by</h2>
         <ul>
-          <li>{PUBLISHER.legalName} ({PUBLISHER.legalNameKo})</li>
+          <li><a href={PUBLISHER.homepage} rel="noopener">{PUBLISHER.legalName} ({PUBLISHER.legalNameKo})</a></li>
           <li>{PUBLISHER.address}</li>
           <li>Business reg. {PUBLISHER.bizRegNo}</li>
           {/* kculturewire 꼬리말과 «같은 줄»이다 — 영문을 앞에, 한국어를 뒤에

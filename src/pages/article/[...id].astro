@@ -12,7 +12,7 @@ import { tagsForArticle } from '../../lib/tags';
    ⛔ 사람이 낱말을 더해서 지키는 구조를 되살리지 않는다. */
 import { 상품고르기 } from '../../lib/article-product';
 import { formatDate, formatAsOf, categoryLabel, iso } from '../../lib/format';
-import { SITE, SITE_URL, PUBLISHER, DISCLAIMER } from '../../consts';
+import { SITE, SITE_URL, PUBLISHER, DISCLAIMER, BYLINE } from '../../consts';
 
 export async function getStaticPaths() {
   const articles = await publishedArticles();
@@ -119,7 +119,9 @@ const articleLd = {
   inLanguage: SITE.lang,
   url,
   image: [new URL(ogImage ?? '/og-default.png', SITE_URL).href],
-  author: { '@type': 'Organization', name: `${d.author}, ${SITE.name}`, url: `${SITE_URL}/about` },
+  /* 🔴 2026-12-10 사장님 「seoulmarkets 콘텐트에는 치프애널리스트 박인택, 애널리스트 박주미를 기자 바이라인처럼 다 넣어, 이미 나간 콘텐트에도」
+     ⇒ 글마다 적지 않고 이 틀 한 곳에서 모든 글(이미 나간 글 포함)에 넣는다. */
+  author: BYLINE.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.title, worksFor: { '@type': 'Organization', name: SITE.name, url: `${SITE_URL}/about` } })),
   publisher: {
     '@type': 'NewsMediaOrganization',
     '@id': `${SITE_URL}/#organization`,
@@ -239,7 +241,7 @@ const jsonLd = 추가스키마.length ? [articleLd, ...추가스키마] : articl
       </div>
 
       <div class="byline">
-        <span>By the {d.author}, {SITE.name}</span>
+        <span>By {BYLINE.map((p) => `${p.title} ${p.name}`).join(' · ')}</span>
         <span>
           Published <time datetime={iso(d.pubDate)}>{formatDate(d.pubDate)}</time>
         </span>
