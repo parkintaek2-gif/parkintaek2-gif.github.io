@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, SITE_URL, PUBLISHER, DISCLAIMER, CATEGORIES } from '../consts';
+import { SITE, SITE_URL, PUBLISHER, DISCLAIMER, CATEGORIES, BYLINE } from '../consts';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -181,6 +181,15 @@ const jsonLd = {
 
         <h2>Not investment advice</h2>
         <p>{DISCLAIMER.long}</p>
+
+        {/* 🔴 2026-12-10 사장님 — 바이라인 이름이 여기로 이어진다(구글 디스커버·뉴스의 글쓴이 투명성). 담당 분야 한 줄만. */}
+        <h2 id="analysts">Our analysts</h2>
+        <p>Every article carries the byline of the team below. Each figure is checked against the source filing or dataset before publication.</p>
+        <ul>
+          {BYLINE.map((p) => (
+            <li id={p.slug}><strong>{p.name}</strong>, {p.title} — {p.beat}</li>
+          ))}
+        </ul>
 
         <h2>Publisher</h2>
         <p>

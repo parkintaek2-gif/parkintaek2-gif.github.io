@@ -79,16 +79,22 @@ export const SITE = {
    로마자는 저장소에 이미 쓰던 표기(Park In-taek · Kim Mi-hee)를 따른다.
    🔴 사장님 2026-12-10 「실명은 대표이사만」「나머지는 필명이야」 — 김미희 대표만 실명, 나머지는 모두 필명이다.
       ⛔ 필명에 경력·약력·사진을 지어 붙이지 않는다. 바이라인 표기로만 쓴다. */
+/* 🔴 2026-12-10 사장님 「알아서 해」(구글 디스커버 — 글쓴이를 밝히는 게 유리한가) ⇒
+   바이라인 이름 → 소개 지면(#slug)으로 잇고, 구조화 데이터 author.url 도 그 자리로.
+   소개(beat)는 «무엇을 다루는가» 한 줄뿐이다. 경력·자격·사진은 쓰지 않는다(필명). */
 export const BYLINE = [
-  { name: 'Park Beom-jin', title: 'Chief Analyst' },   /* 2026-12-10 사장님 「박인택 > 박범진으로 수정」 */
-  { name: 'Lee Ju-mi', title: 'Analyst' },   /* 2026-12-10 사장님 「박주미는 이주미로 수정」 */
-  { name: 'Kim Seong-ju', title: 'Analyst' },   /* 2026-12-10 사장님 「애널리스트 박주성 추가해」→「박주성은 김성주로 수정」 */
+  { name: 'Park Beom-jin', title: 'Chief Analyst', slug: 'park-beom-jin',   /* 2026-12-10 사장님 「박인택 > 박범진으로 수정」 */
+    beat: 'Korean equities and market structure — oversees every market report.' },
+  { name: 'Lee Ju-mi', title: 'Analyst', slug: 'lee-ju-mi',   /* 2026-12-10 사장님 「박주미는 이주미로 수정」 */
+    beat: 'Company filings, ownership disclosures and financial statements.' },
+  { name: 'Kim Seong-ju', title: 'Analyst', slug: 'kim-seong-ju',   /* 2026-12-10 사장님 「애널리스트 박주성 추가해」→「박주성은 김성주로 수정」 */
+    beat: 'Macroeconomic data, the won and commodities.' },
 ];
 export const BYLINE_100Y = [
-  { name: '김미희', title: '대표기자' },
-  { name: '박주하', title: '기자' },
-  { name: '박경주', title: '기자' },   /* 2026-12-10 사장님 「백년지도에는 박경주 기자, 이주신 기자 추가해」 */
-  { name: '이주신', title: '기자' },
+  { name: '김미희', title: '대표기자', slug: 'kim-mi-hee', beat: '발행인. 백년지도의 모든 지면을 총괄합니다.' },
+  { name: '박주하', title: '기자', slug: 'park-ju-ha', beat: '학교·입시·교육 통계를 다룹니다.' },
+  { name: '박경주', title: '기자', slug: 'park-gyeong-ju', beat: '일자리·소득·직업 통계를 다룹니다.' },   /* 2026-12-10 사장님 「백년지도에는 박경주 기자, 이주신 기자 추가해」 */
+  { name: '이주신', title: '기자', slug: 'lee-ju-sin', beat: '인구·건강·노후·생활 통계를 다룹니다.' },
 ];
 
 export const PUBLISHER = {
