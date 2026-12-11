@@ -28,10 +28,30 @@ const 월 = 값('--월'); const 보도자료모드 = 인자.includes('--보도�
 const 방 = 'docs/자국/중부매일-유사도-2026/';
 fs.mkdirSync(방, { recursive: true });
 
+let 크롬받음 = 0;
+const 크롬으로받는다 = async (주소) => {
+  try {
+    process.env.CDP_ROOT ||= 'http://[::1]:9222'; process.env.CLAUDE_SEAT ||= '5';   /* 로그인 크롬은 [::1] 에서만 듣는다(2026-12-02) */
+    const { 새탭에서, 자리잡기, 재기 } = await import('./lib/cdp.mjs');
+    let 글 = '';
+    await 새탭에서(주소, async (c) => {
+      await 자리잡기(c, { 최대: 30000 }); await new Promise((s) => setTimeout(s, 2500));
+      글 = String(await 재기(c, 'document.documentElement.outerHTML', 20000) || '');
+    });
+    if (글.length < 2000 || /비정상적인 (접근|검색)/.test(글)) return { 탈: '막힘' };
+    return { 글 };
+  } catch (e) { return { 탈: String(e.message).slice(0, 40) }; }
+};
 const 받는다 = async (주소, 글자셋) => {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), 20000);
   try {
     const r = await fetch(주소, { headers: { 'user-agent': UA, 'accept-language': 'ko-KR,ko;q=0.9' }, signal: c.signal, redirect: 'follow' });
+    /* 2026-12-12 사장님 「크롬을 각각 열어도 403?」 — 네이버 검색이 node 요청을 403 으로 막으면 업무용 크롬 새 탭으로 한 번 더 받는다 */
+    if ((r.status === 403 || process.env.JB_NAVER_CHROME === '1') && /search\.naver\.com/.test(주소)) {
+      const 크롬 = await 크롬으로받는다(주소);
+      if (크롬.글) { 크롬받음 += 1; return 크롬; }
+      return { 탈: 'HTTP ' + r.status + ' · 크롬 ' + 크롬.탈 };
+    }
     if (!r.ok) return { 탈: 'HTTP ' + r.status };
     const 통 = Buffer.from(await r.arrayBuffer());
     let 글 = 통.toString('utf8');
