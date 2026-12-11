@@ -18,11 +18,20 @@
 import fs from 'node:fs';
 
 const 목록파일 = 'docs/자국/중부매일-도움말링크-뺀다-목록.json';
-const 기록파일 = 'docs/자국/중부매일-도움말링크-뺀다-기록.tsv';
+const 기록파일 = process.argv.includes('--사진') ? 'docs/자국/중부매일-사진링크-뺀다-기록.tsv' : 'docs/자국/중부매일-도움말링크-뺀다-기록.tsv';
 const 서식주소 = (n) => 'https://cms.jbnews.com/news/adminArticleWriteForm.html?mode=modify&idxno=' + n;
 const 쉰다 = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const 도움말링크 = /(도움말\s*:\s*(?:&nbsp;)?\s*)<a\b[^>]*klifemap\.ai[^>]*>([\s\S]*?)<\/a>/gi;
+/* 🔴 [2026-12-11 · 사장님] 「사진 링크 걸린 거 지워」 — 그림을 감싼 klifemap 링크를 벗긴다. 그림은 남긴다 */
+const 사진링크 = /<a\b[^>]*klifemap\.ai[^>]*>\s*(<img\b[^>]*>)\s*<\/a>/gi;
+const 사진모드 = process.argv.includes('--사진');
+export function 사진링크있나(본문) { 사진링크.lastIndex = 0; return 사진링크.test(String(본문 ?? '')); }
+export function 사진링크빼기(본문) {
+  let 수 = 0;
+  const 글 = String(본문 ?? '').replace(사진링크, (_, 그림) => { 수 += 1; return 그림; });
+  return { 글, 수 };
+}
 export function 링크있나(본문) { 도움말링크.lastIndex = 0; return 도움말링크.test(String(본문 ?? '')); }
 export function 링크빼기(본문) {
   let 수 = 0;
@@ -41,6 +50,11 @@ if (process.argv.includes('--자체검사')) {
   본다('③ 사진 링크는 그대로 둔다', r.글.includes('href="https://klifemap.ai/unse/"'));
   본다('④ 뺀 뒤에는 링크가 없다', !링크있나(r.글));
   본다('⑤ 다른 집 링크는 안 건드린다', 링크빼기('도움말: <a href="https://www.jbnews.com/">ㄱ</a>').수 === 0);
+  const 감싼 = '<p><a href="https://klifemap.ai/unse/" target="_blank"><img src="/news/photo/a.jpg" alt=""></a></p><p><img src="https://klifemap.ai/astro/ddi-color/01-rat.png"> 쥐띠</p>';
+  const s2 = 사진링크빼기(감싼);
+  본다('⑥ 사진 링크를 벗기고 그림은 남긴다', s2.수 === 1 && s2.글.includes('<img src="/news/photo/a.jpg" alt="">') && !사진링크있나(s2.글));
+  본다('⑦ 링크 없는 띠 그림은 그대로다', s2.글.includes('01-rat.png'));
+  본다('⑧ 사진 링크를 빼도 도움말 글자는 안 건드린다', 사진링크빼기(실물).수 === 0);
   process.exit(탈 ? 1 : 0);
 }
 
@@ -112,9 +126,9 @@ async function 빼기() {
     const 앞 = await 읽기(x.번호);
     if (!앞) 결과 = '🔴 못 읽었다';
     else if (앞.승인 !== '승인') { 결과 = '건너뜀 · ' + 앞.승인; 건너뜀 += 1; }
-    else if (!링크있나(앞.본문)) { 결과 = '링크 없음'; 없음 += 1; }
+    else if (!(사진모드 ? 사진링크있나(앞.본문) : 링크있나(앞.본문))) { 결과 = '링크 없음'; 없음 += 1; }
     else {
-      const 고침 = 링크빼기(앞.본문);
+      const 고침 = 사진모드 ? 사진링크빼기(앞.본문) : 링크빼기(앞.본문);
       let 넣음 = '', 눌림 = '';
       await 새탭에서(서식주소(x.번호), async (붙음) => {
         await 자리잡기(붙음, { 최대: 45000 }); await 쉰다(6000);
@@ -132,7 +146,8 @@ async function 빼기() {
         if (뒤.예약 !== 앞.예약) 흠.push('예약 바뀜 ' + 앞.예약 + '→' + 뒤.예약);
         if (뒤.제목 !== 앞.제목) 흠.push('제목 바뀜');
         if (뒤.분류 !== 앞.분류) 흠.push('분류 바뀜');
-        if (링크있나(뒤.본문)) 흠.push('링크가 남았다');
+        if (사진모드 ? 사진링크있나(뒤.본문) : 링크있나(뒤.본문)) 흠.push('링크가 남았다');
+        if (사진모드 && (뒤.본문.match(/<img\b/gi) || []).length !== (앞.본문.match(/<img\b/gi) || []).length) 흠.push('그림 수가 달라졌다');
         결과 = 흠.length ? '🔴 ' + 흠.join(' · ') : '뺐다';
       }
       if (결과 === '뺐다') 뺌 += 1;
