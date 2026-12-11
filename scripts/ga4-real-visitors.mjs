@@ -21,7 +21,7 @@ const run = async (dimensions, start, filter) => {
 const fold = (rows) => { const m = new Map(); for (const [date, host, u] of rows) { const s = sites[host]; if (!s) continue; const k = s + ' ' + date; m.set(k, (m.get(k) || 0) + u); } return m; };
 // our own check browser (Chrome 9222 on the office PC): desktop Chrome, 1366x768, South Korea, no referrer. Each check opens a fresh browser context, so GA4 counts every run as a new user.
 const eq = (fieldName, value) => ({ filter: { fieldName, stringFilter: { value } } });
-const ownCheck = { andGroup: { expressions: [eq('country', 'South Korea'), eq('browser', 'Chrome'), eq('screenResolution', '1366x768'), eq('deviceCategory', 'desktop'), { orGroup: { expressions: [eq('sessionSource', '(direct)'), eq('sessionSource', '(not set)')] } }] } };
+const ownCheck = { andGroup: { expressions: [eq('country', 'South Korea'), eq('browser', 'Chrome'), eq('screenResolution', '1366x768'), eq('deviceCategory', 'desktop'), { orGroup: { expressions: [eq('sessionSource', '(direct)'), eq('sessionSource', '(not set)'), { filter: { fieldName: 'sessionSource', emptyFilter: {} } }] } }] } };
 const all = fold(await run(['date', 'hostName'], days)), noSG = fold(await run(['date', 'hostName'], days, notSG)), own = fold(await run(['date', 'hostName'], days, ownCheck));
 const real = new Map([...noSG.entries()].map(([k, v]) => [k, Math.max(0, v - (own.get(k) || 0))]));
 const dates = [...new Set([...all.keys()].map((k) => k.split(' ')[1]))].sort();

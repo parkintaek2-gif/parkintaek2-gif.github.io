@@ -16,7 +16,7 @@ for (const x of j.rows || []) {
   const [date, host, country, browser, res, source, dev] = x.dimensionValues.map((d) => d.value); const [u, s, v] = x.metricValues.map((m) => Number(m.value));
   const site = host.replace('www.', ''); if (!['klifemap.ai', 'seoulmarkets.com', '100yearmap.com'].includes(site)) continue;
   if (country === 'Singapore') continue;
-  const direct = source === '(direct)' || source === '(not set)';
+  const direct = source === '(direct)' || source === '(not set)' || source === '';
   const ours = direct && country === 'South Korea' && browser === 'Chrome' && res === '1366x768' && dev === 'desktop';
   const k = site + ' ' + date; const o = t.get(k) || { ours: 0, oursViews: 0, directOther: 0, referred: 0 };
   if (ours) { o.ours += u; o.oursViews += v; } else if (direct) o.directOther += u; else o.referred += u; t.set(k, o);

@@ -20,7 +20,7 @@ const run = async (host) => {
   const j = await r.json(); if (!r.ok) throw new Error(JSON.stringify(j).slice(0, 300));
   const m = new Map();
   for (const x of j.rows || []) { const [p, src, c, res] = x.dimensionValues.map((v) => v.value); const u = Number(x.metricValues[0].value);
-    if (c === 'Singapore') continue; if ((src === '(direct)' || src === '(not set)') && c === 'South Korea' && res === '1366x768') continue;
+    if (c === 'Singapore') continue; if ((src === '(direct)' || src === '(not set)' || src === '') && c === 'South Korea' && res === '1366x768') continue;
     const path = decodeURIComponent(p.split('?')[0]).replace(/\/$/, ''); const o = m.get(path) || { u: 0, src: {} }; o.u += u; o.src[src] = (o.src[src] || 0) + u; m.set(path, o); }
   return m;
 };

@@ -16,7 +16,7 @@ const t = {};
 for (const x of j.rows || []) {
   const [host, country, source] = x.dimensionValues.map((d) => d.value); const [u, s, e, d] = x.metricValues.map((m) => Number(m.value));
   const site = sites[host.replace('www.', '')]; if (!site) continue;
-  const k = country === 'Singapore' ? 'singapore' : source === '(direct)' || source === '(not set)' ? 'direct' : 'referred';
+  const k = country === 'Singapore' ? 'singapore' : source === '(direct)' || source === '(not set)' || source === '' ? 'direct' : 'referred';
   const o = (t[site] ??= {})[k] ??= { u: 0, s: 0, e: 0, d: 0 }; o.u += u; o.s += s; o.e += e; o.d += d;
 }
 console.log('per day over ' + days + ' days — users are summed over country and source rows, so a person seen under two sources is counted twice (upper bound)');

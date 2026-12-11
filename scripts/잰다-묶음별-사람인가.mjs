@@ -30,6 +30,7 @@ import { 토큰받기, 재기, 우리것인가, 사이트이름 } from './lib/ga
 /** 유입원을 세 갈래로 가른다. ⛔ 모르는 것을 direct 로 밀어 넣지 않는다 */
 export function 유입갈래(유입원) {
   const s = String(유입원 ?? '').trim().toLowerCase();
+  if (유입원 === '') return '직접'; /* GA4 2027 초: (not set) 이 빈 문자열로 바뀐다 */
   if (!s) return '못 쟀다';
   if (s === '(direct)' || s === 'direct' || s === '(not set)') return '직접';
   if (/^(chatgpt\.com|chat\.openai\.com|perplexity\.ai|www\.perplexity\.ai|copilot\.microsoft\.com|gemini\.google\.com|claude\.ai)$/.test(s)) return 'AI';
