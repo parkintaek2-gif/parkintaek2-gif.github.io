@@ -36,11 +36,11 @@ import { put, storeStatus, remoteEnabled } from '../src/lib/store.mjs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const BASE = 'https://apis.data.go.kr/1160100/service/GetSecuritiesProductInfoService';
+const BASE = 'https://apis.data.go.kr/1160100/GetSecuritiesProductInfoService_V2';   /* 2026-12-11: 옛 주소 코드 12(폐기). 포털 15094806 Base URL 이 _V2, 기능 이름도 _V2 */
 const 종류 = [
-  { op: 'getETFPriceInfo', 갈래: 'ETF' },
-  { op: 'getETNPriceInfo', 갈래: 'ETN' },
-  { op: 'getELWPriceInfo', 갈래: 'ELW' },
+  { op: 'getETFPriceInfo_V2', 갈래: 'ETF' },
+  { op: 'getETNPriceInfo_V2', 갈래: 'ETN' },
+  { op: 'getELWPriceInfo_V2', 갈래: 'ELW' },
 ];
 const OUT_DIR = path.resolve('archive/raw/products');
 const 쪽크기 = 1000;

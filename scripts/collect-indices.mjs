@@ -41,7 +41,7 @@ import { put, storeStatus, remoteEnabled } from '../src/lib/store.mjs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const BASE = 'https://apis.data.go.kr/1160100/service/GetMarketIndexInfoService/getStockMarketIndex';
+const BASE = 'https://apis.data.go.kr/1160100/GetMarketIndexInfoService_V2/getStockMarketIndex_V2';   /* 2026-12-11: 옛 주소(service/…) 코드 12(폐기). 포털 15094807 Base URL 이 _V2 */
 const OUT_DIR = path.resolve('archive/raw/indices');
 const 쪽크기 = 1000;
 const 간격ms = 250;

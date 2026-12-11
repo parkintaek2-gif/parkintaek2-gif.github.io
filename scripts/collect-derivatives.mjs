@@ -44,7 +44,7 @@ import { put, storeStatus, remoteEnabled } from '../src/lib/store.mjs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const BASE = 'https://apis.data.go.kr/1160100/service/GetDerivativeProductInfoService/getStockFuturesPriceInfo';
+const BASE = 'https://apis.data.go.kr/1160100/GetDerivativeProductInfoService_V2/getStockFuturesPriceInfo_V2';   /* 2026-12-11: 옛 주소 코드 12(폐기). 포털 15094802 Base URL 이 _V2 — 위 머리 주석의 「service」 설명은 옛 판이다 */
 const OUT_DIR = path.resolve('archive/raw/derivatives');
 const 진행파일 = path.join(OUT_DIR, '.backfill-progress.json');
 const 쪽크기 = 1000;
