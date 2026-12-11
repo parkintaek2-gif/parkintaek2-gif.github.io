@@ -31,7 +31,9 @@ export function 재기(새본문, 원본문) {
   const 새 = 문장들(새본문); const 원 = 문장들(원본문);
   const 값 = 새.map((s) => Math.max(0, ...원.map((o) => 문장유사도(s, o))));
   const n90 = 값.filter((v) => v >= 0.9).length; const n80 = 값.filter((v) => v >= 0.8).length;
-  return { 문장수: 새.length, n90, n80, 비중90: 새.length ? Math.round((n90 / 새.length) * 100) : 0, 비중80: 새.length ? Math.round((n80 / 새.length) * 100) : 0 };
+  /* 보도자료 기준 — 사장님 2026-12-11 「문장간 유사도 85 이상인 문장의 비중이 전체 문장의 50%이상」「보도자료의 경우야」 */
+  const n85 = 값.filter((v) => v >= 0.85).length;
+  return { 문장수: 새.length, n90, n85, n80, 비중90: 새.length ? Math.round((n90 / 새.length) * 100) : 0, 비중85: 새.length ? Math.round((n85 / 새.length) * 100) : 0, 비중80: 새.length ? Math.round((n80 / 새.length) * 100) : 0 };
 }
 if (process.argv[1] && process.argv[1].endsWith('네이버유사도-잰다.mjs')) {
   let 통과 = 0; let 걸림 = 0;
