@@ -101,7 +101,7 @@ async function 한건(번호, 미리) {
        JB_RESAVE_OWN=1 일 때만. 남이 고친 기사는 여전히 덮지 않는다 */
     const 뼈 = (s) => 글만(s).replace(/&[a-z]+;|&#\d+;/g, '').replace(/[^0-9A-Za-z가-힣]/g, '');
     const 우리것 = process.env.JB_RESAVE_OWN === '1' && Array.isArray(고친.문단) && 고친.문단.length
-      && 고친.문단.every((p) => 뼈(지금.본문).includes(뼈(p).slice(0, 40)));
+      && 고친.문단.filter((p) => 뼈(지금.본문).includes(뼈(p).slice(0, 40))).length >= Math.ceil(고친.문단.length * 0.8);   /* 정정 한두 문단은 달라도 된다 */
     if (!우리것 && (전.제목 !== 원문.상태.제목 || 글만(지금.본문) !== 글만(원문.본문))) return { 된것: false, 말: '🔴 원문을 받은 뒤 기사가 바뀌었다 — 덮어쓰지 않았다' };
 
     const r = String(await 재기(c, 넣는글(쓸제목, 고친.부제 || '', 요약, 새.html), 25000));
