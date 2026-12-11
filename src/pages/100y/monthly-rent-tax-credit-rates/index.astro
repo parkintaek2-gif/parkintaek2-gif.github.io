@@ -1,0 +1,103 @@
+---
+/**
+ * /100y/monthly-rent-tax-credit-rates — 월세 세액공제 — 총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%, 월세 연 1,000만 원까지
+ *
+ * 출처  국가법령정보센터 조세특례제한법 제95조의2 [시행 2026. 9. 18.]. 2026-12-12 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261212-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "월세 세액공제 — 총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%, 월세 연 1,000만 원까지";
+const desc = "조세특례제한법 제95조의2(2026-12-12 확인): 총급여 8,000만 원 이하 무주택 세대주가 낸 월세의 15%를, 총급여 5,500만 원 이하이면 17%를 세액공제하며 대상 월세액은 연 1,000만 원까지입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "월세 세액공제율은 몇 %인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제95조의2 제1항에 따라 총급여 8,000만 원 이하 근로자는 월세액의 100분의 15, 총급여 5,500만 원 이하(종합소득금액 4,500만 원 초과자 제외)는 100분의 17입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "월세는 얼마까지 인정되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "공제 대상 월세액이 연 1,000만 원을 넘으면 그 초과액은 없는 것으로 봅니다. 1,000만 원의 17%는 170만 원, 15%는 150만 원입니다(계산)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "배우자도 따로 받을 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제2항(2025-12-23 신설)에 따라 세대주가 공제를 받은 경우 배우자도 요건을 모두 갖추면 추가로 받을 수 있고, 두 사람의 월세액 합계가 1,000만 원을 넘으면 배우자 몫에서 초과분을 뺍니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>월세 세액공제<br class="pcbr" /> 총급여가 얼마면 몇 %를 돌려받나</h1>
+  <p class="sub">
+    조세특례제한법(국가법령정보센터, 2026-12-12 확인) 제95조의2의 총급여 구간과 월세액 한도를 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">총급여 5,500만 원 이하일 때 공제율</p>
+    <p class="answer-num">월세의 17%</p>
+    <p class="answer-sub">총급여 8,000만 원 이하이면 15%입니다. 월세액은 연 1,000만 원까지 인정되어 최대 170만 원(17%), 150만 원(15%)입니다(계산).</p>
+  </div>
+
+  <h2>총급여 구간별 공제율 (제95조의2 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구간</th><th>공제율</th></tr></thead>
+      <tbody>
+        <tr><th>총급여 5,500만 원 이하(합산 종합소득금액 4,500만 원 초과자는 제외)</th><td>월세액의 17%</td></tr>
+        <tr><th>총급여 5,500만 원 초과~8,000만 원 이하(합산 종합소득금액 7,000만 원 초과자는 제외)</th><td>월세액의 15%</td></tr>
+        <tr><th>총급여 8,000만 원 초과</th><td>공제 대상 아님(계산: 상한이 8,000만 원)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>월세액 한도에 따른 최대 공제액 (계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>연 월세액</th><th>17%일 때</th><th>15%일 때</th></tr></thead>
+      <tbody>
+        <tr><th>600만 원</th><td>102만 원</td><td>90만 원</td></tr>
+        <tr><th>1,000만 원</th><td>170만 원</td><td>150만 원</td></tr>
+        <tr><th>1,500만 원</th><td>170만 원(1,000만 원까지만 인정)</td><td>150만 원(1,000만 원까지만 인정)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>공제를 받는 사람은 과세기간 종료일 현재 주택을 소유하지 않은 세대의 세대주로서 근로소득이 있는 근로자입니다. 세대와 주택의 구체적 범위는 대통령령에 맡겨져 있습니다.</li><li>공제는 종합소득산출세액에서 빼는 금액이고, 신청한 경우에 적용합니다(제3항).</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>대상 주택(면적·기준시가)과 인정되는 월세액의 범위, 세대 요건은 시행령에 있어 이 글에서 확인하지 못했습니다.</li>
+    <li>확정일자·임대차계약서 등 증빙 서류는 확인하지 못했습니다.</li>
+    <li>소득세법의 주택임차자금 차입금 등 소득공제는 이 글에서 다루지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 조세특례제한법 제95조의2 [시행 2026. 9. 18.] (https://www.law.go.kr/법령/조세특례제한법). 2026-12-12 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/housing-lease-renewal-right-rules">→ 전월세 계약갱신청구권</a>
+    <br />
+    <a href="/brokerage-fee-seoul">→ 서울 중개보수</a>
+  </p>
+
+  <HundredAgeWalk 키="monthly-rent-tax-credit-rates" />
+  <NextQuestionBrief 모은것="조세특례제한법의 월세액 세액공제 구간" />
+</HundredYear>

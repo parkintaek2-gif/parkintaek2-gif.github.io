@@ -1,0 +1,117 @@
+---
+/**
+ * /100y/child-tax-credit-age-by-year — 자녀세액공제 — 자녀 수별 금액, 나이 기준은 2026년 9세부터 2029년 12세까지
+ *
+ * 출처  국가법령정보센터 소득세법 제59조의2 [화면 표시 시행 2026. 7. 1.] 및 부칙 법률 제21548호(2026. 4. 21.) 제2조. 2026-12-12 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261212-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "자녀세액공제 — 자녀 수별 금액, 나이 기준은 2026년 9세부터 2029년 12세까지";
+const desc = "소득세법 제59조의2와 부칙(2026-12-12 확인): 자녀 1명 연 25만 원, 2명 연 55만 원, 3명부터 1명당 40만 원이 더해지고, 공제 대상 자녀의 나이 기준은 2026년분 9세 이상에서 해마다 1세씩 올라 2029년분 12세 이상입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "자녀세액공제는 자녀 수별로 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제59조의2 제1항에 따라 1명 연 25만 원, 2명 연 55만 원, 3명 이상은 55만 원에 2명을 초과하는 1명당 연 40만 원을 더한 금액입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "몇 살 이상 자녀가 대상인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제59조의2 제1항 본문은 13세 이상으로 적혀 있고, 부칙 제2조 제2항은 2026년분 9세 이상, 2027년분 10세 이상, 2028년분 11세 이상, 2029년분 12세 이상으로 정합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "아이를 낳거나 입양하면 더 공제되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제3항에 따라 해당 과세기간에 출산하거나 입양 신고한 자녀가 첫째면 연 30만 원, 둘째면 50만 원, 셋째 이상이면 70만 원이 공제됩니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>자녀세액공제<br class="pcbr" /> 몇 명이면 얼마, 몇 살부터 받나</h1>
+  <p class="sub">
+    소득세법(국가법령정보센터, 2026-12-12 확인) 제59조의2와 법률 제21548호(2026. 4. 21.) 부칙의 금액과 나이 구간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">자녀 1명일 때 연간 공제액</p>
+    <p class="answer-num">연 25만 원</p>
+    <p class="answer-sub">2명이면 연 55만 원, 3명 이상이면 55만 원에 2명을 넘는 1명당 40만 원을 더합니다(3명은 95만 원, 계산).</p>
+  </div>
+
+  <h2>자녀 수별 공제액 (제59조의2 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>자녀 수</th><th>연간 공제액</th></tr></thead>
+      <tbody>
+        <tr><th>1명</th><td>25만 원</td></tr>
+        <tr><th>2명</th><td>55만 원</td></tr>
+        <tr><th>3명</th><td>55만 원 + 40만 원 = 95만 원(계산)</td></tr>
+        <tr><th>4명</th><td>55만 원 + 80만 원 = 135만 원(계산)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>과세기간별 공제 대상 자녀의 나이 기준 (부칙 제2조 제2항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>과세기간</th><th>나이 기준</th></tr></thead>
+      <tbody>
+        <tr><th>2026년 1월 1일~12월 31일분</th><td>9세 이상</td></tr>
+        <tr><th>2027년분</th><td>10세 이상</td></tr>
+        <tr><th>2028년분</th><td>11세 이상</td></tr>
+        <tr><th>2029년분</th><td>12세 이상</td></tr>
+        <tr><th>제1항 본문(2030년분부터로 읽힘, 계산)</th><td>13세 이상</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>출산·입양한 해 추가 공제 (제3항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>출산·입양한 자녀</th><th>연간 추가 공제액</th></tr></thead>
+      <tbody>
+        <tr><th>첫째</th><td>30만 원</td></tr>
+        <tr><th>둘째</th><td>50만 원</td></tr>
+        <tr><th>셋째 이상</th><td>70만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>공제 대상은 종합소득이 있는 거주자의 기본공제대상자인 자녀(입양자·위탁아동 포함)와 손자녀입니다.</li><li>2017년에 태어난 자녀와 손자녀에게는 부칙의 단계 기준(제2항)을 적용하지 않는다는 예외가 부칙 제3항에 있습니다. 이 예외가 어떤 나이 기준으로 이어지는지는 이 글에서 풀지 않았습니다.</li><li>공제액은 종합소득산출세액에서 빼는 금액입니다.</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>2030년분부터 13세 이상이 적용된다는 것은 본문과 부칙을 맞춰 읽은 값이며, 부칙에 2030년 이후를 따로 적은 문장은 찾지 못했습니다.</li>
+    <li>기본공제대상자의 소득·나이 요건은 이 글에서 다루지 않았습니다.</li>
+    <li>세액공제 신청 서류와 연말정산 절차는 확인하지 못했습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 소득세법 제59조의2 [화면 표시 시행 2026. 7. 1.] 및 부칙 법률 제21548호(2026. 4. 21.) 제2조 (https://www.law.go.kr/법령/소득세법). 2026-12-12 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/income-tax-rate-brackets">→ 종합소득세율 구간</a>
+    <br />
+    <a href="/child-benefit-by-age">→ 아동수당, 나이별</a>
+  </p>
+
+  <HundredAgeWalk 키="child-tax-credit-age-by-year" />
+  <NextQuestionBrief 모은것="소득세법의 자녀세액공제 금액과 나이 기준" />
+</HundredYear>

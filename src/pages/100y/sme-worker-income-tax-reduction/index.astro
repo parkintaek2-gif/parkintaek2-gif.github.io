@@ -1,0 +1,101 @@
+---
+/**
+ * /100y/sme-worker-income-tax-reduction — 중소기업 취업자 소득세 감면 — 청년 90%·5년, 그 밖 70%·3년, 연 200만 원 한도
+ *
+ * 출처  국가법령정보센터 조세특례제한법 제30조 [시행 2026. 9. 18.]. 2026-12-12 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261212-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "중소기업 취업자 소득세 감면 — 청년 90%·5년, 그 밖 70%·3년, 연 200만 원 한도";
+const desc = "조세특례제한법 제30조(2026-12-12 확인): 청년이 중소기업체에 취업하면 취업일부터 5년간 소득세의 90%, 60세 이상·장애인·경력단절 근로자 등은 3년간 70%를 감면하며, 과세기간별 한도는 200만 원이고 취업 시한은 2026년 12월 31일입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "감면율은 몇 %인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제30조 제1항에 따라 소득세의 100분의 70이고, 청년은 100분의 90입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "감면 기간은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "취업일부터 3년이 되는 날이 속하는 달까지 발생한 소득이 대상이고, 청년은 5년입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "한 해 얼마까지 감면되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "과세기간별로 200만 원이 한도입니다. 청년 5년이면 최대 1,000만 원, 그 밖 대상자 3년이면 최대 600만 원입니다(계산)."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>중소기업 취업자 소득세 감면<br class="pcbr" /> 몇 %를 몇 년 동안, 얼마까지</h1>
+  <p class="sub">
+    조세특례제한법(국가법령정보센터, 2026-12-12 확인) 제30조의 감면율·기간·한도 구간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">청년의 감면율과 기간</p>
+    <p class="answer-num">소득세 90%, 취업일부터 5년</p>
+    <p class="answer-sub">청년이 아닌 대상자는 70%, 3년입니다. 감면액은 과세기간별 200만 원이 한도입니다.</p>
+  </div>
+
+  <h2>대상별 감면 구간 (제30조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구분</th><th>감면율</th><th>감면 기간</th><th>과세기간별 한도</th><th>기간 내 최대(계산)</th></tr></thead>
+      <tbody>
+        <tr><th>청년</th><td>소득세의 90%</td><td>취업일부터 5년</td><td>200만 원</td><td>1,000만 원</td></tr>
+        <tr><th>60세 이상·장애인·경력단절 근로자 등</th><td>소득세의 70%</td><td>취업일부터 3년</td><td>200만 원</td><td>600만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>취업 시한 (제30조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>대상</th><th>취업 기간</th></tr></thead>
+      <tbody>
+        <tr><th>청년·경력단절 근로자 등</th><td>2012년 1월 1일부터 2026년 12월 31일까지</td></tr>
+        <tr><th>60세 이상·장애인</th><td>2014년 1월 1일부터 2026년 12월 31일까지</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>감면을 받으려면 원천징수의무자에게 신청해야 하고, 퇴직한 근로자는 주소지 관할 세무서장에게 신청할 수 있습니다(제2항).</li><li>요건을 갖추지 못한 사실이 확인되면 과소징수된 세액에 100분의 105를 곱한 금액을 추징합니다(제5항~제7항).</li><li>다른 중소기업체로 옮기거나 재취업해도 감면 기간은 최초 취업일부터 계산합니다.</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>청년의 나이 범위, 병역 이행 기간의 가산, 감면 대상 중소기업체의 업종은 대통령령에 있어 확인하지 못했습니다.</li>
+    <li>2026년 12월 31일 이후 취업자에게 적용할지는 이 글에서 확인하지 못했습니다.</li>
+    <li>감면을 적용한 근로소득세 계산 방법은 확인하지 못했습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 조세특례제한법 제30조 [시행 2026. 9. 18.] (https://www.law.go.kr/법령/조세특례제한법). 2026-12-12 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/first-job">→ 첫 직장</a>
+    <br />
+    <a href="/income-tax-rate-brackets">→ 종합소득세율 구간</a>
+  </p>
+
+  <HundredAgeWalk 키="sme-worker-income-tax-reduction" />
+  <NextQuestionBrief 모은것="조세특례제한법의 중소기업 취업자 소득세 감면" />
+</HundredYear>

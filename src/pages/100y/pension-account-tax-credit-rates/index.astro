@@ -1,0 +1,101 @@
+---
+/**
+ * /100y/pension-account-tax-credit-rates — 연금저축 세액공제 — 소득 구간별 15%·12%, 납입 한도 600만 원·900만 원
+ *
+ * 출처  국가법령정보센터 소득세법 제59조의3 [화면 표시 시행 2026. 7. 1.]. 2026-12-12 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261212-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "연금저축 세액공제 — 소득 구간별 15%·12%, 납입 한도 600만 원·900만 원";
+const desc = "소득세법 제59조의3(2026-12-12 확인): 연금계좌 납입액의 12%를 세액공제하고, 종합소득금액 4,500만 원 이하(근로소득만 있으면 총급여 5,500만 원 이하)이면 15%입니다. 연금저축은 연 600만 원, 퇴직연금을 합쳐 연 900만 원까지 인정됩니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "연금저축 세액공제율은 몇 %인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제59조의3 제1항에 따라 연금계좌 납입액의 100분의 12이고, 종합소득금액 4,500만 원 이하(근로소득만 있으면 총급여 5,500만 원 이하)인 거주자는 100분의 15입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "한 해 얼마까지 인정되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "연금저축계좌 납입액은 연 600만 원까지, 연금저축 600만 원 이내 금액과 퇴직연금계좌 납입액을 합해 연 900만 원까지 인정됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "최대로 돌려받는 금액은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "900만 원에 15%를 곱하면 135만 원, 12%를 곱하면 108만 원입니다(계산)."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>연금저축 세액공제<br class="pcbr" /> 얼마나 돌려받고 얼마까지 넣나</h1>
+  <p class="sub">
+    소득세법(국가법령정보센터, 2026-12-12 확인) 제59조의3 연금계좌세액공제의 비율과 한도 구간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">공제 비율</p>
+    <p class="answer-num">12% 또는 15%</p>
+    <p class="answer-sub">종합소득금액 4,500만 원 이하(근로소득만 있으면 총급여 5,500만 원 이하)이면 15%, 그보다 많으면 12%입니다.</p>
+  </div>
+
+  <h2>소득 구간별 공제 비율 (제59조의3 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구간</th><th>공제 비율</th></tr></thead>
+      <tbody>
+        <tr><th>종합소득금액 4,500만 원 이하(근로소득만 있으면 총급여 5,500만 원 이하)</th><td>15%</td></tr>
+        <tr><th>그 밖의 거주자</th><td>12%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>납입 한도별 최대 공제액 (제1항 단서, 계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>인정 납입액</th><th>15%일 때</th><th>12%일 때</th></tr></thead>
+      <tbody>
+        <tr><th>연금저축 600만 원</th><td>90만 원</td><td>72만 원</td></tr>
+        <tr><th>연금저축 600만 원 + 퇴직연금계좌 300만 원(합계 900만 원)</th><td>135만 원</td><td>108만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>공제 대상은 연금계좌 납입액에서 과세가 이연된 퇴직소득과, 다른 연금계좌에서 계약을 옮겨 온 금액을 뺀 금액입니다.</li><li>개인종합자산관리계좌(ISA) 만기 잔액을 연금계좌로 옮긴 전환금액은 그 금액의 10% 또는 300만 원 중 적은 금액만큼 한도에 더해집니다(제3항·제4항).</li><li>공제는 종합소득산출세액에서 빼는 금액입니다.</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>연금을 받을 때 내는 세금과 중도 해지 때의 세금은 이 글에서 확인하지 못했습니다.</li>
+    <li>연금저축 납입액과 공제액을 계산하는 시행령의 세부 방법과 신청 절차는 확인하지 못했습니다.</li>
+    <li>900만 원 안에서 퇴직연금계좌에 얼마까지 넣을 수 있는지는 퇴직연금 쪽 규정을 보지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 소득세법 제59조의3 [화면 표시 시행 2026. 7. 1.] (https://www.law.go.kr/법령/소득세법). 2026-12-12 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/retirement-pension-payout-age-and-years">→ 퇴직연금 수령 나이와 가입기간</a>
+    <br />
+    <a href="/income-tax-rate-brackets">→ 종합소득세율 구간</a>
+  </p>
+
+  <HundredAgeWalk 키="pension-account-tax-credit-rates" />
+  <NextQuestionBrief 모은것="소득세법의 연금계좌 세액공제 비율과 한도" />
+</HundredYear>

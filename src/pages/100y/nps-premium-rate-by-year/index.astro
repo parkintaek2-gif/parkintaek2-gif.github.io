@@ -1,0 +1,97 @@
+---
+/**
+ * /100y/nps-premium-rate-by-year — 국민연금 보험료율 — 2026년 9.5%에서 해마다 올라 2033년 13%
+ *
+ * 출처  국가법령정보센터 국민연금법 제88조 및 부칙 법률 제20903호(2025. 4. 2.) 제4조 [화면 표시 시행 2026. 10. 20.]. 2026-12-12 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261212-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "국민연금 보험료율 — 2026년 9.5%에서 해마다 올라 2033년 13%";
+const desc = "국민연금법 제88조와 부칙 제4조(2026-12-12 확인): 사업장가입자 보험료율은 본인과 사용자가 각각 2026년 4.75%에서 시작해 해마다 0.25%포인트씩 올라 2032년 6.25%, 2033년부터 6.5%(합계 13%)입니다. 지역가입자는 2026년 9.5%에서 2033년 13%입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2026년 국민연금 보험료율은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "부칙 제4조에 따라 사업장가입자는 본인 기여금과 사용자 부담금이 각각 기준소득월액의 1만분의 475(4.75%), 지역가입자·임의가입자 등은 1천분의 95(9.5%)입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "보험료율은 언제까지 오르나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026년부터 2032년까지 해마다 올라 2032년 사업장가입자 각 6.25%(합계 12.5%), 지역가입자 12.5%가 되고, 2033년부터는 제88조 본문의 각 6.5%(합계 13%), 지역가입자 13%가 적용됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "월급 300만 원이면 얼마를 내나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "기준소득월액이 300만 원이면 본인 몫은 2026년 142,500원(4.75%), 2033년 이후 195,000원(6.5%)입니다(계산)."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>국민연금 보험료율<br class="pcbr" /> 해마다 얼마씩 오르나</h1>
+  <p class="sub">
+    국민연금법(국가법령정보센터, 2026-12-12 확인) 제88조와 법률 제20903호(2025. 4. 2.) 부칙 제4조의 연도별 비율을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">2026년 보험료율</p>
+    <p class="answer-num">9.5%</p>
+    <p class="answer-sub">사업장가입자는 본인 4.75%와 사용자 4.75%를 더한 값이고, 지역가입자는 본인이 9.5%를 냅니다. 2033년부터 13%입니다.</p>
+  </div>
+
+  <h2>연도별 보험료율 (제88조·부칙 제4조)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>연도</th><th>사업장가입자 본인</th><th>사용자</th><th>합계(계산)</th><th>지역가입자 본인</th></tr></thead>
+      <tbody>
+        <tr><th>2026</th><td>4.75%</td><td>4.75%</td><td>9.5%</td><td>9.5%</td></tr>
+        <tr><th>2027</th><td>5.0%</td><td>5.0%</td><td>10.0%</td><td>10.0%</td></tr>
+        <tr><th>2028</th><td>5.25%</td><td>5.25%</td><td>10.5%</td><td>10.5%</td></tr>
+        <tr><th>2029</th><td>5.5%</td><td>5.5%</td><td>11.0%</td><td>11.0%</td></tr>
+        <tr><th>2030</th><td>5.75%</td><td>5.75%</td><td>11.5%</td><td>11.5%</td></tr>
+        <tr><th>2031</th><td>6.0%</td><td>6.0%</td><td>12.0%</td><td>12.0%</td></tr>
+        <tr><th>2032</th><td>6.25%</td><td>6.25%</td><td>12.5%</td><td>12.5%</td></tr>
+        <tr><th>2033년 이후(제88조 본문)</th><td>6.5%</td><td>6.5%</td><td>13.0%</td><td>13.0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>사업장가입자는 기여금을 본인이, 부담금을 사용자가 각각 내고, 지역가입자·임의가입자·임의계속가입자는 본인이 전부 냅니다(제88조 제3항·제4항).</li><li>기준소득월액이 300만 원일 때 본인 몫은 2026년 142,500원, 2033년 이후 195,000원입니다(계산).</li><li>법 부칙은 2026년부터 2032년까지만 적고, 2033년부터는 제88조 본문의 비율(각 1천분의 65, 지역가입자 1천분의 130)에 따릅니다.</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>기준소득월액의 상한·하한 금액은 고시로 정해져 이 글에서는 확인하지 못했습니다. 추납 글(/nps-retroactive-payment)에 공단 화면의 2026년 7월~2027년 6월분이 있습니다.</li>
+    <li>농어업인 등 보험료 지원 대상과 금액은 확인하지 못했습니다.</li>
+    <li>연금 급여 수준(소득대체율) 변화는 이 글에서 다루지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 국민연금법 제88조 및 부칙 법률 제20903호(2025. 4. 2.) 제4조 [화면 표시 시행 2026. 10. 20.] (https://www.law.go.kr/법령/국민연금법). 2026-12-12 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/nps-retroactive-payment">→ 국민연금 추납보험료</a>
+    <br />
+    <a href="/nps-join-age">→ 국민연금 가입 나이</a>
+  </p>
+
+  <HundredAgeWalk 키="nps-premium-rate-by-year" />
+  <NextQuestionBrief 모은것="국민연금법의 연도별 연금보험료율" />
+</HundredYear>

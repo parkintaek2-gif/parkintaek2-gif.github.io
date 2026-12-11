@@ -1,0 +1,92 @@
+---
+/**
+ * /100y/infertility-treatment-leave-days — 난임치료휴가 — 연 6일 이내, 그중 최초 4일은 유급
+ *
+ * 출처  국가법령정보센터 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 제18조의3·제18조의4 [시행 2026. 11. 27.]. 2026-12-12 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261212-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "난임치료휴가 — 연 6일 이내, 그중 최초 4일은 유급";
+const desc = "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 제18조의3(시행 2026-11-27, 2026-12-12 확인): 난임치료를 받는 근로자가 청구하면 사업주는 연간 6일 이내의 휴가를 주어야 하고 최초 4일은 유급입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "난임치료휴가는 며칠인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제18조의3 제1항에 따라 연간 6일 이내이고, 이 경우 최초 4일은 유급입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "청구한 날짜에 쓸 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "청구한 시기에 휴가를 주면 정상적인 사업 운영에 중대한 지장을 초래하는 경우에는 근로자와 협의해 시기를 바꿀 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "휴가를 썼다고 불이익을 받을 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제2항에 따라 사업주는 난임치료휴가를 이유로 해고, 징계 등 불리한 처우를 해서는 안 됩니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>난임치료휴가<br class="pcbr" /> 며칠이고 며칠이 유급인가</h1>
+  <p class="sub">
+    남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률(국가법령정보센터, 2026-12-12 확인, 시행 2026-11-27) 제18조의3의 일수 구간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">연간 난임치료휴가</p>
+    <p class="answer-num">6일 이내 · 최초 4일 유급</p>
+    <p class="answer-sub">인공수정·체외수정 등 난임치료를 받기 위해 청구하면 사업주는 연 6일 이내의 휴가를 주어야 합니다.</p>
+  </div>
+
+  <h2>일수 구간 (제18조의3 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구간</th><th>유급 여부</th></tr></thead>
+      <tbody>
+        <tr><th>1~4일째(최초 4일)</th><td>유급</td></tr>
+        <tr><th>5~6일째(연 6일 중 나머지 2일, 계산)</th><td>조문에 유급 규정이 없음</td></tr>
+        <tr><th>연간 합계</th><td>6일 이내</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>사업주는 휴가 청구 업무를 처리하며 알게 된 사실을 신청한 근로자의 뜻에 반해 다른 사람에게 알려서는 안 됩니다(제3항).</li><li>신청 방법과 절차는 대통령령으로 정합니다(제4항).</li><li>같은 법 제18조의4는 배우자의 유산·사산 때 5일 이내 휴가를 주고 최초 3일을 유급으로 하되, 인공 임신중절 수술에 따른 유산(모자보건법 제14조제1항의 경우 제외)에는 적용하지 않는다고 정합니다.</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>신청 서류와 신청 기한은 시행령에 있어 확인하지 못했습니다.</li>
+    <li>유급 기간에 지급해야 하는 임금의 계산 방법은 조문에 적혀 있지 않아 적지 않았습니다.</li>
+    <li>난임 시술비 지원이나 세액공제는 이 글에서 다루지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 제18조의3·제18조의4 [시행 2026. 11. 27.] (https://www.law.go.kr/법령/남녀고용평등과일ㆍ가정양립지원에관한법률). 2026-12-12 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/spouse-childbirth-leave-days">→ 배우자 출산휴가</a>
+    <br />
+    <a href="/maternity-leave-days">→ 출산전후휴가</a>
+  </p>
+
+  <HundredAgeWalk 키="infertility-treatment-leave-days" />
+  <NextQuestionBrief 모은것="일ㆍ가정 양립 지원 법의 난임치료휴가 일수" />
+</HundredYear>

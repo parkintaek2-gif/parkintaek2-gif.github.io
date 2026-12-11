@@ -1,0 +1,94 @@
+---
+/**
+ * /100y/childcare-reduced-hours-rules — 육아기 근로시간 단축 — 단축 후 주 15~35시간, 기간 1년 이내
+ *
+ * 출처  국가법령정보센터 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 제19조의2·제19조의3 [시행 2026. 11. 27.]. 2026-12-12 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261212-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "육아기 근로시간 단축 — 단축 후 주 15~35시간, 기간 1년 이내";
+const desc = "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 제19조의2(시행 2026-11-27, 2026-12-12 확인): 만 12세 이하 또는 초등학교 6학년 이하 자녀를 키우는 근로자가 신청하면 허용해야 하고, 단축 후 근로시간은 주 15시간 이상 35시간 이하, 기간은 1년 이내입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "육아기 근로시간 단축은 누가 신청하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제19조의2 제1항에 따라 만 12세 이하 또는 초등학교 6학년 이하 자녀를 양육하는 근로자가 신청할 수 있고, 사업주는 허용해야 합니다. 정상적인 사업 운영에 중대한 지장을 초래하는 등 대통령령으로 정하는 경우는 예외입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "단축하면 주 몇 시간 일하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제3항에 따라 단축 후 근로시간은 주당 15시간 이상이어야 하고 35시간을 넘어서는 안 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "얼마나 오래 쓸 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제4항에 따라 1년 이내입니다. 육아휴직 기간(제19조 제2항 본문, 1년) 중 쓰지 않은 기간이 있으면 그 두 배를 더한 기간 이내로 늘어납니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>육아기 근로시간 단축<br class="pcbr" /> 주 몇 시간까지, 얼마나 쓰나</h1>
+  <p class="sub">
+    남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률(국가법령정보센터, 2026-12-12 확인, 시행 2026-11-27) 제19조의2의 시간과 기간 구간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">단축 후 1주 근로시간</p>
+    <p class="answer-num">15시간 이상 35시간 이하</p>
+    <p class="answer-sub">기간은 1년 이내이고, 육아휴직을 쓰지 않은 기간이 있으면 그 두 배를 더한 기간까지 쓸 수 있습니다.</p>
+  </div>
+
+  <h2>구간별 기준 (제19조의2)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>항목</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><th>대상 자녀</th><td>만 12세 이하 또는 초등학교 6학년 이하(제1항)</td></tr>
+        <tr><th>단축 후 1주 근로시간</th><td>15시간 이상 35시간 이하(제3항)</td></tr>
+        <tr><th>기간</th><td>1년 이내(제4항 본문)</td></tr>
+        <tr><th>육아휴직을 쓰지 않은 기간이 있을 때</th><td>쓰지 않은 기간의 두 배를 더한 기간 이내(제4항 단서)</td></tr>
+        <tr><th>사업주가 허용하지 않을 때</th><td>사유를 서면으로 통보하고 육아휴직·출퇴근 시간 조정 등을 협의(제2항)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>사업주는 육아기 근로시간 단축을 이유로 해고나 그 밖의 불리한 처우를 해서는 안 됩니다(제5항).</li><li>단축이 끝나면 단축 전과 같은 업무 또는 같은 수준의 임금을 주는 직무로 복귀시켜야 합니다(제6항).</li><li>근로시간에 비례해 적용하는 경우 외에는 단축을 이유로 근로조건을 불리하게 할 수 없습니다(제19조의3 제1항).</li><li>주 40시간 근로자가 15시간으로 줄이면 25시간이 줄고, 35시간으로 줄이면 5시간이 줄어듭니다(계산, 소정근로시간 40시간 가정).</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>단축 기간의 급여(고용보험 지원금)와 신청 가능 횟수·최소 사용 단위는 이 글에서 확인하지 못했습니다.</li>
+    <li>허용하지 않을 수 있는 예외 사유의 구체 항목은 시행령에 있어 확인하지 못했습니다.</li>
+    <li>육아휴직의 일수와 급여는 /parental-leave 에서 다룹니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 제19조의2·제19조의3 [시행 2026. 11. 27.] (https://www.law.go.kr/법령/남녀고용평등과일ㆍ가정양립지원에관한법률). 2026-12-12 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/parental-leave">→ 육아휴직</a>
+    <br />
+    <a href="/parental-leave-pay-by-month">→ 육아휴직 급여, 개월별</a>
+  </p>
+
+  <HundredAgeWalk 키="childcare-reduced-hours-rules" />
+  <NextQuestionBrief 모은것="일ㆍ가정 양립 지원 법의 육아기 근로시간 단축 요건" />
+</HundredYear>
