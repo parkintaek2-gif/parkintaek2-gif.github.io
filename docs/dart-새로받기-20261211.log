@@ -1,3 +1,116 @@
 [Fri Dec 11 21:20:05     2026] 시작
 명단 3,931 → 시장 Y·K·N 만 2,709 (E 등 1,222곳 제외)
 상장사 2,709 · 이미 받음 0 · 이번에 2,709
+  200/2709 — 성공 181 · 대량보유행 1,244 · 임원주주행 1,535 · 미제출 19 · 실패 0
+  400/2709 — 성공 358 · 대량보유행 2,770 · 임원주주행 3,268 · 미제출 42 · 실패 0
+  600/2709 — 성공 543 · 대량보유행 4,144 · 임원주주행 5,740 · 미제출 57 · 실패 0
+  800/2709 — 성공 734 · 대량보유행 5,747 · 임원주주행 8,137 · 미제출 66 · 실패 0
+  1000/2709 — 성공 919 · 대량보유행 7,195 · 임원주주행 10,397 · 미제출 81 · 실패 0
+  1200/2709 — 성공 1108 · 대량보유행 8,636 · 임원주주행 12,320 · 미제출 92 · 실패 0
+  1400/2709 — 성공 1294 · 대량보유행 10,023 · 임원주주행 14,654 · 미제출 106 · 실패 0
+  1600/2709 — 성공 1484 · 대량보유행 11,778 · 임원주주행 16,708 · 미제출 116 · 실패 0
+  1800/2709 — 성공 1674 · 대량보유행 13,746 · 임원주주행 19,478 · 미제출 126 · 실패 0
+  2000/2709 — 성공 1865 · 대량보유행 15,526 · 임원주주행 21,991 · 미제출 135 · 실패 0
+  2200/2709 — 성공 2057 · 대량보유행 17,412 · 임원주주행 27,884 · 미제출 143 · 실패 0
+  2400/2709 — 성공 2247 · 대량보유행 19,212 · 임원주주행 30,085 · 미제출 153 · 실패 0
+  2600/2709 — 성공 2439 · 대량보유행 21,163 · 임원주주행 32,120 · 미제출 161 · 실패 0
+
+✅ 성공 2,546 · 대량보유행 22,255 · 임원주주행 33,662 · 미제출 163 · 실패 0
+   C:\Users\User\Documents\GitHub\dataeconomics\archive\raw\dart-ownership\ownership.ndjson
+[Fri Dec 11 21:42:52     2026] 지분 끝 0
+명단 3,931 → 시장 Y·K·N 만 2,709 (E 등 1,222곳 제외)
+상장사 2,709 · 이미 받음 0 · 이번에 2,709
+  200/2709 — 성공 200 · 있는곳 86 · CB 183 · BW 10 · EB 34 · 실패 0
+  400/2709 — 성공 400 · 있는곳 161 · CB 380 · BW 29 · EB 63 · 실패 0
+  600/2709 — 성공 600 · 있는곳 254 · CB 658 · BW 57 · EB 82 · 실패 0
+  800/2709 — 성공 800 · 있는곳 345 · CB 905 · BW 85 · EB 118 · 실패 0
+  1000/2709 — 성공 1000 · 있는곳 432 · CB 1,186 · BW 104 · EB 153 · 실패 0
+  1200/2709 — 성공 1200 · 있는곳 518 · CB 1,387 · BW 115 · EB 181 · 실패 0
+  1400/2709 — 성공 1400 · 있는곳 609 · CB 1,680 · BW 133 · EB 209 · 실패 0
+  1600/2709 — 성공 1600 · 있는곳 713 · CB 2,015 · BW 155 · EB 253 · 실패 0
+  1800/2709 — 성공 1800 · 있는곳 825 · CB 2,420 · BW 174 · EB 288 · 실패 0
+  2000/2709 — 성공 2000 · 있는곳 931 · CB 2,801 · BW 210 · EB 314 · 실패 0
+  2200/2709 — 성공 2200 · 있는곳 1039 · CB 3,161 · BW 240 · EB 356 · 실패 0
+  2400/2709 — 성공 2400 · 있는곳 1137 · CB 3,535 · BW 274 · EB 385 · 실패 0
+  2600/2709 — 성공 2600 · 있는곳 1252 · CB 4,090 · BW 305 · EB 419 · 실패 0
+
+✅ 성공 2,709 · 있는곳 1,315 · CB 4,424 · BW 335 · EB 432 · 실패 0
+   C:\Users\User\Documents\GitHub\dataeconomics\archive\raw\dart-issuance\mezzanine.ndjson
+[Fri Dec 11 22:17:55     2026] 메자닌 끝 0
+✅ C:\Users\User\Documents\GitHub\dataeconomics\src\data\full\korea-ownership-ledger-filings-2026-12-11.csv (전량 · 공개 폴더 아님)
+   행 22,255 · 칸 14
+✅ C:\Users\User\Documents\GitHub\dataeconomics\src\data\full\korea-ownership-ledger-executives-2026-12-11.csv (전량 · 공개 폴더 아님)
+   행 33,662 · 칸 13
+✅ C:\Users\User\Documents\GitHub\dataeconomics\public\data\korea-ownership-ledger-dictionary-2026-12-11.json
+✅ C:\Users\User\Documents\GitHub\dataeconomics\public\data\korea-ownership-ledger-filings-sample.csv (표본 100행 · 공개)
+✅ C:\Users\User\Documents\GitHub\dataeconomics\public\data\korea-ownership-ledger-executives-sample.csv (표본 100행 · 공개)
+✅ 같은 표본 둘 다 .parquet 로도 냄
+[Fri Dec 11 22:17:56     2026] 지분 상품 0
+✅ C:\Users\User\Documents\GitHub\dataeconomics\src\data\full\korea-mezzanine-book-2026-12-11.csv (전량 · 공개 폴더 아님)
+   행 5,191 · 칸 20 · CB 4424 · BW 335 · EB 432
+✅ C:\Users\User\Documents\GitHub\dataeconomics\public\data\korea-mezzanine-book-dictionary-2026-12-11.json
+✅ C:\Users\User\Documents\GitHub\dataeconomics\public\data\korea-mezzanine-book-sample.csv (표본 100행 · 공개)
+✅ C:\Users\User\Documents\GitHub\dataeconomics\public\data\korea-mezzanine-book-sample.parquet (같은 표본 · Parquet)
+[Fri Dec 11 22:17:56     2026] 메자닌 상품 0
+■ 자가시험 21/21
+
+■ Korea Ownership Ledger — filings: korea-ownership-ledger-filings-2026-12-11.csv · 22255줄
+   general 15929 · abbreviated 6326 · unmapped 0
+■ Korea Ownership Ledger — executives: korea-ownership-ledger-executives-2026-12-11.csv · 33662줄
+   registered 9212 · unregistered 17962 · 주요주주뿐 6488
+
+⭐ 아직 안 적었다. --적는다 를 붙인다.
+[Fri Dec 11 22:17:57     2026] 지분 표 0
+■ 자가시험 17/17
+
+■ Korea Mezzanine Tape — korea-mezzanine-book-2026-12-11.csv · 5191줄
+   CB 4424 · BW 335 · EB 432
+   리픽싱 하한 있음 2082 · 해당없음 432 · 못잼 2677
+
+⭐ 아직 안 적었다. --적는다 를 붙인다.
+[Fri Dec 11 22:17:57     2026] 메자닌 표 0
+■ 사이트를 떠받치는 자료 20개 — 언제 것인가
+   ⚠ 기준일이 있으면 그것으로, 없으면 파일 날짜로 센다 (30일 넘으면 🔴)
+
+  ✅ korea-ownership-executives-tape.json          1일(파일)   32535줄
+  ✅ korea-ownership-filings-tape.json             1일(파일)   21785줄
+  🔴 korea-financials-tape.json                   44일(기준일)   13545줄
+  ✅ japan-financials-tape.json                    1일(기준일)    3709줄
+  🔴 korea-indices-history.json                   44일(기준일)    7812줄
+  ✅ korea-mezzanine-tape.json                     1일(파일)    5084줄
+  ✅ korea-valuation-tape.json                     4일(파일)    2709줄
+  ✅ korea-people-tape.json                        1일(파일)    2924줄
+  ✅ japan-listed-companies.json                   1일(파일)       -줄
+  ⚠ korea-consensus-tape.json                    18일(기준일)       -줄
+  ⚠ korea-executives-tape.json                   18일(기준일)       -줄
+  ✅ taiwan-financials-tape.json                   1일(기준일)    1098줄
+  ✅ korea-markets-research.json                   1일(파일)       -줄
+  ✅ japan-disclosures-feed.json                   0일(파일)    2852줄
+  ✅ korea-disclosures-feed.json                   0일(파일)    2642줄
+  ⚠ kr-listed-company-names.json                 18일(파일)       -줄
+  🔴 rankings.json                                44일(파일)    2865줄
+  ⚠ korea-governance-snapshot-kospi.json         18일(파일)       -줄
+  🔴 company-research.json                        44일(파일)       -줄
+  ⚠ uae-financials-tape.json                     18일(기준일)     467줄
+
+■ 사이트별 — 30일 넘은 큰 자료
+  ✅ seoulmarkets   2개 (못 박은 수 8) — korea-financials-tape · korea-indices-history
+     ⭐ 6개 줄었다 — 못 박은 수를 2 로 내려 적으십시오
+  ✅ kcw            0개 (못 박은 수 0)
+  ✅ 100y           0개 (못 박은 수 0)
+  ⬜ 어느 사이트 것인지 모름 2개 — rankings.json · company-research.json
+     ⛔ 짐작으로 붙이지 않는다. 막지도 않는다
+
+■ 통틀어 30일 넘은 큰 자료 4개 (못 박은 수 10)
+  ⬜ 기준일이 안 적힌 자료 8개 — 파일 날짜로 셌다.
+     ⚠ 파일을 다시 써도 내용은 낡을 수 있다. 이 ⬜ 는 「못 쟀다」이지 「새것이다」가 아니다
+  ⚠ src/data 전체(457개) 가운데 한 달 넘은 것이 205개지만, 역사 자료·사전처럼
+    갱신할 까닭이 없는 것이 섞여 있다. 주기를 정하기 전에는 «못 쟀다»로 둔다
+
+✅ 늘지는 않았다 — 낡은 것 4개가 못 박은 수와 같다
+   · korea-financials-tape.json  44일
+   · korea-indices-history.json  44일
+   · rankings.json  44일
+   · company-research.json  44일
+   ⚠ 「제때 들어와 있다」가 아니다. 받으면 못 박은 수를 내려 적는다
+[Fri Dec 11 22:17:58     2026] 끝
