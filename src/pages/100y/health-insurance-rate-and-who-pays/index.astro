@@ -1,0 +1,102 @@
+---
+/**
+ * /100y/health-insurance-rate-and-who-pays — 건강보험료율 7.19% — 직장가입자는 반반, 장기요양보험료율 0.9448%
+ *
+ * 출처  국가법령정보센터 국민건강보험법 시행령 제44조 [시행 2026. 12. 1.]·국민건강보험법 제76조·노인장기요양보험법 시행령 제4조 [시행 2026. 5. 12.] 2026-12-11 직접 열어 확인. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261211-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "건강보험료율 7.19% — 직장가입자는 반반, 장기요양보험료율 0.9448%";
+const desc = "국민건강보험법 시행령 제44조(시행 2026-12-01, 2026-12-11 확인): 직장·지역가입자 보험료율은 1만분의 719(7.19%), 직장가입자 보험료는 가입자와 사업주가 50%씩 부담하며, 장기요양보험료율은 100만분의 9,448입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "건강보험료율은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "국민건강보험법 시행령 제44조 제1항에 따라 직장가입자와 지역가입자 모두 1만분의 719(7.19%)입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "직장가입자 보험료는 누가 내나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "국민건강보험법 제76조 제1항에 따라 근로자인 직장가입자와 사업주가 각각 보험료액의 100분의 50씩 부담합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "장기요양보험료율은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "노인장기요양보험법 시행령 제4조에 따라 100만분의 9,448입니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>건강보험료율 7.19%<br class="pcbr" /> 누가 얼마씩 내나</h1>
+  <p class="sub">
+    국민건강보험법 시행령(국가법령정보센터, 2026-12-11 확인, 시행 2026-12-01)과 국민건강보험법·노인장기요양보험법 시행령의 요율 구간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">건강보험료율</p>
+    <p class="answer-num">1만분의 719 (7.19%)</p>
+    <p class="answer-sub">직장가입자·지역가입자 같은 요율이고, 직장가입자 보수월액보험료는 가입자와 사업주가 반반 냅니다.</p>
+  </div>
+
+  <h2>가입자 구간별 (시행령 제44조, 법 제76조)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구간</th><th>보험료율·부담</th></tr></thead>
+      <tbody>
+        <tr><th>직장가입자(근로자) 보수월액보험료</th><td>7.19%, 가입자 50%·사업주 50%(법 제76조 제1항)</td></tr>
+        <tr><th>직장가입자 보수 외 소득월액보험료</th><td>직장가입자가 부담(법 제76조 제2항)</td></tr>
+        <tr><th>직장가입자가 사립학교 교원</th><td>가입자 50%·학교 사용자 30%·국가 20%(법 제76조 제1항 단서)</td></tr>
+        <tr><th>지역가입자</th><td>7.19%, 세대의 지역가입자 전원이 연대하여 부담(법 제76조 제3항). 재산보험료부과점수당 211.5원(시행령 제44조 제2항)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>장기요양보험료율 (노인장기요양보험법 시행령 제4조, 시행 2026-05-12)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>항목</th><th>값</th></tr></thead>
+      <tbody>
+        <tr><th>장기요양보험료율</th><td>100만분의 9,448(계산: 0.9448%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>7.19%는 «1만분의 719»를 퍼센트로 바꾼 값(계산)입니다.</p>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>보수월액·소득월액의 상한과 하한 금액은 이 글에서 확인하지 못했습니다.</li>
+    <li>장기요양보험료를 누가 얼마 부담하는지는 확인하지 못했습니다.</li>
+    <li>연도별 요율 추이는 다루지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 국민건강보험법 시행령 제44조 [시행 2026. 12. 1.]·국민건강보험법 제76조·노인장기요양보험법 시행령 제4조 [시행 2026. 5. 12.] (https://www.law.go.kr/법령/국민건강보험법시행령). 2026-12-11 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/long-term-care-grade-score">→ 장기요양 등급 점수</a>
+    <br />
+    <a href="/out-of-pocket-cap-by-decile">→ 본인부담상한액</a>
+  </p>
+
+  <HundredAgeWalk 키="health-insurance-rate-and-who-pays" />
+  <NextQuestionBrief 모은것="국민건강보험법 시행령의 건강보험료율" />
+</HundredYear>

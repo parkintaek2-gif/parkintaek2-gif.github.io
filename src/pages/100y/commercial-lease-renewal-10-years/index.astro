@@ -1,0 +1,102 @@
+---
+/**
+ * /100y/commercial-lease-renewal-10-years — 상가 임대차 갱신요구 — 만료 6개월~1개월 전, 전체 10년까지
+ *
+ * 출처  국가법령정보센터 상가건물 임대차보호법 제10조·제11조 [시행 2026. 5. 12.] 2026-12-11 직접 열어 확인. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261211-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "상가 임대차 갱신요구 — 만료 6개월~1개월 전, 전체 10년까지";
+const desc = "상가건물 임대차보호법 제10조(시행 2026-05-12, 2026-12-11 확인): 임차인은 만료 6개월 전부터 1개월 전까지 갱신을 요구할 수 있고 최초 기간을 포함해 전체 10년을 넘지 않는 범위에서 행사하며, 3기 차임 연체 등은 거절 사유입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "상가 임대차 갱신요구는 언제 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제10조 제1항에 따라 임대차기간이 만료되기 6개월 전부터 1개월 전까지 사이입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "상가 임차인은 최대 몇 년까지 갱신을 요구할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제10조 제2항에 따라 최초의 임대차기간을 포함한 전체 임대차기간이 10년을 초과하지 않는 범위에서만 행사할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "임대인이 아무 통지를 안 하면 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제10조 제4항에 따라 같은 조건으로 다시 임대차한 것으로 보며, 이 경우 존속기간은 1년으로 봅니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>상가 임대차 갱신요구<br class="pcbr" /> 언제까지, 몇 년까지 되나</h1>
+  <p class="sub">
+    상가건물 임대차보호법(국가법령정보센터, 2026-12-11 확인, 시행 2026-05-12) 제10조·제11조의 기간 구간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">갱신요구 기간</p>
+    <p class="answer-num">만료 6개월 전 ~ 1개월 전</p>
+    <p class="answer-sub">전체 임대차기간이 최초 기간을 포함해 10년을 넘지 않는 범위에서만 행사할 수 있습니다.</p>
+  </div>
+
+  <h2>시기 구간별 (제10조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>시기</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><th>만료 6개월 전보다 앞</th><td>갱신요구 기간 전(계산)</td></tr>
+        <tr><th>만료 6개월 전 ~ 1개월 전</th><td>임차인이 갱신 요구 가능, 임대인은 정당한 사유 없이 거절 못 함</td></tr>
+        <tr><th>만료 1개월 전 이후</th><td>갱신요구 기간이 지남(계산)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>전체 임대차기간 구간별 (제10조 제2항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>전체 임대차기간</th><th>갱신요구권</th></tr></thead>
+      <tbody>
+        <tr><th>최초 기간을 포함해 10년을 넘지 않는 범위</th><td>행사 가능</td></tr>
+        <tr><th>10년을 초과하게 되는 갱신</th><td>행사할 수 없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>임대인이 거절할 수 있는 경우 (제10조 제1항, 8개 호)</h2><ul><li>3기의 차임액에 이르도록 차임을 연체한 경우(주택은 2기, 상가는 3기)</li><li>거짓이나 부정한 방법으로 임차한 경우</li><li>서로 합의하여 임대인이 상당한 보상을 제공한 경우</li><li>임대인 동의 없이 전부 또는 일부를 전대한 경우</li><li>고의나 중대한 과실로 파손한 경우</li><li>전부 또는 일부가 멸실되어 목적을 달성하지 못할 경우</li><li>철거·재건축이 필요한 경우</li><li>그 밖에 의무를 현저히 위반하거나 임대차를 계속하기 어려운 중대한 사유가 있는 경우</li></ul><p>갱신되는 임대차는 전 임대차와 같은 조건으로 보되, 차임과 보증금은 제11조의 범위에서 증감할 수 있습니다. 증액은 대통령령이 정한 비율을 넘지 못합니다(제11조 제1항).</p>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>증액 비율(대통령령)의 숫자는 이 글에서 확인하지 못했습니다.</li>
+    <li>이 법이 적용되는 보증금 금액(대통령령, 지역별)은 확인하지 못했습니다.</li>
+    <li>주택 임대차의 갱신요구는 /housing-lease-renewal-right-rules 에서 다룹니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 상가건물 임대차보호법 제10조·제11조 [시행 2026. 5. 12.] (https://www.law.go.kr/법령/상가건물임대차보호법). 2026-12-11 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/housing-lease-renewal-right-rules">→ 주택 계약갱신청구권</a>
+    <br />
+    <a href="/business-age">→ 창업 나이</a>
+  </p>
+
+  <HundredAgeWalk 키="commercial-lease-renewal-10-years" />
+  <NextQuestionBrief 모은것="상가건물 임대차보호법의 계약갱신 요구" />
+</HundredYear>

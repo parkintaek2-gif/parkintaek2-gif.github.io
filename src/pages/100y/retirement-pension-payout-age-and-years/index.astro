@@ -1,0 +1,92 @@
+---
+/**
+ * /100y/retirement-pension-payout-age-and-years — 퇴직연금 — 연금은 55세 이상·가입 10년 이상, 지급기간 5년 이상
+ *
+ * 출처  국가법령정보센터 근로자퇴직급여 보장법 제15조·제17조·제20조 [시행 2026. 9. 18.] 2026-12-11 직접 열어 확인. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261211-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "퇴직연금 — 연금은 55세 이상·가입 10년 이상, 지급기간 5년 이상";
+const desc = "근로자퇴직급여 보장법 제17조·제20조(시행 2026-09-18, 2026-12-11 확인): 확정급여형 퇴직연금의 연금은 55세 이상이고 가입기간 10년 이상인 가입자에게 지급하며 지급기간은 5년 이상, 그 밖에는 일시금입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "퇴직연금은 몇 살부터 연금으로 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제17조 제1항 제1호에 따라 확정급여형퇴직연금제도의 연금은 55세 이상으로서 가입기간이 10년 이상인 가입자에게 지급합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "퇴직연금 연금 지급기간은 얼마나 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "같은 호에 따라 연금의 지급기간은 5년 이상이어야 합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "확정기여형은 사용자가 얼마를 넣나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제20조 제1항에 따라 가입자의 연간 임금총액의 12분의 1 이상에 해당하는 부담금을 납입해야 합니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>퇴직연금<br class="pcbr" /> 몇 살, 몇 년 가입해야 연금으로 받나</h1>
+  <p class="sub">
+    근로자퇴직급여 보장법(국가법령정보센터, 2026-12-11 확인, 시행 2026-09-18) 제17조·제20조의 수급요건 구간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">확정급여형(DB) 연금 요건</p>
+    <p class="answer-num">55세 이상 · 가입 10년 이상</p>
+    <p class="answer-sub">이 요건을 채우면 연금(지급기간 5년 이상), 못 채우거나 원하면 일시금으로 받습니다.</p>
+  </div>
+
+  <h2>가입자 구간별 급여 종류 (제17조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구간</th><th>급여</th></tr></thead>
+      <tbody>
+        <tr><th>55세 이상이고 가입기간 10년 이상</th><td>연금(지급기간 5년 이상)</td></tr>
+        <tr><th>55세 미만이거나 가입기간 10년 미만</th><td>일시금(연금수급 요건을 갖추지 못한 경우)</td></tr>
+        <tr><th>요건을 갖췄어도 일시금을 원하는 경우</th><td>일시금</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>그 밖의 조문 숫자</h2><ul><li>급여 지급 기한: 지급사유가 발생한 날부터 14일 이내(제17조 제2항)</li><li>확정기여형(DC) 부담금: 가입자 연간 임금총액의 12분의 1 이상(제20조 제1항)</li><li>급여는 가입자가 지정한 개인형퇴직연금제도의 계정 등으로 이전하는 방법으로 지급하며, 55세 이후 퇴직하는 경우 등은 예외입니다(제17조 제4항).</li><li>확정급여형의 급여 수준은 퇴직일 기준 일시금이 계속근로기간 1년에 대하여 30일분 이상의 평균임금이 되도록 해야 합니다(제15조).</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>위 요건 숫자는 확정급여형(DB) 조문입니다. 확정기여형(DC)·개인형(IRP)의 연금 수령 나이와 연금 수령 시 세금은 이 글에서 확인하지 못했습니다.</li>
+    <li>중도인출이 가능한 사유(대통령령)는 확인하지 못했습니다.</li>
+    <li>퇴직금제도는 /severance-pay-eligibility-and-deadline 에서 다룹니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 근로자퇴직급여 보장법 제15조·제17조·제20조 [시행 2026. 9. 18.] (https://www.law.go.kr/법령/근로자퇴직급여보장법). 2026-12-11 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/severance-pay-eligibility-and-deadline">→ 퇴직금 기준</a>
+    <br />
+    <a href="/pension-start-age-by-birth-year">→ 국민연금 수령 나이</a>
+  </p>
+
+  <HundredAgeWalk 키="retirement-pension-payout-age-and-years" />
+  <NextQuestionBrief 모은것="근로자퇴직급여 보장법의 퇴직연금 수급요건" />
+</HundredYear>

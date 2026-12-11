@@ -1,0 +1,92 @@
+---
+/**
+ * /100y/severance-pay-eligibility-and-deadline — 퇴직금 — 계속근로 1년 이상이면 1년에 30일분, 지급은 14일 이내
+ *
+ * 출처  국가법령정보센터 근로자퇴직급여 보장법 제4조·제8조·제9조 [시행 2026. 9. 18.] 2026-12-11 직접 열어 확인. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261211-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "퇴직금 — 계속근로 1년 이상이면 1년에 30일분, 지급은 14일 이내";
+const desc = "근로자퇴직급여 보장법 제4조·제8조·제9조(시행 2026-09-18, 2026-12-11 확인): 계속근로기간 1년에 대하여 30일분 이상의 평균임금, 1년 미만과 주 15시간 미만은 설정 대상에서 빠지고, 지급사유가 생긴 날부터 14일 이내 지급합니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "퇴직금은 얼마나 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제8조 제1항에 따라 계속근로기간 1년에 대하여 30일분 이상의 평균임금입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "퇴직금은 언제까지 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제9조 제1항에 따라 지급사유가 발생한 날부터 14일 이내에 지급해야 하며, 특별한 사정이 있으면 당사자 합의로 지급기일을 연장할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1년 미만 근무하면 퇴직금이 없나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제4조 제1항 단서에 따라 계속근로기간이 1년 미만인 근로자는 퇴직급여제도 설정 대상에서 제외됩니다. 4주간 평균 1주 소정근로시간이 15시간 미만인 근로자도 같습니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>퇴직금<br class="pcbr" /> 누가, 얼마나, 언제까지 받나</h1>
+  <p class="sub">
+    근로자퇴직급여 보장법(국가법령정보센터, 2026-12-11 확인, 시행 2026-09-18) 제4조·제8조·제9조의 구간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">퇴직금 기준</p>
+    <p class="answer-num">1년에 30일분 이상</p>
+    <p class="answer-sub">계속근로기간 1년에 대하여 30일분 이상의 평균임금이고, 지급사유가 생긴 날부터 14일 이내에 지급합니다.</p>
+  </div>
+
+  <h2>근로 조건 구간별 퇴직급여제도 설정 대상 (제4조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구간</th><th>대상 여부</th></tr></thead>
+      <tbody>
+        <tr><th>계속근로기간 1년 미만</th><td>설정 대상에서 제외</td></tr>
+        <tr><th>계속근로기간 1년 이상, 4주 평균 1주 소정근로시간 15시간 이상</th><td>설정 대상</td></tr>
+        <tr><th>4주 평균 1주 소정근로시간 15시간 미만</th><td>설정 대상에서 제외(계속근로기간과 관계없이)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>금액과 지급 (제8조·제9조)</h2><ul><li>금액: 계속근로기간 1년에 대하여 30일분 이상의 평균임금(제8조 제1항)</li><li>지급 시기: 지급사유가 발생한 날부터 14일 이내. 특별한 사정이 있으면 당사자 간 합의로 연장할 수 있습니다(제9조 제1항).</li><li>중간정산: 주택구입 등 대통령령으로 정하는 사유로 근로자가 요구하면 퇴직 전에 미리 정산해 줄 수 있고, 정산 뒤 계속근로기간은 정산 시점부터 새로 계산합니다(제8조 제2항).</li><li>지급 방법: 근로자가 지정한 개인형퇴직연금제도의 계정 등으로 이전하는 방법으로 지급합니다. 근로자가 55세 이후에 퇴직하는 경우 등 대통령령이 정한 사유가 있으면 예외입니다(제9조 제2항, 2026-03-17 개정).</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>평균임금을 구체적으로 어떻게 계산하는지는 이 글에서 확인한 조문에 없어 적지 않았습니다.</li>
+    <li>중간정산이 가능한 사유(대통령령)의 목록은 확인하지 못했습니다.</li>
+    <li>연금 형태의 퇴직연금 수령 요건은 /retirement-pension-payout-age-and-years 에서 다룹니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 근로자퇴직급여 보장법 제4조·제8조·제9조 [시행 2026. 9. 18.] (https://www.law.go.kr/법령/근로자퇴직급여보장법). 2026-12-11 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/retirement-pension-payout-age-and-years">→ 퇴직연금 수령 나이와 가입기간</a>
+    <br />
+    <a href="/dismissal-notice-period-rules">→ 해고예고</a>
+  </p>
+
+  <HundredAgeWalk 키="severance-pay-eligibility-and-deadline" />
+  <NextQuestionBrief 모은것="근로자퇴직급여 보장법의 퇴직금 기준" />
+</HundredYear>

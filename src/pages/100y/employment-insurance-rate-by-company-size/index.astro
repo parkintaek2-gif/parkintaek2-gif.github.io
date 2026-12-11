@@ -1,0 +1,102 @@
+---
+/**
+ * /100y/employment-insurance-rate-by-company-size — 고용보험료율 — 실업급여 1.8%, 고용안정 사업은 규모별 0.25~0.85%
+ *
+ * 출처  국가법령정보센터 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조 [시행 2025. 12. 23.] 2026-12-11 직접 열어 확인. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261211-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "고용보험료율 — 실업급여 1.8%, 고용안정 사업은 규모별 0.25~0.85%";
+const desc = "보험료징수법 시행령 제12조(시행 2025-12-23, 2026-12-11 확인): 실업급여 보험료율은 1천분의 18, 고용안정·직업능력개발사업은 상시근로자 150명 미만 1만분의 25부터 1천명 이상 1만분의 85까지 규모별로 다릅니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "실업급여 보험료율은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "시행령 제12조 제1항 제2호에 따라 1천분의 18입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "고용안정·직업능력개발사업 보험료율은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제1항 제1호에 따라 상시근로자수가 150명 미만이면 1만분의 25, 150명 이상 우선지원대상기업은 1만분의 45, 150명 이상 1천명 미만은 1만분의 65, 1천명 이상은 1만분의 85입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "상시근로자수는 어떻게 세나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제2항에 따라 사업주가 하는 국내의 모든 사업의 상시근로자수를 합산합니다. 공동주택 관리 사업은 예외가 있습니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>고용보험료율<br class="pcbr" /> 회사 규모별로 얼마나 다른가</h1>
+  <p class="sub">
+    보험료징수법 시행령(국가법령정보센터, 2026-12-11 확인, 시행 2025-12-23) 제12조의 보험료율 구간을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">실업급여 보험료율</p>
+    <p class="answer-num">1천분의 18 (1.8%)</p>
+    <p class="answer-sub">고용안정·직업능력개발사업 보험료율은 사업장 규모별로 1만분의 25~85(0.25~0.85%)입니다.</p>
+  </div>
+
+  <h2>규모 구간별 고용안정·직업능력개발사업 보험료율 (제12조 제1항 제1호)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구간</th><th>보험료율</th></tr></thead>
+      <tbody>
+        <tr><th>상시근로자수 150명 미만</th><td>1만분의 25(계산: 0.25%)</td></tr>
+        <tr><th>150명 이상, 우선지원대상기업에 해당</th><td>1만분의 45(0.45%)</td></tr>
+        <tr><th>150명 이상 1천명 미만, 우선지원대상기업 아님</th><td>1만분의 65(0.65%)</td></tr>
+        <tr><th>1천명 이상(우선지원대상기업 아님), 국가·지방자치단체 직접 사업</th><td>1만분의 85(0.85%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>실업급여 보험료율 (제12조 제1항 제2호)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구분</th><th>보험료율</th></tr></thead>
+      <tbody>
+        <tr><th>모든 규모</th><td>1천분의 18(계산: 1.8%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>상시근로자수가 늘어 요율이 오르면 사유가 생긴 보험연도의 다음 보험연도부터 3년 동안 늘기 전 요율을 적용하는 완화 규정이 있습니다(제4항). 상호출자제한기업집단 소속 회사는 예외입니다(제5항).</li><li>상시근로자수는 사업주의 국내 모든 사업을 합산합니다(제2항).</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>근로자와 사업주가 실업급여 보험료를 각각 얼마씩 나누는지는 이 시행령 조문에서 확인하지 못했습니다.</li>
+    <li>우선지원대상기업의 업종별 근로자 수 기준(고용보험법 시행령 별표 1)은 확인하지 못했습니다.</li>
+    <li>산재보험료율은 고시로 정해져 다루지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조 [시행 2025. 12. 23.] (https://www.law.go.kr/법령/고용보험및산업재해보상보험의보험료징수등에관한법률시행령). 2026-12-11 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/jobseeker-benefit-days">→ 구직급여 일수</a>
+    <br />
+    <a href="/nps-unemployment-credit">→ 실업 크레딧</a>
+  </p>
+
+  <HundredAgeWalk 키="employment-insurance-rate-by-company-size" />
+  <NextQuestionBrief 모은것="보험료징수법 시행령의 고용보험료율" />
+</HundredYear>
