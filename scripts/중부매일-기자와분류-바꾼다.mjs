@@ -192,7 +192,7 @@ export const 참조진짜 = (줄들) => (줄들 || []).filter((t) => !/^1차섹�
 
 export async function 한건바꾸기(번호, 바랄것) {
   return 새탭에서(서식주소(번호), async (붙음) => {
-    붙음.듣기('Page.javascriptDialogOpening', () => {
+    붙음.듣기('Page.javascriptDialogOpening', (e) => { if (process.env.JB_DIALOG_LOG === '1') console.log('   [대화창] ' + String(e?.message || '').slice(0, 200));
       붙음.보내기('Page.handleJavaScriptDialog', { accept: true }).catch(() => {});
     });
     await 자리잡기(붙음, { 최대: 45000 });
