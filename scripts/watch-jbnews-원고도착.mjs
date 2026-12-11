@@ -33,6 +33,10 @@ await 새탭에서('https://mail.google.com/mail/u/' + (process.env.MAIL_USER ||
     await 쉰다(3000);
     줄 = JSON.parse(String(await 재기(c, 'JSON.stringify([...document.querySelectorAll("div[role=main] tr.zA")].filter((e) => e.offsetWidth).map((r) => ({ 제목: (r.querySelector(".bog") || {}).innerText || "", 때: (r.querySelector(".xW span") || {}).title || "" })))', 20000)));
     if (줄.length) { 읽었나 = true; break; }
+    /* 2026-12-11 — 사흘 동안 원고가 한 통도 없었는데 «못 읽었다»가 298번 쌓였다.
+       지메일이 「결과 없음」을 화면에 낸 것은 읽은 것이다 — 0건으로 적는다 */
+    const 빈판 = await 재기(c, '/결과가\\s*없|일치하는.{0,12}없|No messages matched/.test((document.querySelector("div[role=main]") || {}).innerText || "")', 20000);
+    if (빈판 === true || String(빈판) === 'true') { 읽었나 = true; break; }
   }
 });
 if (!읽었나) { console.log(new Date().toLocaleString('ko-KR') + ' ⚠ 원고 목록을 못 읽었다(0줄) — 다음 회에 다시 본다'); process.exit(0); }
