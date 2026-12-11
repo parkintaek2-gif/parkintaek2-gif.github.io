@@ -43,7 +43,7 @@ const 묶음수 = (() => { const i = process.argv.indexOf('--묶음'); return i 
 if (묶음수) {
   const 이미묶음 = new Set();
   for (const f of fs.readdirSync(묶음방)) for (const y of JSON.parse(fs.readFileSync(묶음방 + f, 'utf8'))) 이미묶음.add(y.번호);
-  const 글만 = (h) => String(h || '').replace(/<figure[\s\S]*?<\/figure>/g, ' ').replace(/<br\s*\/?>|<\/p>/g, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+  const 글만 = (h) => String(h || '').replace(/<figure[\s\S]*?<\/figure>/g, ' ').replace(/<br\s*\/?>|<\/p>/g, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&(nbsp|amp|middot|lsquo|rsquo|ldquo|rdquo|hellip|quot|apos|lt|gt|ndash|mdash|#39|#x27);/g, (m, k) => ({ nbsp: ' ', amp: '&', middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', '#39': "'", '#x27': "'" })[k]).replace(/&[a-z]+;/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
   const 남은 = 대상.filter((x) => !이미묶음.has(x.번호) && !fs.existsSync(고친방 + x.번호 + '.json') && fs.existsSync(path.join(곳, '원문', x.번호 + '.json')));
   let n = fs.readdirSync(묶음방).length;
   for (let i = 0; i < 남은.length; i += 묶음수) {

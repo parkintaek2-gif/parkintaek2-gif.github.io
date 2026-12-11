@@ -37,7 +37,7 @@ const 볼것 = [
 for (const p of 볼것) {
   const h = await 받기(p);
   const 글 = h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ')
-    .replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
+    .replace(/<[^>]+>/g, ' ').replace(/&(nbsp|amp|middot|lsquo|rsquo|ldquo|rdquo|hellip|quot|apos|lt|gt|ndash|mdash|#39|#x27);/g, (m, k) => ({ nbsp: ' ', amp: '&', middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', '#39': "'", '#x27': "'" })[k]).replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
   console.log(`\n━━ ${p}`);
   const 본것 = new Set();
   for (const m of 글.matchAll(/[가-힣][가-힣\s]{0,20}/g)) {

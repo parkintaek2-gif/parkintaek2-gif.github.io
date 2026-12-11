@@ -40,7 +40,7 @@ for (const p of 실린것) {
   const r = await 받기(p);
   if (r.code !== 200) { 빨강.push([p, `사이트맵에 실렸는데 ${r.code}`]); continue; }
   const 글 = r.body.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ')
-    .replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
+    .replace(/<[^>]+>/g, ' ').replace(/&(nbsp|amp|middot|lsquo|rsquo|ldquo|rdquo|hellip|quot|apos|lt|gt|ndash|mdash|#39|#x27);/g, (m, k) => ({ nbsp: ' ', amp: '&', middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', '#39': "'", '#x27': "'" })[k]).replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
 
   /* ① 수를 내면 시각이 있어야 한다 — 6번에 댄 것과 **똑같이 넓게** 찾는다 */
   if (/\d[\d,]*\.\d/.test(글)) {

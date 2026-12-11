@@ -63,7 +63,7 @@ if (!fs.existsSync(빌드된)) {
 } else {
   const 민글 = fs.readFileSync(빌드된, 'utf8')
     .replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<script[\s\S]*?<\/script>/g, ' ')
-    .replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' ');
+    .replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&(nbsp|amp|middot|lsquo|rsquo|ldquo|rdquo|hellip|quot|apos|lt|gt|ndash|mdash|#39|#x27);/g, (m, k) => ({ nbsp: ' ', amp: '&', middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', '#39': "'", '#x27': "'" })[k]).replace(/&[a-z]+;/g, ' ');
   const 걸린풀이 = 풀이말.filter((w) => 민글.includes(w));
   본다(`④ ⛔ 지면이 풀이로 넘어가지 않는다${걸린풀이.length ? ` — ${걸린풀이.join(' · ')}` : ''}`, 걸린풀이.length === 0);
 }

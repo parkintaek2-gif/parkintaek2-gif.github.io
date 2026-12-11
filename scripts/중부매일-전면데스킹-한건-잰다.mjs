@@ -6,7 +6,7 @@ import { 재기, 문장들 } from './중부매일-전면데스킹-네이버유�
 const D = 'docs/자국/중부매일-전면데스킹-20261208/';
 const i = process.argv.indexOf('--폴더');
 const 폴더 = i > 0 ? process.argv[i + 1] : '가볍게';
-const 글만 = (h) => String(h).replace(/<figure[\s\S]*?<\/figure>/g, ' ').replace(/<\/p>/g, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lsquo;/g, '‘').replace(/&rsquo;/g, '’').replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&middot;/g, '·').replace(/&amp;/g, '&').replace(/&[a-z]+;/g, ' ');
+const 글만 = (h) => String(h).replace(/<figure[\s\S]*?<\/figure>/g, ' ').replace(/<\/p>/g, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lsquo;/g, '‘').replace(/&rsquo;/g, '’').replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&middot;/g, '·').replace(/&amp;/g, '&').replace(/&(nbsp|amp|middot|lsquo|rsquo|ldquo|rdquo|hellip|quot|apos|lt|gt|ndash|mdash|#39|#x27);/g, (m, k) => ({ nbsp: ' ', amp: '&', middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', '#39': "'", '#x27': "'" })[k]).replace(/&[a-z]+;/g, ' ');
 for (const n of process.argv.slice(2).filter((a) => /^\d{6,8}$/.test(a))) {
   const 원 = JSON.parse(fs.readFileSync(D + '원문/' + n + '.json', 'utf8'));
   const 새 = JSON.parse(fs.readFileSync(D + 폴더 + '/' + n + '.json', 'utf8'));

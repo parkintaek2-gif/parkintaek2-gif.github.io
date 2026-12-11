@@ -17,7 +17,7 @@ const 벗기기 = (h) => h
   .replace(/<nav[\s\S]*?<\/nav>/gi, ' ')
   .replace(/<footer[\s\S]*?<\/footer>/gi, ' ')
   .replace(/<[^>]+>/g, ' ')
-  .replace(/&[a-z]+;/g, ' ')
+  .replace(/&(nbsp|amp|middot|lsquo|rsquo|ldquo|rdquo|hellip|quot|apos|lt|gt|ndash|mdash|#39|#x27);/g, (m, k) => ({ nbsp: ' ', amp: '&', middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', '#39': "'", '#x27': "'" })[k]).replace(/&[a-z]+;/g, ' ')
   .replace(/\s+/g, ' ')
   .trim();
 

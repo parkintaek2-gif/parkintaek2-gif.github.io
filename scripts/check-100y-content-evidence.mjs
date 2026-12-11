@@ -36,7 +36,7 @@ export const 수캐기 = (t) =>
   [...String(t).matchAll(/\d[\d,]*\.\d+|\d{1,3}(?:,\d{3})+|\d+(?=\s*[%일명세])/g)].map((x) => x[0]);
 export const 민들기 = (h) =>
   String(h).replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<script[\s\S]*?<\/script>/g, ' ')
-    .replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
+    .replace(/<[^>]*>/g, ' ').replace(/&(nbsp|amp|middot|lsquo|rsquo|ldquo|rdquo|hellip|quot|apos|lt|gt|ndash|mdash|#39|#x27);/g, (m, k) => ({ nbsp: ' ', amp: '&', middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', '#39': "'", '#x27': "'" })[k]).replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
 
 /** ⛔ 두 칸 이상에 머문 수만 요구한다 — 차오르는 중간값을 걸러내려고 */
 export function 볼수들(대장글, 칸들) {

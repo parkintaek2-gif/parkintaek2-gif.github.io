@@ -27,7 +27,7 @@ const 볼것 = ['/api', '/data', '/data/target-price-accuracy', '/data/board-com
 for (const p of 볼것) {
   const h = await 받기(p);
   const 글 = h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ')
-    .replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
+    .replace(/<[^>]+>/g, ' ').replace(/&(nbsp|amp|middot|lsquo|rsquo|ldquo|rdquo|hellip|quot|apos|lt|gt|ndash|mdash|#39|#x27);/g, (m, k) => ({ nbsp: ' ', amp: '&', middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', '#39': "'", '#x27': "'" })[k]).replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
   /* 시각을 말하는 **다른 말**들을 넓게 찾는다 */
   const 자국 = [...글.matchAll(/[^.]{0,55}(as of|updated|Updated|last update|refresh|20\d\d-\d\d-\d\d|20\d\d년)[^.]{0,35}/g)]
     .map((m) => m[0].trim());

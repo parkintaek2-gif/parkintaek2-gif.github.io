@@ -332,7 +332,7 @@ if (!LIVE) {
   const 대학지면 = 모든지면().filter((p) => p.includes(`${path.sep}university${path.sep}`));
   const 걸린곳 = [];
   for (const p of 대학지면) {
-    const 글 = fs.readFileSync(p, 'utf8').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
+    const 글 = fs.readFileSync(p, 'utf8').replace(/<[^>]+>/g, ' ').replace(/&(nbsp|amp|middot|lsquo|rsquo|ldquo|rdquo|hellip|quot|apos|lt|gt|ndash|mdash|#39|#x27);/g, (m, k) => ({ nbsp: ' ', amp: '&', middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', '#39': "'", '#x27': "'" })[k]).replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
     for (const b of 어긋난문장(글)) 걸린곳.push(`${path.basename(p)} ${b}`);
   }
   재기(
@@ -361,7 +361,7 @@ if (!LIVE) {
   for (const u of 셀대상없는곳) {
     const p = path.join(DIST, u.url.replace(/^\//, '') + '.html');
     if (!fs.existsSync(p)) continue;
-    const 글 = fs.readFileSync(p, 'utf8').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
+    const 글 = fs.readFileSync(p, 'utf8').replace(/<[^>]+>/g, ' ').replace(/&(nbsp|amp|middot|lsquo|rsquo|ldquo|rdquo|hellip|quot|apos|lt|gt|ndash|mdash|#39|#x27);/g, (m, k) => ({ nbsp: ' ', amp: '&', middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', '#39': "'", '#x27': "'" })[k]).replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
     if (/취업률[^가-힣]{0,12}전국/.test(글) || /0%[^가-힣]{0,12}취업률/.test(글)) 새는곳.push(`${u.표시명} 숫자칸에 0%`);
     else if (!/취업률이 나오지 않습니다/.test(글)) 새는곳.push(`${u.표시명} 「나오지 않습니다」 설명이 없다`);
   }
@@ -394,7 +394,7 @@ if (!LIVE) {
   const 학교지면 = 모든지면().filter((p) => p.includes(`${path.sep}school${path.sep}`));
   const 걸린곳 = [];
   for (const p of 학교지면) {
-    const 글 = fs.readFileSync(p, 'utf8').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
+    const 글 = fs.readFileSync(p, 'utf8').replace(/<[^>]+>/g, ' ').replace(/&(nbsp|amp|middot|lsquo|rsquo|ldquo|rdquo|hellip|quot|apos|lt|gt|ndash|mdash|#39|#x27);/g, (m, k) => ({ nbsp: ' ', amp: '&', middot: '·', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', '#39': "'", '#x27': "'" })[k]).replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
     const m = 글.match(/재학생\s*([\d,]+)명 가운데[\s\S]{0,80}?(\d+)명([\s\S]{0,40})/);
     if (!m) continue;
     const 재학 = Number(m[1].replace(/,/g, ''));
