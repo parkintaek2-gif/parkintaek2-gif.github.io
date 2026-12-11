@@ -646,3 +646,42 @@ Error: Command failed: node C:\Users\User\Documents\GitHub\dataeconomics\scripts
 }
 
 Node.js v26.3.1
+🔴 23시 업무보고가 «아직 안 나갔다»
+   ⇒ 먼저 메운다 — auto-2300-report.mjs --send
+🔴 오늘 원고가 없다 — **짓지 않는다. 안 보낸다.**
+   사장님 2026-11-12 — 「업무보고. 네가 직접. 양식에 맞춰서」
+   5번이 docs/보고/업무보고-5번-2026-12-10-2300.md 를 직접 쓰고 직접 보낸다
+   🔴 메우지 못했다 — Command failed: node C:\Users\User\Documents\GitHub\dataeconomics\scripts\auto-2300-report.mjs --send
+메일 — 보내는 주소 admin@klifedesign.net · 서비스 계정 search-console-sa@search-console-api-506305.iam.gserviceaccount.com
+
+🔴 위임 토큰을 못 받았다 — **못 보냈다.**
+   막힌 것: 모름
+   할 것  : 구글이 준 말을 그대로 읽는다
+   ⭐ 위임에 넣을 클라이언트 ID: 103120445034728059001
+   ⭐ 위임에 넣을 범위        : https://www.googleapis.com/auth/gmail.send
+   구글이 준 말: fetch failed
+
+⛔ 이것은 「보냈다」가 아니다. **아직 못 보낸 것**이다.
+node:internal/errors:998
+  const err = new Error(message);
+              ^
+
+Error: Command failed: node C:\Users\User\Documents\GitHub\dataeconomics\scripts\send-mail.mjs --받는곳=parkintaek2@gmail.com --제목=[확인] 23시 업무보고가 안 나갔고 메우지도 못했습니다 --글=C:\Users\User\Documents\GitHub\dataeconomics\docs\보고\밤보고-확인-2026-12-10.txt --흐르게 --보낸다
+    at genericNodeError (node:internal/errors:998:15)
+    at wrappedFn (node:internal/errors:543:14)
+    at checkExecSyncError (node:child_process:926:11)
+    at execFileSync (node:child_process:962:15)
+    at 주다 (file:///C:/Users/User/Documents/GitHub/dataeconomics/scripts/%ED%99%95%EC%9D%B8%ED%95%9C%EB%8B%A4-%EB%B0%A4%EB%B3%B4%EA%B3%A0-%EB%82%98%EA%B0%94%EB%82%98.mjs:161:3)
+    at file:///C:/Users/User/Documents/GitHub/dataeconomics/scripts/%ED%99%95%EC%9D%B8%ED%95%9C%EB%8B%A4-%EB%B0%A4%EB%B3%B4%EA%B3%A0-%EB%82%98%EA%B0%94%EB%82%98.mjs:206:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:646:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 12512,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v26.3.1

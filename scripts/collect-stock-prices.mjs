@@ -35,7 +35,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { put, storeStatus, remoteEnabled } from '../src/lib/store.mjs';
 
-const URL_ = 'https://apis.data.go.kr/1160100/service/GetStockSecuritiesInfoService/getStockPriceInfo';
+const URL_ = process.env.STOCK_API_URL || 'https://apis.data.go.kr/1160100/GetStockSecuritiesInfoService_V2/getStockPriceInfo_V2';   /* 2026-12-11: 옛 주소(service/…/getStockPriceInfo)가 코드 12(폐기). 포털이 _V2 로 옮겼다 */
 const OUT_DIR = path.resolve('archive/raw/stocks');
 const 진행파일 = path.resolve('archive/raw/stocks/.progress.json');
 const 쪽크기 = 1000;
@@ -173,6 +173,8 @@ async function main() {
   }
   console.log(`\n합계 ${합.toLocaleString()}건 · 빈 날 ${빈날} · 실패 ${실패} · ${OUT_DIR}`);
   console.log(`R2 ${remoteEnabled ? '켜짐' : '꺼짐'} · ${JSON.stringify(storeStatus())}`);
+  /* 2026-12-11: 실패해도 0 으로 끝나 예약 작업이 «성공»으로 찍혔다(12-07~12-10 나흘 놓침). 실패가 있으면 1 로 끝낸다 */
+  if (실패) process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
