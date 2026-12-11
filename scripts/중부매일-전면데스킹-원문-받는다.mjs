@@ -12,7 +12,8 @@ import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 
 const 곳 = 'docs/자국/중부매일-전면데스킹-20261208/';
 fs.mkdirSync(곳 + '원문', { recursive: true });
-const 대상 = JSON.parse(fs.readFileSync(곳 + '대상.json', 'utf8'));
+/* JB_DESK_TARGET — 다른 대상 파일(예: 보도자료 85% 맞추기, 사장님 2026-12-11)을 줄 때 */
+const 대상 = JSON.parse(fs.readFileSync(process.env.JB_DESK_TARGET || (곳 + '대상.json'), 'utf8'));
 const 쉰다 = (ms) => new Promise((r) => setTimeout(r, ms));
 const 더읽는글 = [
   '(() => {',

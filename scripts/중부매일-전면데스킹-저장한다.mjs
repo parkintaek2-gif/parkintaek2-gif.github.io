@@ -17,7 +17,7 @@ import { 서식주소, 상태글, 골라넣기글, 승인고르기글, 저장누
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 
 const 곳 = 'docs/자국/중부매일-전면데스킹-20261208/';
-const 기록파일 = 곳 + (process.argv.includes('--제목되돌리기') ? '제목되돌리기-기록.json' : '저장기록.json');
+const 기록파일 = 곳 + (process.argv.includes('--제목되돌리기') ? '제목되돌리기-기록.json' : (process.env.JB_SAVE_LOG || '저장기록.json'));
 const 분류값 = { 스포츠: { 섹션1: 'S1N10', 섹션2: 'S2N82' }, 문화: { 섹션1: 'S1N4', 섹션2: 'S2N22' } };
 const 쉰다 = (ms) => new Promise((r) => setTimeout(r, ms));
 const 글만 = (html) => String(html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -102,12 +102,15 @@ async function 한건(번호, 미리) {
     const r = String(await 재기(c, 넣는글(쓸제목, 고친.부제 || '', 요약, 새.html), 25000));
     if (r !== '넣었다') return { 된것: false, 말: '🔴 ' + r };
     }
+    /* 갈래 「그대로」(보도자료 85% 맞추기 등)는 분류 칸을 아예 건드리지 않는다 — 보도자료에는 2차 섹션이 없다 */
+    if (원문.갈래 !== '그대로') {
     await 쉰다(2500);
     const s1 = String(await 재기(c, 골라넣기글('#sectionCode', 바랄.섹션1), 25000));
     if (s1 !== '골랐다') return { 된것: false, 말: '🔴 1차섹션 — ' + s1 };
     await 쉰다(3000);
     const s2 = String(await 재기(c, 골라넣기글('#subSectionCode', 바랄.섹션2), 25000));
     if (s2 !== '골랐다') return { 된것: false, 말: '🔴 2차섹션 — ' + s2 };
+    }
     await 쉰다(2500);
     await 재기(c, 승인고르기글, 25000);
     const 저장 = String(await 재기(c, 저장누르기글, 25000));
