@@ -97,7 +97,12 @@ async function 한건(번호, 미리) {
       const t = String(await 재기(c, '(() => { const e = document.querySelector("#title"); e.value = ' + JSON.stringify(쓸제목) + '; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); return e.value === ' + JSON.stringify(쓸제목) + ' ? "넣었다" : "안 들어갔다"; })()', 25000));
       if (t !== '넣었다') return { 된것: false, 말: '🔴 제목 — ' + t };
     } else {
-    if (전.제목 !== 원문.상태.제목 || 글만(지금.본문) !== 글만(원문.본문)) return { 된것: false, 말: '🔴 원문을 받은 뒤 기사가 바뀌었다 — 덮어쓰지 않았다' };
+    /* 2026-12-11 «기호 지움» 바로잡기: 지금 CMS 본문이 «우리가 앞서 저장한 다시 쓴 원고»(기호·빈칸만 다름)일 때만 다시 저장을 허락한다.
+       JB_RESAVE_OWN=1 일 때만. 남이 고친 기사는 여전히 덮지 않는다 */
+    const 뼈 = (s) => 글만(s).replace(/&[a-z]+;|&#\d+;/g, '').replace(/[^0-9A-Za-z가-힣]/g, '');
+    const 우리것 = process.env.JB_RESAVE_OWN === '1' && Array.isArray(고친.문단) && 고친.문단.length
+      && 고친.문단.every((p) => 뼈(지금.본문).includes(뼈(p).slice(0, 40)));
+    if (!우리것 && (전.제목 !== 원문.상태.제목 || 글만(지금.본문) !== 글만(원문.본문))) return { 된것: false, 말: '🔴 원문을 받은 뒤 기사가 바뀌었다 — 덮어쓰지 않았다' };
 
     const r = String(await 재기(c, 넣는글(쓸제목, 고친.부제 || '', 요약, 새.html), 25000));
     if (r !== '넣었다') return { 된것: false, 말: '🔴 ' + r };
