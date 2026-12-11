@@ -853,6 +853,13 @@ try {
     })));
   } catch (묶음오류) { console.log('⚠ 묶음·관련을 못 넣었다 — ' + String(묶음오류.message).slice(0, 80)); }
 
+  /* 🔴 [2026-12-11 · 사장님] 「1월부턴 사진에도 링크 걸어」 — 2027-01-01 날짜분부터 대표 사진에 별자리 지면 링크.
+     저장 «전», 사진이 본문에 들어온 뒤에 건다. 띠별 등록과 같은 함수를 쓴다 */
+  try {
+    const 띠 = await import('./중부매일-띠별-등록.mjs');
+    console.log('■ 대표 사진 링크 — ' + (await 띠.대표사진에링크(붙음, 일자문자열, 'https://klifemap.ai/horoscope')));
+  } catch (링크오류) { console.log('⚠ 대표 사진에 링크를 못 걸었다 — ' + String(링크오류.message).slice(0, 80)); }
+
   const 저장 = [
     '(() => {',
     '  const b = document.querySelectorAll("button");',

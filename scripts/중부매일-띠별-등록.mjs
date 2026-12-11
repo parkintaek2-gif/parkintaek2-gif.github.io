@@ -531,9 +531,16 @@ export const 대표사진링크 = 'https://klifemap.ai/unse/';
    ⚠ 11-20 자(1516329)에 이미 걸린 것은 그대로 둔다 — 시험 결과를 견주기 위한 짝이다. */
 export const 링크를거나 = false;
 
+/* 🔴🔴 [2026-12-11 · 사장님] 「1월부턴 사진에도 링크 걸어」 — 위 자물쇠를 푸는 «따로 주신 지시»다.
+   ⇒ 2027-01-01 날짜분부터 대표 사진에 링크를 건다. 2026-12-31 까지는 걸지 않는다
+     (같은 날 「12월말까지 운세 예약할 때 url 넣지마」). 별자리 등록도 이 함수를 쓴다 */
+export const 링크거는첫날 = '2027-01-01';
+
 export function 링크걸날인가(일자문자열) {
-  if (!링크를거나) return false;
-  return /^\d{4}-\d{2}-\d{2}$/.test(String(일자문자열 ?? ''));
+  const 날 = String(일자문자열 ?? '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(날)) return false;
+  if (날 >= 링크거는첫날) return true;
+  return 링크를거나;
 }
 
 /**
@@ -554,13 +561,13 @@ export function 대표링크걸기(글, 주소 = 대표사진링크) {
   return { 글: 바뀐것, 센것 };
 }
 
-async function 대표사진에링크(접속, 일자문자열) {
+export async function 대표사진에링크(접속, 일자문자열, 주소 = 대표사진링크) {
   if (!링크걸날인가(일자문자열)) return '안 거는 날이다 — ' + 일자문자열;
   const 지금글 = String(await 재기(접속,
     '(() => (window.CKEDITOR && CKEDITOR.instances && CKEDITOR.instances.FCKeditor1)'
     + ' ? CKEDITOR.instances.FCKeditor1.getData() : "")', 25000));
   if (!지금글) return '본문을 못 읽었다';
-  const { 글: 새글, 센것 } = 대표링크걸기(지금글);
+  const { 글: 새글, 센것 } = 대표링크걸기(지금글, 주소);
   if (!센것) return '대표 사진을 못 찾았다 — 걸지 않았다';
   /* 🔴 글자가 바뀌면 멈춘다. 링크는 그림을 감싸는 것이지 글을 고치는 것이 아니다 */
   const 글만 = (x) => x.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
