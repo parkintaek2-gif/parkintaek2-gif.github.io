@@ -33,8 +33,8 @@ export const 데이터셋 = {
     이름: 'Convertibles, warrants and exchangeables',
     설명: 'Korean CB, BW and EB issues as filed — private versus public placement, coupons, refixing.',
     파일: [
-      '/data/full/korea-mezzanine-book-2026-09-11.csv',
-      '/data/full/korea-mezzanine-book-2026-09-11.parquet',
+      '/data/full/korea-mezzanine-book-2026-12-11.csv',
+      '/data/full/korea-mezzanine-book-2026-12-11.parquet',
     ],
   },
   ownership: {
@@ -42,10 +42,10 @@ export const 데이터셋 = {
     이름: 'Ownership and insider filings',
     설명: 'Large-holding reports and executive share filings — who moved a stake, and when.',
     파일: [
-      '/data/full/korea-ownership-ledger-filings-2026-09-11.csv',
-      '/data/full/korea-ownership-ledger-filings-2026-09-11.parquet',
-      '/data/full/korea-ownership-ledger-executives-2026-09-11.csv',
-      '/data/full/korea-ownership-ledger-executives-2026-09-11.parquet',
+      '/data/full/korea-ownership-ledger-filings-2026-12-11.csv',
+      '/data/full/korea-ownership-ledger-filings-2026-12-11.parquet',
+      '/data/full/korea-ownership-ledger-executives-2026-12-11.csv',
+      '/data/full/korea-ownership-ledger-executives-2026-12-11.parquet',
     ],
   },
   /**
