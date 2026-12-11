@@ -1,0 +1,45 @@
+■ 이장희 기자 이번 달 일반 기사 23건(전체 23건) — 한도 70건
+■ 잡은 기사번호 — 1518049
+■ 사진 — docs/사진-중부매일-20261210-홍창기-KIA.jpg : 올라갔다
+■ 칸 채우기 — 채웠다
+■ 분류 — 2차 = S2N82
+■ 키워드 — 다 들어갔다 · 키워드 칸: 프로야구, KIA, 홍창기, FA, 스토브리그, LG
+■ 저장 전 — {"주소":"https://cms.jbnews.com/news/adminArticleWriteForm.html?mode=modify&idxno=1518049","번호":"1518049","mode":"modify","user_id":"dlqm92","user_name":"이장희 기자","user_email":"dlqm92@jbnews.com","제목":"KIA, 홍창기 4년 100억 원에 영입","부제":"[프로야구] LG 출신 외야수, 통산 출루율 0.421…세 차례 출루율 1위","큰섹션":"S1N10","작은섹션":"S2N82","상태":"recog-c=C","노출날":"2026-12-10","노출시각":"12:10","본문길이":856,"본문첫머리":"［중부매일 이장희 기자］ 프로야구 KIA 타이거즈가 10일 자유계약선수(FA) 외야수 홍창기를 영입했다고 발","본문사진":0,"본문설명":0,"키워드":[],"키워드칸":"프로야구,KIA,홍창기,FA,스토브리그,LG","사진수":1}
+■ 저장 — 눌렀다
+■ 저장 뒤 주소 — https://cms.jbnews.com/news/articleView.html?idxno=1518049
+{
+ "잡은번호": "1518049",
+ "뒤주소": "https://cms.jbnews.com/news/articleView.html?idxno=1518049"
+}
+종료 0
+번호 1518049
+■■ 둘째걸음
+■ 사진 1 제목·설명 — 넣고 눌렀다
+{
+ "다시": "사진 설명을 적었다 — 같은 명령을 한 번 더 돌린다"
+}
+종료 0
+■■ 셋째걸음
+■ 사진 1 가운데 정렬 — 눌렀다 · <figure class="photo-layout image photo_1374634 float-center" data-idxno="1374634" data-type="photo" style="display:inline-block; max-width:1200px"><img alt="" src="/news/photo/202612/1518049_1374634_1013.jpg" />
+<figcaption></figcaption>
+</figure>
+■ 본문 뼈대 — <figure class="photo-layout image photo_1374634 float-center" data-idxno="1374634" data-type="photo" style="max-width: 1200px;"><img alt="" src="/news/photo/202612/1518049_1374634_1013.jpg" /> <figcaption></figcaption> </figure> <p>［중부매일 이장희 기자］ …</p> <p>계약 기간은 4년, 총액은…</p> <p>홍창기는 2016년 LG …</p> <p>2021년, 2023년, …</p> <p>KBO 수비상이 생긴 20…</p> <p>통산 성적은 타율 0.30…</p> <p>심재학 KIA 단장은 &q…</p> <p>이어 올 시즌 약점으로 지…</p> <p>홍창기는 &quot;나를 …</p> <p>이어 그동안 몸담았던 LG…</p> <p>KIA는 앞서 7일 불펜 …</p> 
+■ 관련기사 — 넣었다 · 1517589 넣었다 1건 (0→1) — 1517589(날 없음) · 1517867 넣었다 1건 (1→2) — 1517867(날 없음)
+■ 저장 전 — {"그림":1,"문단":11,"다든파일":true} · {"주소":"https://cms.jbnews.com/news/adminArticleWriteForm.html?mode=modify&idxno=1518049","번호":"1518049","mode":"modify","user_id":"dlqm92","user_name":"이장희 기자","user_email":"dlqm92@jbnews.com","제목":"KIA, 홍창기 4년 100억 원에 영입","부제":"[프로야구] LG 출신 외야수, 통산 출루율 0.421…세 차례 출루율 1위","큰섹션":"S1N10","작은섹션":"S2N82","상태":"recog-c=C","노출날":"2026-12-10","노출시각":"12:10","본문길이":1086,"본문첫머리":"［중부매일 이장희 기자］ 프로야구 KIA 타이거즈가 10일 자유계약선수(FA) 외야수 홍창기를 영입했다고 발","본문사진":1,"본문설명":1,"키워드":[],"키워드칸":"프로야구,KIA,홍창기,FA,스토브리그,LG","사진수":1}
+■ 저장 — 눌렀다
+file:///C:/Users/User/Documents/GitHub/dataeconomics/scripts/lib/cdp.mjs:111
+          아니다(new Error(`${method} 가 ${제한}ms 안에 안 왔다`));
+              ^
+
+Error: Runtime.evaluate 가 20000ms 안에 안 왔다
+    at Timeout._onTimeout (file:///C:/Users/User/Documents/GitHub/dataeconomics/scripts/lib/cdp.mjs:111:15)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+
+Node.js v26.3.1
+종료 1
+  "상태": "recog-e=E",
+  "노출날": "2026-12-10",
+  "노출시각": "12:10",
+  "본문사진": 0,
+  "본문설명": 0,

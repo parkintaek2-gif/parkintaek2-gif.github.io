@@ -1,0 +1,71 @@
+■ ① 히스토리를 읽고 물음을 받는다
+   되돌아간것.tsv 의 9번째 줄
+   답 — 여섯이 함께 쓰는 메모에 bash 로 글을 붙여 코드칸 셋이 통째로 날아감 — 유닛별 F1~F8 몫 표가 사라진 채 커밋됨
+
+■ ② 열쇠를 받는다
+   열쇠 8a1431121a
+
+■ ③ 관문
+   ⚠ 커밋 안 된 문서 35개 (배포엔 안 나간다 — 막지 않는다)
+   ✅ 배포해도 된다
+   ⚠ 홈에서 «한 번도 안 닿는» 지면 **8장** — 구글은 링크를 타고 옵니다
+   🔴 /klifedesign/404  (seoulmarkets)
+   🔴 /klifedesign/en  (seoulmarkets)
+   🔴 /klifedesign  (seoulmarkets)
+   🔴 /100y/nps-birth-credit  (100yearmap)
+   🔴 /100y/nps-disability-pension-grade  (100yearmap)
+   🔴 /100y/nps-lump-sum-refund  (100yearmap)
+   🔴 /100y/nps-retroactive-payment  (100yearmap)
+   🔴 /100y/nps-unemployment-credit  (100yearmap)
+   ⚠ 배포를 막지 않습니다. 배포 «뒤»에 가까운 목록이나 첫 화면에 겁니다.
+
+■ ③-ㄱ 날마다 셋 (방문자·결제·보안)
+   ✅ 방문자 증대
+   ✅ 결제 세 징검다리
+   ✅ 보안 셋
+   ✅ 오늘 셋을 다 했다
+
+■ ③-ㄴ 검색 자물쇠 (SEO·GEO·색인)
+   ⛔ 안 되어 있으면 배포하지 않는다. 사장님: 「무조건 자물쇠를 걸어」
+   ⭐ 1개 줄었다 — 못 박은 수를 2 로 내려 적으십시오
+   ✅ 검색 자물쇠 — 막는 것 없다
+
+■ ③-ㄴ4 폴더 주소에 입구가 있나
+   ✅ seoulmarkets   묶음 14곳 중 구멍 0곳 (못 박은 수 0)
+   ⬜ kcw — 사이트맵을 못 받았다. 못 쟀다 (0 으로 안 적는다)
+   ✅ 100y           묶음 13곳 중 구멍 3곳 (못 박은 수 5)
+   🔴 /report/  (259장)
+   🔴 /report/area/  (258장)
+   🔴 /life/  (2장)
+   ⭐ 2곳 줄었다 — 못 박은 수를 3 로 내려 적으십시오
+   ✅ klifemap       묶음  6곳 중 구멍 0곳 (못 박은 수 0)
+   ⚠ 못 잰 곳 1 — kcw
+   ✅ 입구가 늘어난 곳이 없다
+
+■ ③-ㄷ2 사이트를 떠받치는 자료가 낡지 않았나
+   ⚠ 기준일이 있으면 그것으로, 없으면 파일 날짜로 센다 (30일 넘으면 🔴)
+   🔴 korea-ownership-executives-tape.json         42일(파일)   32535줄
+   🔴 korea-ownership-filings-tape.json            42일(파일)   21785줄
+   🔴 korea-financials-tape.json                   43일(기준일)   13545줄
+   ✅ japan-financials-tape.json                    0일(기준일)    3709줄
+   🔴 korea-indices-history.json                   43일(기준일)    7812줄
+   🔴 korea-mezzanine-tape.json                    42일(파일)    5084줄
+   ✅ korea-valuation-tape.json                     2일(파일)    2709줄
+   🔴 korea-people-tape.json                       42일(파일)    2924줄
+   🔴 japan-listed-companies.json                  42일(파일)       -줄
+   ✅ taiwan-financials-tape.json                   0일(기준일)    1098줄
+   🔴 korea-markets-research.json                  42일(파일)       -줄
+   ✅ japan-disclosures-feed.json                   0일(파일)    2852줄
+   ✅ korea-disclosures-feed.json                   2일(파일)    2642줄
+   🔴 rankings.json                                42일(파일)    2865줄
+   🔴 company-research.json                        42일(파일)       -줄
+   🔴 seoulmarkets   8개 (못 박은 수 0) — korea-ownership-executives-tape · korea-ownership-filings-tape · korea-financials-tape · korea-indices-history · korea-mezzanine-tape · korea-people-tape · japan-listed-companies · korea-markets-research
+   ✅ kcw            0개 (못 박은 수 0)
+   ✅ 100y           0개 (못 박은 수 0)
+   ⬜ 어느 사이트 것인지 모름 2개 — rankings.json · company-research.json
+   🔴 **낡은 큰 자료가 늘었다.**
+   ⭐ 그 자료를 받는 자를 돌린다. 「다음에」로 미루면 지면이 옛 수를 말한다
+
+⛔ 낡은 자료가 늘었다 — 배포하지 않는다
+   그 자료를 받는 자를 돌린다. 미루면 지면이 옛 수를 말한다
+종료코드 1

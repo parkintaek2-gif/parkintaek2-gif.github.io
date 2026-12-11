@@ -1,0 +1,24 @@
+■ ① 히스토리를 읽고 물음을 받는다
+   되돌아간것.tsv 의 10번째 줄
+   답 — 이미 푸시한 커밋을 amend 해서 공용 브랜치가 갈라짐 — 커밋 메시지의 백틱이 잘려 한 낱말이 빈 것을 고치려다
+
+■ ② 열쇠를 받는다
+   열쇠 4a9f2fca6c
+
+■ ③ 관문
+   🔴 커밋 안 된 변경 11개 — M .auto-2300-report.log /  M ".\353\260\244\353\263\264\352\263\240\355\231\225\354\235\270.log" /  M src/data/100yearmap/lastmod.json /  M src/data/invest-ai/signals-20261207.jsonl /  M src/data/invest-ai/state-latest.jsonl
+   ⚠ 커밋 안 된 문서 37개 (배포엔 안 나간다 — 막지 않는다)
+   ⛔ **배포하지 않는다.** 위를 고치고 다시 돌린다
+   ⚠ 홈에서 «한 번도 안 닿는» 지면 **8장** — 구글은 링크를 타고 옵니다
+   🔴 /klifedesign/404  (seoulmarkets)
+   🔴 /klifedesign/en  (seoulmarkets)
+   🔴 /klifedesign  (seoulmarkets)
+   🔴 /100y/nps-birth-credit  (100yearmap)
+   🔴 /100y/nps-disability-pension-grade  (100yearmap)
+   🔴 /100y/nps-lump-sum-refund  (100yearmap)
+   🔴 /100y/nps-retroactive-payment  (100yearmap)
+   🔴 /100y/nps-unemployment-credit  (100yearmap)
+   ⚠ 배포를 막지 않습니다. 배포 «뒤»에 가까운 목록이나 첫 화면에 겁니다.
+
+⛔ 관문이 막았다 — 배포하지 않는다
+종료코드 1

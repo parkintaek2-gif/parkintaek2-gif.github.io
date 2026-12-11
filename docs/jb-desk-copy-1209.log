@@ -1,0 +1,12 @@
+project 200
+name 중부매일 자체 기사 충족을 위한  데스킹_v.8 · instructions 4295 chars · keys uuid,name,description,is_private,creator,is_starred,is_starter_project,is_harmony_project,type,subtype,settings,archiver,archived_at,created_at,updated_at,permissions,docs_count,files_count,moved_to,prompt_template,organization_role,pending_access_request_count,cowork_bound_device,memory_general_enabled
+docs 200
+  doc 신문윤리강령 신문윤리실천요강.txt 8642
+  doc 한국기자협회 윤리강령 및 실천요강_각종 보도준칙.txt 57948
+files 200 [{"success":true,"path":null,"sanitized_name":null,"file_kind":"document","file_uuid":"7f4029f3-ac4d-4cb9-8acc-43112e9f5ebd","file_name":"중부매일 스타일북 2026.pdf","created_at":"2026-08-19T00:46:45.441949Z","user_uuid":null,"size_bytes":368493,"thumbnail_asset":{"url":"/api/953d4e54-f96e-4d6d-b33e-33311fbd09ad/files/7f4029f3-ac4d-4cb9-8acc-43112e9f5ebd/thumbnail","file_variant":"thumbnail","primary_color":"ffffff","image_width":284,"image_height":400},"preview_asset":null,"document_asset":{"url":"/api/953d4e54-f96e-4d6d-b33e-33311fbd09ad/files/7f4029f3-ac4d-4cb9-8acc-43112e9f5ebd/document_pdf","file
+memory 404 {"type":"error","error":{"type":"not_found_error","message":"찾을 수 없음"},"request_id":"req_011Chr2eqbNvDyu7YaHkrxa7"}
+memories 404 {"type":"error","error":{"type":"not_found_error","message":"찾을 수 없음"},"request_id":"req_011Chr2erd9EohdSaH9qAuwT"}
+project_memory 404 {"type":"error","error":{"type":"not_found_error","message":"찾을 수 없음"},"request_id":"req_011Chr2esdAS2hoNvnqFoFEv"}
+kb/stats 200 {"knowledge_size":120594,"max_knowledge_size":2000000,"project_knowledge_search_threshold":50000,"use_project_knowledge_search":true}
+syncs 200 []
+org-memory 200 {"memory":"**Purpose \u0026 context**\n\n중부매일1 works as a sports/news desk editor (데스크/데스킹 담당) at 중부매일, a regional Korean newspaper covering the Chungcheong (충청권) region. The core recurring task is \"데스킹\" — fact-checking and editing automatically-generated sports and weather articles before publica

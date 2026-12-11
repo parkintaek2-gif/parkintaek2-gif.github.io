@@ -1,0 +1,2 @@
+✅ 1498415 됐다 · 신동빈 기자 · 정치 > 정치일반 > 연재
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94

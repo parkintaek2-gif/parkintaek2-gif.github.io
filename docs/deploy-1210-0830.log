@@ -1,0 +1,26 @@
+■ ① 히스토리를 읽고 물음을 받는다
+   되돌아간것.tsv 의 10번째 줄
+   답 — 이미 푸시한 커밋을 amend 해서 공용 브랜치가 갈라짐 — 커밋 메시지의 백틱이 잘려 한 낱말이 빈 것을 고치려다
+
+■ ② 열쇠를 받는다
+   열쇠 39c0f68474
+
+■ ③ 관문
+   🔒 **매시 소통을 안 해서 배포가 막혔다** — 5번 가 2026-12-10 08시에 5번과 소통하지 않았다 (마지막 소통 2026-12-10 07:06)
+   푸는 법 — node scripts/매시소통-자물쇠.mjs --적는다 --누구 5번 --한말 "무엇을 했고 무엇을 할 것인가" (열 글자 이상)
+   ⛔ 뒷문은 없다. 사장님이 「소통 안하면 업무 못하게」라고 정하셨다.
+   ⚠ 커밋 안 된 문서 35개 (배포엔 안 나간다 — 막지 않는다)
+   ⛔ **배포하지 않는다.** 위를 고치고 다시 돌린다
+   ⚠ 홈에서 «한 번도 안 닿는» 지면 **8장** — 구글은 링크를 타고 옵니다
+   🔴 /klifedesign/404  (seoulmarkets)
+   🔴 /klifedesign/en  (seoulmarkets)
+   🔴 /klifedesign  (seoulmarkets)
+   🔴 /100y/nps-birth-credit  (100yearmap)
+   🔴 /100y/nps-disability-pension-grade  (100yearmap)
+   🔴 /100y/nps-lump-sum-refund  (100yearmap)
+   🔴 /100y/nps-retroactive-payment  (100yearmap)
+   🔴 /100y/nps-unemployment-credit  (100yearmap)
+   ⚠ 배포를 막지 않습니다. 배포 «뒤»에 가까운 목록이나 첫 화면에 겁니다.
+
+⛔ 관문이 막았다 — 배포하지 않는다
+종료코드 1

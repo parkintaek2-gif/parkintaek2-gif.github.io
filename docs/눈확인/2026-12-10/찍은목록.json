@@ -1,0 +1,33 @@
+{
+ "때": "2026-12-10T08:00:03.416Z",
+ "난것": [
+  {
+   "집": "KLifeMap",
+   "자리": "첫지면",
+   "그림": "C:\\Users\\User\\Documents\\GitHub\\dataeconomics\\docs\\눈확인\\2026-12-10\\1700-klifemap-첫지면.png",
+   "주소": "https://klifemap.ai/"
+  },
+  {
+   "집": "KLifeMap",
+   "자리": "로그인",
+   "그림": "C:\\Users\\User\\Documents\\GitHub\\dataeconomics\\docs\\눈확인\\2026-12-10\\1700-klifemap-로그인.png",
+   "주소": "https://klifemap.ai/",
+   "누른글": "로그인",
+   "흠": null
+  },
+  {
+   "집": "KLifeMap",
+   "자리": "결제",
+   "그림": "C:\\Users\\User\\Documents\\GitHub\\dataeconomics\\docs\\눈확인\\2026-12-10\\1700-klifemap-결제.png",
+   "주소": "https://klifemap.ai/",
+   "누른글": "요금안내",
+   "흠": null
+  },
+  {
+   "집": "SeoulMarkets",
+   "자리": "전체",
+   "그림": null,
+   "왜": "net::ERR_NAME_NOT_RESOLVED at https://seoulmarkets.com/"
+  }
+ ]
+}
