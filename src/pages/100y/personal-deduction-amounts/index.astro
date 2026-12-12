@@ -1,0 +1,120 @@
+---
+/**
+ * /100y/personal-deduction-amounts — 인적공제 — 1명당 150만 원, 70세 이상 100만 원·장애인 200만 원이 더해진다
+ *
+ * 출처  국가법령정보센터 소득세법 제50조·제51조 [화면 표시 시행 2026. 7. 1.]. 2026-12-13 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261213-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "인적공제 — 1명당 150만 원, 70세 이상 100만 원·장애인 200만 원이 더해진다";
+const desc = "소득세법 제50조·제51조(2026-12-13 확인): 본인·배우자·부양가족 1명당 연 150만 원을 공제하고, 70세 이상 100만 원, 장애인 200만 원, 한부모 100만 원, 부녀자 50만 원을 더합니다. 부양가족은 소득금액 100만 원 이하이고 직계존속 60세 이상, 직계비속 20세 이하 등입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "인적공제는 1명당 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제50조 제1항에 따라 기본공제는 대상자 1명당 연 150만 원입니다. 제51조의 추가공제는 70세 이상 100만 원, 장애인 200만 원, 부녀자 50만 원, 한부모 100만 원입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "부모님은 몇 세부터 공제되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제50조 제1항 제3호 가목에 따라 직계존속은 60세 이상이어야 하고, 해당 과세기간의 소득금액 합계액이 100만 원 이하(총급여 500만 원 이하 근로소득만 있는 경우 포함)여야 합니다. 70세 이상이면 경로우대 100만 원이 더해집니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "자녀는 몇 세까지 공제되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제50조 제1항 제3호 나목에 따라 직계비속과 입양자는 20세 이하(20세가 되는 날까지)이고 소득금액 합계액이 100만 원 이하여야 합니다. 장애인은 나이의 제한을 받지 않습니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>인적공제<br class="pcbr" /> 누구를 몇 명 넣으면 얼마 공제되나</h1>
+  <p class="sub">
+    소득세법(국가법령정보센터, 2026-12-13 확인) 제50조 기본공제와 제51조 추가공제의 금액과 대상 요건을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">기본공제 금액</p>
+    <p class="answer-num">1명당 연 150만 원</p>
+    <p class="answer-sub">본인, 소득이 적은 배우자, 생계를 같이 하는 일정 나이의 부양가족이 대상입니다. 장애인은 나이 제한이 없습니다.</p>
+  </div>
+
+  <h2>기본공제 대상과 요건 (제50조 제1항, 1명당 150만 원)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>대상</th><th>나이·소득 요건</th></tr></thead>
+      <tbody>
+        <tr><th>해당 거주자 본인</th><td>요건 없음</td></tr>
+        <tr><th>배우자</th><td>소득금액 합계액 100만 원 이하(총급여 500만 원 이하 근로소득만 있는 경우 포함)</td></tr>
+        <tr><th>직계존속(부모·조부모)</th><td>60세 이상, 소득금액 100만 원 이하</td></tr>
+        <tr><th>직계비속·입양자</th><td>20세 이하, 소득금액 100만 원 이하</td></tr>
+        <tr><th>형제자매</th><td>20세 이하 또는 60세 이상, 소득금액 100만 원 이하</td></tr>
+        <tr><th>국민기초생활 보장법 수급권자 중 시행령이 정한 사람, 위탁아동</th><td>시행령이 정한 기준</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>추가공제 (제51조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>대상</th><th>연간 추가 금액</th></tr></thead>
+      <tbody>
+        <tr><th>경로우대자(70세 이상)</th><td>1명당 100만 원</td></tr>
+        <tr><th>장애인</th><td>1명당 200만 원</td></tr>
+        <tr><th>부녀자(종합소득금액 3천만 원 이하 거주자, 요건은 제3호)</th><td>50만 원</td></tr>
+        <tr><th>배우자 없이 기본공제대상 직계비속·입양자가 있는 거주자(한부모)</th><td>100만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>계산해 본 예 (계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구성</th><th>계산</th><th>합계</th></tr></thead>
+      <tbody>
+        <tr><th>본인 + 배우자 + 15세 자녀 1명</th><td>3명 × 150만 원</td><td>450만 원</td></tr>
+        <tr><th>위 가족 + 만 72세 부모님 1명(소득 없음)</th><td>4명 × 150만 원 + 경로우대 100만 원</td><td>700만 원</td></tr>
+        <tr><th>본인 + 장애인 배우자</th><td>2명 × 150만 원 + 장애인 200만 원</td><td>500만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>부녀자 공제와 한부모 공제에 모두 해당하면 한부모 공제(제6호)를 적용합니다.</li><li>인적공제 합계가 종합소득금액을 넘으면 넘는 금액은 없는 것으로 봅니다(제51조 제4항).</li><li>다른 거주자의 부양가족에 해당하는 사람은 대통령령에 따라 한 사람만 공제합니다(제50조 제3항).</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>동거 입양자, 생계를 같이 하는 범위, 직계비속의 범위는 대통령령에 있어 확인하지 못했습니다.</li>
+    <li>소득금액을 계산하는 방식(근로소득·사업소득별)은 이 글에서 풀지 않았습니다.</li>
+    <li>연말정산 때 부양가족 자료를 내는 절차는 확인하지 못했습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 소득세법 제50조·제51조 [화면 표시 시행 2026. 7. 1.] (https://www.law.go.kr/법령/소득세법). 2026-12-13 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/child-tax-credit-age-by-year">→ 자녀세액공제</a>
+    <br />
+    <a href="/income-tax-rate-brackets">→ 종합소득세율 구간</a>
+    <br />
+    <a href="/sandwich-generation">→ 부모와 자녀를 함께 돌보는 세대</a>
+  </p>
+
+  <HundredAgeWalk 키="personal-deduction-amounts" />
+  <NextQuestionBrief 모은것="소득세법의 기본공제·추가공제 금액과 요건" />
+</HundredYear>

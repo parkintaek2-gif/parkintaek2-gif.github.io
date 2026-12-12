@@ -1,0 +1,107 @@
+---
+/**
+ * /100y/financial-income-withholding-rates — 금융소득 종합과세 — 이자·배당 합계 2천만 원 이하는 원천징수 14%로 끝, 비영업대금 이자는 25%
+ *
+ * 출처  국가법령정보센터 소득세법 제129조·제14조 [화면 표시 시행 2026. 7. 1.]. 2026-12-13 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261213-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "금융소득 종합과세 — 이자·배당 합계 2천만 원 이하는 원천징수 14%로 끝, 비영업대금 이자는 25%";
+const desc = "소득세법 제129조와 제14조(2026-12-13 확인): 이자소득과 배당소득은 보통 14%를 원천징수하고, 비영업대금의 이익과 출자공동사업자 배당은 25%, 실지명의가 확인되지 않으면 45%입니다. 이자·배당 합계가 2천만 원 이하이면 종합소득에 합산하지 않습니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "이자소득세와 배당소득세는 몇 %인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제129조 제1항에 따라 일반적인 이자소득은 100분의 14, 일반적인 배당소득도 100분의 14입니다. 비영업대금의 이익은 100분의 25, 출자공동사업자의 배당소득은 100분의 25입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "금융소득 종합과세 기준은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제14조 제3항 제6호에 따라 이자소득과 배당소득의 합계액이 2천만 원 이하이면서 원천징수된 소득은 종합소득과세표준을 계산할 때 합산하지 않습니다. 이 금액을 법은 «이자소득등의 종합과세기준금액»이라 부릅니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "실명이 확인되지 않는 금융소득은요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제129조 제2항 제2호에 따라 대통령령이 정한 실지명의가 확인되지 않는 소득은 100분의 45입니다. 금융실명거래 및 비밀보장에 관한 법률 제5조가 적용되면 그 법의 세율을 따릅니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>금융소득 종합과세<br class="pcbr" /> 2천만 원이 기준이고 원천징수는 몇 %인가</h1>
+  <p class="sub">
+    소득세법(국가법령정보센터, 2026-12-13 확인) 제129조 원천징수세율과 제14조 제3항의 2천만 원 기준을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">이자·배당소득의 일반 원천징수세율</p>
+    <p class="answer-num">14%</p>
+    <p class="answer-sub">이자소득과 배당소득의 합계가 2천만 원 이하이면서 원천징수된 소득은 종합소득에 합산하지 않습니다(제14조 제3항 제6호).</p>
+  </div>
+
+  <h2>이자·배당소득의 원천징수세율 (제129조)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>소득</th><th>원천징수세율</th></tr></thead>
+      <tbody>
+        <tr><th>일반 이자소득(제1항 제1호 라목)</th><td>14%</td></tr>
+        <tr><th>비영업대금의 이익(개인 간 대여 이자 등)</th><td>25%(온라인투자연계금융업자를 통해 받는 이자소득은 14%)</td></tr>
+        <tr><th>직장공제회 초과반환금</th><td>기본세율</td></tr>
+        <tr><th>일반 배당소득(제1항 제2호 나목)</th><td>14%</td></tr>
+        <tr><th>출자공동사업자의 배당소득</th><td>25%</td></tr>
+        <tr><th>실지명의가 확인되지 않는 이자·배당(제2항 제2호)</th><td>45%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>금융소득 합계에 따른 처리 (제14조 제3항 제6호, 계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>이자·배당 합계(원천징수된 소득)</th><th>처리</th></tr></thead>
+      <tbody>
+        <tr><th>2천만 원 이하</th><td>종합소득에 합산하지 않음. 2천만 원 전부에 14%를 원천징수했다면 280만 원</td></tr>
+        <tr><th>2천만 원 초과</th><td>합산 여부의 계산은 이 글에서 확인하지 못함(법 제62조 비교과세 등)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>제129조의 세율은 원천징수의무자가 소득을 지급할 때 떼는 세율입니다. 2천만 원 기준의 적용은 제14조에서 정합니다.</li><li>지방소득세는 별도로 붙으며 이 글의 숫자에는 포함하지 않았습니다.</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>금융소득이 2천만 원을 넘을 때 세액을 어떻게 계산하는지(제62조 비교과세)는 확인하지 못했습니다.</li>
+    <li>이자소득·배당소득에 해당하는 항목의 범위(제16조·제17조)와 비과세·분리과세 저축 상품은 확인하지 못했습니다.</li>
+    <li>출자공동사업자 배당은 2천만 원 기준 계산에서 따로 다뤄진다는 문장만 확인하고 계산 방식은 풀지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 소득세법 제129조·제14조 [화면 표시 시행 2026. 7. 1.] (https://www.law.go.kr/법령/소득세법). 2026-12-13 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/income-tax-rate-brackets">→ 종합소득세율 구간</a>
+    <br />
+    <a href="/pension-account-tax-credit-rates">→ 연금저축 세액공제</a>
+    <br />
+    <a href="/retirement-pension-payout-age-and-years">→ 퇴직연금 수령 나이와 가입기간</a>
+  </p>
+
+  <HundredAgeWalk 키="financial-income-withholding-rates" />
+  <NextQuestionBrief 모은것="소득세법의 이자·배당소득 원천징수세율과 종합과세 기준" />
+</HundredYear>

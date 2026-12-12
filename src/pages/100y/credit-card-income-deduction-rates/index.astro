@@ -1,0 +1,117 @@
+---
+/**
+ * /100y/credit-card-income-deduction-rates — 신용카드 소득공제 — 총급여 25% 넘는 금액부터, 신용카드 15%·체크카드 30%·전통시장 40%
+ *
+ * 출처  국가법령정보센터 조세특례제한법 제126조의2 [시행 2026. 9. 18.]. 2026-12-13 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261213-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "신용카드 소득공제 — 총급여 25% 넘는 금액부터, 신용카드 15%·체크카드 30%·전통시장 40%";
+const desc = "조세특례제한법 제126조의2(2026-12-13 확인): 총급여의 25%를 넘는 카드 등 사용액부터 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%를 소득공제합니다. 한도는 연 250만 원(총급여 7천만 원 이하 300만 원)이고 자녀가 있으면 높아집니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "신용카드 소득공제율은 몇 %인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제126조의2 제2항에 따라 신용카드 사용분은 100분의 15, 직불카드·기명식선불카드·현금영수증 사용분은 100분의 30, 전통시장 사용분과 대중교통 이용분은 100분의 40입니다. 총급여 7천만 원 이하이면 문화체육 사용분도 100분의 30입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "총급여의 얼마를 넘게 써야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제1항에 따라 신용카드등사용금액의 연간합계액이 총급여의 100분의 25(최저사용금액)를 넘어야 합니다. 최저사용금액은 낮은 공제율이 붙는 사용분부터 차감하도록 제6호에 정해져 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "공제 한도는 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제10항에 따라 연 250만 원이고, 총급여 7천만 원 이하이면 연 300만 원입니다. 자녀 등이 있으면 총급여 7천만 원 이하는 1명 350만 원·2명 이상 400만 원, 7천만 원 초과는 1명 275만 원·2명 이상 300만 원입니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>신용카드 소득공제<br class="pcbr" /> 얼마를 넘게 쓰면 몇 %를 공제하나</h1>
+  <p class="sub">
+    조세특례제한법(국가법령정보센터, 2026-12-13 확인) 제126조의2의 사용처별 공제율과 연간 한도를 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">공제가 시작되는 문턱</p>
+    <p class="answer-num">총급여의 25%</p>
+    <p class="answer-sub">카드 등 연간 사용액이 총급여의 25%(최저사용금액)를 넘어야 공제가 생깁니다. 이 법은 2028년 12월 31일까지 쓴 금액에 적용합니다.</p>
+  </div>
+
+  <h2>사용처별 공제율 (제126조의2 제2항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>사용처</th><th>공제율</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><th>신용카드</th><td>15%</td><td>최저사용금액을 넘는 부분</td></tr>
+        <tr><th>직불카드·기명식선불카드·현금영수증 등</th><td>30%</td><td>전통시장·대중교통 사용분은 따로 40%</td></tr>
+        <tr><th>전통시장</th><td>40%</td><td>전통시장사용분</td></tr>
+        <tr><th>대중교통</th><td>40%</td><td>대중교통이용분</td></tr>
+        <tr><th>도서·신문·공연, 박물관·미술관·영화관, 체육시설</th><td>30%</td><td>총급여 7천만 원 이하일 때만 해당(7천만 원 초과는 제외)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>총급여 구간과 자녀 수에 따른 연간 한도 (제10항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>구분</th><th>자녀 등이 없을 때</th><th>자녀 등 1명</th><th>자녀 등 2명 이상</th></tr></thead>
+      <tbody>
+        <tr><th>총급여 7천만 원 이하</th><td>300만 원</td><td>350만 원</td><td>400만 원</td></tr>
+        <tr><th>총급여 7천만 원 초과</th><td>250만 원</td><td>275만 원</td><td>300만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>총급여 5,000만 원, 신용카드만 쓴 경우 (계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>연간 사용액</th><th>계산</th><th>공제액</th></tr></thead>
+      <tbody>
+        <tr><th>1,250만 원 이하(총급여의 25%)</th><td>문턱을 넘지 못함</td><td>0원</td></tr>
+        <tr><th>2,000만 원</th><td>(2,000만 − 1,250만) × 15%</td><td>112만 5천 원</td></tr>
+        <tr><th>3,000만 원</th><td>(3,000만 − 1,250만) × 15%</td><td>262만 5천 원 → 한도 300만 원 안</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>대상은 근로소득이 있는 거주자(일용근로자 제외)가 법인이나 사업자에게서 재화·용역을 받고 지급한 금액이며, 국외 사용액은 제외합니다.</li><li>한도를 넘는 금액이 있으면 전통시장·대중교통 사용분 등에 해당하는 금액을 한도에 더해 주는 규정이 제11항에 따로 있습니다(총급여 7천만 원 이하는 연 300만 원, 그 밖은 연 200만 원 범위로 읽힘).</li><li>제10항·제11항은 2025년 12월 23일 개정분이고, 법 시행(2026년 1월 1일) 전에 쓴 금액에는 종전 규정을 적용합니다(해당 법 부칙 제47조).</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>사업소득과 관련된 비용, 자동차 구입 대금 등 공제 제외 대상은 제7항에 열거되어 있으나 시행령 위임 부분은 확인하지 못했습니다.</li>
+    <li>제2항의 최저사용금액 차감 방식을 총급여 7천만 원 초과 구간까지 모두 풀어 본 것은 아닙니다. 위 계산 예는 신용카드만 쓴 경우입니다.</li>
+    <li>연말정산 신청 절차와 확인서 발급은 확인하지 못했습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 조세특례제한법 제126조의2 [시행 2026. 9. 18.] (https://www.law.go.kr/법령/조세특례제한법). 2026-12-13 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/income-tax-rate-brackets">→ 종합소득세율 구간</a>
+    <br />
+    <a href="/pension-account-tax-credit-rates">→ 연금저축 세액공제</a>
+    <br />
+    <a href="/child-tax-credit-age-by-year">→ 자녀세액공제</a>
+  </p>
+
+  <HundredAgeWalk 키="credit-card-income-deduction-rates" />
+  <NextQuestionBrief 모은것="조세특례제한법의 신용카드 등 사용금액 소득공제 구간" />
+</HundredYear>

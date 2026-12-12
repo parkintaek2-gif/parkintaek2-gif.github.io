@@ -1,0 +1,107 @@
+---
+/**
+ * /100y/education-expense-tax-credit-limits — 교육비 세액공제 — 15%, 한도는 대학생 1명 900만 원, 초중고·취학 전 1명 300만 원
+ *
+ * 출처  국가법령정보센터 소득세법 제59조의4 제3항 [화면 표시 시행 2026. 7. 1.]. 2026-12-13 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261213-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "교육비 세액공제 — 15%, 한도는 대학생 1명 900만 원, 초중고·취학 전 1명 300만 원";
+const desc = "소득세법 제59조의4 제3항(2026-12-13 확인): 교육비의 15%를 세액공제합니다. 배우자·자녀 등은 대학생 1명 연 900만 원, 초등학교 취학 전 아동과 초·중·고등학생 1명 연 300만 원까지 인정하고, 본인 교육비에는 한도 문장이 없습니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "교육비 세액공제율은 몇 %인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제59조의4 제3항에 따라 근로소득이 있는 거주자가 본인과 기본공제대상자를 위해 지급한 교육비의 100분의 15를 종합소득산출세액에서 공제합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "자녀 1명당 한도는 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제3항 제1호에 따라 대학생은 1명당 연 900만 원, 초등학교 취학 전 아동과 초·중·고등학생은 1명당 연 300만 원이 한도입니다. 대학원에 지급한 교육비는 이 호에서 제외됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "본인 교육비에는 한도가 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제3항 제2호(해당 거주자 본인)에는 금액 한도 문장이 없습니다. 대학원, 직업능력개발훈련 수강료, 일정한 학자금 대출 원리금 상환액도 본인 몫으로 들어갑니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>교육비 세액공제<br class="pcbr" /> 누구 몫이 얼마까지 인정되나</h1>
+  <p class="sub">
+    소득세법(국가법령정보센터, 2026-12-13 확인) 제59조의4 제3항의 공제율과 대상별 한도를 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">교육비 세액공제율</p>
+    <p class="answer-num">지급한 교육비의 15%</p>
+    <p class="answer-sub">자녀 등은 대학생 1명 연 900만 원(공제액 최대 135만 원), 초·중·고등학생과 취학 전 아동은 1명 연 300만 원(최대 45만 원)까지입니다(계산).</p>
+  </div>
+
+  <h2>누구를 위한 교육비인가에 따른 한도 (제59조의4 제3항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>대상</th><th>한도</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><th>본인(제2호)</th><td>한도 문장 없음</td><td>대학원, 직업능력개발훈련 수강료, 학자금 대출 원리금 상환액 포함</td></tr>
+        <tr><th>배우자·직계비속 등 중 대학생(제1호)</th><td>1명당 연 900만 원</td><td>대학원 교육비는 제외</td></tr>
+        <tr><th>배우자·직계비속 등 중 취학 전 아동과 초·중·고등학생(제1호)</th><td>1명당 연 300만 원</td><td>학원·체육시설은 시행령이 정한 금액만</td></tr>
+        <tr><th>기본공제대상자인 장애인의 특수교육비(제3호)</th><td>한도 문장 없음</td><td>시행령이 정한 시설·기관에 지급한 것</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>한도까지 낸 경우의 공제액 (계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>대상</th><th>인정 한도</th><th>공제액(15%)</th></tr></thead>
+      <tbody>
+        <tr><th>대학생 1명</th><td>900만 원</td><td>135만 원</td></tr>
+        <tr><th>초·중·고등학생 1명</th><td>300만 원</td><td>45만 원</td></tr>
+        <tr><th>취학 전 아동 1명</th><td>300만 원</td><td>45만 원</td></tr>
+        <tr><th>대학생 1명 + 초등학생 1명</th><td>1,200만 원</td><td>180만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>대상 가족의 나이와 소득 제한은 받지 않습니다(제3항 본문). 다만 일부 기관(제3호 나목)은 과세기간 종료일 현재 18세 미만만 해당합니다.</li><li>소득세나 증여세가 비과세되는 교육비는 공제하지 않습니다.</li><li>공제는 신청한 경우에 적용합니다(제6항).</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>교복 구입비, 체험학습비, 학원비 가운데 인정되는 금액은 대통령령에 있어 확인하지 못했습니다.</li>
+    <li>학자금 대출의 어떤 상환액이 공제 대상인지는 대통령령에 있어 확인하지 못했습니다.</li>
+    <li>어린이집·유치원 교육비의 세부 증빙과 연말정산 절차는 확인하지 못했습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 소득세법 제59조의4 제3항 [화면 표시 시행 2026. 7. 1.] (https://www.law.go.kr/법령/소득세법). 2026-12-13 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/training-card">→ 국민내일배움카드</a>
+    <br />
+    <a href="/child-tax-credit-age-by-year">→ 자녀세액공제</a>
+    <br />
+    <a href="/tutoring-per-participant">→ 사교육비, 참여 학생 1인당</a>
+  </p>
+
+  <HundredAgeWalk 키="education-expense-tax-credit-limits" />
+  <NextQuestionBrief 모은것="소득세법의 교육비 세액공제 한도" />
+</HundredYear>
