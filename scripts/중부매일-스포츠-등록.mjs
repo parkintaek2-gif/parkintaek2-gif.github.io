@@ -256,7 +256,8 @@ if (process.argv.includes('--첫걸음')) {
   /* 🔴 사장님 2026-12-06 「뉴시스 사진 못씀」 「연합뉴스 사진만 씀」 「협회, 구단 사진은 써도 된다고 했잖아」
      언론사 사진은 연합뉴스만. 협회·연맹·구단(KOVO 등)이 낸 사진은 쓴다. 다른 언론사 이름이 출처면 번호를 잡지 않는다 */
   for (const 장 of 기사.사진) {
-    if (다른언론사사진인가(장.설명)) { console.error('🔴 연합뉴스가 아닌 언론사 사진이다 — 연합뉴스나 협회·구단 사진만 쓴다: ' + String(장.설명 || '').slice(-40)); process.exit(1); }
+    /* 로또는 사장님 지시로 MBC 추첨방송 화면을 쓴다(「program.imbc.com/lotto 여기에서 앞으론 캡쳐해」) — 사진마다 허락 근거를 적은 것만 통과 */
+    if (!장.허락 && 다른언론사사진인가(장.설명)) { console.error('🔴 연합뉴스가 아닌 언론사 사진이다 — 연합뉴스나 협회·구단 사진만 쓴다: ' + String(장.설명 || '').slice(-40)); process.exit(1); }
   }
   for (const 장 of 기사.사진) {
     if (!fs.existsSync(path.resolve(뿌리, 장.파일))) { console.error('🔴 사진 파일이 없다 — ' + 장.파일); process.exit(1); }
