@@ -11,7 +11,7 @@
  *
  *   node scripts/check-jbnews-원고가-CMS에-들어갔나.mjs            화면에만 찍는다
  *   node scripts/check-jbnews-원고가-CMS에-들어갔나.mjs --알린다    빠진 것을 기록 파일에만 남긴다(사장님께 메일 안 보냄)
- *   CDP_ROOT=http://[::1]:9222 (CMS·메일함이 로그인된 업무용 크롬). MAIL_USER 기본 1(중부매일 계정 메일함)
+ *   CDP_ROOT=http://[::1]:9222 (CMS·메일함이 로그인된 업무용 크롬). MAIL_USER 기본 admin@klifedesign.net(원고가 오는 메일함 — 2026-12-12 번호 대신 주소로)
  * ⛔ 읽기만 한다. CMS 에 아무것도 저장하지 않는다.
  */
 import fs from 'node:fs';
@@ -57,7 +57,7 @@ if (process.argv.includes('--자가시험')) {
 }
 
 const 원고들 = [];
-await 새탭에서('https://mail.google.com/mail/u/' + (process.env.MAIL_USER || '1') + '/#search/' + encodeURIComponent('subject:"중부매일 원고" newer_than:2d'), async (c) => {
+await 새탭에서('https://mail.google.com/mail/?authuser=' + (process.env.MAIL_USER || 'admin@klifedesign.net') + '#search/' + encodeURIComponent('subject:"중부매일 원고" newer_than:2d'), async (c) => {
   await 자리잡기(c, { 최대: 60000 }); await 쉰다(7000);
   const 줄 = JSON.parse(String(await 재기(c, 'JSON.stringify([...document.querySelectorAll("div[role=main] tr.zA")].filter((e) => e.offsetWidth).map((r) => ({ 제목: (r.querySelector(".bog") || {}).innerText || "", 때: (r.querySelector(".xW span") || {}).title || "" })))', 20000)));
   for (const x of 줄) if (/중부매일 원고/.test(x.제목)) 원고들.push(x);

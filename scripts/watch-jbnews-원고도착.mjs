@@ -9,7 +9,7 @@
  *   새 원고가 보이면 docs/고정업무-마커/중부매일-새원고.log 에 한 줄 적는다. 5번 세션은 그 줄을 지켜보다
  *   바로 데스킹·미승인 입력을 한다.
  *
- *   node scripts/watch-jbnews-원고도착.mjs        (CDP_ROOT=http://[::1]:9222, MAIL_USER=1)
+ *   node scripts/watch-jbnews-원고도착.mjs        (CDP_ROOT=http://[::1]:9222, MAIL_USER 기본 admin@klifedesign.net — 2026-12-12 u/1 이 사장님 메일함으로 바뀌어 원고를 못 잡았다. 번호 대신 주소로 연다)
  * ⛔ 읽기만 한다.
  */
 import fs from 'node:fs';
@@ -27,7 +27,7 @@ let 줄 = [];
    mail-look-any 와 같은 검색어(따옴표 없음)로 바꾸고, 줄이 뜰 때까지 30초까지 기다린다.
    ⛔ 0건을 그대로 믿지 않는다 — 0건이면 «못 읽었다»로 남기고 본것 목록을 건드리지 않는다 */
 let 읽었나 = false;
-await 새탭에서('https://mail.google.com/mail/u/' + (process.env.MAIL_USER || '1') + '/#search/' + encodeURIComponent('subject:중부매일 원고 newer_than:1d'), async (c) => {
+await 새탭에서('https://mail.google.com/mail/?authuser=' + (process.env.MAIL_USER || 'admin@klifedesign.net') + '#search/' + encodeURIComponent('subject:중부매일 원고 newer_than:1d'), async (c) => {
   await 자리잡기(c, { 최대: 60000 });
   for (let i = 0; i < 10; i += 1) {
     await 쉰다(3000);
