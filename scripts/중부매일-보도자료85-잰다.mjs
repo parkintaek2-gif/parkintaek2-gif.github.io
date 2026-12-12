@@ -16,10 +16,13 @@ let 됨 = 0; let 안됨 = 0;
 for (const n of 번호들) {
   const 고친 = JSON.parse(fs.readFileSync(곳 + '보도자료85/' + n + '.json', 'utf8'));
   if (고친.버림) { console.log(n + ' ⏸ 버림 — ' + (고친.이유 || '')); continue; }
-  const 선행 = fs.readFileSync(곳 + '보도자료85-선행/' + n + '.txt', 'utf8');
-  const r = 재기(고친.문단.join('\n'), 선행);
+  /* 2026-12-12 사장님 「비교 대상 기사=모든 선행기사?」 — 남겨 둔 선행 기사 «전부»와 견줘 가장 많이 겹치는 것으로 판정한다 */
+  const 모두파일 = 곳 + '보도자료85-선행/' + n + '.all.json';
+  const 선행들 = fs.existsSync(모두파일) ? JSON.parse(fs.readFileSync(모두파일, 'utf8')) : [fs.readFileSync(곳 + '보도자료85-선행/' + n + '.txt', 'utf8')];
+  const r = 선행들.map((선행) => 재기(고친.문단.join('\n'), 선행)).reduce((a, b) => (b.비중85 > a.비중85 ? b : a));
+  r.몇건 = 선행들.length;
   const 좋다 = r.비중85 <= 30;
   if (좋다) 됨 += 1; else 안됨 += 1;
-  console.log(n + ' ' + (좋다 ? '🟢' : '🔴') + ' 85% 이상 문장 ' + r.n85 + '/' + r.문장수 + '(' + r.비중85 + '%) · 80% 이상 ' + r.비중80 + '%');
+  console.log(n + ' ' + (좋다 ? '🟢' : '🔴') + ' 85% 이상 문장 ' + r.n85 + '/' + r.문장수 + '(' + r.비중85 + '%) · 80% 이상 ' + r.비중80 + '%' + ' · 선행 ' + r.몇건 + '건과 대조');
 }
 console.log('맞춘 것 ' + 됨 + ' · 더 고칠 것 ' + 안됨);

@@ -32,6 +32,7 @@ let 더함 = 0;
 for (const x of Object.values(잰것)) {
   if (!/^고칠/.test(x.보도자료판정 || '') || !x.선행본문) continue;
   fs.writeFileSync(선행방 + x.번호 + '.txt', x.선행본문, 'utf8');
+  if (Array.isArray(x.선행본문들) && x.선행본문들.length) fs.writeFileSync(선행방 + x.번호 + '.all.json', JSON.stringify(x.선행본문들.map((y) => y.본문)), 'utf8');   /* 모든 선행 기사(2026-12-12) */
   if (있다.has(x.번호)) continue;
   대상.push({ 번호: x.번호, 월: String(x.시각 || '').slice(5, 7), 갈래: '그대로', 제목: x.제목, 날짜: String(x.시각 || '').replace('T', ' ').slice(0, 19), 선행: x.상대, 선행주소: x.상대주소, 비중85: x.비중85, 비중80: x.비중80 });
   있다.add(x.번호); 더함 += 1;
@@ -50,7 +51,7 @@ if (묶음수) {
     n += 1;
     const 묶 = 남은.slice(i, i + 묶음수).map((x) => {
       const 원 = JSON.parse(fs.readFileSync(path.join(곳, '원문', x.번호 + '.json'), 'utf8'));
-      return { 번호: x.번호, 날짜: x.날짜, 기자: 원.상태?.기자명 || '', 원제목: 원.상태?.제목 || x.제목, 원부제: 원.부제 || '', 원본문: 글만(원.본문), 선행: x.선행, 선행본문: fs.readFileSync(선행방 + x.번호 + '.txt', 'utf8'), 비중85: x.비중85 };
+      return { 번호: x.번호, 날짜: x.날짜, 기자: 원.상태?.기자명 || '', 원제목: 원.상태?.제목 || x.제목, 원부제: 원.부제 || '', 원본문: 글만(원.본문), 선행: x.선행, 선행본문: fs.readFileSync(선행방 + x.번호 + '.txt', 'utf8'), 선행본문들: fs.existsSync(선행방 + x.번호 + '.all.json') ? JSON.parse(fs.readFileSync(선행방 + x.번호 + '.all.json', 'utf8')) : undefined, 비중85: x.비중85 };
     });
     fs.writeFileSync(묶음방 + String(n).padStart(3, '0') + '.json', JSON.stringify(묶, null, 1));
     console.log('묶음 ' + n + ' · ' + 묶.length + '건');
