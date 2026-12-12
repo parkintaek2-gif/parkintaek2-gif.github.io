@@ -45,6 +45,7 @@ export function 새본문만들기(원문html, 문단) {
   return { html: 몸.join('\n'), 사진수: 앞.length + 뒤.length, 표기 };
 }
 
+export const 제목바로 = (t) => String(t || '').replace(/&hellip;/g, '…').replace(/&middot;/g, '·').replace(/&lsquo;/g, '‘').replace(/&rsquo;/g, '’').replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&nbsp;/g, ' ');
 const 넣는글 = (제목, 부제, 요약, html) => [
   '(() => {',
   '  const 넣기 = (q, 값) => { const e = document.querySelector(q); if (!e) return q + " 칸이 없다"; e.value = 값;',
@@ -73,7 +74,8 @@ async function 한건(번호, 미리) {
   if (!바랄) return { 된것: false, 말: '🔴 갈래를 모른다 ' + 원문.갈래 };
   if (!고친.제목 || !Array.isArray(고친.문단) || 고친.문단.length < 3) return { 된것: false, 말: '🔴 고친 원고가 비었다' };
   /* 사장님 2026-12-08 「제목은 가급적 바꾸지마」 — 제목은 원문 것을 그대로 쓴다. 고친 제목은 쓰지 않는다 */
-  const 쓸제목 = 원문.상태.제목;
+  /* 2026-12-12 — 제목에 글자 그대로 남은 HTML 코드(&hellip; 등)는 바른 글자로 넣는다(공개 화면에 「&amp;hellip;」로 찍혀 있었다) */
+  const 쓸제목 = 제목바로(원문.상태.제목);
   const 제목만 = process.argv.includes('--제목되돌리기');
   const 새 = 새본문만들기(원문.본문, 고친.문단);
   const 요약 = 글만(새.html).slice(0, 300);
@@ -102,7 +104,7 @@ async function 한건(번호, 미리) {
     const 뼈 = (s) => 글만(s).replace(/&[a-z]+;|&#\d+;/g, '').replace(/[^0-9A-Za-z가-힣]/g, '');
     const 우리것 = process.env.JB_RESAVE_OWN === '1' && Array.isArray(고친.문단) && 고친.문단.length
       && 고친.문단.filter((p) => 뼈(지금.본문).includes(뼈(p).slice(0, 40))).length >= Math.ceil(고친.문단.length * 0.8);   /* 정정 한두 문단은 달라도 된다 */
-    if (!우리것 && (전.제목 !== 원문.상태.제목 || 글만(지금.본문) !== 글만(원문.본문))) return { 된것: false, 말: '🔴 원문을 받은 뒤 기사가 바뀌었다 — 덮어쓰지 않았다' };
+    if (!우리것 && (제목바로(전.제목) !== 제목바로(원문.상태.제목) || 글만(지금.본문) !== 글만(원문.본문))) return { 된것: false, 말: '🔴 원문을 받은 뒤 기사가 바뀌었다 — 덮어쓰지 않았다' };
 
     const r = String(await 재기(c, 넣는글(쓸제목, 고친.부제 || '', 요약, 새.html), 25000));
     if (r !== '넣었다') return { 된것: false, 말: '🔴 ' + r };
