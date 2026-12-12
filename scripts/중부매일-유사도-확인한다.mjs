@@ -172,7 +172,7 @@ if (월) {
   for (const f of fs.readdirSync(D)) { if (!f.endsWith('-' + 월 + '.json')) continue; const j = JSON.parse(fs.readFileSync(D + f, 'utf8')); const b = Array.isArray(j) ? j : Object.values(j).find(Array.isArray); for (const r of b) if (!영[r[0]]) 영[r[0]] = 묶음(r[1]); }
   const 갈 = new Set(JSON.parse(fs.readFileSync('docs/자국/중부매일-분류변경-대상-20261204.json', 'utf8')).filter((x) => x.분류 === '보도자료' && /^2026-12-(1|2)/.test(x.날)).map((x) => String(x.번호)));
   try { for (const x of JSON.parse(fs.readFileSync('docs/자국/중부매일-2월-보도자료-대상-20261209.json', 'utf8')).filter((x) => /^2026-12-/.test(x.날))) 갈.add(String(x.번호)); } catch { /* 없으면 넘어간다 */ }
-  번호들 = Object.entries(영).filter(([k, v]) => v === '안' && !갈.has(k)).map(([k]) => k).sort();
+  번호들 = Object.entries(영).filter(([k, v]) => v === '안' && !갈.has(k)).map(([k]) => k).sort();   /* 사장님 2026-12-12 「인사·부고·칼럼 같은 분류는 … 측정 하지마」 */
   곳 = 방 + 월 + '.json';
 }
 /* 보도자료 — 사장님 2026-12-11 「2026년 승인된 보도자료로 분류된 기사들도 유사도 85% 이하로 맞춰」

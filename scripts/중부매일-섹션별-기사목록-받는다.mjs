@@ -9,7 +9,8 @@ import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 const 쉰다 = (ms) => new Promise((r) => setTimeout(r, ms));
 const 연 = process.argv[2] || '2026';
 const 끝월 = Number(process.argv[3] || 11);
-const 섹션들 = ['S1N1', 'S1N2', 'S1N3', 'S1N4', 'S1N10', 'S1N32', 'S1N9', 'S1N27', 'S1N29'];
+/* 2026-12-12 사장님 「각 월마다 측정은 모든 기사를 대상으로 끝내」 → 「5개 섹션 중 라이프만 해」 — 라이프(S1N11)만 더한다. 오피니언·사람들·임시·운세는 받지 않는다 */
+const 섹션들 = (process.env.JB_SECTIONS || 'S1N1,S1N2,S1N3,S1N4,S1N10,S1N32,S1N9,S1N27,S1N29,S1N11').split(',');
 const 끝날 = (m) => new Date(Number(연), m, 0).getDate();
 const 방 = 'docs/자국/중부매일-섹션별-기사목록-' + 연;
 fs.mkdirSync(방, { recursive: true });
