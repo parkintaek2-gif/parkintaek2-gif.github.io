@@ -228,6 +228,17 @@ export async function 한건바꾸기(번호, 바랄것) {
       }
       한말.push('본문 표기 ' + 몇곳 + '곳');
     }
+    /* 2026-12-12 사장님 「운세 … 요건에 미치지 못하는 경우엔 유사도 낮춰 수정할 것」 — 본문을 통째로 갈아 끼운다(옛 본문을 받아 새 본문을 돌려주는 함수) */
+    if (typeof 바랄것.본문통째 === 'function') {
+      let b = null;
+      try { b = JSON.parse(String(await 재기(붙음, 본문읽는글, 25000))); } catch { b = null; }
+      if (!b || !b.본문) return { 된것: false, 전, 말: '🔴 본문을 못 읽었다 — 아무것도 저장하지 않았다' };
+      const 새글 = 바랄것.본문통째(b.본문, 전);
+      if (!새글 || typeof 새글 !== 'string') return { 된것: false, 전, 말: '🔴 새 본문을 만들지 못했다 — 저장하지 않았다' };
+      const r = String(await 재기(붙음, 본문넣는글(새글, b.어디), 25000));
+      if (r !== '넣었다') return { 된것: false, 전, 말: '🔴 본문 — ' + r };
+      한말.push('본문 ' + b.본문.length + '→' + 새글.length + '자');
+    }
     if (바랄것.섹션1) {
       const r = String(await 재기(붙음, 골라넣기글('#sectionCode', 바랄것.섹션1), 25000));
       한말.push('1차 ' + r);

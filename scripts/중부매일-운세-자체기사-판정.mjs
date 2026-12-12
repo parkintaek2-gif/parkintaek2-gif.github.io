@@ -25,7 +25,7 @@ const 기사들 = 목록.map((x) => {
   if (!fs.existsSync(f)) return null;
   const o = JSON.parse(fs.readFileSync(f, 'utf8'));
   let 본문 = 글로(o.본문);
-  if (고친것쓰기 && fs.existsSync(고친방 + x.n + '.json')) 본문 = JSON.parse(fs.readFileSync(고친방 + x.n + '.json', 'utf8')).문단.join('\n');
+  if (고친것쓰기 && fs.existsSync(고친방 + x.n + '.html')) 본문 = 글로(fs.readFileSync(고친방 + x.n + '.html', 'utf8'));
   return { n: x.n, 제목: x.제목, 날: 날(x.제목), 갈래: x.제목.includes('별자리') ? '별자리' : '띠별', 문장: 문장들(본문) };
 }).filter(Boolean).sort((a, b) => a.날 - b.날 || Number(a.n) - Number(b.n));
 
