@@ -18,7 +18,7 @@ const cell = (text, w, head, align) => new TableCell({
   width: { size: w, type: WidthType.DXA },
   verticalAlign: VerticalAlign.CENTER,
   shading: head ? { type: ShadingType.CLEAR, color: 'auto', fill: NAVY } : undefined,
-  margins: { top: 80, bottom: 80, left: 100, right: 100 },
+  margins: { top: 50, bottom: 50, left: 100, right: 100 },
   borders: { top: border, bottom: border, left: border, right: border },
   children: String(text).split('\n').map((line) => new Paragraph({ alignment: align || AlignmentType.CENTER, children: [t(line, { bold: head, color: head ? 'FFFFFF' : undefined, size: 19 })] })),
 });
@@ -33,6 +33,13 @@ const 기준 = table([2200, 3600, 3200], [
   ['보도자료', '먼저 나간 다른 매체 기사와 비교해 유사도 85% 이상 문장이 전체의 50% 이상이면 정비 대상', '85% 이상 문장 비중 30% 이하'],
   ['자체기사', '유사도 80% 이상 문장이 전체의 50% 이상이면 정비 대상', '80% 이상 문장 비중 30% 이하'],
   ['비교 대상', '해당 기사보다 먼저 나간 다른 매체 기사 전부', '가장 많이 겹치는 기사로 판정'],
+]);
+
+const 적정량 = table([2000, 4300, 1700, 1000], [
+  ['항목', '내용', '진행', '남은 것'],
+  ['월 70건 초과분\n보도자료 재분류', '기자 1인당 월 70건을 넘는 기사 가운데 기자 제출 목록 등으로 고른 기사를 보도자료로 재분류\n(대상 기자 6명, 제목·본문·노출시간은 그대로)', '1,109 / 1,109건\n(12-12 현재 1,003건)', '0건'],
+  ['2월 보도자료\n분류 정정', '2월 게재 기사 가운데 보도자료 성격의 기사를 보도자료로 재분류', '395 / 395건\n(12-12 현재 258건)', '0건'],
+  ['합계', '', '1,504 / 1,504건\n(12-12 현재 1,261건)', '0건'],
 ]);
 
 const 현황 = table([2000, 4300, 1700, 1000], [
@@ -61,17 +68,14 @@ const doc = new Document({
   sections: [{
     properties: { page: { margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } },
     children: [
-      p('중부매일 2026년 기사 유사도 정비 현황', { size: 32, bold: true, color: NAVY, align: AlignmentType.CENTER, after: 80 }),
-      p('2026년 12월', { size: 20, align: AlignmentType.CENTER, after: 300 }),
-      p('1. 판정 기준', { size: 24, bold: true, color: NAVY }),
-      기준,
-      p('', { after: 200 }),
-      p('2. 진행 현황', { size: 24, bold: true, color: NAVY }),
+      p('중부매일 2026년 기사 정비 현황', { size: 32, bold: true, color: NAVY, align: AlignmentType.CENTER, after: 80 }),
+      p('2026년 12월', { size: 20, align: AlignmentType.CENTER, after: 120 }),
+      p('1. 1인당 적정량 준수 업무 현황', { size: 24, bold: true, color: NAVY }),
+      적정량,
+      p('', { after: 60 }),
+      p('2. 자체기사화 업무 현황', { size: 24, bold: true, color: NAVY }),
       현황,
       p('※ 남은 것 0건을 가정한 완료 기준입니다. 측정이 끝나지 않은 항목의 건수는 지금까지의 발생 비율로 추산한 값(약)이며, 괄호 안은 2026년 12월 12일 실제 처리 건수입니다.', { size: 17, after: 120 }),
-      p('', { after: 200 }),
-      p('3. 다시 쓰기 원칙', { size: 24, bold: true, color: NAVY }),
-      원칙,
     ],
   }],
 });
