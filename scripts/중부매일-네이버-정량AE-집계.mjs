@@ -21,8 +21,11 @@ for (let m = 1; m <= 11; m += 1) {
       if (본.has(번호)) continue; 본.add(번호); const k = 묶음(이름); if (k in 영) 영[k] += 1;
     }
   }
+  /* 2026-12-13 사장님 「운세도 자체기사 기준 충족하잖아. 문화이므로 평가 대상이고」 — 오늘의 운세(S1N33)를 문화와 기자별 건수에 더한다 */
+  let 운세 = 0; const 운세곳 = 'docs/자국/중부매일-섹션별-기사목록-2026/S1N33-' + mm + '.json';
+  if (fs.existsSync(운세곳)) for (const [번호, , 기자] of JSON.parse(fs.readFileSync(운세곳, 'utf8')).것) { if (본.has(번호)) continue; 본.add(번호); 영.문화 += 1; 운세 += 1; const k = 기자 || '(없음)'; (기자월[k] ||= {})[m] = (기자월[k][m] || 0) + 1; }
   for (const r of 일반) { const k = r.바이라인 || '(없음)'; (기자월[k] ||= {})[m] = (기자월[k][m] || 0) + 1; }
-  월들.push({ 월: m, 일반: 일반.length, 보도자료: 보.length, 일반높_전: 높(일반).length, 일반높_지금: 지금높(일반).length, 보도높_전: 높(보).length, 보도높_지금: 지금높(보).length, 못잼: 못(일반) + 못(보), 영, 기획, 공통바이라인: 일반.filter((r) => r.공통바이라인).length + 보.filter((r) => r.공통바이라인).length });
+  월들.push({ 월: m, 운세, 일반: 일반.length + 운세, 보도자료: 보.length, 일반높_전: 높(일반).length, 일반높_지금: 지금높(일반).length, 보도높_전: 높(보).length, 보도높_지금: 지금높(보).length, 못잼: 못(일반) + 못(보), 영, 기획, 공통바이라인: 일반.filter((r) => r.공통바이라인).length + 보.filter((r) => r.공통바이라인).length });
 }
 const 비 = (높, 전체) => Math.round((1 - 높 / 전체) * 1000) / 10;
 console.log('월\t일반\t보도자료\t일반 유사도높음(전→지금)\t보도 유사도높음(전→지금)\t자체비율 일반만(전→지금)\t자체비율 보도포함(전→지금)\t5영역합\t문화%\t스포츠%\t기획·특집\t공통바이라인\t못잼');
