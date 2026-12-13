@@ -96,10 +96,18 @@ await 새탭에서('https://docs.google.com/spreadsheets/d/' + 시트id + '/edit
     if (!넣는다) { 말.push('· ' + 칸 + ' ' + 이름 + ' ' + 머리 + ' ' + (지금값 || '(빈칸)') + ' → ' + (값 === '' ? '(빈칸)' : 값)); return; }
     if ((await 읽는다(열.이름 + 줄)) !== 이름) { 말.push('🔴 ' + 칸 + ' — 줄이 바뀌었다. 넣지 않았다'); 탈 += 1; return; }
     await 쉰다(400);
-    if (값 === '') { await h.go(칸); await h.key('Delete', 'Delete', 46); await 쉰다(400); }
-    else await h.typeDown(칸.replace(/\d+$/, ''), 줄, [값], 시트이름);
-    const 뒤 = await 읽는다(칸); const 이름뒤 = await 읽는다(열.이름 + 줄);
-    if (이름뒤 !== 이름) { 말.push('🔴 ' + 열.이름 + 줄 + ' 이름 칸이 바뀌었다(' + 이름뒤 + ') — 되돌리고 멈춘다'); await h.typeDown(열.이름, 줄, [이름], 시트이름); 탈 += 100; return; }
+    let 뒤 = ''; let 이름뒤 = '';
+    for (let 번 = 1; 번 <= 3; 번 += 1) {
+      await h.go(칸); await 쉰다(700);
+      if (값 === '') { await h.key('Delete', 'Delete', 46); await 쉰다(400); }
+      else await h.typeDown(칸.replace(/d+$/, ''), 줄, [값], 시트이름);
+      await 쉰다(800);
+      이름뒤 = await 읽는다(열.이름 + 줄); await 쉰다(300); 뒤 = await 읽는다(칸);
+      if (이름뒤 === 이름 && 뒤 === String(값)) break;
+      if (이름뒤 !== 이름) { await h.typeDown(열.이름, 줄, [이름], 시트이름); await 쉰다(1200); 이름뒤 = await 읽는다(열.이름 + 줄); 말.push('⚠ ' + 열.이름 + 줄 + ' 이름 칸에 값이 들어가 되돌렸다 — ' + 번 + '번째'); }
+      await 쉰다(1500);
+    }
+    if (이름뒤 !== 이름) { 말.push('🔴 ' + 열.이름 + 줄 + ' 이름 칸이 바뀌었다(' + 이름뒤 + ') — 되돌리지 못했다. 멈춘다'); 탈 += 100; return; }
     const 맞다 = 뒤 === String(값);
     if (!맞다) 탈 += 1;
     말.push((맞다 ? '✔ ' : '🔴 ') + 칸 + ' ' + 이름 + ' ' + 머리 + ' ' + (지금값 || '(빈칸)') + ' → ' + (값 === '' ? '(빈칸)' : 값) + (맞다 ? '' : ' · 지금 ' + 뒤));

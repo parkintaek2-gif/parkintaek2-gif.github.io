@@ -17,7 +17,7 @@ if (today > '2026-12-28') { log('기간이 끝났다 — 아무것도 하지 않
   const old = fs.readdirSync(D).filter((f) => f.endsWith('-12.json'));
   const keep = 'docs/자국/jb-dec-list-prev/'; fs.mkdirSync(keep, { recursive: true });
   for (const f of old) fs.renameSync(D + f, keep + f);
-  const r = spawnSync(node, ['scripts/중부매일-섹션별-기사목록-받는다.mjs', '2026', '12'], { env: { ...env, JB_SECTIONS: 'S1N1,S1N2,S1N3,S1N4,S1N10,S1N32,S1N9,S1N27,S1N29,S1N11,S1N33' }, encoding: 'utf8', timeout: 3600 * 1000 });
+  const r = spawnSync(node, ['scripts/중부매일-섹션별-기사목록-받는다.mjs', '2026', '12'], { env: { ...env, JB_SECTIONS: 'S1N1,S1N2,S1N3,S1N4,S1N10,S1N32,S1N9,S1N27,S1N29,S1N11' }, encoding: 'utf8', timeout: 3600 * 1000 });
   const got = fs.readdirSync(D).filter((f) => f.endsWith('-12.json'));
   if (got.length < old.length) { for (const f of old) if (!got.includes(f)) fs.copyFileSync(keep + f, D + f); log('목록을 다 받지 못해 옛 목록으로 채웠다 · 받은 것 ' + got.length + ' / ' + old.length + ' · ' + String(r.stdout || '').trim().split('\n').pop()); }
   else log('12월 목록 새로 받음 · ' + got.length + '개 섹션');
@@ -34,8 +34,7 @@ const v = Object.values(JSON.parse(fs.readFileSync('docs/자국/중부매일-유
 const saved = new Set(JSON.parse(fs.readFileSync('docs/자국/중부매일-전면데스킹-20261208/저장기록-자체80.json', 'utf8')).filter((x) => x.된것).map((x) => String(x.번호)));
 const bad = v.filter((x) => x.비중80 >= 50 && !saved.has(String(x.번호)));
 const by = {}; for (const x of v) by[x.바이라인 || '(없음)'] = (by[x.바이라인 || '(없음)'] || 0) + 1;
-const unsePath = 'docs/자국/중부매일-유사도-2026/운세.json';
-if (fs.existsSync(unsePath)) for (const x of Object.values(JSON.parse(fs.readFileSync(unsePath, 'utf8')))) if (String(x.시각).slice(0, 7) === '2026-12') by[x.바이라인 || '(없음)'] = (by[x.바이라인 || '(없음)'] || 0) + 1;
+/* 2026-12-13 20:56 오늘의 운세는 네이버 오피니언으로 바뀌어 평가 대상이 아니다 — 기자별 건수에 더하지 않는다 */
 const near = Object.entries(by).filter(([, n]) => n >= 65).sort((a, b) => b[1] - a[1]);
 const last = v.map((x) => String(x.시각).slice(0, 10)).sort().pop();
 log('12월 일반 ' + v.length + '건 · 마지막 게재일 ' + last + ' · 기준 넘은 기사 ' + bad.length + ' · 65건 이상 기자 ' + near.map((e) => e.join(' ')).join(', '));

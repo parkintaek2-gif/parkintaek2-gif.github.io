@@ -1,0 +1,56 @@
+{
+ "3-토": {
+  "year": 1986,
+  "month": 4,
+  "day": 16,
+  "hour": 23,
+  "minute": 30,
+  "calendar": "solar",
+  "gender": "female"
+ },
+ "5-수": {
+  "year": 1990,
+  "month": 7,
+  "day": 25,
+  "hour": 21,
+  "minute": 30,
+  "calendar": "solar",
+  "gender": "male"
+ },
+ "6-원국에 용신이 없는 사주": {
+  "year": 1963,
+  "month": 12,
+  "day": 6,
+  "hour": 4,
+  "minute": 30,
+  "calendar": "solar",
+  "gender": "female"
+ },
+ "2-화": {
+  "year": 1993,
+  "month": 1,
+  "day": 18,
+  "hour": 11,
+  "minute": 30,
+  "calendar": "solar",
+  "gender": "male"
+ },
+ "1-목": {
+  "year": 1999,
+  "month": 7,
+  "day": 6,
+  "hour": 11,
+  "minute": 30,
+  "calendar": "solar",
+  "gender": "male"
+ },
+ "4-금": {
+  "year": 1969,
+  "month": 6,
+  "day": 22,
+  "hour": 8,
+  "minute": 30,
+  "calendar": "solar",
+  "gender": "male"
+ }
+}
