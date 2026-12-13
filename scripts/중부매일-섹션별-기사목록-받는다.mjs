@@ -20,7 +20,7 @@ await 새탭에서('https://cms.jbnews.com/news/articleList.html?sc_area=A&sc_sd
   await 쉰다(3000);
   const 한쪽 = async (섹, m, p) => {
     const mm = String(m).padStart(2, '0');
-    const u = './articleList.html?sc_section_code=' + 섹 + '&sc_sub_section_code=&sc_serial_code=&sc_area=A&sc_level=&sc_article_type=&sc_view_level=&sc_sdate=' + 연 + '-' + mm + '-01&sc_edate=' + 연 + '-' + mm + '-' + 끝날(m) + '&sc_serial_number=&sc_word=&sc_word2=&sc_andor=OR&sc_order_by=E&view_type=sm&page=' + p;
+    const u = './articleList.html?sc_section_code=' + 섹.split('_')[0] + '&sc_sub_section_code=' + (섹.split('_')[1] || '') + '&sc_serial_code=&sc_area=A&sc_level=&sc_article_type=&sc_view_level=&sc_sdate=' + 연 + '-' + mm + '-01&sc_edate=' + 연 + '-' + mm + '-' + 끝날(m) + '&sc_serial_number=&sc_word=&sc_word2=&sc_andor=OR&sc_order_by=E&view_type=sm&page=' + p;
     const 글 = '(async () => { const r = await fetch(' + JSON.stringify(u) + ', { credentials: "include" }); if (!r.ok) return JSON.stringify({ 탈: "HTTP " + r.status }); const d = new DOMParser().parseFromString(await r.text(), "text/html"); const t = d.body.textContent; const m = t.match(/전체[^0-9]{0,3}([0-9,]+)[^0-9]{0,2}건/); const 것 = []; for (const li of [...d.querySelectorAll("ul.type2 > li")]) { const a = li.querySelector("a[href*=idxno]"); if (!a) continue; const by = li.querySelector(".byline"); const 쪼갠 = by ? [...by.querySelectorAll("em,span,li")].map((e) => e.textContent.trim()).filter(Boolean) : []; 것.push([(a.getAttribute("href").split("idxno=")[1] || "").split("&")[0], 쪼갠[0] || (by ? by.textContent.trim().slice(0, 30) : ""), 쪼갠[1] || ""]); } return JSON.stringify({ 전체: m ? Number(m[1].split(",").join("")) : null, 것 }); })()';
     return JSON.parse(String(await 재기(c, 글, 40000)));
   };
