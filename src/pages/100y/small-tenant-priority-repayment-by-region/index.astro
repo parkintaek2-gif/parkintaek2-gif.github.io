@@ -1,0 +1,107 @@
+---
+/**
+ * /100y/small-tenant-priority-repayment-by-region — 소액임차인 최우선변제금 — 서울은 보증금 1억 6,500만 원 이하, 최대 5,500만 원까지
+ *
+ * 출처  국가법령정보센터 주택임대차보호법 시행령 제10조·제11조 [시행 2026. 7. 1.]. 2026-12-14 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261214-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "소액임차인 최우선변제금 — 서울은 보증금 1억 6,500만 원 이하, 최대 5,500만 원까지";
+const desc = "주택임대차보호법 시행령 제10조·제11조(2026-12-14 확인): 서울은 보증금 1억 6,500만 원 이하인 임차인이 5,500만 원까지, 과밀억제권역은 1억 4,500만 원 이하가 4,800만 원까지, 광역시 등은 8,500만 원 이하가 2,800만 원까지, 그 밖의 지역은 7,500만 원 이하가 2,500만 원까지 우선변제를 받습니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "소액임차인 최우선변제금은 지역별로 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "주택임대차보호법 시행령 제10조 제1항에 따라 우선변제를 받을 보증금 중 일정액은 서울 5,500만 원, 과밀억제권역(서울 제외)·세종·용인·화성·김포 4,800만 원, 광역시 등 2,800만 원, 그 밖의 지역 2,500만 원 이하입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "소액임차인은 보증금이 얼마 이하인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제11조에 따라 보증금이 서울 1억 6,500만 원, 과밀억제권역(서울 제외)·세종·용인·화성·김포 1억 4,500만 원, 광역시 등 8,500만 원, 그 밖의 지역 7,500만 원 이하인 임차인입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "최우선변제금이 주택 가격의 절반을 넘으면 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제10조 제2항에 따라 보증금 중 일정액이 주택가액의 2분의 1을 넘으면 주택가액의 2분의 1까지만 우선변제권이 있습니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>소액임차인 최우선변제금<br class="pcbr" /> 지역별로 얼마까지 먼저 받나</h1>
+  <p class="sub">
+    주택임대차보호법 시행령(국가법령정보센터, 2026-12-14 확인) 제10조와 제11조의 지역별 금액을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">서울의 최우선변제 금액</p>
+    <p class="answer-num">보증금 1억 6,500만 원 이하 → 5,500만 원까지</p>
+    <p class="answer-sub">지역은 서울, 과밀억제권역 등, 광역시 등, 그 밖의 지역 네 구간으로 나뉩니다. 금액은 지역마다 다릅니다.</p>
+  </div>
+
+  <h2>지역별 소액임차인 범위와 최우선변제 금액 (시행령 제10조·제11조)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>지역</th><th>소액임차인 보증금(이하)</th><th>우선변제 받을 일정액(이하)</th></tr></thead>
+      <tbody>
+        <tr><th>서울특별시</th><td>1억 6,500만 원</td><td>5,500만 원</td></tr>
+        <tr><th>과밀억제권역(서울 제외)·세종특별자치시·용인시·화성시·김포시</th><td>1억 4,500만 원</td><td>4,800만 원</td></tr>
+        <tr><th>광역시(과밀억제권역·군지역 제외)·안산시·광주시·파주시·이천시·평택시</th><td>8,500만 원</td><td>2,800만 원</td></tr>
+        <tr><th>그 밖의 지역</th><td>7,500만 원</td><td>2,500만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>주택 가격의 절반 한도를 적용해 본 예 (제10조 제2항, 계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>상황</th><th>계산</th><th>우선변제 일정액</th></tr></thead>
+      <tbody>
+        <tr><th>서울, 보증금 1억 원, 주택가액 1억 원</th><td>일정액 5,500만 원 > 주택가액 1억 원의 2분의 1(5,000만 원)</td><td>5,000만 원</td></tr>
+        <tr><th>서울, 보증금 1억 원, 주택가액 3억 원</th><td>일정액 5,500만 원 < 3억 원의 2분의 1(1억 5,000만 원)</td><td>5,500만 원</td></tr>
+        <tr><th>서울, 보증금 2억 원</th><td>보증금 1억 6,500만 원 초과</td><td>소액임차인에 해당하지 않음</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>임차인이 2명 이상이고 각자의 일정액을 합한 금액이 주택가액의 2분의 1을 넘으면 각 임차인의 일정액 비율로 나눕니다(제10조 제3항).</li><li>하나의 주택에서 가정공동생활을 하는 임차인들은 1명으로 보고 보증금을 합산합니다(제10조 제4항).</li><li>이 글의 표는 시행령 조문의 금액입니다. 조문은 2026년 7월 1일 시행 판입니다.</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>소액임차인이 되려면 갖춰야 하는 요건(주택의 인도, 주민등록 시기 등)은 주택임대차보호법 본문에 있어 이 글에서 확인하지 못했습니다.</li>
+    <li>경매 배당에서 최우선변제금이 다른 채권보다 얼마나 앞서는지, 신청 절차는 확인하지 못했습니다.</li>
+    <li>과밀억제권역에 속하는 구체적인 시·군·구는 수도권정비계획법에 있어 확인하지 못했습니다.</li>
+    <li>상가 임대차는 다른 법·다른 금액이며 별도 글에 놓았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 주택임대차보호법 시행령 제10조·제11조 [시행 2026. 7. 1.] (https://www.law.go.kr/법령/주택임대차보호법시행령). 2026-12-14 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/housing-lease-renewal-right-rules">→ 주택 계약갱신요구권</a>
+    <br />
+    <a href="/commercial-lease-protection-limits-by-region">→ 상가 임대차 보호 범위</a>
+    <br />
+    <a href="/brokerage-fee-seoul">→ 서울 중개보수</a>
+  </p>
+
+  <HundredAgeWalk 키="small-tenant-priority-repayment-by-region" />
+  <NextQuestionBrief 모은것="주택임대차보호법 시행령의 소액임차인 보증금 범위와 최우선변제 금액" />
+</HundredYear>

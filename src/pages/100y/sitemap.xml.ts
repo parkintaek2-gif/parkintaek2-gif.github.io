@@ -502,6 +502,13 @@ export const GET: APIRoute = () => {
     { path: '/wage-income-tax-credit-cap-by-salary', priority: '0.7', changefreq: 'yearly' },
     { path: '/financial-income-withholding-rates', priority: '0.7', changefreq: 'yearly' },
     { path: '/inheritance-deductions-amounts', priority: '0.7', changefreq: 'yearly' },
+    { path: '/small-tenant-priority-repayment-by-region', priority: '0.7', changefreq: 'yearly' },
+    { path: '/commercial-lease-protection-limits-by-region', priority: '0.7', changefreq: 'yearly' },
+    { path: '/simplified-vat-taxpayer-revenue-thresholds', priority: '0.7', changefreq: 'yearly' },
+    { path: '/drunk-driving-penalty-by-blood-alcohol', priority: '0.7', changefreq: 'yearly' },
+    { path: '/juvenile-criminal-responsibility-age', priority: '0.7', changefreq: 'yearly' },
+    { path: '/driver-license-minimum-age-by-class', priority: '0.7', changefreq: 'yearly' },
+    { path: '/statutory-interest-rate-by-situation', priority: '0.7', changefreq: 'yearly' },
     { path: '/pension-amount-by-age-region', priority: '0.7', changefreq: 'yearly' },
     /* 2026-11-29 — 시군구 학교 수·학생 수 지면 6장, 증여재산공제 1장(네이버 자동완성 근거 확인분) */
     { path: '/high-school-count-by-area', priority: '0.7', changefreq: 'yearly' },

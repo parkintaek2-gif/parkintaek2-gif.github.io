@@ -1,0 +1,130 @@
+---
+/**
+ * /100y/commercial-lease-protection-limits-by-region — 상가임대차보호법 — 서울 환산보증금 9억 원 이하, 월세는 100배로 환산, 증액은 5%까지
+ *
+ * 출처  국가법령정보센터 상가건물 임대차보호법 시행령 제2조·제4조~제7조 [시행 2026. 7. 1.]. 2026-12-14 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261214-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "상가임대차보호법 — 서울 환산보증금 9억 원 이하, 월세는 100배로 환산, 증액은 5%까지";
+const desc = "상가건물 임대차보호법 시행령 제2조·제4조~제7조(2026-12-14 확인): 환산보증금 기준은 서울 9억 원, 과밀억제권역·부산 6억 9천만 원, 광역시 등 5억 4천만 원, 그 밖의 지역 3억 7천만 원입니다. 월차임은 100배로 환산하고, 증액 청구는 5%를 넘지 못합니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "상가임대차보호법은 보증금이 얼마까지 적용되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "시행령 제2조 제1항에 따라 환산보증금이 서울 9억 원, 과밀억제권역(서울 제외)·부산 6억 9천만 원, 광역시 등 5억 4천만 원, 그 밖의 지역 3억 7천만 원 이하일 때를 기준으로 합니다. 월차임은 월 단위 금액에 100을 곱해 보증금에 더합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "상가 월세는 한 번에 얼마까지 올릴 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "시행령 제4조에 따라 차임이나 보증금의 증액 청구는 청구 당시 금액의 100분의 5를 넘지 못합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "상가 최우선변제금은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "시행령 제7조 제1항에 따라 우선변제를 받을 보증금 중 일정액은 서울 2,200만 원, 과밀억제권역(서울 제외) 1,900만 원, 광역시 등 1,300만 원, 그 밖의 지역 1,000만 원 이하입니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>상가임대차보호법<br class="pcbr" /> 보증금이 얼마까지 보호받나</h1>
+  <p class="sub">
+    상가건물 임대차보호법 시행령(국가법령정보센터, 2026-12-14 확인)에서 지역별 환산보증금과 최우선변제 금액, 증액·월세 전환 비율을 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">서울의 환산보증금 기준</p>
+    <p class="answer-num">9억 원 이하</p>
+    <p class="answer-sub">보증금에 월차임을 100배한 금액을 더해 환산합니다(시행령 제2조 제2항·제3항). 지역은 네 구간입니다.</p>
+  </div>
+
+  <h2>지역별 환산보증금 기준 (시행령 제2조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>지역</th><th>환산보증금(이하)</th></tr></thead>
+      <tbody>
+        <tr><th>서울특별시</th><td>9억 원</td></tr>
+        <tr><th>과밀억제권역(서울 제외)·부산광역시</th><td>6억 9천만 원</td></tr>
+        <tr><th>광역시(과밀억제권역·군지역·부산 제외)·세종특별자치시·파주시·화성시·안산시·용인시·김포시·광주시</th><td>5억 4천만 원</td></tr>
+        <tr><th>그 밖의 지역</th><td>3억 7천만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>우선변제 대상 임차인과 최우선변제 금액 (시행령 제6조·제7조)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>지역</th><th>환산 합계(이하) — 우선변제 임차인</th><th>우선변제 받을 일정액(이하)</th></tr></thead>
+      <tbody>
+        <tr><th>서울특별시</th><td>6,500만 원</td><td>2,200만 원</td></tr>
+        <tr><th>과밀억제권역(서울 제외)</th><td>5,500만 원</td><td>1,900만 원</td></tr>
+        <tr><th>광역시(과밀억제권역·군지역 제외)·안산시·용인시·김포시·광주시</th><td>3,800만 원</td><td>1,300만 원</td></tr>
+        <tr><th>그 밖의 지역</th><td>3,000만 원</td><td>1,000만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>증액·월세 전환 비율 (시행령 제4조·제5조)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>항목</th><th>숫자</th></tr></thead>
+      <tbody>
+        <tr><th>증액 청구 한도</th><td>청구 당시 차임·보증금의 5%</td></tr>
+        <tr><th>보증금을 월세로 바꿀 때의 비율(제5조 제1항)</th><td>연 1할 2푼(12%)</td></tr>
+        <tr><th>법 제12조 제2호가 정하게 한 배수(제5조 제2항)</th><td>4.5배</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>환산해 본 예 (시행령 제2조, 계산)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>상황</th><th>환산</th><th>서울 기준(9억 원) 비교</th></tr></thead>
+      <tbody>
+        <tr><th>보증금 5,000만 원, 월세 300만 원</th><td>5,000만 원 + 300만 원 × 100 = 3억 5,000만 원</td><td>9억 원 이하</td></tr>
+        <tr><th>보증금 3억 원, 월세 700만 원</th><td>3억 원 + 700만 원 × 100 = 10억 원</td><td>9억 원 초과</td></tr>
+        <tr><th>보증금 3,000만 원, 월세 30만 원</th><td>3,000만 원 + 30만 원 × 100 = 6,000만 원</td><td>서울 우선변제 임차인 범위 6,500만 원 이하</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>임차인이 2명 이상이고 각자의 일정액을 합한 금액이 상가 가액의 2분의 1을 넘으면 그 비율로 나눕니다(제7조 제3항).</li><li>보증금 중 일정액이 상가 가액의 2분의 1을 넘으면 2분의 1까지만 우선변제권이 있습니다(제7조 제2항).</li><li>같은 법의 갱신요구권은 따로 놓았습니다.</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>환산보증금이 위 기준을 넘는 경우에 어떤 조항이 적용되는지는 법 본문에서 확인하지 못했습니다.</li>
+    <li>우선변제를 받으려면 갖춰야 하는 요건(건물 인도, 사업자등록 등)은 법 본문에 있어 확인하지 못했습니다.</li>
+    <li>4.5배를 무엇에 곱하는지(법 제12조 제2호)는 법 본문에서 확인하지 못해 계산하지 않았습니다.</li>
+    <li>과밀억제권역의 구체적인 시·군·구는 확인하지 못했습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 상가건물 임대차보호법 시행령 제2조·제4조~제7조 [시행 2026. 7. 1.] (https://www.law.go.kr/법령/상가건물임대차보호법시행령). 2026-12-14 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/commercial-lease-renewal-10-years">→ 상가 임대차 갱신 10년</a>
+    <br />
+    <a href="/small-tenant-priority-repayment-by-region">→ 주택 소액임차인 최우선변제금</a>
+    <br />
+    <a href="/neighborhood-shop-lifespan">→ 동네 가게의 수명</a>
+  </p>
+
+  <HundredAgeWalk 키="commercial-lease-protection-limits-by-region" />
+  <NextQuestionBrief 모은것="상가건물 임대차보호법 시행령의 환산보증금 기준, 최우선변제 금액, 증액 5%" />
+</HundredYear>

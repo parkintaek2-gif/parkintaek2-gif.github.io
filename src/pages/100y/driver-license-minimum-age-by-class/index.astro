@@ -1,0 +1,106 @@
+---
+/**
+ * /100y/driver-license-minimum-age-by-class — 운전면허 나이 — 원동기 16세, 일반 면허 18세, 대형 19세, 갱신은 65세·75세부터 5년·3년
+ *
+ * 출처  국가법령정보센터 도로교통법 제73조·제80조~제82조·제87조 [시행 2026. 12. 3.]. 2026-12-14 확인. 법령은 개정될 수 있습니다. «계산» 표시는 조문 숫자로 계산한 값.
+ * 근거표 docs/근거-20261214-백년지도.md
+ */
+import HundredYear from '../../../layouts/HundredYear.astro';
+import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
+import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
+
+const TITLE = "운전면허 나이 — 원동기 16세, 일반 면허 18세, 대형 19세, 갱신은 65세·75세부터 5년·3년";
+const desc = "도로교통법 제80조~제82조, 제87조(2026-12-14 확인): 원동기장치자전거면허는 16세, 그 밖의 운전면허는 18세, 제1종 대형·특수면허는 19세 이상에 자동차 운전경험 1년 이상이어야 받을 수 있습니다. 갱신 기간은 기본 10년이고 65세 이상은 5년, 75세 이상은 3년입니다.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "운전면허는 몇 살부터 딸 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "도로교통법 제82조 제1항 제1호에 따라 18세 미만(원동기장치자전거는 16세 미만)은 운전면허를 받을 수 없습니다. 따라서 원동기장치자전거는 16세 이상, 그 밖의 면허는 18세 이상이어야 합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "대형면허는 몇 살부터 딸 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제82조 제1항 제6호에 따라 제1종 대형면허 또는 제1종 특수면허를 받으려면 19세 이상이어야 하고, 이륜자동차를 제외한 자동차의 운전경험이 1년 이상이어야 합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "운전면허는 몇 년마다 갱신하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "제87조 제1항에 따라 기본은 10년이고, 시험 합격일이나 직전 갱신일에 65세 이상 75세 미만이면 5년, 75세 이상이면 3년입니다. 한쪽 눈만 보지 못하는 사람으로서 제1종 보통면허를 취득한 사람은 3년입니다."
+        }
+      }
+    ]
+  }
+];
+---
+
+<HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
+  <h1>운전면허 나이 기준<br class="pcbr" /> 몇 세부터 따고 몇 세부터 자주 갱신하나</h1>
+  <p class="sub">
+    도로교통법(국가법령정보센터, 2026-12-14 확인)에서 운전면허를 받을 수 있는 나이와 갱신 주기를 나이 순서로 놓았습니다.
+  </p>
+
+  <div class="answer">
+    <p class="answer-label">일반 운전면허를 받을 수 있는 나이</p>
+    <p class="answer-num">18세 이상</p>
+    <p class="answer-sub">18세 미만은 운전면허를 받을 수 없고, 원동기장치자전거는 16세 미만이 결격입니다(제82조 제1항 제1호).</p>
+  </div>
+
+  <h2>면허 종류와 나이 요건 (제80조 제2항, 제82조 제1항)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>면허</th><th>받을 수 있는 나이</th><th>추가 요건</th></tr></thead>
+      <tbody>
+        <tr><th>제2종 원동기장치자전거면허</th><td>16세 이상</td><td>없음(나이 요건)</td></tr>
+        <tr><th>제1종 보통·소형면허, 제2종 보통·소형면허, 연습운전면허</th><td>18세 이상</td><td>없음(나이 요건)</td></tr>
+        <tr><th>제1종 대형면허·제1종 특수면허(대형견인차·소형견인차·구난차면허 포함)</th><td>19세 이상</td><td>이륜자동차를 제외한 자동차의 운전경험 1년 이상(제82조 제1항 제6호)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>나이에 따른 갱신 기간과 적성검사 (제87조)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>나이</th><th>갱신 기간</th><th>정기 적성검사</th></tr></thead>
+      <tbody>
+        <tr><th>65세 미만</th><td>10년</td><td>제1종 면허: 갱신 때 받음. 제2종 면허: 갱신 기간에 70세 이상일 때만 받음</td></tr>
+        <tr><th>65세 이상 75세 미만</th><td>5년</td><td>제1종 면허는 받음. 제2종 면허는 갱신 기간에 70세 이상이면 받음</td></tr>
+        <tr><th>75세 이상</th><td>3년</td><td>제1종 면허는 받음. 제2종 면허는 70세 이상이므로 받음. 교통안전교육도 받음(제73조 제5항)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul><li>연습운전면허는 받은 날부터 1년 동안 효력을 가집니다. 그 사이에 제1종 보통면허나 제2종 보통면허를 받으면 연습운전면허의 효력은 없어집니다(제81조).</li><li>면허의 종류는 제1종(대형·보통·소형·특수), 제2종(보통·소형·원동기장치자전거), 연습운전면허로 나뉩니다(제80조 제2항).</li><li>갱신 주기의 나이는 운전면허시험 합격일 또는 직전 운전면허증 갱신일을 기준으로 합니다.</li></ul>
+  <h2>이 글이 말하지 않는 것</h2>
+  <ul>
+    <li>어떤 차를 어떤 면허로 운전할 수 있는지(차종 구분)는 행정안전부령에 있어 이 글에서 확인하지 못했습니다.</li>
+    <li>시험 과목, 수수료, 연습운전면허를 받을 수 있는 나이는 확인하지 못했습니다.</li>
+    <li>나이를 만 나이로 세는 방법은 확인하지 못했습니다.</li>
+    <li>면허 결격 기간(제82조 제2항)과 정신·신체 장애에 따른 결격은 다루지 않았습니다.</li>
+  </ul>
+
+  <p class="note">
+    출처 — 국가법령정보센터 도로교통법 제73조·제80조~제82조·제87조 [시행 2026. 12. 3.] (https://www.law.go.kr/법령/도로교통법). 2026-12-14 확인. 법령은 개정될 수 있습니다.
+  </p>
+
+  <p class="note">
+    <a href="/drunk-driving-penalty-by-blood-alcohol">→ 음주운전 처벌</a>
+    <br />
+    <a href="/juvenile-criminal-responsibility-age">→ 형사책임 나이</a>
+    <br />
+    <a href="/ev-charger-by-age">→ 나이별 전기차 충전기</a>
+  </p>
+
+  <HundredAgeWalk 키="driver-license-minimum-age-by-class" />
+  <NextQuestionBrief 모은것="도로교통법의 운전면허 연령 요건과 나이별 갱신 주기" />
+</HundredYear>
