@@ -11,6 +11,17 @@ const env = { ...process.env, CDP_ROOT: 'http://[::1]:9222', CLAUDE_SEAT: '5' };
 const node = process.execPath;
 const today = new Date().toLocaleDateString('sv-SE');
 if (today > '2026-12-28') { log('기간이 끝났다 — 아무것도 하지 않는다'); process.exit(0); }
+/* 12월 섹션별 기사 목록을 새로 받는다 — 유사도 측정은 이 목록에 든 기사만 잰다(옛 목록은 지우고 다시 받는다) */
+{
+  const D = 'docs/자국/중부매일-섹션별-기사목록-2026/';
+  const old = fs.readdirSync(D).filter((f) => f.endsWith('-12.json'));
+  const keep = 'docs/자국/jb-dec-list-prev/'; fs.mkdirSync(keep, { recursive: true });
+  for (const f of old) fs.renameSync(D + f, keep + f);
+  const r = spawnSync(node, ['scripts/중부매일-섹션별-기사목록-받는다.mjs', '2026', '12'], { env: { ...env, JB_SECTIONS: 'S1N1,S1N2,S1N3,S1N4,S1N10,S1N32,S1N9,S1N27,S1N29,S1N11,S1N33' }, encoding: 'utf8', timeout: 3600 * 1000 });
+  const got = fs.readdirSync(D).filter((f) => f.endsWith('-12.json'));
+  if (got.length < old.length) { for (const f of old) if (!got.includes(f)) fs.copyFileSync(keep + f, D + f); log('목록을 다 받지 못해 옛 목록으로 채웠다 · 받은 것 ' + got.length + ' / ' + old.length + ' · ' + String(r.stdout || '').trim().split('\n').pop()); }
+  else log('12월 목록 새로 받음 · ' + got.length + '개 섹션');
+}
 for (let k = 1; k <= 4; k += 1) {
   const r = spawnSync(node, ['scripts/중부매일-유사도-확인한다.mjs', '--월', '12', '--본문채우기'], { env, encoding: 'utf8', maxBuffer: 1 << 28, timeout: 3 * 3600 * 1000 });
   const out = (r.stdout || '') + (r.stderr || '');
