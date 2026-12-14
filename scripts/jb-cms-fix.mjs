@@ -48,6 +48,9 @@ if (pi > 0) {
         if (hit.length !== 1) return 'STOP ' + hit.length + ' paragraphs start with: ' + r.startsWith;
         hit[0].textContent = r.text; out.push(r.startsWith.slice(0, 20));
       }
+      // optional plan.append = ["text", ...]: paragraphs added at the end of the body (boss 2026-12-14, the AI-use notice). Skipped when the same paragraph is already there.
+      const ap = ${JSON.stringify(plan.append || [])};
+      for (const t of ap) { if ([...d.querySelectorAll("p")].some((p) => p.textContent.trim() === t)) continue; const np = document.createElement("p"); np.textContent = t; d.appendChild(np); out.push("+" + t.slice(0, 12)); }
       ed.setData(d.innerHTML);
       // optional plan.byline = { user_id, user_name, user_email }: the three reporter fields of the form (boss 2026-11-29, byline correction)
       const by = ${JSON.stringify(plan.byline || null)};

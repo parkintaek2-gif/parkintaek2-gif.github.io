@@ -100,7 +100,7 @@ await 새탭에서('https://docs.google.com/spreadsheets/d/' + 시트id + '/edit
     for (let 번 = 1; 번 <= 3; 번 += 1) {
       await h.go(칸); await 쉰다(700);
       if (값 === '') { await h.key('Delete', 'Delete', 46); await 쉰다(400); }
-      else await h.typeDown(칸.replace(/d+$/, ''), 줄, [값], 시트이름);
+      else await h.typeDown(칸.replace(/[0-9]+$/, ''), 줄, [값], 시트이름);
       await 쉰다(800);
       이름뒤 = await 읽는다(열.이름 + 줄); await 쉰다(300); 뒤 = await 읽는다(칸);
       if (이름뒤 === 이름 && 뒤 === String(값)) break;

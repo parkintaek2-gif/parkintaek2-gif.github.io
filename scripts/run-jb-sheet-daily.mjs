@@ -27,7 +27,8 @@ let count = !!prev.count;
 for (let i = 1; i <= 4 && !count; i += 1) {
   const r = run('jb-sheet-daily.mjs', 40);
   /* 확인 문장이 찍혔고 어긋났다는 줄이 없으면 성공이다 — node 가 끝나면서 죽어도(3221226505) 넣은 값은 이미 확인된 것이다 */
-  count = /다시 읽어 확인했다/.test(r.out) && !/🔴/.test(r.out);
+  /* 2026-12-14: 바뀔 칸이 없는 날도 성공이다 — 실패로 세어 예측 열로 넘어가지 못했고 실패 알림이 나갔다 */
+  count = (/다시 읽어 확인했다/.test(r.out) || /바뀔 칸이 없어 시트에 쓰지 않았다/.test(r.out)) && !/🔴/.test(r.out);
   console.log(now() + '기사량 ' + i + '번째 · 종료 ' + r.status + ' · ' + (count ? '성공' : '실패') + '\n' + r.out.split('\n').slice(-12).join('\n') + r.err.split('\n').slice(-3).join('\n'));
   if (count) { prev.count = true; save({ count: true }); } else if (i < 4) sleep(10);
 }
