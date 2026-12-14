@@ -472,7 +472,10 @@ if (나인가) {
       }
       const 칸 = await 탭.$('input[aria-label*="URL 검사"]');
       if (!칸) { console.log('🔴 검사 칸을 못 찾았다 — 화면이 바뀌었다'); break; }
-      await 칸.click({ clickCount: 3 });
+      /* [2026-12-14] 칸.click() 이 「Node is either not clickable or not an Element」로 죽어 그날 요청이 중간에 끊겼다(보이지 않는 탭에서는 누를 자리를 못 잡는다).
+         누르지 않고 초점을 주고 값을 비운다. */
+      await 탭.bringToFront().catch(() => {});
+      await 칸.evaluate((e) => { e.scrollIntoView({ block: 'center' }); e.focus(); e.select && e.select(); });
       await 탭.keyboard.press('Backspace');
       await 탭.keyboard.type(x.주소, { delay: 12 });
       await 탭.keyboard.press('Enter');
