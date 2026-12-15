@@ -1,0 +1,5 @@
+위치: PC·모바일 기사 화면의 <head> 안 메타 태그 2줄
+확인 화면: https://www.jbnews.com/news/articleView.html?idxno=1518334 (2026-12-15)
+----- 아래 코드를 지웁니다 -----
+<meta property="dable:item_id" content="1518334">
+<meta property="dable:author" content="김미나 기자">

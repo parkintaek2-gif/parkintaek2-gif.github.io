@@ -1,0 +1,12 @@
+위치: PC 기사 화면 「편집패널」 안. 주석 처리되어 동작하지 않음
+확인 화면: https://www.jbnews.com/news/articleView.html?idxno=1518334 (2026-12-15)
+----- 아래 코드를 지웁니다 -----
+<!-- 기사맨위위 20210617 제거 // 복구 -->
+<!--<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:inline-block;width:1100px;height:90px"
+     data-ad-client="ca-pub-5967440217506763"
+     data-ad-slot="7701212739"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>-->

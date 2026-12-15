@@ -1,0 +1,11 @@
+위치: 모든 화면(PC·모바일)의 <head> 안. 주석 처리되어 동작하지 않음
+확인 화면: https://www.jbnews.com/news/articleView.html?idxno=1518334 (2026-12-15)
+----- 아래 코드를 지웁니다 -----
+<!-- 구글 애드센스 코드 20210720제거 20220124복구 -->
+<!-- <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({
+          google_ad_client: "ca-pub-5967440217506763",
+          enable_page_level_ads: true
+     });
+</script> -->

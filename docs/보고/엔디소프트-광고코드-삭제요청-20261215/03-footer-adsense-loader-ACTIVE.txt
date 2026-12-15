@@ -1,0 +1,22 @@
+위치: 모든 화면(PC 첫 화면·목록·기사, 모바일)의 맨 아래쪽(공통 하단 영역). 동작 중 — 구글 광고 파일을 내려받음
+확인 화면: https://www.jbnews.com/news/articleView.html?idxno=1518334 (2026-12-15)
+----- 아래 코드를 지웁니다 -----
+<!-- 구글 애드센스 S -->
+<script src="https://cdn.jbnews.com/adManager/js/lab.js"></script>
+<script>
+jQuery(function($) {
+	setTimeout(function() {
+		$LAB
+		.script("//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js")
+		.wait(function () {
+			var adn = jQuery('.adsbygoogle').length;
+			if (adn > 0) {
+				for (var i = 0; i < adn; i++) {
+					(adsbygoogle = window.adsbygoogle || []).push({});
+				}
+			}
+		});
+	}, 1000);
+});
+</script>
+<!-- 구글 애드센스 E -->
