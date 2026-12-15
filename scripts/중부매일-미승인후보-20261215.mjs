@@ -6,12 +6,22 @@
 //   부동산 사용설명서 14건 재분류(바이라인 중부매일)를 반영한다.
 // → docs/자국/중부매일-미승인후보-20261215.json
 import fs from 'node:fs';
+
+/* 2026-12-16 사장님 「4번은 바로 수정해」 — 바이라인에 「기자」가 빠진 상시 기자 기사(예: 「이장희」)와
+ * 김성식 환경생태전문기자(9월부터 상시)를 그 기자 수에 넣는다. 전에는 외부 필진 묶음에 들어가거나 아무 데도 안 들어갔다. */
+const 기자꼴 = (b) => /^[가-힣]{2,4}\s*(수습)?기자(\s*·\s*[가-힣]{2,4}\s*(수습)?기자)*$/.test(b) || /^[가-힣]{2,4}(·[가-힣]{2,4})*\s*(수습)?기자$/.test(b);
+const 알려진기자 = (() => { const s = new Set(); const 방 = 'docs/자국/중부매일-섹션별-기사목록-2026/';
+  for (const f of fs.readdirSync(방)) for (const [, , by] of JSON.parse(fs.readFileSync(방 + f, 'utf8')).것) if (기자꼴(by || '')) for (const x of String(by).replace(/\s*(수습)?기자/g, '').split('·')) s.add(x.trim()); return s; })();
+const 맨이름 = (b) => /^[가-힣]{2,4}(·[가-힣]{2,4})*$/.test(b) && String(b).split('·').every((x) => 알려진기자.has(x));
+const 김성식상시 = (b, m) => /김성식/.test(b) && /전문기자/.test(b) && m >= 9;
+const 상시 = (b, m = 12) => 기자꼴(b) || 맨이름(b) || 김성식상시(b, m);
+const 사람 = (b) => String(b).replace(/\s*환경생태전문기자/g, '').replace(/\s*(수습)?기자/g, '').split('·').map((s) => s.trim()).filter(Boolean);
+
 const 한도 = 70;
 const 월들 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const 목록방 = 'docs/자국/중부매일-섹션별-기사목록-2026/';
 const 제목방 = 'docs/자국/중부매일-섹션별-기사목록-제목-2026/';
 const 바꾼것 = new Set(JSON.parse(fs.readFileSync('docs/자국/jb-budongsan-done-20261215.json', 'utf8')).filter((x) => x.ok && !x.dry).map((x) => String(x.번호)));
-const 상시 = (b) => /^[가-힣]{2,4}\s*(수습)?기자(\s*·\s*[가-힣]{2,4}\s*(수습)?기자)*$/.test(b) || /^[가-힣]{2,4}(·[가-힣]{2,4})*\s*(수습)?기자$/.test(b);
 
 /* 제목·시각 */
 const 제목 = new Map();
@@ -32,7 +42,7 @@ for (const m of 월들) {
 }
 
 /* 외부 필진 묶음(사설 제외, 김성식 9월부터 상시) */
-const 외부인가 = (a, m) => { if (상시(a.by)) return false; if (a.섹 === 'S1N7' && a.sub === '사설') return false; if (/전문기자/.test(a.by) && /김성식/.test(a.by) && m >= 9) return false; return true; };
+const 외부인가 = (a, m) => { if (상시(a.by, m)) return false; if (a.섹 === 'S1N7' && a.sub === '사설') return false; if (/전문기자/.test(a.by) && /김성식/.test(a.by) && m >= 9) return false; return true; };
 const 사람들갈래 = (t) => { const s = String(t || ''); if (/정정|반론/.test(s)) return '정정·반론'; if (/^\s*\[?알림\]?|알림\]/.test(s)) return '알림'; if (/부음|별세|부고/.test(s)) return '부음'; if (/인사|승진|전보|임명/.test(s)) return '인사'; if (/결혼|화촉/.test(s)) return '결혼'; if (/오신 ?손님/.test(s)) return '오신손님'; return '그 밖'; };
 
 const 표 = { 외부: {}, 사람들: {}, 외부칼럼: {} };

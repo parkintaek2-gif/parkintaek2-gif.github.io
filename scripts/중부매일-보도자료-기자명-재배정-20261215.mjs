@@ -14,12 +14,21 @@
  *   node scripts/중부매일-보도자료-기자명-재배정-20261215.mjs   → docs/자국/중부매일-보도자료-기자명-재배정-20261215.json
  */
 import fs from 'node:fs';
+
+/* 2026-12-16 사장님 「4번은 바로 수정해」 — 바이라인에 「기자」가 빠진 상시 기자 기사(예: 「이장희」)와
+ * 김성식 환경생태전문기자(9월부터 상시)를 그 기자 수에 넣는다. 전에는 외부 필진 묶음에 들어가거나 아무 데도 안 들어갔다. */
+const 기자꼴 = (b) => /^[가-힣]{2,4}\s*(수습)?기자(\s*·\s*[가-힣]{2,4}\s*(수습)?기자)*$/.test(b) || /^[가-힣]{2,4}(·[가-힣]{2,4})*\s*(수습)?기자$/.test(b);
+const 알려진기자 = (() => { const s = new Set(); const 방 = 'docs/자국/중부매일-섹션별-기사목록-2026/';
+  for (const f of fs.readdirSync(방)) for (const [, , by] of JSON.parse(fs.readFileSync(방 + f, 'utf8')).것) if (기자꼴(by || '')) for (const x of String(by).replace(/\s*(수습)?기자/g, '').split('·')) s.add(x.trim()); return s; })();
+const 맨이름 = (b) => /^[가-힣]{2,4}(·[가-힣]{2,4})*$/.test(b) && String(b).split('·').every((x) => 알려진기자.has(x));
+const 김성식상시 = (b, m) => /김성식/.test(b) && /전문기자/.test(b) && m >= 9;
+const 상시 = (b, m = 12) => 기자꼴(b) || 맨이름(b) || 김성식상시(b, m);
+const 사람 = (b) => String(b).replace(/\s*환경생태전문기자/g, '').replace(/\s*(수습)?기자/g, '').split('·').map((s) => s.trim()).filter(Boolean);
+
 const 한도 = Number(process.env.JB_HANDO || 72);   /* 사장님 2026-12-15 「1인당 72건을 줄여봐. 79건은 불안하니」 (78건 판은 JB_HANDO=78) */
 const 목록방 = 'docs/자국/중부매일-섹션별-기사목록-2026/';
 const 보도 = JSON.parse(fs.readFileSync('docs/자국/중부매일-유사도-2026/보도자료.json', 'utf8'));
 const 보도정보 = new Map(Object.values(보도).map((r) => [String(r.번호), { 시각: String(r.시각 || ''), 제목: String(r.제목 || '') }]));
-const 상시 = (b) => /^[가-힣]{2,4}\s*(수습)?기자(\s*·\s*[가-힣]{2,4}\s*(수습)?기자)*$/.test(b) || /^[가-힣]{2,4}(·[가-힣]{2,4})*\s*(수습)?기자$/.test(b);
-const 사람 = (b) => String(b).replace(/\s*(수습)?기자/g, '').split('·').map((s) => s.trim()).filter(Boolean);
 const 월들 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
 /* 2026-12-15 CMS에서 바꾼 것을 반영 — 「구민정의 부동산 사용설명서」 14건: 오피니언 > 외부칼럼 > 기고, 바이라인 「중부매일」 (docs/자국/jb-budongsan-done-20261215.json) */
@@ -32,7 +41,7 @@ for (const m of 월들) {
   const 기사 = new Map();
   for (const f of 파일) { const 섹 = f.split('-')[0].split('_')[0]; for (const [n, sub, by] of JSON.parse(fs.readFileSync(목록방 + f, 'utf8')).것) if (!기사.has(String(n))) 기사.set(String(n), 바꾼것.has(String(n)) ? { 섹: 'S1N7', by: '중부매일' } : { 섹, by: by || '' }); }
   for (const [n, a] of 기사) {
-    if (!상시(a.by)) continue;
+    if (!상시(a.by, m)) continue;
     const 들 = 사람(a.by);
     for (const s of 들) { ((수[s] ||= {})[m] = (수[s][m] || 0) + 1); }
     if (a.섹 === 'S1N31' && 들.length === 1) ((보도목록[들[0]] ||= {})[m] ||= []).push(n);
