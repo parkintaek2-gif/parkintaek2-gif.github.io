@@ -45,7 +45,9 @@ const 받을수있나 = (r, m) => (['이장희', '이지효'].includes(r) ? true
 const 초과 = (s, m) => Math.max(0, 건(s, m) - 한도);
 const 주는기자 = Object.keys(수).filter((s) => 월들.some((m) => 초과(s, m) > 0));
 const 예약 = new Set(['이장희', '이지효', '박인택']);
-const 받는후보 = Object.keys(수).filter((s) => !주는기자.includes(s) && !예약.has(s));
+/* 사장님 2026-12-15 「조혁연 김성식 기자는 못 받음」 */
+const 못받음 = new Set(['조혁연', '김성식']);
+const 받는후보 = Object.keys(수).filter((s) => !주는기자.includes(s) && !예약.has(s) && !못받음.has(s));
 
 const 배정 = [];   // { 월, 준, 받, 건수, 번호들 }
 const 고정 = {};   // 준 → [받…]
@@ -66,25 +68,6 @@ const 준다 = (m, 준, 받, n, 조건) => { if (n <= 0) return 0; const 번호�
     if (e > 0) 남긴초과.push({ 준, 월: m, 건수: e });
   }
 }
-/* 2) 그 밖의 주는 기자 — 초과 총량이 큰 순서로, 고정 받는 기자 1명 → 2명 → 3명 조합을 찾는다 */
-const 필요 = (준) => Object.fromEntries(월들.map((m) => [m, 초과(준, m)]));
-const 된다 = (준, 받들) => 월들.every((m) => { const e = 초과(준, m); if (!e) return true; const 여유 = 받들.filter((r) => 받을수있나(r, m)).reduce((s, r) => s + Math.max(0, 남은[r][m]), 0); return 여유 >= e; });
-const 남는합 = (받들) => 받들.reduce((s, r) => s + 월들.reduce((t, m) => t + Math.max(0, 남은[r][m]), 0), 0);
-const 남은초과 = {};
-for (const 준 of 주는기자.filter((s) => s !== '천성남').sort((a, b) => 월들.reduce((s, m) => s + 초과(b, m), 0) - 월들.reduce((s, m) => s + 초과(a, m), 0))) {
-  const 후보 = 받는후보.slice().sort((a, b) => 남는합([b]) - 남는합([a]));
-  let 고름 = null;
-  for (const k of [1, 2, 3]) {
-    const 조합 = [];
-    const 만든다 = (시작, 쌓임) => { if (쌓임.length === k) { if (된다(준, 쌓임)) 조합.push(쌓임.slice()); return; } for (let i = 시작; i < 후보.length && 조합.length < 400; i += 1) { 쌓임.push(후보[i]); 만든다(i + 1, 쌓임); 쌓임.pop(); } };
-    만든다(0, []);
-    if (조합.length) { /* 가장 빠듯하게 맞는 조합(남는 여유가 가장 적은 것)을 골라 큰 그릇은 뒤 기자에게 남긴다 */ 조합.sort((a, b) => 남는합(a) - 남는합(b)); 고름 = 조합[0]; break; }
-  }
-  if (!고름) { 남은초과[준] = 필요(준); continue; }
-  고정[준] = 고름;
-  for (const m of 월들) { let e = 초과(준, m); for (const r of 고름) { if (!e) break; if (!받을수있나(r, m)) continue; e -= 준다(m, 준, r, Math.min(e, 남은[r][m])); } if (e > 0) 남긴초과.push({ 준, 월: m, 건수: e }); }
-}
-
 /* 3) 천성남 기자 남은 초과 — 받는 후보 가운데 그 월들에 여유가 가장 큰 고정 1명에게 */
 {
   const 남 = 남긴초과.filter((x) => x.준 === '천성남');
@@ -96,6 +79,45 @@ for (const 준 of 주는기자.filter((s) => s !== '천성남').sort((a, b) => �
       for (let i = 남긴초과.length - 1; i >= 0; i -= 1) if (남긴초과[i].건수 <= 0) 남긴초과.splice(i, 1);
     }
   }
+}
+/* 2) 그 밖의 주는 기자 — 받는 기자를 고정한다.
+   사장님 2026-12-15 「1명이 두 명 것을 받는 거는 괜찮아」: 받는 기자 한 명은 주는 기자 두 명까지(천성남 몫 포함).
+   이지효·이장희(연중)·박인택(7월 20일 이후)도 천성남 몫 말고 한 명분을 더 받을 수 있다.
+   주는 기자 한 명의 받는 기자는 1~2명을 먼저 찾고, 끝내 안 되면 3명까지. 순서를 바꿔 가며 다 맞는 안을 찾는다. */
+const 필요 = (준) => Object.fromEntries(월들.map((m) => [m, 초과(준, m)]));
+const 칠월뒤 = (준) => ((보도목록[준] && 보도목록[준][7]) || []).filter((n) => ((보도정보.get(n) || {}).시각 || '') >= '2026-07-20').length;
+const 그밖 = 주는기자.filter((s) => s !== '천성남');
+const 후보전체 = [...받는후보, '이지효', '이장희', '박인택'];
+const 시작주는이 = {}; for (const x of 배정) (시작주는이[x.받] ||= new Set()).add(x.준);
+const 섞는다 = (a, 씨) => { const b = a.slice(); let s = 씨; for (let i = b.length - 1; i > 0; i -= 1) { s = (s * 1103515245 + 12345) % 2147483648; const j = s % (i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const 계획한다 = (최대받는이, 씨) => {
+  const 여 = {}; for (const r of 후보전체) { 여[r] = {}; for (const m of 월들) 여[r][m] = Math.max(0, 남은[r][m]); }
+  const 주는이 = {}; for (const r of 후보전체) 주는이[r] = new Set(시작주는이[r] || []);
+  const 안 = {}; const 몫 = [];
+  const 순서 = 씨 === 0 ? 그밖.slice().sort((a, b) => 월들.reduce((s, m) => s + 초과(b, m), 0) - 월들.reduce((s, m) => s + 초과(a, m), 0)) : 섞는다(그밖, 씨);
+  for (const 준 of 순서) {
+    const 쓸수 = (r, m) => (받을수있나(r, m) ? (r === '박인택' && m === 7 ? Math.min(여[r][m], 칠월뒤(준)) : 여[r][m]) : 0);
+    const 후보 = 후보전체.filter((r) => 주는이[r].size < 2 && 월들.some((m) => 초과(준, m) && 쓸수(r, m) > 0));
+    let 고름 = null;
+    for (let k = 1; k <= 최대받는이 && !고름; k += 1) {
+      const 맞는 = [];
+      const 만든다 = (시작, 쌓임) => { if (맞는.length >= 300) return; if (쌓임.length === k) { if (월들.every((m) => 쌓임.reduce((s, r) => s + 쓸수(r, m), 0) >= 초과(준, m))) 맞는.push(쌓임.slice()); return; } for (let i = 시작; i < 후보.length; i += 1) { 쌓임.push(후보[i]); 만든다(i + 1, 쌓임); 쌓임.pop(); } };
+      만든다(0, []);
+      if (맞는.length) { 맞는.sort((a, b) => a.reduce((s, r) => s + 월들.reduce((t, m) => t + 쓸수(r, m), 0), 0) - b.reduce((s, r) => s + 월들.reduce((t, m) => t + 쓸수(r, m), 0), 0)); 고름 = 맞는[씨 === 0 ? 0 : 씨 % Math.min(3, 맞는.length)]; }
+    }
+    if (!고름) return null;
+    안[준] = 고름;
+    for (const m of 월들) { let e = 초과(준, m); for (const r of 고름) { if (!e) break; const n = Math.min(e, 쓸수(r, m)); if (n > 0) { 여[r][m] -= n; e -= n; 주는이[r].add(준); 몫.push([m, 준, r, n]); } } }
+  }
+  return { 안, 몫 };
+};
+let 계획 = null;
+for (const 최대 of [2, 3]) { for (let 씨 = 0; 씨 < 4000 && !계획; 씨 += 1) 계획 = 계획한다(최대, 씨); if (계획) break; }
+const 남은초과 = {};
+if (!계획) { for (const 준 of 그밖) 남은초과[준] = 필요(준); }
+else {
+  for (const [준, 받들] of Object.entries(계획.안)) 고정[준] = 받들.filter((r) => 계획.몫.some((x) => x[1] === 준 && x[2] === r));
+  for (const [m, 준, r, n] of 계획.몫) { const 줌 = 준다(m, 준, r, n, r === '박인택' && m === 7 ? (k) => ((보도정보.get(k) || {}).시각 || '') >= '2026-07-20' : null); if (줌 < n) 남긴초과.push({ 준, 월: m, 건수: n - 줌 }); }
 }
 
 /* 바꾼 뒤 기자별 월 기사 수 */
