@@ -161,4 +161,4 @@ console.log('■ 못 맞춘 것 ' + (남긴초과.length ? 남긴초과.map((x) 
 console.log('■ 월 한도 ' + 월들.map((m) => m + '월 ' + 월한도[m]).join(' · ') + ' | 반드시 맞춘 월 ' + 맞출수있는월.join(','));
 console.log('■ 바꾼 뒤에도 ' + 한도 + '건 넘는 기자 ' + (아직넘음.join(', ') || '없음'));
 console.log('■ 바꿀 보도자료 ' + 배정.reduce((s, x) => s + x.건수, 0) + '건');
-fs.writeFileSync('docs/자국/중부매일-보도자료-기자명-재배정-20261215.json', JSON.stringify({ 만든때: new Date().toLocaleString('sv-SE'), 한도, 월한도, 고정, 배정: 배정.map((x) => ({ ...x, 기사: x.번호들.map((n) => ({ 번호: n, ...(보도정보.get(n) || {}) })) })), 남긴초과, 수, 뒤, 아직넘음 }, null, 1));
+fs.writeFileSync('docs/자국/중부매일-보도자료-기자명-재배정-20261215.json', JSON.stringify({ 만든때: new Date().toLocaleString('sv-SE'), 한도, 월한도, 시작날, 추가연중, 고정, 배정: 배정.map((x) => ({ ...x, 기사: x.번호들.map((n) => ({ 번호: n, ...(보도정보.get(n) || {}) })) })), 남긴초과, 수, 뒤, 아직넘음 }, null, 1));
