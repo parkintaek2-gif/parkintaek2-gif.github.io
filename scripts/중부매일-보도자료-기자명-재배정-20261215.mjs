@@ -22,13 +22,15 @@ const 상시 = (b) => /^[가-힣]{2,4}\s*(수습)?기자(\s*·\s*[가-힣]{2,4}\
 const 사람 = (b) => String(b).replace(/\s*(수습)?기자/g, '').split('·').map((s) => s.trim()).filter(Boolean);
 const 월들 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
+/* 2026-12-15 CMS에서 바꾼 것을 반영 — 「구민정의 부동산 사용설명서」 14건: 오피니언 > 외부칼럼 > 기고, 바이라인 「중부매일」 (docs/자국/jb-budongsan-done-20261215.json) */
+const 바꾼것 = new Set((fs.existsSync('docs/자국/jb-budongsan-done-20261215.json') ? JSON.parse(fs.readFileSync('docs/자국/jb-budongsan-done-20261215.json', 'utf8')) : []).filter((x) => x.ok && !x.dry).map((x) => String(x.번호)));
 /* 월별 기자 기사 수, 보도자료 목록(단독 바이라인만 옮길 수 있다) */
 const 수 = {}; const 보도목록 = {};
 for (const m of 월들) {
   const mm = String(m).padStart(2, '0');
   const 파일 = fs.readdirSync(목록방).filter((f) => f.endsWith('-' + mm + '.json')).sort((a, b) => a.includes('_') - b.includes('_'));
   const 기사 = new Map();
-  for (const f of 파일) { const 섹 = f.split('-')[0].split('_')[0]; for (const [n, sub, by] of JSON.parse(fs.readFileSync(목록방 + f, 'utf8')).것) if (!기사.has(String(n))) 기사.set(String(n), { 섹, by: by || '' }); }
+  for (const f of 파일) { const 섹 = f.split('-')[0].split('_')[0]; for (const [n, sub, by] of JSON.parse(fs.readFileSync(목록방 + f, 'utf8')).것) if (!기사.has(String(n))) 기사.set(String(n), 바꾼것.has(String(n)) ? { 섹: 'S1N7', by: '중부매일' } : { 섹, by: by || '' }); }
   for (const [n, a] of 기사) {
     if (!상시(a.by)) continue;
     const 들 = 사람(a.by);
