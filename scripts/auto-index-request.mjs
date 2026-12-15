@@ -487,7 +487,11 @@ if (나인가) {
         if (!e) return false;
         e.click(); return true;
       });
-      if (!눌렀나) { console.log(`⬜ 단추가 없다 — ${x.주소}`); continue; }
+      if (!눌렀나) {
+        /* [2026-12-14] 왜 없는지 함께 적는다 — 「단추가 없다」만으로는 51개가 다 그랬던 까닭을 알 수 없었다 */
+        const 본것 = await 탭.evaluate(() => { const t = (document.body.innerText || '').replace(/s+/g, ' '); const i = t.search(/URL이 Google에|URL이 속성에 없음|색인 생성 요청됨|할당량/); return location.pathname + ' | ' + (i >= 0 ? t.slice(i, i + 70) : t.slice(0, 70)); }).catch(() => '화면을 못 읽었다');
+        console.log(`⬜ 단추가 없다 — ${x.주소} — ${본것}`); continue;
+      }
 
       let 말 = null;
       for (let i = 0; i < 25 && !말; i += 1) {
