@@ -53,6 +53,9 @@ export const 꼴번호 = {
   입력수: 17,
   입력소수: 18,
   이름표: 19,
+  /* 2026-12-15 사장님 「바뀐 뒤에도 70건 넘는 곳은 셀을 노랑색 배경으로」「열이 두 개 이상인 기자는 셀을 병합」 */
+  노랑수: 20,
+  병합글: 21,
 };
 
 const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -85,7 +88,7 @@ const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <diagonal/></border>
 </borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-<cellXfs count="20">
+<cellXfs count="22">
 <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
 <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
 <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
@@ -106,6 +109,8 @@ const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <xf numFmtId="164" fontId="4" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
 <xf numFmtId="165" fontId="4" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
 <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="164" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
 </cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;
@@ -148,6 +153,10 @@ export function 통만든다() {
         줄들: [],
         너빗값: null,
         고정: null,
+        병합들: [],
+        /** 칸 병합 — '열이름+줄' 두 개. 예: 장.병합('A2', 'A4') */
+        병합(시작, 끝) { this.병합들.push(시작 + ':' + 끝); return this; },
+        지금줄() { return this.줄들.length; },
         너비(값들) { this.너빗값 = 값들; return this; },
         틀고정(칸) { this.고정 = 칸; return this; },
         줄(칸들) { this.줄들.push(칸들 || []); return this; },
@@ -221,6 +230,8 @@ function 장XML(장) {
     조각.push('</row>');
   });
   조각.push('</sheetData>');
+  /* 스키마 차례: mergeCells 는 sheetData 다음 */
+  if (장.병합들 && 장.병합들.length) 조각.push('<mergeCells count="' + 장.병합들.length + '">' + 장.병합들.map((r) => '<mergeCell ref="' + r + '"/>').join('') + '</mergeCells>');
   조각.push('</worksheet>');
   return 조각.join('');
 }
