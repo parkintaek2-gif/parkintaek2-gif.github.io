@@ -515,6 +515,9 @@ export const GET: APIRoute = () => {
     { path: '/comprehensive-real-estate-tax-rates', priority: '0.7', changefreq: 'yearly' },
     { path: '/retirement-income-tax-brackets', priority: '0.7', changefreq: 'yearly' },
     { path: '/pension-income-tax-rate-by-age', priority: '0.7', changefreq: 'yearly' },
+    { path: '/minimum-wage-by-year', priority: '0.7', changefreq: 'yearly' },
+    { path: '/corporate-tax-rate-brackets', priority: '0.7', changefreq: 'yearly' },
+    { path: '/long-term-holding-deduction-rates', priority: '0.7', changefreq: 'yearly' },
     { path: '/pension-amount-by-age-region', priority: '0.7', changefreq: 'yearly' },
     /* 2026-11-29 — 시군구 학교 수·학생 수 지면 6장, 증여재산공제 1장(네이버 자동완성 근거 확인분) */
     { path: '/high-school-count-by-area', priority: '0.7', changefreq: 'yearly' },
