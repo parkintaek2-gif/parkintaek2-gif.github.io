@@ -37,24 +37,30 @@ for (const m of 월들) {
   }
 }
 const 건 = (s, m) => (수[s] && 수[s][m]) || 0;
+/* 연중 받을 수 있는 기자를 더 두고 계산할 때 — JB_EXTRA=새기자1,새기자2 (사장님 12-15 「1년 치 다 가져올 수 있는 기자를 1명 더 늘어도 삭제?」) */
+const 추가연중 = (process.env.JB_EXTRA || '').split(',').map((x) => x.trim()).filter(Boolean);
+/* 날짜부터 받는 기자 — 박인택 7월 20일(사장님 12-15), 정채린 10월 2일(사장님 12-15 「10월 2일부터 정채린 기자 추가하면?」) */
+const 시작날 = { 박인택: '2026-07-20', ...(process.env.JB_JCR === '1' ? { 정채린: '2026-10-02' } : {}) };
+const 시작월 = (r) => Number(시작날[r].slice(5, 7));
 const 박인택가능월 = (m) => m >= 7;
-const 받을수있나 = (r, m) => (['이장희', '이지효'].includes(r) ? true : r === '박인택' ? 박인택가능월(m) : 건(r, m) > 0);
+const 받을수있나 = (r, m) => (['이장희', '이지효', ...추가연중].includes(r) ? true : 시작날[r] ? m >= 시작월(r) : 건(r, m) > 0);
+const 날조건 = (r, m) => (시작날[r] && m === 시작월(r) ? (n) => ((보도정보.get(n) || {}).시각 || '') >= 시작날[r] : null);
 /* 월마다 한도를 정한다 — 그달 기자 전체 기사를 한도 안에 다 넣을 수 있으면 한도(72건), 못 넣으면 감점선 78건 */
 const 못받음미리 = new Set(['조혁연', '김성식']);
 const 감점선 = 78;
 const 월한도 = {};
 for (const m of 월들) {
   const 넘침 = Object.keys(수).reduce((t, s2) => t + Math.max(0, 건(s2, m) - 한도), 0);
-  const 사람들 = new Set([...Object.keys(수).filter((s2) => !못받음미리.has(s2) && 받을수있나(s2, m)), '이장희', '이지효', ...(박인택가능월(m) ? ['박인택'] : [])]);
+  const 사람들 = new Set([...Object.keys(수).filter((s2) => !못받음미리.has(s2) && 받을수있나(s2, m)), '이장희', '이지효', ...추가연중, ...Object.keys(시작날).filter((r) => m >= 시작월(r))]);
   const 여유 = [...사람들].reduce((t, s2) => t + Math.max(0, 한도 - 건(s2, m)), 0);
-  월한도[m] = 여유 >= 넘침 * 1.15 ? 한도 : 감점선;   /* 고정 배정·두 명분 제한 탓에 15% 여유를 둔다 */
+  월한도[m] = (process.env.JB_NO_FALLBACK === '1' || 여유 >= 넘침 * 1.15) ? 한도 : 감점선;   /* 고정 배정·두 명분 제한 탓에 15% 여유를 둔다 */
 }
 const 남은 = {}; for (const s of Object.keys(수)) for (const m of 월들) ((남은[s] ||= {})[m] = 월한도[m] - 건(s, m));
-for (const s of ['이장희', '이지효', '박인택']) if (!남은[s]) { 남은[s] = {}; for (const m of 월들) 남은[s][m] = 월한도[m]; }
+for (const s of ['이장희', '이지효', '박인택', ...(시작날.정채린 ? ['정채린'] : []), ...추가연중]) if (!남은[s]) { 남은[s] = {}; for (const m of 월들) 남은[s][m] = 월한도[m]; }
 
 const 초과 = (s, m) => Math.max(0, 건(s, m) - 월한도[m]);
 const 주는기자 = Object.keys(수).filter((s) => 월들.some((m) => 초과(s, m) > 0));
-const 예약 = new Set(['이장희', '이지효', '박인택']);
+const 예약 = new Set(['이장희', '이지효', '박인택', ...(시작날.정채린 ? ['정채린'] : []), ...추가연중]);
 /* 사장님 2026-12-15 「조혁연 김성식 기자는 못 받음」 */
 const 못받음 = new Set(['조혁연', '김성식']);
 /* 2026-12-15: 다른 달에 내주는 기자도 그달 한도 아래면 그달에는 받을 수 있다(주는 달에는 받지 않는다) */
@@ -76,6 +82,7 @@ const 준다 = (m, 준, 받, n, 조건) => { if (n <= 0) return 0; const 번호�
     e -= 준다(m, 준, '이장희', Math.min(e, 남은.이장희[m]));
     e -= 준다(m, 준, '이지효', Math.min(e, 남은.이지효[m]));
     if (e > 0 && 박인택가능월(m)) { const 줌 = 준다(m, 준, '박인택', Math.min(e, 남은.박인택[m]), m === 7 ? (n) => ((보도정보.get(n) || {}).시각 || '') >= '2026-07-20' : null); if (줌 && !고정[준].includes('박인택')) 고정[준].push('박인택'); e -= 줌; }
+    if (process.env.JB_EXTRA_FIRST === '1') for (const r of 추가연중) { if (e <= 0) break; const 줌 = 준다(m, 준, r, Math.min(e, 남은[r][m])); if (줌 && !고정[준].includes(r)) 고정[준].push(r); e -= 줌; }
     if (e > 0) 남긴초과.push({ 준, 월: m, 건수: e });
   }
 }
@@ -98,47 +105,53 @@ const 준다 = (m, 준, 받, n, 조건) => { if (n <= 0) return 0; const 번호�
 const 필요 = (준) => Object.fromEntries(월들.map((m) => [m, 초과(준, m)]));
 const 칠월뒤 = (준) => ((보도목록[준] && 보도목록[준][7]) || []).filter((n) => ((보도정보.get(n) || {}).시각 || '') >= '2026-07-20').length;
 const 그밖 = 주는기자.filter((s) => s !== '천성남');
-const 후보전체 = [...받는후보, '이지효', '이장희', '박인택'];
+const 후보전체 = [...받는후보, '이지효', '이장희', '박인택', ...(시작날.정채린 ? ['정채린'] : []), ...추가연중];
 const 시작주는이 = {}; for (const x of 배정) (시작주는이[x.받] ||= new Set()).add(x.준);
 const 섞는다 = (a, 씨) => { const b = a.slice(); let s = 씨; for (let i = b.length - 1; i > 0; i -= 1) { s = (s * 1103515245 + 12345) % 2147483648; const j = s % (i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 /* 그달 전체로 보아 한도 안에 다 넣을 수 있는 월만 «반드시» 맞춘다. 못 넣는 월(72건 기준 10·11월)은 같은 받는 기자에게 넣을 수 있는 만큼만 */
-let 맞출수있는월 = 월들.filter((m) => { const 넘침 = Object.keys(수).reduce((t, s2) => t + 초과(s2, m), 0); const 여유 = [...받는후보, '이지효', '이장희', '박인택'].filter((r) => 받을수있나(r, m)).reduce((t, r) => t + Math.max(0, 남은[r][m]), 0) + 배정.filter((x) => x.월 === m).reduce((t, x) => t + x.건수, 0); return 여유 >= 넘침; });
+let 맞출수있는월 = 월들.filter((m) => { const 넘침 = Object.keys(수).reduce((t, s2) => t + 초과(s2, m), 0); const 여유 = [...받는후보, '이지효', '이장희', '박인택', ...(시작날.정채린 ? ['정채린'] : []), ...추가연중].filter((r) => 받을수있나(r, m)).reduce((t, r) => t + Math.max(0, 남은[r][m]), 0) + 배정.filter((x) => x.월 === m).reduce((t, x) => t + x.건수, 0); return 여유 >= 넘침; });
 const 계획한다 = (최대받는이, 씨) => {
   const 여 = {}; for (const r of 후보전체) { 여[r] = {}; for (const m of 월들) 여[r][m] = Math.max(0, 남은[r][m]); }
   const 주는이 = {}; for (const r of 후보전체) 주는이[r] = new Set(시작주는이[r] || []);
-  const 안 = {}; const 몫 = [];
+  const 안 = {}; const 몫 = []; let 총남 = 0;
   const 순서 = 씨 === 0 ? 그밖.slice().sort((a, b) => 월들.reduce((s, m) => s + 초과(b, m), 0) - 월들.reduce((s, m) => s + 초과(a, m), 0)) : 섞는다(그밖, 씨);
   for (const 준 of 순서) {
-    const 쓸수 = (r, m) => (받을수있나(r, m) && r !== 준 && 초과(r, m) === 0 ? (r === '박인택' && m === 7 ? Math.min(여[r][m], 칠월뒤(준)) : 여[r][m]) : 0);
+    const 쓸수 = (r, m) => (받을수있나(r, m) && r !== 준 && 초과(r, m) === 0 ? (날조건(r, m) ? Math.min(여[r][m], ((보도목록[준] && 보도목록[준][m]) || []).filter(날조건(r, m)).length) : 여[r][m]) : 0);
     const 후보 = 후보전체.filter((r) => 주는이[r].size < 2 && 월들.some((m) => 초과(준, m) && 쓸수(r, m) > 0));
     let 고름 = null;
-    for (let k = 1; k <= 최대받는이 && !고름; k += 1) {
+    /* 2026-12-15: 반드시 맞출 월(맞출수있는월)을 다 맞추는 조합 가운데, 다 못 맞추는 월(10·11월)에 남는 양이 가장 적은 것을 고른다 */
+    const 못맞출월 = 월들.filter((m) => !맞출수있는월.includes(m));
+    const 남는양 = (쌓임) => 못맞출월.reduce((t, m) => t + Math.max(0, 초과(준, m) - 쌓임.reduce((s2, r) => s2 + 쓸수(r, m), 0)), 0);
+    const 후보안 = [];
+    for (let k = 1; k <= 최대받는이; k += 1) {
       const 맞는 = [];
-      const 만든다 = (시작, 쌓임) => { if (맞는.length >= 300) return; if (쌓임.length === k) { if (맞출수있는월.every((m) => 쌓임.reduce((s, r) => s + 쓸수(r, m), 0) >= 초과(준, m))) 맞는.push(쌓임.slice()); return; } for (let i = 시작; i < 후보.length; i += 1) { 쌓임.push(후보[i]); 만든다(i + 1, 쌓임); 쌓임.pop(); } };
+      const 만든다 = (시작, 쌓임) => { if (맞는.length >= 300) return; if (쌓임.length === k) { if (맞출수있는월.every((m) => 쌓임.reduce((s2, r) => s2 + 쓸수(r, m), 0) >= 초과(준, m))) 맞는.push(쌓임.slice()); return; } for (let i = 시작; i < 후보.length; i += 1) { 쌓임.push(후보[i]); 만든다(i + 1, 쌓임); 쌓임.pop(); } };
       만든다(0, []);
-      if (맞는.length) { 맞는.sort((a, b) => a.reduce((s, r) => s + 월들.reduce((t, m) => t + 쓸수(r, m), 0), 0) - b.reduce((s, r) => s + 월들.reduce((t, m) => t + 쓸수(r, m), 0), 0)); 고름 = 맞는[씨 === 0 ? 0 : (씨 % 2 ? 씨 % Math.min(3, 맞는.length) : (씨 * 7919) % 맞는.length)]; }
+      for (const x of 맞는) 후보안.push({ x, 남: 남는양(x), k, 여: x.reduce((s2, r) => s2 + 월들.reduce((t, m) => t + 쓸수(r, m), 0), 0) });
+      if (후보안.some((a) => a.남 === 0)) break;
     }
+    if (후보안.length) { 후보안.sort((a, b) => a.남 - b.남 || a.k - b.k || a.여 - b.여); const 앞 = 후보안.filter((a) => a.남 === 후보안[0].남 && a.k === 후보안[0].k); 고름 = (씨 === 0 ? 앞[0] : 앞[(씨 * 7919) % 앞.length]).x; 총남 += 후보안[0].남; }
     if (!고름) return null;
     안[준] = 고름;
     for (const m of 월들) { let e = 초과(준, m); for (const r of 고름) { if (!e) break; const n = Math.min(e, 쓸수(r, m)); if (n > 0) { 여[r][m] -= n; e -= n; 주는이[r].add(준); 몫.push([m, 준, r, n]); } } }
   }
-  return { 안, 몫 };
+  return { 안, 몫, 총남 };
 };
 let 계획 = null;
 /* 먼저 모든 월을 반드시 맞추는 안을 찾고, 없을 때만 맞출 수 있는 월로 좁힌다 */
 const 좁힌월 = 맞출수있는월; 맞출수있는월 = 월들.slice();
 for (const 최대 of [2, 3]) { for (let 씨 = 0; 씨 < 12000 && !계획; 씨 += 1) 계획 = 계획한다(최대, 씨); if (계획) break; }
-if (!계획) { 맞출수있는월 = 좁힌월; for (const 최대 of [2, 3]) { for (let 씨 = 0; 씨 < 12000 && !계획; 씨 += 1) 계획 = 계획한다(최대, 씨); if (계획) break; } }
+if (!계획) { 맞출수있는월 = 좁힌월; for (const 최대 of [2, 3]) { for (let 씨 = 0; 씨 < 400; 씨 += 1) { const 안 = 계획한다(최대, 씨); if (안 && (!계획 || 안.총남 < 계획.총남)) 계획 = 안; } if (계획) break; } }
 const 남은초과 = {};
 if (!계획) { for (const 준 of 그밖) 남은초과[준] = 필요(준); }
 else {
   for (const [준, 받들] of Object.entries(계획.안)) 고정[준] = 받들.filter((r) => 계획.몫.some((x) => x[1] === 준 && x[2] === r));
-  for (const [m, 준, r, n] of 계획.몫) { const 줌 = 준다(m, 준, r, n, r === '박인택' && m === 7 ? (k) => ((보도정보.get(k) || {}).시각 || '') >= '2026-07-20' : null); if (줌 < n) 남긴초과.push({ 준, 월: m, 건수: n - 줌 }); }
+  for (const [m, 준, r, n] of 계획.몫) { const 줌 = 준다(m, 준, r, n, 날조건(r, m)); if (줌 < n) 남긴초과.push({ 준, 월: m, 건수: n - 줌 }); }
 }
 
 /* 바꾼 뒤 기자별 월 기사 수 */
 const 뒤 = {};
-for (const s of new Set([...Object.keys(수), '이장희', '이지효', '박인택'])) for (const m of 월들) ((뒤[s] ||= {})[m] = 건(s, m));
+for (const s of new Set([...Object.keys(수), '이장희', '이지효', '박인택', ...(시작날.정채린 ? ['정채린'] : []), ...추가연중])) for (const m of 월들) ((뒤[s] ||= {})[m] = 건(s, m));
 for (const x of 배정) { 뒤[x.준][x.월] -= x.건수; 뒤[x.받][x.월] += x.건수; }
 const 아직넘음 = []; for (const [s, v] of Object.entries(뒤)) for (const m of 월들) if (v[m] > 월한도[m]) 아직넘음.push(s + ' ' + m + '월 ' + v[m]);
 
