@@ -2,7 +2,7 @@
 // 사장님 2026-12-08: 네이버 5개 영역 기사 비율 집계용. 섹션 검색의 「전체 N건」은 한 기사가 여러 섹션에 걸리면 겹쳐 세어져
 // (11월 섹션 합 2,849 > 전체 2,378) 기사마다 목록에 찍힌 대표 섹션 이름으로 다시 센다.
 // 쓰는 법: CDP_ROOT='http://[::1]:9222' node scripts/중부매일-섹션별-기사목록-받는다.mjs [연도=2026] [끝월=11]
-// 이미 받은 (섹션, 월)은 건너뛴다. 요청 사이 1.5초 쉰다.
+// 이미 받은 (섹션, 월)은 건너뛴다. 요청 사이 3.5초 쉰다.
 import fs from 'node:fs';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 
@@ -30,7 +30,7 @@ await 새탭에서('https://cms.jbnews.com/news/articleList.html?sc_area=A&sc_sd
       const 모은 = []; let 전체 = null; let 탈 = '';
       for (let p = 1; p <= 80; p += 1) {
         const r = await 한쪽(섹, m, p);
-        await 쉰다(1500);
+        await 쉰다(3500);
         if (r.탈) { 탈 = r.탈; break; }
         if (전체 === null) 전체 = r.전체;
         모은.push(...r.것);
