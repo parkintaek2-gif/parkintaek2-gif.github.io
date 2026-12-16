@@ -5,7 +5,7 @@ import path from 'node:path';
 import { 감싸기, 키읽기, 위임토큰받기, 제목인코딩 } from '../src/lib/gmail-send.mjs';
 import { 사장님메일 } from './lib/boss-mail.mjs';
 const [본문, 제목파일, 첨부줄] = process.argv.slice(2); const 제목 = fs.readFileSync(제목파일, 'utf8').trim(); const 첨부 = 첨부줄.split(',').filter(Boolean);
-const 종류 = { '.pdf': 'application/pdf', '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+const 종류 = { '.pdf': 'application/pdf', '.html': 'text/html; charset=utf-8', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
 console.log('받는곳 ' + 사장님메일 + ' | ' + 제목 + ' | ' + 첨부.map((f) => path.basename(f) + ' ' + Math.round(fs.statSync(f).size / 1024) + 'KB').join(', '));
 if (!process.argv.includes('--보낸다')) process.exit(0);
 const b64 = (b) => Buffer.from(b).toString('base64').replace(/(.{76})/g, '$1\r\n'); const 경계 = '----kld-' + Date.now().toString(36); const 보내는곳 = 'admin@klifedesign.net';
