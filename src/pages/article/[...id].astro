@@ -72,6 +72,9 @@ const 카드뉴스보일것 = 영상있음 ? 카드뉴스전체.filter((n) => n 
  * publishedArticles() 는 최신순이라 그대로 자르면 최근 것이 앞에 온다.
  */
 const 전체 = await publishedArticles();
+/* 🔴 2026-12-16 사장님 「각 콘텐트에 한명만 이름 넣어. 이름은 일부 사람에게 집중 안 되게 잘 배분해」
+   ⇒ 글마다 한 명. 글 주소(id)의 글자값을 세 명 수로 나눈 나머지로 골라 고르게 나뉜다. 같은 글은 늘 같은 사람이다. */
+const 글쓴이 = BYLINE[[...entry.id].reduce((합, 글자) => (합 * 31 + 글자.charCodeAt(0)) >>> 0, 7) % BYLINE.length];
 const 다른것 = 전체.filter((a) => a.id !== entry.id);
 // 「Read next」를 주제로 촘촘히 — 공유 태그가 많은 것 먼저, 다음 같은 갈래, 다음 최신(원래 순서).
 // 갈래로만 고르면 나가는 문이 주제와 헐거웠다. 링크는 발행된 기사만이라 404 안 난다(2026-08-26, 5번 「문」 지적).
@@ -121,7 +124,7 @@ const articleLd = {
   image: [new URL(ogImage ?? '/og-default.png', SITE_URL).href],
   /* 🔴 2026-12-10 사장님 「seoulmarkets 콘텐트에는 치프애널리스트 박인택, 애널리스트 박주미를 기자 바이라인처럼 다 넣어, 이미 나간 콘텐트에도」
      ⇒ 글마다 적지 않고 이 틀 한 곳에서 모든 글(이미 나간 글 포함)에 넣는다. */
-  author: BYLINE.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.title, url: `${SITE_URL}/about#${p.slug}`, worksFor: { '@type': 'Organization', name: SITE.name, url: `${SITE_URL}/about` } })),
+  author: [글쓴이].map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.title, url: `${SITE_URL}/about#${p.slug}`, worksFor: { '@type': 'Organization', name: SITE.name, url: `${SITE_URL}/about` } })),
   publisher: {
     '@type': 'NewsMediaOrganization',
     '@id': `${SITE_URL}/#organization`,
@@ -241,7 +244,7 @@ const jsonLd = 추가스키마.length ? [articleLd, ...추가스키마] : articl
       </div>
 
       <div class="byline">
-        <span>By {BYLINE.map((p, i) => (<>{i > 0 && ' · '}{p.title} <a href={`/about#${p.slug}`} rel="author">{p.name}</a></>))}</span>
+        <span>By {글쓴이.title} <a href={`/about#${글쓴이.slug}`} rel="author">{글쓴이.name}</a></span>
         <span>
           Published <time datetime={iso(d.pubDate)}>{formatDate(d.pubDate)}</time>
         </span>
