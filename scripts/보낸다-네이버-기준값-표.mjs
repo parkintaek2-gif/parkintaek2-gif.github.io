@@ -22,7 +22,7 @@ ${줄.map((o) => `<tr><td style="${칸}">${o.이름}</td><td style="${칸}">${�
 const 몸 = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:A4;margin:9mm}</style></head><body style="font-family:'맑은 고딕','Malgun Gothic',sans-serif;color:#111;font-size:14px;">
 <p style="font-size:17px;font-weight:bold;margin:0 0 8px;">언론사 ${줄.length}곳 기사수와 기자수 (2026년 9월)</p>
 ${표}
-<p style="font-size:12px;color:#333;line-height:1.6;margin:10px 0 0;">기자수에는 언론사마다 외부 필진 1명과 내부 필진 1명(사설·인사·부고·동정·알림·결혼)을 포함했습니다. 해당 기사가 없는 곳은 넣지 않았습니다.<br>통신 기사, 날씨·운세 등 자동생성 기사, 필자를 확인할 수 없는 기사는 뺐습니다.</p>
+<p style="font-size:12px;color:#333;line-height:1.6;margin:10px 0 0;">기자수에는 언론사마다 외부 필자 1명, 내부 필진 1명(사설·인사·부고·동정·알림·결혼), 회사·부서 이름 통합 바이라인 1명, 이름 없음 1명을 포함했습니다. 해당 기사가 없는 곳은 넣지 않았습니다.<br>날씨·운세 등 자동생성 기사를 포함했습니다. 뉴스1·뉴시스·AP 등 통신사 이름이 붙은 기사 61건은 뺐습니다.</p>
 </body></html>`;
 const 바탕 = `${방}/naver-table`; fs.writeFileSync(바탕 + '.html', 몸);
 const 크롬 = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
