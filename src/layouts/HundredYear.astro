@@ -96,18 +96,14 @@ const { title, description, noindex = false, ogImage, jsonLd } = Astro.props;
 /* 지면이 스스로 「광고 안 받는다」고 말할 수 있게 한다 — 3번이 쓸 자리다 */
 const { noAds = false } = Astro.props as { noAds?: boolean };
 const FULL = `${title} — 백년지도`;
-/* 🔴 2026-12-16 사장님 「콘텐트 각각에 한명씩만 넣어야지」(화면 캡처: 네 사람이 한 줄로 나열됨)
-   ⇒ 지면마다 담당 한 명만 바이라인에 넣는다. 담당은 소개(beat)에 맞춰 제목·주소 글자로 가른다.
-   · 홈·소개 지면은 발행인 김미희 대표기자 · 교육·학교·입시 → 박주하 · 연금·노후·건강·인구·주거·법·생활 → 이주신 · 그 밖(소득·세금·일자리) → 박경주
-   ⚠ 이름을 돌려 쓰는 게 아니라 다루는 주제로 정한다. 같은 지면은 늘 같은 사람이다. */
+/* 🔴 2026-12-16 사장님 「콘텐트 각각에 한명씩만 넣어야지」(화면 캡처: 네 사람이 한 줄로 나열됨) · 「백년지도도 고르게 배분」
+   ⇒ 지면마다 한 명만 바이라인에 넣는다. 지면 주소 글자값을 네 명 수로 나눈 나머지로 골라 네 명에게 고르게 나뉜다.
+   · 홈·소개 지면만 발행인 김미희 대표기자로 고정한다(콘텐트가 아니라 매체 얼굴이다).
+   ⚠ 같은 지면은 늘 같은 사람이다. 주제로 가르지 않는다 — 가르면 한두 사람에게 몰린다(2026-12-16 사장님 지적). */
 const 담당기자 = (() => {
   const 길 = (Astro.url?.pathname ?? '').replace(/\.html$/, '').replace(/\/$/, '');
-  const 글 = `${title ?? ''} ${길}`;
-  const 고르기 = (슬러그: string) => BYLINE_100Y.find((p) => p.slug === 슬러그) ?? BYLINE_100Y[0];
-  if (길 === '' || 길 === '/100y' || /\/about$/.test(길)) return 고르기('kim-mi-hee');
-  if (/교육|학교|대학|입시|학과|수능|장학|학생|교사|학원|유치원|어린이집|school|major|admission|tuition/i.test(글)) return 고르기('park-ju-ha');
-  if (/연금|노후|건강|인구|보험|의료|주택|임차|임대차|상속|결혼|출산|가족|돌봄|음주|면허|이자|소년|자동차|부동산|age|pension|health|housing/i.test(글)) return 고르기('lee-ju-sin');
-  return 고르기('park-gyeong-ju');
+  if (길 === '' || 길 === '/100y' || /\/about$/.test(길)) return BYLINE_100Y[0];
+  return BYLINE_100Y[[...길].reduce((합, 글자) => (합 * 31 + 글자.charCodeAt(0)) >>> 0, 7) % BYLINE_100Y.length];
 })();
 
 /**
