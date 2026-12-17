@@ -6,22 +6,25 @@ const { rows, tab, tabA, tabU } = JSON.parse(fs.readFileSync(process.argv[2], 'u
 const 통 = 통만든다();
 const h = (v) => ({ v, 꼴: '머리' }); const L = (v) => ({ v, 꼴: '글왼쪽' }); const C = (v) => ({ v, 꼴: '글' });
 const N = (v) => ({ v, 꼴: v ? '수' : '빨강수' });
-const 합 = (f) => ({ f, 꼴: '굵은수' });
+const 합 = (f, v) => {
+  // 값 없이 수식만 넣으면 휴대폰·미리보기에서 빈 칸으로 보인다(2026-12-17 사장님 지적). 값이 없으면 파일을 만들지 않는다
+  if (!Number.isFinite(v)) throw new Error(`합계 값이 없다: ${f}`);
+  return { f, v, 꼴: '굵은수' };
+};
 const 갈래 = Object.keys(tab);
 const a = 통.새장('월별 편수');
 a.너비([13, 14, ...Array(12).fill(7), 9]); a.틀고정('C2');
 a.줄(['판정', '카테고리', ...Array.from({ length: 12 }, (_, i) => `${i + 1}월`), '합계'].map(h));
 let 줄 = 1;
-const 합줄 = [];
-for (const [이름, 표] of [['인정 가능', tab], ['보완 후보', tabA], ['불확실', tabU]]) {
+const 더하기 = (xs) => xs.reduce((x, y) => x + y, 0);
+const 합친 = Object.fromEntries(갈래.map((k) => [k, tab[k].map((v, i) => v + tabA[k][i])]));
+for (const [이름, 표] of [['인정+보완', 합친], ['인정 가능', tab], ['보완 후보', tabA], ['불확실', tabU]]) {
   const 첫 = 줄 + 1;
-  for (const k of 갈래) { 줄 += 1; a.줄([C(이름), { v: k, 꼴: '굵은글' }, ...표[k].map(N), 합(`SUM(C${줄}:N${줄})`)]); }
-  줄 += 1; 합줄.push(줄);
-  a.줄([{ v: 이름, 꼴: '굵은글' }, { v: '합계', 꼴: '굵은글' }, ...'CDEFGHIJKLMNO'.split('').map((c) => 합(`SUM(${c}${첫}:${c}${줄 - 1})`))]);
+  for (const k of 갈래) { 줄 += 1; a.줄([C(이름), { v: k, 꼴: '굵은글' }, ...표[k].map(N), 합(`SUM(C${줄}:N${줄})`, 더하기(표[k]))]); }
+  줄 += 1;
+  const 월합 = Array.from({ length: 12 }, (_, m) => 더하기(갈래.map((k) => 표[k][m])));
+  a.줄([{ v: 이름, 꼴: '굵은글' }, { v: '합계', 꼴: '굵은글' }, ...[...월합, 더하기(월합)].map((v, i) => { const c = 'CDEFGHIJKLMNO'[i]; return 합(`SUM(${c}${첫}:${c}${줄 - 1})`, v); })]);
 }
-for (const k of 갈래) { 줄 += 1; a.줄([C('인정+보완'), { v: k, 꼴: '굵은글' }, ...tab[k].map((v, i) => N(v + tabA[k][i])), 합(`SUM(C${줄}:N${줄})`)]); }
-줄 += 1;
-a.줄([{ v: '인정+보완', 꼴: '굵은글' }, { v: '합계', 꼴: '굵은글' }, ...'CDEFGHIJKLMNO'.split('').map((c) => 합(`SUM(${c}${줄 - 5}:${c}${줄 - 1})`))]);
 a.줄([{ v: '12월은 16일까지입니다. 김성식·조혁연 기자의 9~12월 연재는 기획보도로 생활/문화에 넣었습니다.', 꼴: '주석' }]);
 const 목록 = (이름, 판정) => {
   const s = 통.새장(이름);
