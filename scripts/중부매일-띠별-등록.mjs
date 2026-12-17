@@ -953,6 +953,15 @@ try {
   try { console.log('■ 대표 사진 링크 — ' + (await 대표사진에링크(붙음, 일자문자열))); }
   catch (링크오류) { console.log('⚠ 대표 사진에 링크를 못 걸었다 — ' + String(링크오류.message).slice(0, 80)); }
 
+  /* 🔴 [2026-12-17] 예약으로 부른 것은 노출시간이 정말 들어갔을 때만 저장한다. 빈 채로 승인 저장하면 그 자리에서 나간다 */
+  if (노출날) {
+    const 걸린 = String(await 재기(붙음, '(document.querySelector("#embargo_date")||{}).value + " " + (document.querySelector("#embargo_time")||{}).value', 15000));
+    if (걸린 !== 노출날 + ' ' + 노출시각) { console.error('🔴 노출시간이 안 걸렸다 — ' + 걸린 + '. 저장하지 않는다'); throw new Error('노출시간 ' + 걸린); }
+  }
+  /* 사진설명을 첫 저장부터 본문에 넣는다 — 나중에 다시 열어 저장하지 않으려고 */
+  console.log('■ 본문 사진설명 — ' + String(await 재기(붙음, '(() => { const e = CKEDITOR.instances.FCKeditor1; const g = e.getData(); const m = g.match(/<figcaption>([\\s\\S]*?)<\\/figcaption>/); if (!m) return "figcaption 이 없다"; if (m[1].trim()) return "이미 있다"; e.setData(g.replace(m[0], "<figcaption>" + ' + JSON.stringify(String(o.사진설명)) + ' + "</figcaption>")); return "넣었다"; })()', 20000)));
+  await new Promise((s) => setTimeout(s, 2500));
+
   const 저장 = [
     '(() => {',
     '  const b = document.querySelectorAll("button");',
@@ -987,7 +996,9 @@ try {
   if (됐나) {
     console.log('🟢 올라갔다 — ' + (승인할까 ? '승인' : '미승인') + ' · ' + 잰것.주소);
     /* 🔴 사장님 2026-11-19 — 승인 뒤 웹출판을 반드시 누른다 */
-    if (승인할까) {
+    /* ⛔ 노출시간을 건 예약 기사에는 웹출판을 누르지 않는다 — 웹출판은 «지금» 내보내는 단추다(2026-11-25 기록). 예약 시각에 저절로 나간다 */
+    if (승인할까 && 노출날) console.log('■ 웹출판 — 예약 기사라 누르지 않는다');
+    if (승인할까 && !노출날) {
       try { console.log('■ 웹출판 — ' + (await 웹출판누르기(붙음))); }
       catch (출판오류) { console.log('⚠ 웹출판을 못 눌렀다 — ' + String(출판오류.message).slice(0, 80)); }
     }
@@ -1001,7 +1012,7 @@ try {
       catch (설명오류) { 설명결과 = '터졌다 — ' + String(설명오류.message).slice(0, 80); }
     }
     console.log('■ 사진 설명 — ' + 설명결과);
-    if (!/넣고 눌렀다|이미 적혀 있다/.test(설명결과)) {
+    if (!/넣고 눌렀다|이미 적혀 있다|^적었다/.test(설명결과)) {
       console.log('🔴 사진 설명을 못 적었다 — 사장님께 알린다 (사장님 지시: 반드시 넣는다)');
       console.log(등록실패통보(일자문자열,
         '기사는 올라갔으나 사진 설명을 넣지 못했습니다 — ' + 설명결과,

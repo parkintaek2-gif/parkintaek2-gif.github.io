@@ -8,18 +8,20 @@ const 활동 = { 1500946: '위원 위촉', 1475181: '위원장 위촉', 1462397:
 const 반기 = (d) => `${d.slice(0, 4)}년 ${Number(d.slice(5, 7)) < 7 ? '상반기' : '하반기'}`;
 const 주소 = (i) => `https://www.jbnews.com/news/articleView.html?idxno=${i}`;
 const h = (v) => ({ v, 꼴: '머리' }); const C = (v) => ({ v, 꼴: '글' }); const L = (v) => ({ v, 꼴: '글왼쪽' });
-const R = D.filter((d) => 회의[d.id]).sort((a, b) => 회의[b.id].localeCompare(회의[a.id]));
-const E = D.filter((d) => 활동[d.id]).sort((a, b) => b.날.localeCompare(a.날));
-if (R.length !== 20 || R.length + E.length !== D.length) throw new Error('건수가 맞지 않는다');
+// 사장님 2026-12-17 「올해치만 대상임을 꼭 기억해」 — 2026년 기사만 싣는다
+const 올해 = (d) => d.날.startsWith('2026');
+const R = D.filter((d) => 올해(d) && 회의[d.id]).sort((a, b) => 회의[b.id].localeCompare(회의[a.id]));
+const E = D.filter((d) => 올해(d) && 활동[d.id]).sort((a, b) => b.날.localeCompare(a.날));
+if (R.length !== 8 || R.length + E.length !== D.filter(올해).length) throw new Error('건수가 맞지 않는다');
 const 통 = 통만든다();
-const a = 통.새장('회의 기사 20건'); a.너비([8, 16, 14, 10, 14, 40, 26, 62]); a.틀고정('A2');
+const a = 통.새장('2026년 회의 기사 8건'); a.너비([8, 16, 14, 10, 14, 40, 26, 62]); a.틀고정('A2');
 a.줄(['번호', '반기', '회의 날짜', '방식', '기사 날짜', '기사 제목', '현재 분류', '기사 주소'].map(h));
 R.forEach((d, i) => a.줄([{ v: i + 1, 꼴: '수' }, C(반기(회의[d.id])), C(회의[d.id]), C(d.id === 1516985 ? '서면' : '대면'), C(d.날), C(d.제목), C(`${d.분류} > ${d.분류2}`), L(주소(d.id))]));
 const 한 = {}; for (const d of R) (한[반기(회의[d.id])] ??= []).unshift(`${Number(회의[d.id].slice(5, 7))}월`);
 const b = 통.새장('반기별 개최 횟수'); b.너비([18, 12, 30, 22]);
 b.줄(['반기', '개최 횟수', '개최 월', '기준(반기 1회 이상)'].map(h));
 for (const [k, v] of Object.entries(한)) b.줄([C(k), { v: v.length, 꼴: '수' }, C(v.join('·')), C('충족')]);
-const c = 통.새장('위촉·행사 기사 3건'); c.너비([8, 14, 18, 60, 62]);
+const c = 통.새장('2026년 위원 위촉 기사 1건'); c.너비([8, 14, 18, 60, 62]);
 c.줄(['번호', '기사 날짜', '내용', '기사 제목', '기사 주소'].map(h));
 E.forEach((d, i) => c.줄([{ v: i + 1, 꼴: '수' }, C(d.날), C(활동[d.id]), C(d.제목), L(주소(d.id))]));
 적는다(통, process.argv[2]); console.log(JSON.stringify(한));
