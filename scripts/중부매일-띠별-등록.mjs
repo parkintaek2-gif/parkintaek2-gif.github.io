@@ -958,6 +958,8 @@ try {
     const 걸린 = String(await 재기(붙음, '(document.querySelector("#embargo_date")||{}).value + " " + (document.querySelector("#embargo_time")||{}).value', 15000));
     if (걸린 !== 노출날 + ' ' + 노출시각) { console.error('🔴 노출시간이 안 걸렸다 — ' + 걸린 + '. 저장하지 않는다'); throw new Error('노출시간 ' + 걸린); }
   }
+  /* 🔴 [2026-12-17] 별자리 12건 본문에 「undefined」가 들어갔다 — 설명 글이 없으면 저장하지 않는다 */
+  if (!/운세\. \/ KLifeMap\.AI$/.test(String(o.사진설명))) throw new Error('사진설명 글이 없다 — ' + o.사진설명);
   /* 사진설명을 첫 저장부터 본문에 넣는다 — 나중에 다시 열어 저장하지 않으려고 */
   console.log('■ 본문 사진설명 — ' + String(await 재기(붙음, '(() => { const e = CKEDITOR.instances.FCKeditor1; const g = e.getData(); const m = g.match(/<figcaption>([\\s\\S]*?)<\\/figcaption>/); if (!m) return "figcaption 이 없다"; if (m[1].trim()) return "이미 있다"; e.setData(g.replace(m[0], "<figcaption>" + ' + JSON.stringify(String(o.사진설명)) + ' + "</figcaption>")); return "넣었다"; })()', 20000)));
   await new Promise((s) => setTimeout(s, 2500));
