@@ -35,7 +35,7 @@ for (let i = 1; i <= 4 && !count; i += 1) {
 let forecast = !!prev.forecast;
 for (let i = 1; i <= 3 && count && !forecast; i += 1) {
   const r = run('jb-sheet-forecast.mjs', 30);
-  forecast = !/🔴/.test(r.out) && r.out.length > 0 && (r.status === 0 || /빨간색|검은색/.test(r.out));
+  forecast = !/🔴/.test(r.out) && r.out.length > 0 && (r.status === 0 || /✅ 끝/.test(r.out));
   console.log(now() + '예측 열 ' + i + '번째 · 종료 ' + r.status + ' · ' + (forecast ? '성공' : '실패') + '\n' + r.out.split('\n').filter((l) => !/^[✔=]/.test(l)).slice(-10).join('\n'));
   if (forecast) save({ count: true, forecast: true }); else if (i < 3) sleep(5);
 }
@@ -44,7 +44,7 @@ for (let i = 1; i <= 3 && count && !forecast; i += 1) {
 if (!(count && forecast) && new Date().getHours() >= 6) {
   /* 마지막 보충(06:30)까지 실패했으면 메일로 알린다 */
   const f = 'docs/메일-5번-jb-sheet-fail-' + today.replace(/-/g, '') + '.txt';
-  fs.writeFileSync(f, ['기자별 기사량 구글 시트의 오늘(' + today + ') 갱신이 끝나지 않았습니다.', '', '- 기사량(전체·보도자료): ' + (count ? '갱신했습니다' : '갱신하지 못했습니다'), '- 예측 두 열: ' + (forecast ? '갱신했습니다' : '갱신하지 못했습니다'), '', '01시, 03시 30분, 06시 30분 세 차례 시도했습니다. 원인을 확인해 다시 넣겠습니다.'].join('\n'), 'utf8');
+  fs.writeFileSync(f, ['기자별 기사량 구글 시트의 오늘(' + today + ') 갱신이 끝나지 않았습니다.', '', '- 기사량(전체·보도자료): ' + (count ? '갱신했습니다' : '갱신하지 못했습니다'), '- 예측 세 열: ' + (forecast ? '갱신했습니다' : '갱신하지 못했습니다'), '', '01시, 03시 30분, 06시 30분 세 차례 시도했습니다. 원인을 확인해 다시 넣겠습니다.'].join('\n'), 'utf8');
   const r = spawnSync(process.execPath, ['scripts/send-mail.mjs', '--받는곳=parkintaek2@gmail.com', '--제목=[5번] 기자별 기사량 시트 갱신 실패 (' + today + ')', '--글=' + f, '--봤다', '--흐르게', '--보낸다'], { cwd: 뿌리, env, encoding: 'utf8' });
   console.log(now() + '실패 알림 메일 · ' + String(r.stdout || '').split('\n').filter((l) => /기록했다|🔴/.test(l)).join(' ').slice(0, 160));
 }

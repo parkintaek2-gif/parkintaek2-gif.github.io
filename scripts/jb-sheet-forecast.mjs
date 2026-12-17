@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 /**
- * jb-sheet-forecast.mjs — 구글 시트 「12월~ 기사량」의 「보도자료 예측치」「일반기사 예측」「보도자료 월 최대량」 열을 채우고,
- *   기준을 넘는 예측 칸을 빨간색 글자로 표시한다.
+ * jb-sheet-forecast.mjs — 구글 시트 「12월~ 기사량」의 「보도자료 예측치」「일반기사 예측」「전체 예측」 열을 채운다.
+ *
+ * 🔴 사장님 2026-12-17 — 「기사량 기준은 전체기사 80건으로 하고, 실측치와 예측치 모두 80건이면 노랑색 바탕색으로 표시, 잘 구분되게 해줘」
+ *   · 기준은 전체 80건 하나다. 옛 기준(일반 70건·보도자료 월 최대량 빨간색)은 쓰지 않는다. 아래 12-09 지시의 최대량 부분은 이것으로 바뀌었다
+ *   · 「전체 예측」 = 보도자료 예측치 + 일반기사 예측 (시트 수식)
+ *   · 노란 바탕은 시트 안의 조건부 서식이 칠한다(scripts/jb-sheet-노랑규칙.mjs). 이 도구는 색을 건드리지 않는다
  *
  * 사장님 2026-12-09 —
  *   「구글시트 내 12월~기사량 시트에 보도자료 예측치, 일반기사 예측 항목 추가했으니 여기도 채워넣어」
@@ -14,26 +18,22 @@
  *
  * 계산: 그 월 1일부터 전날까지의 누계 × 집계 날수 ÷ 지난 날수(반올림). 집계 날수는 그 월의 날수(곽승원 기자는 12월 16일까지).
  *   사장님 명의(박인택 기자) 줄의 일반기사 예측은 쓰는 기사 계획으로 센다(「이걸 넣어」 — 2026년 12월 73건).
- * ⛔ 머리글이 「보도자료 예측치」「일반기사 예측」「보도자료 월 최대량」인 열에만 쓴다. 넣기 직전에 그 줄의 기자명을 다시 본다.
+ * ⛔ 머리글이 「보도자료 예측치」「일반기사 예측」「전체 예측」인 열에만 쓴다. 넣기 직전에 그 줄의 기자명을 다시 본다.
  *
  *   node scripts/jb-sheet-forecast.mjs --잰다      계산만 한다
- *   node scripts/jb-sheet-forecast.mjs --넣는다    시트에 넣고 다시 읽어 확인한 뒤 색을 맞춘다
+ *   node scripts/jb-sheet-forecast.mjs --넣는다    시트에 넣고 다시 읽어 확인한다
  */
 import fs from 'node:fs';
-import { spawnSync } from 'node:child_process';
 import { 새탭에서, 자리잡기 } from './lib/cdp.mjs';
 import { 시트손 } from './lib/gs-type.mjs';
 
 const 시트id = '18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA';
 const 시트gid = '1747466165';
 const 시트이름 = '12월~ 기사량';
-const 적정일반 = 70;
+const 기준 = 80;   /* 전체기사 월 80건 */
 const 전체제외 = ['정채린', '정우재', '김영이', '이신규'];   /* 이신규 — 사장님 2026-12-09 「이신규-전체 집계 제외」 */
 const 집계끝날 = { 곽승원: '2026-12-16' };          /* 12월 17일 퇴사 — 그 전날까지 집계 */
 const 보도제외 = ['김성식', '이장희', '박인택', '이지효', '이희득', '조혁연'];
-const 최대 = {};
-for (const n of ['김미나', '박상철', '박은지', '배시혜', '신동빈', '양정아', '정우택', '조재권']) 최대[n] = 120;
-for (const n of ['김정기', '김종원', '나경화', '서경석', '서성원', '서인석', '송문용', '신서희', '윤영한', '이병인', '이보환', '이잎새', '정구철', '천성남', '황인제']) 최대[n] = 210;
 
 const 쉰다 = (ms) => new Promise((r) => setTimeout(r, ms));
 const 열이름 = (i) => (i < 26 ? String.fromCharCode(65 + i) : 'A' + String.fromCharCode(65 + i - 26));
@@ -46,9 +46,8 @@ const 해 = 전날.getFullYear();
 const 월 = 전날.getMonth() + 1;
 const 지난날수 = 전날.getDate();
 const 월날수 = new Date(해, 월, 0).getDate();
-const 최대머리 = '보도자료 월 최대량';
 
-const 말 = []; let 탈 = 0; const 빨강 = []; const 검정 = [];
+const 말 = []; let 탈 = 0; const 넘음 = [];
 await 새탭에서('https://docs.google.com/spreadsheets/d/' + 시트id + '/edit#gid=' + 시트gid, async (c) => {
   const h = 시트손(c);
   await 자리잡기(c, { 최대: 60000 }); await 쉰다(7000);
@@ -63,31 +62,21 @@ await 새탭에서('https://docs.google.com/spreadsheets/d/' + 시트id + '/edit
     }
     return null;
   };
-  /* 머리글에서 열을 찾는다. 「보도자료 월 최대량」 열이 없으면 머리글 끝의 첫 빈 칸에 만든다 */
-  const 열 = {}; let 첫빈 = null;
+  /* 머리글에서 열을 찾는다 */
+  const 열 = {};
   for (let i = 0; i < 30; i += 1) {
     const s = await 읽는다(열이름(i) + '1');
     if (s === null) { 말.push('🔴 머리글 ' + 열이름(i) + '1 을 읽지 못했다'); 탈 += 1; return; }
-    if (!s && i > 3) { 첫빈 = 열이름(i); break; }
+    if (!s && i > 3) break;
     if (s === '기자명') 열.이름 = 열이름(i);
     if (s === 월 + '월 전체') 열.전체 = 열이름(i);
     if (s === 월 + '월 보도자료') 열.보도 = 열이름(i);
     if (s === '보도자료 예측치') 열.보도예측 = 열이름(i);
     if (s === '일반기사 예측') 열.일반예측 = 열이름(i);
-    if (s === 최대머리) 열.최대 = 열이름(i);
+    if (s === '전체 예측') 열.전체예측 = 열이름(i);
   }
-  for (const k of ['이름', '전체', '보도', '보도예측', '일반예측']) if (!열[k]) { 말.push('🔴 머리글에서 ' + k + ' 열을 못 찾았다'); 탈 += 1; }
+  for (const k of ['이름', '전체', '보도', '보도예측', '일반예측', '전체예측']) if (!열[k]) { 말.push('🔴 머리글에서 ' + k + ' 열을 못 찾았다'); 탈 += 1; }
   if (탈) return;
-  if (!열.최대) {
-    if (!첫빈) { 말.push('🔴 「' + 최대머리 + '」 열을 만들 빈 머리글 칸을 못 찾았다'); 탈 += 1; return; }
-    열.최대 = 첫빈;
-    if (넣는다) {
-      await h.typeDown(첫빈, 1, [최대머리], 시트이름);
-      const 뒤 = await 읽는다(첫빈 + '1');
-      말.push((뒤 === 최대머리 ? '✔ ' : '🔴 ') + 첫빈 + '1 머리글 「' + 최대머리 + '」');
-      if (뒤 !== 최대머리) { 탈 += 1; return; }
-    } else 말.push('· ' + 첫빈 + '1 머리글 「' + 최대머리 + '」를 만든다');
-  }
   console.log('열 ' + JSON.stringify(열) + ' · ' + 월 + '월 ' + 지난날수 + '일까지 누계 → ' + 월날수 + '일 기준');
 
   const 넣기 = async (칸, 값, 줄, 이름, 머리) => {
@@ -128,11 +117,9 @@ await 새탭에서('https://docs.google.com/spreadsheets/d/' + 시트id + '/edit
     const 나눌날 = Math.min(지난날수, 집계날수);
     const 예측 = (n) => Math.round((n * 집계날수) / 나눌날);
 
-    let 최대글; let 보도예측; let 일반예측;
-    if (전체제외.includes(이름)) { 최대글 = '집계 제외'; 보도예측 = ''; 일반예측 = ''; }
+    let 보도예측; let 일반예측;
+    if (전체제외.includes(이름)) { 보도예측 = ''; 일반예측 = ''; }
     else {
-      최대글 = 보도제외.includes(이름) ? '보도자료 제외' : (최대[이름] !== undefined ? 최대[이름] : '');
-      if (집계끝날[이름]) 최대글 = (최대글 === '' ? '' : 최대글 + ' · ') + Number(집계끝날[이름].slice(5, 7)) + '월 ' + Number(집계끝날[이름].slice(8)) + '일까지 집계';
       if (전체 === null) { 보도예측 = ''; 일반예측 = ''; }
       else {
         보도예측 = 보도제외.includes(이름) ? '' : 예측(보도);
@@ -145,29 +132,19 @@ await 새탭에서('https://docs.google.com/spreadsheets/d/' + 시트id + '/edit
         }
       }
     }
-    await 넣기(열.최대 + 줄, 최대글, 줄, 이름, 최대머리);
     await 넣기(열.보도예측 + 줄, 보도예측, 줄, 이름, '보도자료 예측치');
     await 넣기(열.일반예측 + 줄, 일반예측, 줄, 이름, '일반기사 예측');
-    /* 색 — 보도자료 예측치가 월 최대량을 넘거나 일반기사 예측이 70건을 넘으면 빨간색, 아니면 검은색 */
-    if (보도예측 !== '') (최대[이름] !== undefined && 보도예측 > 최대[이름] ? 빨강 : 검정).push(열.보도예측 + 줄);
-    if (일반예측 !== '') (일반예측 > 적정일반 ? 빨강 : 검정).push(열.일반예측 + 줄);
-    if (최대[이름] !== undefined && 보도예측 !== '' && 보도예측 > 최대[이름]) 말.push('🟥 ' + 이름 + ' 보도자료 예측치 ' + 보도예측 + ' > 최대 ' + 최대[이름]);
-    if (일반예측 !== '' && 일반예측 > 적정일반) 말.push('🟥 ' + 이름 + ' 일반기사 예측 ' + 일반예측 + ' > ' + 적정일반);
+    /* 전체 예측은 수식이다 — 수식 줄에 그 수식이 그대로 있으면 건드리지 않는다 */
+    const H = 열.보도예측 + 줄; const I = 열.일반예측 + 줄;
+    await 넣기(열.전체예측 + 줄, '=IF(AND(' + H + '="",' + I + '=""),"",N(' + H + ')+N(' + I + '))', 줄, 이름, '전체 예측');
+    const 전체예측 = 보도예측 === '' && 일반예측 === '' ? null : Number(보도예측 || 0) + Number(일반예측 || 0);
+    if (전체 >= 기준 || (전체예측 !== null && 전체예측 >= 기준)) 넘음.push(이름 + ' 실측 ' + 전체 + ' · 예측 ' + (전체예측 === null ? '없음' : 전체예측));
   }
   await 쉰다(5000);
 });
 console.log(말.join('\n'));
-console.log('빨간색 ' + 빨강.join(' ') + ' | 검은색 ' + 검정.length + '칸');
-if (넣는다 && !탈 && (빨강.length || 검정.length)) {
-  const 인자 = ['scripts/jb-sheet-color.mjs'];
-  if (빨강.length) 인자.push('--red', ...빨강);
-  if (검정.length) 인자.push('--black', ...검정);
-  const 색 = spawnSync(process.execPath, 인자, { encoding: 'utf8', timeout: 30 * 60 * 1000, env: { ...process.env, JB_ONLY_LIST: '1' } });
-  const 색말 = String(색.stdout || '').split('\n').filter((l) => /STOP|NO /.test(l));
-  console.log('색 맞추기 종료 ' + 색.status + (색말.length ? '\n' + 색말.join('\n') : ''));
-  if (색.status !== 0) 탈 += 1;
-}
+console.log('전체 ' + 기준 + '건 이상 ' + 넘음.length + '명: ' + 넘음.join(' | '));
 fs.mkdirSync('docs/자국/중부매일-시트-일일', { recursive: true });
-fs.writeFileSync('docs/자국/중부매일-시트-일일/예측-' + 지금.toLocaleDateString('sv-SE') + '.json', JSON.stringify({ 월, 지난날수, 월날수, 넣는다, 빨강, 말 }, null, 1));
+fs.writeFileSync('docs/자국/중부매일-시트-일일/예측-' + 지금.toLocaleDateString('sv-SE') + '.json', JSON.stringify({ 월, 지난날수, 월날수, 넣는다, 기준, 넘음, 말 }, null, 1));
 console.log(탈 ? '🔴 어긋난 것 ' + 탈 : '✅ 끝');
 process.exit(탈 ? 1 : 0);
