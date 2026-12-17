@@ -60,6 +60,11 @@ export function 원고검사(것) {
   const 탈 = [];
   const 제목 = String(것?.제목 || '');
   const 부제 = String(것?.부제 || '');
+  if (!(것?.사진 || []).length) 탈.push('사진이 없다 — 본문에 넣을 사진을 먼저 구한다');
+  for (const 장 of 것?.사진 || []) {
+    if (!String(장.설명 || '').trim()) 탈.push('사진설명이 없다');
+    if (Number(장.문단앞 || 0) >= (것?.문단 || []).length) 탈.push('사진 자리(문단앞 ' + 장.문단앞 + ')가 본문 밖이다');
+  }
   if (!(것?.관련기사 || []).filter((x) => /^[0-9]{6,9}$/.test(String(x))).length) 탈.push('관련기사 번호가 없다');
   if (/^\[날씨\]/.test(제목)) {
     const 날말 = 제목.match(/[0-9]{1,2}일/g) || [];
@@ -83,13 +88,19 @@ if (process.argv.includes('--자가시험')) {
   let 틀림 = 0;
   const 본다 = (이름, 참) => { console.log((참 ? '  OK   ' : '  FAIL ') + 이름); if (!참) 틀림 += 1; };
   const 긴글 = ['가'.repeat(820)];
-  const 오늘것 = { 제목: '[날씨] 4일 청주·대전 아침 영하권, 낮엔 맑고 포근', 부제: '4일 충청권 대체로 맑고 아침 영하권…청주 영하 1도·충주 영하 1도·대전 0도, 낮엔 12~14도로 포근', 문단: ['가'.repeat(700)], 관련기사: [] };
+  const 시험사진 = [{ 파일: 'a.jpg', 제목: '가', 설명: '▲ 나 / KBL', 문단앞: 0 }];
+  const 오늘것 = { 제목: '[날씨] 4일 청주·대전 아침 영하권, 낮엔 맑고 포근', 부제: '4일 충청권 대체로 맑고 아침 영하권…청주 영하 1도·충주 영하 1도·대전 0도, 낮엔 12~14도로 포근', 문단: ['가'.repeat(700)], 관련기사: [], 사진: 시험사진 };
   const 탈 = 원고검사(오늘것);
   본다('12-03 원고는 세 가지 다 걸린다', 탈.length === 4 && 탈.some((x) => /날짜/.test(x)) && 탈.some((x) => /되풀이/.test(x)) && 탈.some((x) => /800/.test(x)) && 탈.some((x) => /관련기사/.test(x)));
-  const 사장님판 = { 제목: '[날씨] 2일 충청권 아침 0도 안팎으로 쌀쌀, 낮엔 16~17도로 포근', 부제: '아침 -1~0도 일교차 16~18도…강수확률 최대 30%', 문단: 긴글, 관련기사: ['1517191'] };
+  const 사장님판 = { 제목: '[날씨] 2일 충청권 아침 0도 안팎으로 쌀쌀, 낮엔 16~17도로 포근', 부제: '아침 -1~0도 일교차 16~18도…강수확률 최대 30%', 문단: 긴글, 관련기사: ['1517191'], 사진: 시험사진 };
   본다('사장님 수정본 1517318 은 통과한다', 원고검사(사장님판).length === 0);
-  본다('스포츠는 관련기사만 본다', 원고검사({ 제목: '여자배구 도로공사 선두', 부제: '도로공사', 문단: ['짧다'], 관련기사: ['1517388'] }).length === 0);
-  본다('스포츠도 관련기사가 없으면 걸린다', 원고검사({ 제목: '여자배구', 부제: '', 문단: [], 관련기사: [] }).length === 1);
+  본다('스포츠는 관련기사만 본다', 원고검사({ 제목: '여자배구 도로공사 선두', 부제: '도로공사', 문단: ['짧다'], 관련기사: ['1517388'], 사진: 시험사진 }).length === 0);
+  본다('스포츠도 관련기사가 없으면 걸린다', 원고검사({ 제목: '여자배구', 부제: '', 문단: ['짧다'], 관련기사: [], 사진: 시험사진 }).length === 1);
+  본다('사진이 없으면 걸린다', 원고검사({ 제목: '여자배구', 부제: '', 문단: ['짧다'], 관련기사: ['1517388'], 사진: [] }).some((x) => /사진이 없다/.test(x)));
+  const 시험글 = { 첫머리: '［가］', 문단: ['하나', '둘'], 사진: 시험사진 };
+  const 성한사진 = [{ 사진번호: '1', 방: '202612/', 그림: '1_1_1.jpg' }];
+  본다('첫 저장 본문에 사진과 설명이 들어간다', /<figure[\s\S]*1_1_1\.jpg[\s\S]*<figcaption>▲ 나 \/ KBL<\/figcaption>[\s\S]*<p>［가］ 하나/.test(사진든본문(시험글, 성한사진, [])));
+  본다('사진 정보가 비면 본문을 내지 않는다(저장 안 함)', 사진든본문(시험글, [], []) === '' && 사진든본문(시험글, [{ 사진번호: '1', 방: '', 그림: 'a' }], []) === '');
   본다('연합뉴스 사진은 쓴다', !다른언론사사진인가('▲ 정지윤이 공격하고 있다. / 연합뉴스'));
   본다('협회·구단 사진은 쓴다', !다른언론사사진인가('▲ … / KOVO') && !다른언론사사진인가('… / 한국프로축구연맹') && !다른언론사사진인가('… / 대구FC'));
   본다('뉴시스·뉴스1·뉴스핌 사진은 막는다', 다른언론사사진인가('… / 뉴시스') && 다른언론사사진인가('… / 뉴스1') && 다른언론사사진인가('[사진=뉴스핌]'));
@@ -111,6 +122,31 @@ export function 다른언론사사진인가(설명) {
 export function 본문만든다(것) {
   return 것.문단.map((글, i) => '<p>' + (i === 0 ? 것.첫머리 + ' ' : '') + 글 + '</p>').join('\n');
 }
+
+/* 🔴🔴 사장님 2026-12-17 「사진 제대로 처리안하나? 썸네일만 있잖아. 다신 같은 실수 안하게 조치해」
+   첫 저장이 본문에 사진 없이 나가고 둘째걸음에서 넣던 순서 때문에 그 사이 썸네일만 보였다.
+   이제 «첫 저장부터» 본문에 사진과 설명을 넣고, 안 들어갔으면 저장하지 않는다. 사진이 없는 원고도 막는다. */
+export function 설명꼴(장) { return '▲ ' + String(장.설명).replace(/^\s*▲\s*/, ''); }
+export function 피겨(것, 장, 원넓이) {
+  const 넓 = Math.min(774, Math.max(300, Number(원넓이) || 500));
+  const 글 = 설명꼴(장).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return '<figure class="photo-layout image photo_' + 것.사진번호 + ' float-center" data-idxno="' + 것.사진번호 + '" data-type="photo" style="max-width: ' + 넓 + 'px;">'
+    + '<img alt="' + 글 + '" src="/news/photo/' + 것.방 + 것.그림 + '" width="' + 넓 + '" /><figcaption>' + 글 + '</figcaption></figure>';
+}
+/** 사진이 든 본문. 사진 정보가 하나라도 비면 빈 글을 돌려준다 — 부르는 쪽은 저장하지 않는다 */
+export function 사진든본문(원고, 사진들, 넓이들) {
+  const 장들 = 원고.사진 || [];
+  if (!장들.length || 사진들.length !== 장들.length) return '';
+  if (사진들.some((것) => !것.사진번호 || !것.방 || !것.그림)) return '';
+  const 끼움 = [];
+  원고.문단.forEach((글, i) => {
+    장들.forEach((장, k) => { if (Number(장.문단앞 || 0) === i) 끼움.push(피겨(사진들[k], 장, (넓이들.find((x) => x.번호 === 사진들[k].사진번호) || {}).넓이)); });
+    끼움.push('<p>' + (i === 0 ? 원고.첫머리 + ' ' : '') + 글 + '</p>');
+  });
+  const 글 = 끼움.join('\n');
+  return (글.match(/<figure/g) || []).length === 장들.length ? 글 : '';
+}
+const 사진넓이들 = '(() => JSON.stringify([...document.querySelectorAll(".library-photo")].map((장) => { const i = 장.querySelector("img"); return { 번호: 장.getAttribute("data-idxno"), 넓이: i ? i.naturalWidth : 0 }; })))()';
 
 const 사진펼치기 = [
   '(() => {',
@@ -302,6 +338,9 @@ if (process.argv.includes('--첫걸음')) {
       if (올림 !== '올라갔다') return { 멈춤: '사진을 못 올렸다 — 저장하지 않았다', 잡은번호 };
     }
 
+    const 올린사진 = JSON.parse(String(await 재기(붙음, 사진목록, 25000))).sort((a, b) => Number(a.걸음) - Number(b.걸음));
+    const 첫본문 = 사진든본문(기사, 올린사진, JSON.parse(String(await 재기(붙음, 사진넓이들, 20000))));
+    if (!첫본문) return { 멈춤: '🔴 본문에 사진을 넣지 못했다 — 썸네일만 있는 기사를 만들지 않으려고 저장하지 않았다', 잡은번호, 올린사진 };
     const 채움 = String(await 재기(붙음, [
       '(() => {',
       '  const d = document;',
@@ -309,7 +348,7 @@ if (process.argv.includes('--첫걸음')) {
       '  const 못넣음 = [];',
       '  if (!넣는다("title", ' + JSON.stringify(기사.제목) + ')) 못넣음.push("title");',
       '  if (!넣는다("subTitle", ' + JSON.stringify(기사.부제) + ')) 못넣음.push("subTitle");',
-      '  CKEDITOR.instances.FCKeditor1.setData(' + JSON.stringify(본문만든다(기사)) + ');',
+      '  CKEDITOR.instances.FCKeditor1.setData(' + JSON.stringify(첫본문) + ');',
       '  if (!넣는다("user_id", ' + JSON.stringify(기사.기자.user_id) + ')) 못넣음.push("user_id");',
       '  if (!넣는다("user_name", ' + JSON.stringify(기사.기자.user_name) + ')) 못넣음.push("user_name");',
       '  if (!넣는다("user_email", ' + JSON.stringify(기사.기자.user_email) + ')) 못넣음.push("user_email");',
@@ -356,7 +395,8 @@ if (process.argv.includes('--첫걸음')) {
     const 맞나 = 저장전.user_id === 기사.기자.user_id && 저장전.user_name === 기사.기자.user_name
       && 저장전.user_email === 기사.기자.user_email && /^recog-c=/.test(저장전.상태)
       && 저장전.제목 === 기사.제목 && 저장전.큰섹션 === 기사.큰섹션 && 저장전.작은섹션 === 기사.작은섹션
-      && 저장전.노출날 === 작성날 && 저장전.노출시각 === 작성시 && 저장전.본문길이 > 500 && 저장전.사진수 === 기사.사진.length;
+      && 저장전.노출날 === 작성날 && 저장전.노출시각 === 작성시 && 저장전.본문길이 > 500 && 저장전.사진수 === 기사.사진.length
+      && 저장전.본문사진 === 기사.사진.length && 저장전.본문설명 === 기사.사진.length;
     if (!맞나) return { 멈춤: '저장 전 확인이 안 맞는다 — 저장하지 않았다', 잡은번호, 저장전 };
 
     const 누름 = String(await 재기(붙음, [
@@ -372,6 +412,26 @@ if (process.argv.includes('--첫걸음')) {
     return { 잡은번호, 뒤주소 };
   });
   console.log(JSON.stringify(결과, null, 1));
+  if (결과.멈춤) process.exitCode = 1;
+  else {
+    /* 사진 칸의 제목·설명까지 같은 실행에서 끝낸다. 따로 부르게 두었더니 잊었다(2026-12-16) */
+    const { spawnSync } = await import('node:child_process');
+    const 이어한다 = async (걸음, 됐나) => {
+      for (let 번 = 0; 번 < 3; 번 += 1) {
+        await 쉰다(4000);
+        const 답 = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--기사=' + 기사길, '--번호=' + 결과.잡은번호, 걸음], { encoding: 'utf8', env: process.env, timeout: 280000 });
+        console.log(String(답.stdout || '').trim());
+        if (됐나(String(답.stdout || ''))) return true;
+      }
+      return false;
+    };
+    /* 🔴 사장님 2026-12-17 「관련기사 추가는 왜 안하나? 다음부터 꼭 챙겨」 — 관련기사도 같은 실행에서 끝낸다 */
+    const 사진끝 = await 이어한다('--둘째걸음', (글) => /"뒤주소"/.test(글));
+    const 관련끝 = await 이어한다('--관련넣기', (글) => /✅ 남았다/.test(글));
+    const 표 = (이름, 됨) => (됨 ? '✅ ' : '🔴 ') + 이름;
+    console.log('■ 마무리 ' + 결과.잡은번호 + ' — ' + [표('본문 사진', true), 표('사진 제목·설명', 사진끝), 표('관련기사 ' + (기사.관련기사 || []).length + '건', 관련끝)].join(' · '));
+    if (!사진끝 || !관련끝) { console.error('🔴 등록이 끝나지 않았다 — 🔴 표시된 것을 ' + (사진끝 ? '' : '--둘째걸음 ') + (관련끝 ? '' : '--관련넣기 ') + '로 다시 한다'); process.exitCode = 1; }
+  }
 }
 
 /* ── 둘째걸음: 사진제목·사진설명을 넣고, 사진을 본문에 가운데로 넣고, 미승인으로 다시 저장한다 ──
@@ -382,8 +442,6 @@ if (process.argv.includes('--둘째걸음')) {
   const 사진창주소 = (것) => 'https://cms.jbnews.com/news/photoWriteForm.html?mode=modify&idxno=' + encodeURIComponent(것.사진번호)
     + '&article_idxno=' + encodeURIComponent(것.기사번호) + '&subUploadDir=' + encodeURIComponent(것.방)
     + '&image=' + encodeURIComponent(것.그림) + '&step=' + encodeURIComponent(것.걸음) + '&representation=' + encodeURIComponent(것.대표);
-  /* 🔴 2026-12-06 — 원고 설명이 이미 ▲ 로 시작하면 「▲ ▲」가 됐다(1517677). 앞의 ▲ 를 걷고 하나만 붙인다 */
-  const 설명꼴 = (장) => '▲ ' + String(장.설명).replace(/^\s*▲\s*/, '');
 
   const 결과 = await 새탭에서(수정주소(번호), async (붙음) => {
     대화상자받기(붙음);
@@ -448,20 +506,8 @@ if (process.argv.includes('--둘째걸음')) {
     }
 
     /* ③ 본문에 사진을 가운데로 넣는다 — 사장님이 올리신 1516855 와 같은 figure 꼴 */
-    const 넓이들 = JSON.parse(String(await 재기(붙음, '(() => JSON.stringify([...document.querySelectorAll(".library-photo")].map((장) => { const i = 장.querySelector("img"); return { 번호: 장.getAttribute("data-idxno"), 넓이: i ? i.naturalWidth : 0 }; })))()', 20000)));
-    const 피겨 = (것, 장) => {
-      const 넓 = Math.min(774, Math.max(300, Number((넓이들.find((x) => x.번호 === 것.사진번호) || {}).넓이) || 500));
-      const 글 = 설명꼴(장).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-      return '<figure class="photo-layout image photo_' + 것.사진번호 + ' float-center" data-idxno="' + 것.사진번호 + '" data-type="photo" style="max-width: ' + 넓 + 'px;">'
-        + '<img alt="' + 글 + '" src="/news/photo/' + 것.방 + 것.그림 + '" width="' + 넓 + '" /><figcaption>' + 글 + '</figcaption></figure>';
-    };
-    const 조각 = 기사.문단.map((글, i) => '<p>' + (i === 0 ? 기사.첫머리 + ' ' : '') + 글 + '</p>');
-    const 끼움 = [];
-    조각.forEach((p, i) => {
-      기사.사진.forEach((장, k) => { if (장.문단앞 === i) 끼움.push(피겨(사진들[k], 장)); });
-      끼움.push(p);
-    });
-    const 새본문 = 끼움.join('\n');
+    const 새본문 = 사진든본문(기사, 사진들, JSON.parse(String(await 재기(붙음, 사진넓이들, 20000))));
+    if (!새본문) return { 멈춤: '본문에 넣을 사진 정보가 비었다 — 저장하지 않았다', 사진들 };
     const 넣은뒤 = String(await 재기(붙음, [
       '(() => new Promise((끝) => {',
       '  const 판 = CKEDITOR.instances.FCKeditor1;',

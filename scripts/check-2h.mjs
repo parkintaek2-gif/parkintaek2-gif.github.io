@@ -2311,6 +2311,9 @@ if (내가실행됐다) {
    *
    *   ⛔ 보기만 하지 않는다 — 여기서 «닫는다». 쌓이는 것을 재 봐야 소용없다.
    *   ⛔ 사장님 탭은 닫지 않는다 — 무엇을 닫을지는 치우는 자가 정한다. */
+  /* LIPS 답장 감시 — 고장 알림을 사장님께 보내지 않기로 했으니(2026-12-17) 여기서 본다 */
+  try { console.log('   ' + execFileSync('node', [path.join(뿌리, 'scripts/check-LIPS-감시가-살아있나.mjs')], { cwd: 뿌리, encoding: 'utf8' }).trim()); }
+  catch (e) { console.log('   ' + String(e.stdout || '🔴 LIPS 답장 감시를 확인하지 못했다').trim()); }
   let 크롬 = null;
   try {
     const 자 = await import('./치운다-우리가-남긴-탭.mjs');

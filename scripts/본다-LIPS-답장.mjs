@@ -43,13 +43,50 @@ if (process.argv.includes('--시험알림')) {
   process.exit(됨 ? 0 : 1);
 }
 
-async function 메일함읽기() {
+/* 사장님 2026-12-17 「프로필 클릭하면 세 계정이 나오잖아, 거기서 계정만 클릭하면 되는데 왜 내 손을 빌리나...알아서 하라니까」
+   계정이 어긋났으면 구글 계정 선택 화면에서 admin 줄을 누른다. 비밀번호 칸이 나오면 입력하지 않고 멈춘다. */
+async function 계정고르기() {
+  const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null });
+  const p = await b.newPage();
+  try {
+    await p.goto('https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent('https://mail.google.com/mail/'), { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await new Promise((r) => setTimeout(r, 4000));
+    const 줄 = await p.$('[data-identifier="' + 메일함 + '"], [data-email="' + 메일함 + '"]');
+    if (!줄) return { 글: '계정 선택 화면에 admin 줄이 없다', 길: '' };
+    await 줄.click();
+    for (let i = 0; i < 30; i += 1) {
+      await new Promise((r) => setTimeout(r, 1000));
+      const 주소 = p.url();
+      if (/\/challenge\/|\/signin\/v2\/|\/identifier/.test(주소)) return { 글: 'admin 계정이 비밀번호를 다시 묻는다', 길: '' };
+      const 칸 = 주소.match(/mail\.google\.com\/mail\/u\/(\d+)/);
+      if (칸 && (await p.title().catch(() => '')).includes(메일함)) return { 글: 'admin 계정을 골랐다(자리 ' + 칸[1] + ')', 길: 칸[1] };
+    }
+    return { 글: '계정을 눌렀으나 메일함이 열리지 않았다', 길: '' };
+  } finally { await p.close().catch(() => {}); b.disconnect(); }
+}
+
+/** 한 번 막혔다고 끝내지 않는다 — 같은 자리 한 번 더, 다른 자리, 계정 선택 화면 순서로 이어 간다 */
+async function 끝까지읽기() {
+  const 까닭 = [];
+  for (const 자리 of ['0', '0', '1', '2']) {
+    try { return await 메일함읽기(자리); }
+    catch (e) { 까닭.push('자리 ' + 자리 + ': ' + String(e.message).slice(0, 90)); await new Promise((r) => setTimeout(r, 3000)); }
+  }
+  try {
+    const 고름 = await 계정고르기();
+    까닭.push(고름.글);
+    if (고름.길) return await 메일함읽기(고름.길);
+  } catch (e) { 까닭.push('계정 선택: ' + String(e.message).slice(0, 90)); }
+  throw new Error(까닭.join(' / '));
+}
+
+async function 메일함읽기(자리 = '0') {
   const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null });
   const p = await b.newPage();
   const 찾은것 = [];
   try {
     for (const q of 물음들) {
-      await p.goto('https://mail.google.com/mail/u/0/#search/' + encodeURIComponent(q), { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await p.goto('https://mail.google.com/mail/u/' + 자리 + '/#search/' + encodeURIComponent(q), { waitUntil: 'domcontentloaded', timeout: 60000 });
       // 검색 결과가 그려질 때까지 기다린다. 주소가 검색 화면이고, 줄이 있거나 「일치하는 대화 없음」이 떠야 한다.
       let 판 = null;
       for (let i = 0; i < 30; i += 1) {
@@ -59,7 +96,8 @@ async function 메일함읽기() {
           const 주 = document.querySelector('div[role="main"]');
           if (!주) return { 제목, 준비: false };
           const 줄 = [...주.querySelectorAll('tr.zA')];
-          const 없음 = /일치하는 (대화|메일)|No messages matched|결과가 없습니다/.test(주.innerText || '');
+          // 2026-12-17 08:45 쯤 지메일 문구가 「일치하는 결과 없음」으로 바뀌어 일곱 번 실패로 적혔다
+          const 없음 = /일치하는 (대화|메일|결과)|No (messages|results|conversations) (matched|found)|결과가 없습니다|결과 없음/.test(주.innerText || '');
           return {
             제목, 준비: 줄.length > 0 || 없음, 없음,
             줄: 줄.map((tr) => {
@@ -91,16 +129,14 @@ async function 메일함읽기() {
 
 let 찾은것;
 try {
-  찾은것 = await 메일함읽기();
+  찾은것 = process.argv.includes('--계정고르기부터')
+    ? await 계정고르기().then((x) => { console.log(x.글); return 메일함읽기(x.길 || '0'); })
+    : await 끝까지읽기();
 } catch (e) {
-  적는다('🔴 메일함을 읽지 못했다 — ' + String(e.message).slice(0, 160));
-  // 읽지 못하는 상태가 이어지면 답장을 놓친다. 세 번 연속 실패하면 알리고, 그 뒤로는 1시간에 한 번 알린다.
+  적는다('🔴 메일함을 읽지 못했다 — ' + String(e.message).slice(0, 500));
+  // ⛔ 읽지 못했다는 알림을 사장님께 보내지 않는다(2026-12-17). 두 시간 점검(check-LIPS-감시가-살아있나.mjs)이 5번에게 알린다.
   const 기록 = 기록읽기();
   기록.연속실패 = (기록.연속실패 || 0) + 1;
-  if (!알리지않음 && 기록.연속실패 >= 3 && (!기록.고장알림 || Date.now() - 기록.고장알림 > 3600 * 1000)) {
-    기록.고장알림 = Date.now();
-    await 알린다('[LIPS 답장 감시] 메일함을 읽지 못하고 있습니다', '사장님, LIPS 운영사 답장 감시 장치가 admin 메일함을 ' + 기록.연속실패 + '회 연속 읽지 못했습니다. 이 상태에서는 답장이 와도 알림이 가지 않습니다.\n\n원인: ' + String(e.message).slice(0, 200) + '\n\n업무용 크롬이 꺼져 있거나 admin 계정 로그인이 풀렸을 수 있습니다.\n');
-  }
   if (!알리지않음) fs.writeFileSync(기록곳, JSON.stringify(기록, null, 1));
   process.exit(1);
 }
