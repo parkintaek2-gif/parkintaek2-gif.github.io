@@ -79,7 +79,8 @@ else {
     /* 저장은 됐는데 되읽기만 실패한 기사는 다시 열었을 때 이미 새 기자명이다 — 된 것으로 적는다 */
     const 이미 = !!r.기자다름 && String(r.전?.기자명 || '').includes(x.받);
     const 줄 = { 번호: x.번호, 월: x.월, 준: x.준, 받: x.받, ok: !!r.된것 || 이미, 미승인, 기자다름: !!r.기자다름 && !이미, 말: r.말, 때: new Date().toLocaleString('sv-SE') };
-    if (r.된것 && r.사진?.length) 줄.사진 = await 사진본다(x.번호, r.사진);
+    /* 사장님 2026-12-17 「사진 확인>>>하지말자」 — 사진을 받아 보지 않는다. --사진 을 붙였을 때만 본다 */
+    if (process.argv.includes('--사진') && r.된것 && r.사진?.length) 줄.사진 = await 사진본다(x.번호, r.사진);
     fs.appendFileSync(기록곳, JSON.stringify(줄) + '\n');
     console.log(k + '/' + 할.length + ' ' + x.번호 + ' ' + x.준 + '→' + x.받 + ' ' + (줄.ok ? '🟢' : 미승인 || 줄.기자다름 ? '⏸' : '🔴') + ' ' + r.말);
     if (위험한가(r.말)) { fs.writeFileSync(정지파일, x.번호 + ' ' + r.말 + '\n'); console.log('🔴 안전 정지'); process.exitCode = 1; break; }
