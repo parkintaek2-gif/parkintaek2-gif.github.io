@@ -521,6 +521,7 @@ export const GET: APIRoute = () => {
     { path: '/rental-income-tax-by-house-count', priority: '0.7', changefreq: 'yearly' },
     { path: '/bookkeeping-duty-and-expense-rate-thresholds', priority: '0.7', changefreq: 'yearly' },
     { path: '/securities-transaction-tax-rate-by-market', priority: '0.7', changefreq: 'yearly' },
+    { path: '/vehicle-inspection-validity-period-by-type', priority: '0.7', changefreq: 'yearly' },
     { path: '/national-cancer-screening-interval-by-age', priority: '0.7', changefreq: 'yearly' },
     { path: '/extinctive-prescription-period-by-claim-type', priority: '0.7', changefreq: 'yearly' },
     { path: '/prosecution-time-limit-by-penalty', priority: '0.7', changefreq: 'yearly' },
