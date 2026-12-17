@@ -36,6 +36,10 @@ await 새탭에서('https://docs.google.com/spreadsheets/d/18rEcErHG_PyVPy94ycAq
   await 누른다(`() => [...document.querySelectorAll('.waffle-conditionalformat-custom-toolbar [aria-label="채우기 색상"]')].filter((x) => x.offsetWidth).map((x) => x.querySelector('.goog-toolbar-menu-button-dropdown') || x)[0]`, '채우기 색상'); await w(1500);
   console.log('색 이름', String(await 재기(c, `[...document.querySelectorAll('[aria-label]')].filter((x) => x.getBoundingClientRect().width > 0 && /노|yellow/i.test(x.getAttribute('aria-label'))).map((x) => x.getAttribute('aria-label')).join(' / ')`, 9000)).slice(0, 300));
   await 누른다(`() => [...document.querySelectorAll('[aria-label]')].find((x) => /^(노란색|노랑|yellow)$/i.test(x.getAttribute('aria-label').trim()) && x.getBoundingClientRect().width > 0)`, '노란색');
+  /* 사장님 2026-12-17 「노랑 바탕으로 하니 안 보임. 흰색 글자라서 그런다」 — 어두운 화면에서 기본 글자가 흰색이 되므로 글자색을 규칙에 고정한다 */
+  await w(1200);
+  await 누른다(`() => [...document.querySelectorAll('.waffle-conditionalformat-custom-toolbar [aria-label="텍스트 색상"]')].filter((x) => x.offsetWidth).map((x) => x.querySelector('.goog-toolbar-menu-button-dropdown') || x)[0]`, '텍스트 색상'); await w(1500);
+  await 누른다(`() => [...document.querySelectorAll('[aria-label]')].find((x) => x.getAttribute('aria-label').trim() === '진한 빨간색 2' && x.getBoundingClientRect().width > 0)`, '진한 빨간색 2'); await w(1000);
   const 찍는다 = async (f) => { const p = await c.보내기('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(f, Buffer.from(p.data, 'base64')); };
   await 찍는다(찍을.replace('.png', '-pre.png'));
   await 누른다(글로('.jfk-button-action', '/^완료$/'), '완료'); await w(2500);
