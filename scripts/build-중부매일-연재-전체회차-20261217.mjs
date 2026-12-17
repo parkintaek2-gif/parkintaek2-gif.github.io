@@ -1,0 +1,31 @@
+// 중부매일 2026년 연재·기획 전체 회차와 스포츠 심층보도 후보를 엑셀로 만든다. 쓰는 법: node 이파일 <series.json> <out.xlsx>
+// 사장님 2026-12-17 「선거=정치, 정치와 사회는 따로 집계」
+import fs from 'node:fs';
+import { 통만든다, 적는다 } from './lib/xlsx-쓴다.mjs';
+const { rows, summ, cat, sports } = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const 통 = 통만든다();
+const h = (v) => ({ v, 꼴: '머리' });
+const L = (v) => ({ v, 꼴: '글왼쪽' });
+const C = (v) => ({ v, 꼴: '글' });
+const N = (v) => (v ? { v, 꼴: '수' } : C(''));
+const 월 = Array.from({ length: 12 }, (_, i) => `${i + 1}월`);
+const 열 = 'BCDEFGHIJKLMNOPQ'.split('');
+const z = 통.새장('카테고리별 월 편수');
+z.너비([16, ...Array(12).fill(7), 9]); z.틀고정('B2');
+z.줄(['카테고리', ...월, '합계'].map(h));
+Object.entries(cat).forEach(([k, v], i) => z.줄([{ v: k, 꼴: '굵은글' }, ...v.map(N), { f: `SUM(B${i + 2}:M${i + 2})`, 꼴: '굵은수' }]));
+z.줄([{ v: '합계', 꼴: '굵은글' }, ...열.slice(0, 13).map((c) => ({ f: `SUM(${c}2:${c}6)`, 꼴: '굵은수' }))]);
+const a = 통.새장('연재별 편수');
+a.너비([46, 12, 8, ...Array(12).fill(6), 44]); a.틀고정('D2');
+a.줄(['연재·기획명', '카테고리', '편수', ...월, '비고'].map(h));
+for (const s of summ) a.줄([L(s[0]), C(s[1]), { v: s[2], 꼴: '굵은수' }, ...s.slice(3, 15).map(N), L(s[15])]);
+a.줄([{ v: '합계', 꼴: '굵은글' }, C(''), ...'CDEFGHIJKLMNO'.split('').map((c) => ({ f: `SUM(${c}2:${c}${summ.length + 1})`, 꼴: '굵은수' })), C('')]);
+const b = 통.새장('연재 전체 회차');
+b.너비([44, 12, 7, 12, 84, 20, 14, 58, 44]); b.틀고정('D2');
+b.줄(['연재·기획명', '카테고리', '순서', '게재일', '제목', '기자', '현재 분류', 'URL', '비고'].map(h));
+for (const r of rows) b.줄([L(r[0]), C(r[1]), N(r[2]), C(r[3]), L(r[4]), C(r[5]), C(r[6]), L(r[7]), L(r[8])]);
+const s = 통.새장('스포츠 심층보도 후보');
+s.너비([8, 12, 84, 14, 48, 16, 58]); s.틀고정('A2');
+s.줄(['월', '게재일', '제목', '기자', '내용', '구분', 'URL'].map(h));
+for (const r of sports) s.줄([C(`${+r[0].slice(5, 7)}월`), C(r[0]), L(r[1]), C(r[2]), L(r[3]), C(r[4]), L(`https://www.jbnews.com/news/articleView.html?idxno=${r[5]}`)]);
+적는다(통, process.argv[3]);
