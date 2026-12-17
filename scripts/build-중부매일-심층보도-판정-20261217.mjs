@@ -2,7 +2,7 @@
 // 기준: 네이버 제휴 규정의 심층보도 정의 + 지난 심사 만점 제출본 24편. 선거는 정치, 정치와 사회는 따로 집계(사장님 2026-12-17)
 import fs from 'node:fs';
 import { 통만든다, 적는다 } from './lib/xlsx-쓴다.mjs';
-const { rows, tab, tabU } = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const { rows, tab, tabA, tabU } = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const 통 = 통만든다();
 const h = (v) => ({ v, 꼴: '머리' }); const L = (v) => ({ v, 꼴: '글왼쪽' }); const C = (v) => ({ v, 꼴: '글' });
 const N = (v) => ({ v, 꼴: v ? '수' : '빨강수' });
@@ -13,13 +13,15 @@ a.너비([13, 14, ...Array(12).fill(7), 9]); a.틀고정('C2');
 a.줄(['판정', '카테고리', ...Array.from({ length: 12 }, (_, i) => `${i + 1}월`), '합계'].map(h));
 let 줄 = 1;
 const 합줄 = [];
-for (const [이름, 표] of [['인정 가능', tab], ['불확실', tabU]]) {
+for (const [이름, 표] of [['인정 가능', tab], ['보완 후보', tabA], ['불확실', tabU]]) {
   const 첫 = 줄 + 1;
   for (const k of 갈래) { 줄 += 1; a.줄([C(이름), { v: k, 꼴: '굵은글' }, ...표[k].map(N), 합(`SUM(C${줄}:N${줄})`)]); }
   줄 += 1; 합줄.push(줄);
   a.줄([{ v: 이름, 꼴: '굵은글' }, { v: '합계', 꼴: '굵은글' }, ...'CDEFGHIJKLMNO'.split('').map((c) => 합(`SUM(${c}${첫}:${c}${줄 - 1})`))]);
 }
-a.줄([{ v: '인정+불확실', 꼴: '굵은글' }, { v: '합계', 꼴: '굵은글' }, ...'CDEFGHIJKLMNO'.split('').map((c) => 합(`${c}${합줄[0]}+${c}${합줄[1]}`))]);
+for (const k of 갈래) { 줄 += 1; a.줄([C('인정+보완'), { v: k, 꼴: '굵은글' }, ...tab[k].map((v, i) => N(v + tabA[k][i])), 합(`SUM(C${줄}:N${줄})`)]); }
+줄 += 1;
+a.줄([{ v: '인정+보완', 꼴: '굵은글' }, { v: '합계', 꼴: '굵은글' }, ...'CDEFGHIJKLMNO'.split('').map((c) => 합(`SUM(${c}${줄 - 5}:${c}${줄 - 1})`))]);
 a.줄([{ v: '12월은 16일까지입니다. 김성식·조혁연 기자의 9~12월 연재는 기획보도로 생활/문화에 넣었습니다.', 꼴: '주석' }]);
 const 목록 = (이름, 판정) => {
   const s = 통.새장(이름);
@@ -27,5 +29,5 @@ const 목록 = (이름, 판정) => {
   s.줄(['No.', '월', '기사 제목', '송고 시간', '기사 URL', '카테고리', '기자', '기자 이메일', '현재 분류', '구분', '판정 사유', '연재명', '비고'].map(h));
   rows.filter((r) => r.p === 판정).forEach((r, i) => s.줄([{ v: i + 1, 꼴: '수' }, C(`${r.m}월`), L(r.t), C(r.d), L(`https://www.jbnews.com/news/articleView.html?idxno=${r.n}`), C(r.cat), C(r.rep), C(r.em), C(r.sec), C(r.g === 'A' ? '우수' : r.g === 'B' ? '인정' : r.g || r.p), L(r.why), L(r.ser), L(r.nt)]));
 };
-목록('인정 가능', '인정'); 목록('불확실', '불확실'); 목록('제외', '제외');
+목록('인정 가능', '인정'); 목록('보완 후보', '보완'); 목록('불확실', '불확실'); 목록('제외', '제외');
 적는다(통, process.argv[3]);
