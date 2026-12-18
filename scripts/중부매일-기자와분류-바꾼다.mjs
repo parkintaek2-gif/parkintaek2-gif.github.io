@@ -285,16 +285,18 @@ export async function 한건바꾸기(번호, 바랄것) {
     if (저장 !== '눌렀다') return { 된것: false, 전, 말: '🔴 저장을 못 눌렀다 — ' + 저장 };
     await 쉰다(9000);
     await 자리잡기(붙음, { 최대: 30000 });
+    let 저장뒤화면 = '';
+    try { 저장뒤화면 = String(await 재기(붙음, 'location.href + " | " + document.title + " | " + (document.body ? document.body.innerText.slice(0, 160).replace(/\\s+/g, " ") : "")', 15000)); } catch (e) { 저장뒤화면 = '못 읽음 ' + (e && e.message); }
 
     /* ⛔ 「눌렀다」를 「됐다」로 읽지 않는다 — 다시 열어 읽는다 */
-    let 뒤 = null;
+    let 뒤 = null, 되읽기말 = '';
     try {
       await 붙음.보내기('Page.navigate', { url: 서식주소(번호) });
       await 자리잡기(붙음, { 최대: 45000 });
       await 쉰다(3500);
       뒤 = JSON.parse(String(await 재기(붙음, 상태글, 25000)));
-    } catch { 뒤 = null; }
-    if (!뒤) return { 된것: false, 전, 말: '🔴 되읽기를 못 했다 (저장은 눌렀다)' };
+    } catch (e) { 뒤 = null; 되읽기말 = String(e && e.message || e).slice(0, 120); }
+    if (!뒤) { if (process.env.JB_DIALOG_LOG === '1') console.log('   [저장 뒤] ' + 저장뒤화면 + ' / [되읽기] ' + 되읽기말); return { 된것: false, 전, 말: '🔴 되읽기를 못 했다 (저장은 눌렀다)' }; }
 
     const 어긋남 = [];
     let 본문말 = '';
