@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * jb-sim-끝나면-보고한다.mjs — 2~11월 유사도 측정이 끝나면 고칠 건수를 메일로 보고한다.
+ * jb-sim-report-when-done.mjs — 2~11월 유사도 측정이 끝나면 고칠 건수를 메일로 보고한다.
  * 사장님 2026-12-18 「유사도 측정 끝나면 몇 개를 수정해야 하는 지이메일로 보고해」
- *   node --env-file=.env scripts/jb-sim-끝나면-보고한다.mjs            (끝날 때까지 기다렸다가 보낸다)
- *   node scripts/jb-sim-끝나면-보고한다.mjs --지금 --안보낸다          (지금 수치로 글만 만든다)
+ *   node --env-file=.env scripts/jb-sim-report-when-done.mjs            (끝날 때까지 기다렸다가 보낸다)
+ *   node scripts/jb-sim-report-when-done.mjs --지금 --안보낸다          (지금 수치로 글만 만든다)
  */
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
