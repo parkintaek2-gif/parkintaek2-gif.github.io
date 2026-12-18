@@ -26,16 +26,19 @@ export const 위험한가 = (말) => /노출시간이 바뀌었다|미승인으�
 /** 사진 파일에 남은 AI 제작 표시를 찾는다 */
 export const AI표시 = (buf) => { const t = Buffer.from(buf).toString('latin1');
   const m = t.match(/trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia|Made with Google AI|c2pa|Midjourney|DALL[·\-. ]?E|Stable Diffusion|Adobe Firefly|ChatGPT|OpenAI/i); return m ? m[0] : ''; };
+/** 화면이 응답하지 않아 생긴 실패 — 기사 탓이 아니다. 2026-12-18: 같은 크롬에서 클로드 대화창을 조작하는 작업이 돌 때 CMS 저장 화면이 멈췄다.
+ *  이런 실패는 네 번을 한 번으로 세고, 잠시 쉬었다 이어 한다 */
+export const 잠깐인가 = (말) => /되읽기를 못 했다|본문을 못 읽었다|기사를 못 읽었다|안에 안 왔다/.test(String(말 || ''));
 /** 기록을 읽어 건너뛸 번호를 정한다 — 된 것·손대지 않기로 한 것·두 번 실패한 것 */
 export function 건너뛸것(줄들) { const s = new Set(); const 실패 = {};
-  for (const x of 줄들) { if (x.ok || x.미승인 || x.기자다름) s.add(x.번호); else { 실패[x.번호] = (실패[x.번호] || 0) + 1; if (실패[x.번호] >= 2) s.add(x.번호); } }
+  for (const x of 줄들) { if (x.ok || x.미승인 || x.기자다름) s.add(x.번호); else { 실패[x.번호] = (실패[x.번호] || 0) + (잠깐인가(x.말) ? 1 / 4 : 1); if (실패[x.번호] >= 2) s.add(x.번호); } }
   return s; }
 
 if (process.argv.includes('--자가시험')) {
   const t = [
     ['노출시간 변경은 위험', 위험한가('🔴 🔴 노출시간이 바뀌었다 a → b')], ['본문 못 읽음은 위험이 아님', !위험한가('🔴 본문을 못 읽었다')],
     ['AI 표시를 찾는다', AI표시(Buffer.from('xx trainedAlgorithmicMedia')) !== ''], ['보통 사진은 빈 값', AI표시(Buffer.from('JFIF Canon EOS')) === ''],
-    ['한 번 실패는 다시 한다', !건너뛸것([{ 번호: '1' }]).has('1')], ['두 번 실패는 건너뛴다', 건너뛸것([{ 번호: '1' }, { 번호: '1' }]).has('1')], ['된 것은 건너뛴다', 건너뛸것([{ 번호: '1', ok: true }]).has('1')],
+    ['한 번 실패는 다시 한다', !건너뛸것([{ 번호: '1' }]).has('1')], ['두 번 실패는 건너뛴다', 건너뛸것([{ 번호: '1' }, { 번호: '1' }]).has('1')], ['화면 응답 없음은 두 번이어도 다시 한다', !건너뛸것([{ 번호: '1', 말: '🔴 되읽기를 못 했다 (저장은 눌렀다)' }, { 번호: '1', 말: '🔴 되읽기를 못 했다 (저장은 눌렀다)' }]).has('1')], ['된 것은 건너뛴다', 건너뛸것([{ 번호: '1', ok: true }]).has('1')],
   ];
   for (const [n, v] of t) console.log((v ? '✅ ' : '🔴 ') + n); process.exit(t.every(([, v]) => v) ? 0 : 1);
 }
@@ -68,6 +71,10 @@ if (dry) { const 묶 = {}; for (const x of 할) 묶[x.월 + '월'] = (묶[x.월 
 else if (new Date() < 시작시각) { console.log('🔴 시작 시각(2026-12-18 06:00) 전이다 — 돌리지 않는다'); process.exitCode = 1; }
 else if (fs.existsSync(정지파일)) { console.log('🔴 정지 파일이 있다: ' + fs.readFileSync(정지파일, 'utf8')); process.exitCode = 1; }
 else {
+  /* 한 번에 하나만 돈다 — 손으로 돌린 것과 예약 작업이 겹치지 않게 */
+  const 잠금 = 'docs/자국/jb-reassign-LOCK.txt';
+  try { const t = fs.statSync(잠금).mtimeMs; if (Date.now() - t < 10 * 60 * 1000) { console.log('⏸ 다른 실행이 돌고 있다 — 끝낸다'); process.exit(0); } } catch { /* 없음 */ }
+  fs.writeFileSync(잠금, String(process.pid)); const 잠금갱신 = setInterval(() => { try { fs.writeFileSync(잠금, String(process.pid)); } catch { /* */ } }, 60000);
   let 연속 = 0; let k = 0;
   for (const x of 할) {
     if (k >= 최대 || fs.existsSync(정지파일)) break; k += 1;
@@ -85,7 +92,9 @@ else {
     console.log(k + '/' + 할.length + ' ' + x.번호 + ' ' + x.준 + '→' + x.받 + ' ' + (줄.ok ? '🟢' : 미승인 || 줄.기자다름 ? '⏸' : '🔴') + ' ' + r.말);
     if (위험한가(r.말)) { fs.writeFileSync(정지파일, x.번호 + ' ' + r.말 + '\n'); console.log('🔴 안전 정지'); process.exitCode = 1; break; }
     연속 = 줄.ok || 미승인 || 줄.기자다름 ? 0 : 연속 + 1;
+    if (!줄.ok && 잠깐인가(r.말)) { if (연속 >= 20) { console.log('🔴 화면 응답 없음이 20번 이어졌다 — 멈춘다. 다음 예약 때 이어 한다'); process.exitCode = 1; break; } await 쉰다(90000); continue; }
     if (연속 >= 5) { console.log('🔴 연속 5건 실패 — 멈춘다. 다음 예약 때 이어 한다'); process.exitCode = 1; break; }
     await 쉰다(4000);
   }
+  clearInterval(잠금갱신); try { fs.unlinkSync(잠금); } catch { /* */ }
 }
