@@ -195,16 +195,19 @@ if (보도자료모드) {
     try { for (const x of JSON.parse(fs.readFileSync(f, 'utf8'))) if (x.분류 === '보도자료' && !/^보류|^제외/.test(String(x.날 || '')) && !날짜[x.번호]) 날짜[x.번호] = String(x.월 || x.날짜 || '').replace(/^2026-/, '').slice(0, 2); } catch { /* 없으면 넘어간다 */ }
   }
   번호들 = Object.keys(날짜).filter((n) => !월 || 날짜[n] === 월).sort();
-  곳 = 방 + '보도자료.json';
+  /* 2026-12-18 — 월을 주면 월별 파일에 적는다. 여러 곳이 같은 파일에 동시에 적다가 보도자료.json 끝이 잘린 적이 있다 */
+  곳 = 방 + (월 ? '보도자료-' + 월 + '.json' : '보도자료.json');
 }
-const 적힌 = fs.existsSync(곳) ? JSON.parse(fs.readFileSync(곳, 'utf8')) : {};
+let 적힌 = fs.existsSync(곳) ? JSON.parse(fs.readFileSync(곳, 'utf8')) : {};
+if (보도자료모드 && 월 && !fs.existsSync(곳)) { try { const 큰 = JSON.parse(fs.readFileSync(방 + '보도자료.json', 'utf8')); for (const n of 번호들) if (큰[n]) 적힌[n] = 큰[n]; } catch { /* 큰 파일을 못 읽으면 빈 채로 시작한다 */ } }
 /* --다시: 옛 기준(평균 유사도)으로 선행 보도를 고른 것을 새 기준으로 다시 잰다 — 선행 보도가 있었고 비중85 가 없는 것만 */
 const 다시 = 인자.includes('--다시');
 /* --본문채우기: 유사도 높은 자체기사를 다시 재며 선행 보도 본문을 남긴다(다시 쓰기의 비교 대상) — 사장님 2026-12-12 */
 const 본문채우기 = 인자.includes('--본문채우기');
 let 할 = 번호들.filter((n) => 새로 || !적힌[n] || 적힌[n].탈 || (다시 && 적힌[n].선행보도수 && 적힌[n].비중85 === undefined) || (보도자료모드 && /^고칠/.test(적힌[n].보도자료판정 || '') && !적힌[n].선행본문) || (본문채우기 && 적힌[n].판정 === '유사도 높은 기사' && !적힌[n].선행본문));
-if (많아야) 할 = 할.slice(0, 많아야);
+if (많아야 > 0) 할 = 할.slice(0, 많아야);
 console.log('[' + new Date().toLocaleString('ko-KR') + '] 대상 ' + 번호들.length + ' · 이미 잰 것 ' + (번호들.length - 번호들.filter((n) => !적힌[n] || 적힌[n].탈).length) + ' · 이번에 ' + 할.length);
+if (인자.includes('--세기만')) process.exit(0);
 let 연속탈 = 0; let 센 = 0;
 for (const n of 할) {
   let r; try { r = await 한건(n); } catch (e) { r = { 번호: n, 탈: String(e.message).slice(0, 80) }; }
