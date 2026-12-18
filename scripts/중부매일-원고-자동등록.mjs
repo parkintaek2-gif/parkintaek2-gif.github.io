@@ -20,6 +20,7 @@
  *   node scripts/중부매일-원고-자동등록.mjs --자가시험
  */
 import fs from 'node:fs';
+import { 써도되나 } from './lib/jb-day-rule.mjs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -59,6 +60,7 @@ export function 고른다(줄들, 상태, 안함글, 지금 = new Date()) {
     if (!x || 본.has(x.열쇠)) continue;
     본.add(x.열쇠);
     if (x.도착날 !== 오늘) continue;
+    if (!써도되나(x.제목, 지금)) continue;   /* 날짜 규칙 — docs/중부매일-기사-날짜규칙.json */
     if (String(안함글 || '').split('\n').some((l) => l.split('#')[0].trim() && x.제목.includes(l.split('#')[0].trim()))) continue;
     const s = (상태 || {})[x.열쇠];
     if (s && ['등록', '올리지않음', '실패'].includes(s.상태)) continue;

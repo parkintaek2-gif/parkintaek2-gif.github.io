@@ -19,5 +19,7 @@ REM ASCII ONLY -- Korean arguments get mangled to CP949.
 REM Remove with:  schtasks /delete /tn "SeoulMarkets-WeatherArticle" /f
 
 cd /d "C:\Users\User\Documents\GitHub\dataeconomics"
+node scripts\lib\jb-day-rule.mjs weather >> "docs\고정업무-마커\날씨기사.log" 2>&1
+if errorlevel 3 exit /b 0
 node "scripts\auto-weather-article.mjs" >> "docs\고정업무-마커\날씨기사.log" 2>&1
 exit /b %ERRORLEVEL%

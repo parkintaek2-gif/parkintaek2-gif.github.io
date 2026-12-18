@@ -56,6 +56,8 @@ rem    10-14 11시에 업무용 크롬의 claude.ai 로그인이 중부매일 �
 rem    거두기는 날마다 돌았다 — 돌면서 아무것도 못 거두고 «조용히» 끝났다.
 rem    사장님이 10-15 11:40 에 말씀하실 때까지 아무도 몰랐다. 하루치가 통째로 비었다.
 rem    ⭐ 「돌았다」와 「됐다」는 다른 일이다. 막혔으면 로그에 크게 남긴다.
+node scripts\lib\jb-day-rule.mjs collect >> "docs\고정업무-마커\중부매일-스포츠-거둠.log" 2>&1
+if errorlevel 3 exit /b 0
 node "scripts/잰다-중부매일-문이-열려있나.mjs" >> "docs/고정업무-마커/중부매일-스포츠-거둠.log" 2>&1
 
 node scripts\collect-jbnews-sports-articles.mjs >> "docs\고정업무-마커\중부매일-스포츠-거둠.log" 2>&1
