@@ -114,9 +114,9 @@ try {
     이전.상태 === '사진대기' ? `앞선 시도에서 사진을 못 찾았다(${이전.까닭 || ''}). 사진부터 다시 찾고, 이미 쓴 등록 파일이 있으면 이어서 쓴다. 이미 기사번호를 잡았으면 새로 잡지 않는다.` : '',
     '사장님께 메일을 보내지 않는다. 묻지 않는다. 끝나면 결과 파일 경로 한 줄만 출력한다.',
   ].filter(Boolean).join('\n');
-  const r = spawnSync('claude', ['-p', 지시, '--permission-mode', 'acceptEdits',
-    '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep'], {
-    cwd: 뿌리, encoding: 'utf8', timeout: 한건한도, shell: true, windowsHide: true,
+  /* ⚠ [2026-12-18] 지시문을 인자로 넘기면 cmd 를 거치며 한글 여러 줄이 깨져 엉뚱한 일을 했다 — 표준 입력으로 넘긴다 */
+  const r = spawnSync('claude -p --permission-mode acceptEdits --allowedTools "Bash,Read,Write,Edit,Glob,Grep"', [], {
+    input: 지시, cwd: 뿌리, encoding: 'utf8', timeout: 한건한도, shell: true, windowsHide: true,
     env: { ...process.env, CLAUDE_SEAT: '5', CDP_ROOT: process.env.CDP_ROOT || 'http://127.0.0.1:9222' },
   });
   fs.appendFileSync(기록, String(r.stdout || '').slice(-1500) + '\n', 'utf8');
