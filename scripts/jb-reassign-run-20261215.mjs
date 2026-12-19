@@ -12,6 +12,8 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
 import { 한건바꾸기 } from './중부매일-기자와분류-바꾼다.mjs';
+import { 알린다 as 바이라인규칙알린다 } from './lib/jb-byline-rule.mjs';
+if (!process.argv.includes('--자가시험') && !process.argv.includes('--selftest')) 바이라인규칙알린다();   /* 사장님 2026-12-19 — 1인당 기사량 작업은 시작할 때 이 규칙을 확인한다 */
 const 쉰다 = (ms) => new Promise((r) => setTimeout(r, ms));
 const 인자 = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const dry = process.argv.includes('--dry');

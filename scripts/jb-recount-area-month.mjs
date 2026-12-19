@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import { 알린다 as 바이라인규칙알린다 } from './lib/jb-byline-rule.mjs';
+if (!process.argv.includes('--자가시험') && !process.argv.includes('--selftest')) 바이라인규칙알린다();   /* 사장님 2026-12-19 — 1인당 기사량 작업은 시작할 때 이 규칙을 확인한다 */
 // per-month culture / sports article counts by home section, recomputed from the lists the same way as the recount
 const D = 'docs/자국/' + fs.readdirSync('docs/자국').find((d) => d.includes('섹션별-기사목록-2026')) + '/';
 const A = new Map();

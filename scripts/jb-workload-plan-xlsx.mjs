@@ -3,6 +3,8 @@
 // Rows come from our own records (reports and logs of 2026-11-25 to 11-30). usage: node scripts/jb-workload-plan-xlsx.mjs <out.xlsx>
 import { 통만든다, 적는다 } from './lib/xlsx-쓴다.mjs';
 import { 잰다 } from './lib/xlsx-읽어본다.mjs';
+import { 알린다 as 바이라인규칙알린다 } from './lib/jb-byline-rule.mjs';
+if (!process.argv.includes('--자가시험') && !process.argv.includes('--selftest')) 바이라인규칙알린다();   /* 사장님 2026-12-19 — 1인당 기사량 작업은 시작할 때 이 규칙을 확인한다 */
 const rows = [
   ['1-1', '사장님 정리', '지역(S1N28) 섹션을 보도자료(S1N31)로 통합', '지역 섹션 기사를 보도자료로 통합', '섹션 전체', '11-27 이전', '완료(확인)', '사장님·협력사', '11-27 CMS 섹션표에서 지역 섹션이 없어진 것을 확인. 실행한 날과 실행자는 5번 기록에 없음. 「중부매일」 바이라인의 지역 > 충북 6건은 11-27 확인 때 이미 보도자료였음'],
   ['1-2', '사장님 정리', '지역 > 충청 섹션(카테고리) 이름 변경', '섹션 이름을 충청으로 변경', '섹션 1개', '11-27 이전', '완료(확인)', '사장님·협력사', '11-27 CMS 섹션표에 「충청」 섹션이 생긴 것을 확인. 실행한 날은 5번 기록에 없음'],

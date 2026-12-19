@@ -15,6 +15,8 @@
  *   node scripts/중부매일-네이버-정량-재평가-20261215.mjs   → docs/자국/중부매일-네이버-정량-재평가-20261215.json
  */
 import fs from 'node:fs';
+import { 알린다 as 바이라인규칙알린다 } from './lib/jb-byline-rule.mjs';
+if (!process.argv.includes('--자가시험') && !process.argv.includes('--selftest')) 바이라인규칙알린다();   /* 사장님 2026-12-19 — 1인당 기사량 작업은 시작할 때 이 규칙을 확인한다 */
 
 const 목록방 = 'docs/자국/중부매일-섹션별-기사목록-2026/';
 const 유방 = 'docs/자국/중부매일-유사도-2026/';

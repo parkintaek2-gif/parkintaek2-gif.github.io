@@ -17,6 +17,8 @@
 import fs from 'node:fs';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 import { 검색화면, 서식채우기글, 검색누르기글 } from './중부매일-기사검색.mjs';
+import { 알린다 as 바이라인규칙알린다 } from './lib/jb-byline-rule.mjs';
+if (!process.argv.includes('--자가시험') && !process.argv.includes('--selftest')) 바이라인규칙알린다();   /* 사장님 2026-12-19 — 1인당 기사량 작업은 시작할 때 이 규칙을 확인한다 */
 
 const [대상곳, 낼곳] = process.argv.slice(2);
 const { 대상 } = JSON.parse(fs.readFileSync(대상곳, 'utf8'));

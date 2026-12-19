@@ -5,6 +5,8 @@
 // usage: node scripts/jb-sheet-year-sync.mjs <month 1-12> [--write]     (without --write it only prints the plan)
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 import { 시트손 } from './lib/gs-type.mjs';
+import { 알린다 as 바이라인규칙알린다 } from './lib/jb-byline-rule.mjs';
+if (!process.argv.includes('--자가시험') && !process.argv.includes('--selftest')) 바이라인규칙알린다();   /* 사장님 2026-12-19 — 1인당 기사량 작업은 시작할 때 이 규칙을 확인한다 */
 const id = '18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA', yearGid = '1129682248', yearTab = '기사량=지역+보도자료 후', monthTab = '11월~ 기사량';
 const month = Number(process.argv[2]); const write = process.argv.includes('--write');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
