@@ -8,7 +8,8 @@ if (!/^2026(0[1-9]|1[0-2])$/.test(ym)) { console.log('월을 YYYYMM 으로 준�
 fs.mkdirSync(dir, { recursive: true });
 const L = 'chosun:023 joongang:025 donga:020 hankookilbo:469 khan:032 hani:028 segye:022 kmib:005 mk:009 hankyung:015 sedaily:011 heraldbiz:016 asiae:277 mt:008 edaily:018 bizwatch:648 mbc:214 sbs:055 dgmbc:657 jmbc:659 cjb:655 jibs:661 ikbc:660 kado:654 kwnews:087 kyeonggi:666 kookje:658 daejonilbo:656 imaeil:088 busan:082'.split(' ').map((x) => x.split(':'));
 const 끝났나 = (t) => fs.existsSync(`${dir}/log_${t}.txt`) && fs.readFileSync(`${dir}/log_${t}.txt`, 'utf8').includes('끝 ' + t);
-const 줄 = L.filter(([t]) => !끝났나(t)); const 적는다 = (s) => { fs.appendFileSync(`${dir}/run.log`, new Date().toLocaleString('sv-SE') + ' ' + s + '\n'); console.log(s); };
+const 만 = (process.env.CP30_ONLY || '').split(',').filter(Boolean);
+const 줄 = (만.length ? 만.map((t) => L.find((x) => x[0] === t)).filter(Boolean) : L).filter(([t]) => !끝났나(t)); const 적는다 = (s) => { fs.appendFileSync(`${dir}/run.log`, new Date().toLocaleString('sv-SE') + ' ' + s + '\n'); console.log(s); };
 적는다(`시작 ${ym} · 남은 곳 ${줄.length} · 동시 ${동시}`);
 const 하나 = () => new Promise((풀) => { const x = 줄.shift(); if (!x) return 풀(); const [t, o] = x; const 기록 = fs.openSync(`${dir}/log_${t}.txt`, 'w'); const p = spawn(process.execPath, ['scripts/naver-cp30-collect.mjs', o, t, ym, dir], { stdio: ['ignore', 기록, 기록] }); p.on('exit', () => { 적는다('끝 ' + t); 하나().then(풀); }); });
 await Promise.all(Array.from({ length: 동시 }, 하나));
