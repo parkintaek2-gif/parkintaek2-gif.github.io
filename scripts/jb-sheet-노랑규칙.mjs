@@ -1,12 +1,13 @@
 // jb-sheet-노랑규칙.mjs — 「12월~ 기사량」 시트에 조건부 서식 하나를 만든다: 「N월 전체」(실측)와 「전체 예측」이 80건 이상이면 노란 바탕·굵은 글자.
 // 사장님 2026-12-17 「기사량 기준은 전체기사 80건으로 하고, 실측치와 예측치 모두 80건이면 노랑색 바탕색으로 표시」
+// 🔴 사장님 2026-12-20 「1인당 생산 가능 기사한도를 월 100건으로 바꿔 적용해」 — 기준을 80건에서 100건으로 올렸다.
 // 규칙은 시트 안에 남아 값이 바뀌면 저절로 칠한다. 열이 새로 생긴 월에 한 번만 부른다.
 //   node scripts/jb-sheet-노랑규칙.mjs "E2:E35,J2:J35" <찍을 파일.png>
 import fs from 'node:fs';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 import { 시트손 } from './lib/gs-type.mjs';
 const [, , 범위, 찍을] = process.argv; const 첫 = 범위.match(/^([A-Z]+\d+)/)[1];
-const 수식 = `=AND(ISNUMBER(${첫}),${첫}>=80)`;
+const 수식 = `=AND(ISNUMBER(${첫}),${첫}>=100)`;
 const w = (m) => new Promise((r) => setTimeout(r, m));
 await 새탭에서('https://docs.google.com/spreadsheets/d/18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA/edit#gid=1747466165', async (c) => {
   const h = 시트손(c); await 자리잡기(c, { 최대: 60000 }); await w(8000); await c.보내기('Page.bringToFront', {}).catch(() => {});

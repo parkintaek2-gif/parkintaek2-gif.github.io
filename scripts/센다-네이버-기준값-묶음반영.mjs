@@ -17,14 +17,15 @@ const 머리표들 = (t) => [...String(t ?? '').matchAll(/[[<〈【]([^\]>〉】
 const 사설인가 = (t) => 머리표들(t).some((h) => /^사설/.test(h)) || /^사설\s*[:|]/.test(String(t ?? ''));
 const 사람들인가 = (t) => 머리표들(t).some((h) => /^(오늘의)?(인사|부고|부음|동정|알림|공지|결혼|화촉|정정|정정보도|반론|반론보도|정정및반론|사람들|오신손님|사고|바로잡습니다|알립니다|궂긴소식)(종합|소식)?$/.test(h)) || /^(인사|부고|부음|동정|알림|결혼)\s*[:|]/.test(String(t ?? '')) || /^\d{1,2}월\s*\d{1,2}일\s*(궂긴\s*소식|알림|인사|동정)$/.test(String(t ?? '').trim()) || /^(오늘의\s*)?(인사|부고|부음|동정|알림|궂긴\s*소식)(\s*[-–].*)?$/.test(String(t ?? '').trim());
 const 자동인가 = (t) => 머리표들(t).some((h) => !/칼럼/.test(h) && /날씨|마감시세|^환율$|주식시세|부동산시세|오늘의운세|띠별운세/.test(h));
-const 통신인가 = (b) => /연합뉴스|뉴시스|뉴스1|AP\s?=|로이터/.test(String(b ?? ''));
+/* 통신사 자신의 기사는 통신 전재가 아니다 — 자기 이름은 지우고 본다 (2026-12-20 84곳 확대) */
+const 통신인가 = (b, 자기) => /연합뉴스|뉴시스|뉴스1|AP\s?=|로이터/.test(자기 ? String(b ?? '').split(자기).join('') : String(b ?? ''));
 
 /** 수집 때 이름을 못 뗀 바이라인에서 소속 기자·논설위원 이름을 되찾는다. 부서 이름은 사람이 아니다 */
 export function 되찾는다(b) {
   const 글 = String(b ?? '').replace(/&#x3D;/g, '=');
   const 것 = new Set();
   if (/(webmaster|opinion\d*|editorial)@/i.test(글)) return [];   /* 공용 메일은 소속 기자의 표시가 아니다 */
-  for (const m of 글.matchAll(/(?:^|[\s=|·,(])([가-힣]{2,4})\s*(?:[가-힣A-Za-z]{1,8}\s*)?(?:특파원|논설위원|논설실장|논설주간|주필|편집위원|기자|PD|앵커)/g)) 것.add(m[1]);
+  for (const m of 글.matchAll(/(?:^|[\s=|·,(])([가-힣]{2,4})\s*(?:[가-힣A-Za-z]{1,8}\s*)?(?:특파원|논설위원|논설실장|논설주간|주필|편집위원|기자|리포터|PD|앵커)/g)) 것.add(m[1]);
   for (const m of 글.matchAll(/(?:^|[|,]\s*)([가-힣]{2,4})\s*\(?[\w.\-]+@/g)) 것.add(m[1]);
   for (const m of 글.matchAll(/(?:^|[|,]\s*)([가-힣]{2,4})\s+(?:에디터|기획위원|산행대장|(?:중앙일보M&(?:amp;)?P|THE BOUTIQUE|외교안보|동그람이|Books|주말뉴스부장|서울\S+ 취재팀)(?:\s*(?:기자|에디터|팀장))?)/g)) 것.add(m[1]);
   return [...것].filter((n) => !/(부|팀|실|국|뉴스|일보|신문|본부|닷컴|센터)$/.test(n) && !/^(객원|인턴|온라인|디지털|논설|선임|전문|명예|통신)$/.test(n));
@@ -32,9 +33,9 @@ export function 되찾는다(b) {
 const 사람이름있나 = (b, 이름) => { const s = String(b ?? '').trim(); return !!s && s !== 이름 && !/(팀|부|뉴스룸|센터|편집국)(\(|\s|$)/.test(s) && /[가-힣]{2,4}\s*(?=\S)/.test(s) && /(교수|원장|평론가|작가|대표|변호사|소장|연구원|연구위원|시인|칼럼니스트|의원|이사장|회장|감독|박사|전문의|화백|관장|위원장|센터장)/.test(s); };
 
 /** 사람이 아니라 회사·부서·팀 이름으로 낸 바이라인인가 */
-const 회사이름인가 = (b) => { if (!String(b ?? '').trim()) return false; const t = String(b ?? '').replace(/\(?[\w.\-]+@[\w.\-]+\)?/g, '').trim(); return !t || /^(조선일보|중앙일보|동아일보|한국일보|경향신문|한겨레|세계일보|국민일보|매일경제|한국경제|서울경제|헤럴드경제|아시아경제|머니투데이|이데일리|비즈워치|MBC|SBS|JIBS|경기일보|국제신문|대전일보|매일신문|부산일보|강원일보|강원도민일보|마켓인사이트|서경IN|PADO|PD수첩|엠빅뉴스|특집부|문화부)(\s|$|TV|뉴스|팀)/.test(t) || /^\S*(팀|부|부\d|뉴스룸|편집국|연구소|센터)(\s*기자)?$/.test(t) || /^정리=.*팀$/.test(t); };
-export function 가른다({ 제목, 이름들 = [], 바이라인 = '', 섹션 = '' }) {
-  if (통신인가(바이라인)) return '통신';
+const 회사이름인가 = (b) => { if (!String(b ?? '').trim()) return false; const t = String(b ?? '').replace(/\(?[\w.\-]+@[\w.\-]+\)?/g, '').trim(); return !t || /^(조선일보|중앙일보|동아일보|한국일보|경향신문|한겨레|세계일보|국민일보|매일경제|한국경제|서울경제|헤럴드경제|아시아경제|머니투데이|이데일리|비즈워치|MBC|SBS|JIBS|경기일보|국제신문|대전일보|매일신문|부산일보|강원일보|강원도민일보|KBS|YTN|JTBC|MBN|TV조선|채널A|SBS Biz|SBS비즈|한국경제TV|연합뉴스TV|연합뉴스|뉴시스|뉴스1|문화일보|서울신문|파이낸셜뉴스|조선비즈|조세일보|노컷뉴스|CBS노컷뉴스|더팩트|데일리안|디지털데일리|디지털타임스|미디어오늘|블로터|시대신문|아이뉴스24|오마이뉴스|전자신문|지디넷코리아|프레시안|코리아헤럴드|코리아중앙데일리|코메디닷컴|헬스조선|농민신문|여성신문|동아사이언스|기자협회보|뉴스타파|일다|매경이코노미|한경비즈니스|이코노미스트|시사저널|시사IN|주간조선|주간동아|주간경향|신동아|중앙SUNDAY|한겨레21|더스쿠프|레이디경향|월간산|마켓인사이트|서경IN|PADO|PD수첩|엠빅뉴스|특집부|문화부)(\s|$|TV|뉴스|팀)/.test(t) || /^\S*(팀|부|부\d|뉴스룸|편집국|연구소|센터)(\s*기자)?$/.test(t) || /^정리=.*팀$/.test(t); };
+export function 가른다({ 제목, 이름들 = [], 바이라인 = '', 섹션 = '', 자기 = '' }) {
+  if (통신인가(바이라인, 자기)) return '통신';
   /* 사장님 2026-12-16 「자동생성 포함하라니까」 「이름 없음 1명, 회사/부서 이름 통합 바이라인 1명, 외부필자> 모든 외부필자의 기사건수에 추가」
      자동생성이든 아니든 같은 규칙이다 — 이름이 있으면 그 기자, 빈 칸이면 이름 없음 1명, 회사·부서 이름이면 통합 1명, 필자 이름이면 외부 1명 */
   if (자동인가(제목) && /한소평|철학관|철학원|역학|명리|산방/.test(바이라인)) return '외부';
@@ -90,6 +91,7 @@ if (process.argv.includes('--자가시험')) {
   process.exit(것.every((x) => x[1]) ? 0 : 1);
 }
 if (process.argv.includes('--되찾은이름')) { for (const k of ['kado', 'joongang', 'donga', 'mbc', 'sbs', 'heraldbiz', 'chosun']) { const c = {}; for (const l of fs.readFileSync(path.join(process.argv[2], `rows_${k}_202609.tsv`), 'utf8').split('\n')) { const p = l.split('\t'); if (p[1] && p[1] !== 'FAIL' && !(p[3] || '').trim() && !통신인가(p[5])) for (const n of 되찾는다(p[5])) c[n] = (c[n] || 0) + 1; } console.log(k, Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 40).map((x) => x.join(' ')).join(', ')); } process.exit(0); }
+if (!process.argv[1] || !/묶음반영\.mjs$/.test(process.argv[1])) { /* 다른 도구가 함수만 가져다 쓸 때는 여기서 멈춘다 */ } else {
 const 방 = process.argv[2];
 const 끝난곳 = new Set(fs.readFileSync(path.join(방, 'run.log'), 'utf8').split('\n').filter((l) => l.startsWith('끝')).map((l) => l.trim().split(/\s+/)[1]));
 const 줄들 = []; const 표본 = {};
@@ -116,3 +118,4 @@ const 새 = 낸다(줄들);
 console.log(줄들.length + '곳 | 기준값(외부·내부·통합·이름없음 각 1명 포함) ' + JSON.stringify(새));
 if (process.argv.includes('--표본')) for (const [g, s] of Object.entries(표본)) console.log('■ ' + g + '\n  ' + s.slice(0, 24).join('\n  '));
 const j = process.argv.find((x) => x.startsWith('--json=')); if (j) fs.writeFileSync(j.slice(7), JSON.stringify({ 만든때: new Date().toLocaleString('sv-SE'), 줄들, 기준값: 새 }, null, 1));
+}
