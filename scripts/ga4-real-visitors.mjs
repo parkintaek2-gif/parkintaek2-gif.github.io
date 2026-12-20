@@ -31,7 +31,15 @@ const ownCheck = { andGroup: { expressions: [eq('country', 'South Korea'), eq('b
 const fleet = { andGroup: { expressions: [{ notExpression: eq('country', 'South Korea') }, { notExpression: eq('country', 'Singapore') }, eq('browser', 'Chrome'), eq('screenResolution', '1920x1080'), eq('sessionSource', '(direct)')] } };
 const fleetAll = fold(await run(['date', 'hostName'], days, fleet)), fleetStay = fold((await runM(['date', 'hostName'], days, fleet)));
 const all = fold(await run(['date', 'hostName'], days)), noSG = fold(await run(['date', 'hostName'], days, notSG)), own = fold(await run(['date', 'hostName'], days, ownCheck));
-const real = new Map([...noSG.entries()].map(([k, v]) => [k, Math.max(0, v - (own.get(k) || 0) - Math.max(0, (fleetAll.get(k) || 0) - (fleetStay.get(k) || 0)))]));
+// 2026-12-20: the fleet signature (Chrome 1920x1080) missed a US collector with 0 seconds on page (KLifeMap 12-19: 118 users, 0s), which inflated the report to 164.
+// Foreign visitors now count only up to the number of engaged sessions from that country that day; South Korea is users minus our own check browser.
+const kr = fold(await run(['date', 'hostName'], days, eq('country', 'South Korea')));
+const foreign = new Map();
+{ const users = new Map(), eng = new Map();
+  for (const [date, host, country, u] of await run(['date', 'hostName', 'country'], days)) { if (country === 'South Korea' || country === 'Singapore') continue; users.set(date + '|' + host + '|' + country, u); }
+  for (const [date, host, country, e] of await runM(['date', 'hostName', 'country'], days)) eng.set(date + '|' + host + '|' + country, e);
+  for (const [k, u] of users) { const [date, host] = k.split('|'); const s = sites[host]; if (!s) continue; const kk = s + ' ' + date; foreign.set(kk, (foreign.get(kk) || 0) + Math.min(u, eng.get(k) || 0)); } }
+const real = new Map([...all.keys()].map((k) => [k, Math.max(0, (kr.get(k) || 0) - (own.get(k) || 0)) + (foreign.get(k) || 0)]));
 const dates = [...new Set([...all.keys()].map((k) => k.split(' ')[1]))].sort();
 for (const s of ['KLifeMap', 'SeoulMarkets', '100yearmap']) {
   console.log('\n' + s + ' — week ending | all users/day | real users/day (Singapore collector and our own check browser removed)');
