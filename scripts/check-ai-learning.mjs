@@ -154,7 +154,7 @@ export function 투자AI를잰다(오늘 = 오늘날짜()) {
  */
 export function 학습자료방() {
   const 자리 = [
-    'C:/Users/User/OneDrive/KLifeMap 문서/자체AI 학습자료',
+    'C:/Users/User/OneDrive/우리업무/KLifeMap 문서/자체AI 학습자료',
     'C:/Users/User/OneDrive/Desktop/KLifeMap 문서/자체AI 학습자료',
     'C:/Users/USER/Desktop/KLifeMap 문서/자체AI 학습자료',
   ];
@@ -195,7 +195,7 @@ export function 케맵AI를잰다() {
   /* ① 고전 말뭉치 — 저장소가 아니라 OneDrive 에 있다(사장님 수집물) */
   const 말뭉치자리 = [
     'C:/Users/User/OneDrive/Desktop/KLifeMap 문서',
-    'C:/Users/User/OneDrive/KLifeMap 문서',
+    'C:/Users/User/OneDrive/우리업무/KLifeMap 문서',
     'C:/Users/USER/Desktop/KLifeMap 문서',
   ];
   const 말뭉치 = 말뭉치자리.find((d) => { try { return fs.existsSync(d); } catch { return false; } }) || null;

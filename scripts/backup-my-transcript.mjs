@@ -18,7 +18,7 @@ import { readdirSync, statSync, copyFileSync, mkdirSync, existsSync } from 'node
 import path from 'node:path';
 
 const 뿌리 = 'C:/Users/User/.claude-u2/projects';
-const 백업폴더 = 'C:/Users/User/OneDrive/세션 운영자료/대화록백업/2번';
+const 백업폴더 = 'C:/Users/User/OneDrive/우리업무/세션 운영자료/대화록백업/2번';
 
 function 재귀jsonl(dir, out = []) {
   if (!existsSync(dir)) return out;

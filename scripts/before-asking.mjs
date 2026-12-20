@@ -74,7 +74,7 @@ if (!낱말들.length) {
 const 볼곳 = [
   'docs/세션간-메모.md',
   path.join('C:/Users/USER/Documents/GitHub/klifemap', 'docs/세션간-메모.md'),
-  'C:/Users/USER/OneDrive/라이프디자인 자산.md',
+  'C:/Users/USER/OneDrive/우리업무/낱개 파일/라이프디자인 자산.md',
   'C:/Users/USER/OneDrive/경영/열쇠-장부.md',
 ];
 

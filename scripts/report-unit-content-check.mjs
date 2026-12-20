@@ -552,7 +552,7 @@ if (내가 && process.argv.includes('--자가시험')) {
   {
     const 짓기 = (더) => 보낼인자만들기({
       받는곳: 'a@b.c', 날: '2026-10-02', 총편수: 2, 총반응: 0, 총만듦: 0,
-      md: 'C:/Users/User/OneDrive/콘텐트 점검/콘텐트 점검_20261002.md',
+      md: 'C:/Users/User/OneDrive/우리업무/콘텐트 점검/콘텐트 점검_20261002.md',
       붙일것: 'C:/x/보고.docx', ...더,
     });
     const 글인자 = (인자) => 인자.find((x) => x.startsWith('--글='));
@@ -1313,11 +1313,11 @@ if (내가) {
    * 🔴 사장님 지시 (2026-09-03) 두 마디를 그대로 따른다 —
    *   「**업무보고에 어제 점검 결과를 파일로 저장해. 콘텐트 점검_날짜 파일로**」
    *   「**콘텐트 점검 폴더를 만들어라**」 · 「**업무보고와 같은 레벨**」
-   *   → `OneDrive\콘텐트 점검\콘텐트 점검_YYYYMMDD.md` (업무보고와 «나란히» 둔다)
+   *   → `OneDrive\우리업무\콘텐트 점검\콘텐트 점검_YYYYMMDD.md` (업무보고와 «나란히» 둔다)
    * ⚠ 저장소 쪽에도 한 벌 둔다. 원드라이브가 안 붙은 기계에서도 남아야 한다.
    */
   const 원드라이브 = path.join(process.env.USERPROFILE ?? '', 'OneDrive');
-  const 점검방 = path.join(원드라이브, '콘텐트 점검');
+  const 점검방 = path.join(원드라이브, '우리업무', '콘텐트 점검');
   const 이름 = `콘텐트 점검_${날.split('-').join('')}`;
   const 낼곳 = fs.existsSync(원드라이브) ? 점검방 : path.join(뿌리, 'docs/보고/전유닛-점검');
   fs.mkdirSync(낼곳, { recursive: true });

@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 const 원본 = 'C:\\Users\\USER\\.claude-u6';
-const 대상뿌리 = 'C:\\Users\\User\\OneDrive\\SeoulMarkets 백업\\claude-u6-세션백업';
+const 대상뿌리 = 'C:\\Users\\User\\OneDrive\\우리업무\\SeoulMarkets 백업\\claude-u6-세션백업';
 const 보관일수 = 14;
 
 if (!existsSync(원본)) {

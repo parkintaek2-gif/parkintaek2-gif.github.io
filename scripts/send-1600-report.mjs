@@ -27,7 +27,7 @@
  * 🔴 **PDF 를 열어서 쪽수를 확인한 뒤에만 보낸다.** 2026-09-05·06 에 이틀 연속
  *   «표지 한 장»짜리 PDF 가 사장님께 갔다. 크기·종료코드로 판정하지 않는다
  * 🔴 **원드라이브 «업무보고» 폴더에 저장한다.** 다른 폴더를 새로 만들지 않는다 —
- *   오늘 내가 `OneDrive/보고/` 를 새로 만들어 그리로 넣었다. 보고가 두 곳에 흩어진다
+ *   오늘 내가 `OneDrive/우리업무/보고/` 를 새로 만들어 그리로 넣었다. 보고가 두 곳에 흩어진다
  * 🔴 **보낸 뒤에 표식을 남긴다.** 자물쇠가 읽을 자리가 없으면 불이 안 꺼진다
  * ⛔ `--보낸다` 없이는 안 보낸다. 미리보기에서 쪽수와 첫 줄을 보고 결정한다
  * ⛔ 「.md 를 사장님께」 보내지 않는다 — 표가 깨진다(사장님 2026-09-05)
@@ -38,7 +38,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const 뿌리 = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const 업무폴더 = 'C:/Users/User/OneDrive/업무보고';
+export const 업무폴더 = 'C:/Users/User/OneDrive/우리업무/업무보고';
 export const 받는곳 = 'parkintaek2@gmail.com';
 export const 표식방 = path.join(뿌리, 'archive/보고표식');
 

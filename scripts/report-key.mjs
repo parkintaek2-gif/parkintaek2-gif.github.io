@@ -19,7 +19,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-export const 보고방 = 'C:/Users/USER/OneDrive/업무보고';
+export const 보고방 = 'C:/Users/USER/OneDrive/우리업무/업무보고';
 
 /** 보고 파일 이름에서 날짜·때를 뽑는다. */
 export function 이름읽기(이름) {

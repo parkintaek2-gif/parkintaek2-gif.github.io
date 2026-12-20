@@ -212,7 +212,7 @@ export function 자가시험() {
     바꿔쓸말.every((x) => ['전문용어', '조어', '내부말'].includes(x.갈래)));
 
   /* 🔴 실물 — 지금 나갈 보도자료가 깨끗한가 */
-  const 보도 = 'C:/Users/User/OneDrive/KLifeMap/보도자료/보도자료-20261017.md';
+  const 보도 = 'C:/Users/User/OneDrive/우리업무/KLifeMap/보도자료/보도자료-20261017.md';
   if (fs.existsSync(보도)) {
     const 실 = 걸린말찾기(fs.readFileSync(보도, 'utf8'));
     검(`🔴 실물 보도자료가 깨끗하다 (걸린 말 ${실.length})`, 실.length === 0);

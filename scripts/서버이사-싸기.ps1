@@ -15,7 +15,7 @@
 param([switch]$대화록)
 
 $ErrorActionPreference = 'Continue'
-$짐 = 'C:\Users\USER\OneDrive\_서버이사'
+$짐 = 'C:\Users\USER\OneDrive\우리업무\_서버이사'
 $LOG = Join-Path $짐 '싸기.log'
 $자리 = 1..6
 

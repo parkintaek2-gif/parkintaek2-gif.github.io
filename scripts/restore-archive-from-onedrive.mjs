@@ -12,7 +12,7 @@
  *
  * 백업을 열어 보니 이랬다 —
  * ```
- *   OneDrive\서버백업\archive\raw\kosis\   파일 20개
+ *   OneDrive\우리업무\서버백업\archive\raw\kosis\   파일 20개
  *   로컬  archive\raw\kosis\               파일  8개
  * ```
  * ⭐ **백업이 살려 준 것이다.** 그 백업은 일부러 «지우지 않게»(robocopy /MIR 를 쓰지 않게)
@@ -42,7 +42,7 @@ import { fileURLToPath } from 'node:url';
 const LF = String.fromCharCode(10);
 const 뿌리 = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const 로컬방 = path.join(뿌리, 'archive');
-export const 백업방 = 'C:/Users/User/OneDrive/서버백업/archive';
+export const 백업방 = 'C:/Users/User/OneDrive/우리업무/서버백업/archive';
 
 /** 한 폴더 밑의 파일을 «상대 길»로 다 낸다. 폴더가 없으면 null — 빈 목록이 아니다 */
 export function 파일들(방) {

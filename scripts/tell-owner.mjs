@@ -64,7 +64,7 @@ export function 몸통짓기({ 제목, 내용 = '', 보낸이 = null, 첨부 = [
  *     경로를 따라 들어가셔야 한다.
  *   ⚠ 그래서 이 함수가 «둘 다» 한다. 부르는 쪽이 잊을 자리를 없앤다.
  */
-export function 원드라이브자리(파일길, 방 = 'C:/Users/User/OneDrive/업무보고') {
+export function 원드라이브자리(파일길, 방 = 'C:/Users/User/OneDrive/우리업무/업무보고') {
   const 이름 = String(파일길 ?? '').split(/[\\/]/).pop();
   return `${방}/${이름}`;
 }

@@ -187,7 +187,7 @@ function 케맵에서돌린다(한줄) {
 
 export function 학습자료방() {
   const 집 = process.env.USERPROFILE || process.env.HOME || 'C:/Users/USER';
-  return [path.join(집, 'OneDrive', 'KLifeMap 문서', '자체AI 학습자료'),
+  return [path.join(집, 'OneDrive', '우리업무', 'KLifeMap 문서', '자체AI 학습자료'),
     path.join(집, 'OneDrive', 'Desktop', 'KLifeMap 문서', '자체AI 학습자료')]
     .find((d) => fs.existsSync(d)) || null;
 }

@@ -29,7 +29,7 @@
 
 $ErrorActionPreference = 'Stop'
 $today = Get-Date -Format 'yyyy-MM-dd'
-$backupRoot = 'C:\Users\User\OneDrive\3beon-backup'
+$backupRoot = 'C:\Users\User\OneDrive\우리업무\3beon-backup'
 $todayDir = Join-Path $backupRoot $today
 $logFile = Join-Path $backupRoot 'backup-log.txt'
 

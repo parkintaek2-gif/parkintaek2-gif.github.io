@@ -403,7 +403,7 @@ console.log(`메일 글 적었다: ${글길}`);
    ⛔ 메일 발송을 대신하지 않는다 — 둘 다 한다. 한쪽이 막혀도 나머지로 닿는다 */
 const 원드라이브 = process.env.OneDrive || process.env.OneDriveConsumer;
 if (원드라이브) {
-  const 받을곳 = path.join(원드라이브, '중부매일', '네이버 제휴심사');
+  const 받을곳 = path.join(원드라이브, '우리업무', '중부매일', '네이버 제휴심사');
   try {
     fs.mkdirSync(받을곳, { recursive: true });
     for (const f of [낼곳]) {

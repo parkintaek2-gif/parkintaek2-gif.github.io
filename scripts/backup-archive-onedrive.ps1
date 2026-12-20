@@ -31,7 +31,7 @@
 #   백업이 한 벌 더 있는 것은 손해가 아니고, 없는 것은 되돌릴 수 없다.
 
 $src = 'C:\Users\USER\Documents\GitHub\dataeconomics\archive'
-$dst = Join-Path $env:USERPROFILE 'OneDrive\서버백업\archive'
+$dst = Join-Path $env:USERPROFILE 'OneDrive\우리업무\서버백업\archive'
 $log = 'C:\Users\USER\Documents\GitHub\dataeconomics\archive\log\backup-onedrive.log'
 
 # ⛔ **뺄 것** — R2 에 이미 있어서 두 벌을 둘 까닭이 없는 무거운 갈래.

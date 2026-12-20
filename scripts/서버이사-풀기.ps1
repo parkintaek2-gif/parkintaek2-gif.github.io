@@ -15,7 +15,7 @@
 #   ⑤ 🔴 지킴이를 **윈도 예약작업**으로 등록한다 ← 추가 조치. 아래 왜 를 읽으라
 
 $ErrorActionPreference = 'Continue'
-$짐 = 'C:\Users\USER\OneDrive\_서버이사'
+$짐 = 'C:\Users\USER\OneDrive\우리업무\_서버이사'
 $LOG = 'C:\Users\USER\Desktop\서버이사-풀기.log'
 function Say($s) { $l=(Get-Date -Format 'MM-dd HH:mm:ss')+'  '+$s; Write-Host $l; Add-Content $LOG $l -Encoding utf8 }
 function 챠($p) { if (-not (Test-Path $p)) { New-Item -ItemType Directory -Force $p | Out-Null } }

@@ -12,7 +12,7 @@
  *
  * ```
  * 전체 백업   scripts/서버이사-싸기.ps1        기계가 다시 서게 하는 짐 (설정·열쇠·대화록)
- *             → C:\Users\USER\OneDrive\_서버이사\
+ *             → C:\Users\USER\OneDrive\우리업무\_서버이사\
  * 중요문서    이 자 (make-owner-archive.mjs)   «사장님이 사람으로서 읽고 보관하실 것»
  *             → C:\Users\User\OneDrive\중요문서\
  * ```
@@ -36,7 +36,7 @@ import url from 'node:url';
 
 const 뿌리 = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
 const 원드라이브 = 'C:/Users/User/OneDrive';
-const 낼방뿌리 = path.join(원드라이브, '중요문서');
+const 낼방뿌리 = path.join(원드라이브, '우리업무', '중요문서');
 
 /** 파일 이름에 «날짜와 시간»을 반드시 넣는다 — 같은 날 여러 번 만들면 어느 것이 최신인지
  *  사장님이 구분하실 수 없다(2026-08-2x 에 사장님이 직접 짚어 주신 것). */
@@ -166,7 +166,7 @@ const 잰것 = (() => {
 const 첫장 = `# 중요문서 — ${이름}
 
 > 이 묶음은 **사장님이 사람으로서 읽고 보관하실 것**만 담았습니다.
-> 기계를 다시 세우는 짐은 여기가 아니라 \`C:\\Users\\USER\\OneDrive\\_서버이사\\\` 에 있습니다.
+> 기계를 다시 세우는 짐은 여기가 아니라 \`C:\\Users\\USER\\OneDrive\\우리업무\\_서버이사\\\` 에 있습니다.
 
 만든 때 : ${new Date().toLocaleString('ko-KR')}
 만든 까닭 : ${까닭 || '(따로 적지 않음)'}

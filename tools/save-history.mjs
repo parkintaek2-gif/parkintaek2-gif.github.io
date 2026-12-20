@@ -46,7 +46,7 @@ const 집 = os.homedir();
  * ── 왜 이렇게 바뀌었나 ──────────────────────────────────────────────
  * 그때까지 이 자는 «두 곳»에 떴다 —
  *   ① C:\\Users\\User\\대화기록-사본   (매시 · 로컬)
- *   ② …\\OneDrive\\대화기록-사본        (하루 한 번 · 이레치)
+ *   ② …\\OneDrive\\우리업무\\대화기록-사본        (하루 한 번 · 이레치)
  * 그런데 ①이 **16.16GB / 1,080개**까지 불어 있었다. 재 보니 ②와 «거의 같은 것»이었다.
  * ⇒ 같은 디스크에 16GB 를 쌓아 두는 것은 사본이 아니라 그냥 «두 배 쓰는 것»이다.
  *   디스크가 죽으면 원본과 함께 죽는다(이 파일 아래 절에 그 까닭이 이미 적혀 있었다).
@@ -63,7 +63,7 @@ const 집 = os.homedir();
  */
 const 사본칸 = path.join(
   process.env.OneDrive || process.env.OneDriveConsumer || path.join(집, 'OneDrive'),
-  '대화기록-사본',
+  '우리업무', '대화기록-사본',
 );
 /** 옛 로컬 자리 — 남아 있으면 «비었을 때만» 치운다. ⛔ 안에 것이 있으면 안 지운다 */
 const 옛로컬칸 = path.join(집, '대화기록-사본');
@@ -196,7 +196,7 @@ function 낸다() {
  */
 const 원드라이브집 = process.env.OneDrive || process.env.OneDriveConsumer
   || path.join(집, 'OneDrive');
-const 원드라이브칸 = path.join(원드라이브집, '대화기록-사본');
+const 원드라이브칸 = path.join(원드라이브집, '우리업무', '대화기록-사본');
 const 도장길 = path.join(사본칸, '.원드라이브-마지막날');
 
 /** 오늘 원드라이브에 뜰 차례인가 — 01시가 지났고, 오늘 아직 안 떴으면 */
