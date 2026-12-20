@@ -27,6 +27,12 @@ import 초등 from '../../data/100yearmap/elementary.json';
 /* ⚠ [2026-11-10] 값 낱말(값글자·미리보기그만·무료로돌아온지면알림)은 더 안 쓴다 —
    파는 것이 없어졌다. 쓰지 않는 것을 들여오면 다음 사람이 「아직 판다」고 읽는다. */
 import { 한벌에드는것 } from '../../lib/price';
+import { 단위 as 전체지역 } from '../../data/100yearmap/areas.json';
+/* 2026-12-20 · 5번 — 지역 리포트 258페이지 가운데 168페이지가 네이버 색인에 없었다. 첫 화면에서
+   시·군·구로 바로 가는 링크가 하나도 없었다. 시·도별로 접어서 전부 건다. */
+const 시도별지역 = [...new Set((전체지역 as any[]).map((a) => a.시도))]
+  .sort((a, b) => a.localeCompare(b, 'ko'))
+  .map((시도) => ({ 시도, 목록: (전체지역 as any[]).filter((a) => a.시도 === 시도).sort((a, b) => a.이름.localeCompare(b.이름, 'ko')) }));
 
 const 학과수 = (majors as any[]).length;
 const 학교수 = (schools as any[]).length;
@@ -226,6 +232,16 @@ const jsonLd = {
     <p class="note">
       <a class="gotoarea" href="/region">사는 곳으로 찾아보기 →</a>
     </p>
+    <div class="areadir">
+      {시도별지역.map(({ 시도, 목록 }) => (
+        <details>
+          <summary>{시도} 고등학교 진학률 <span class="note">{목록.length}곳</span></summary>
+          <ul>
+            {목록.map((a: any) => <li><a href={href(`/report/area/${a.slug}`)}>{a.이름}</a></li>)}
+          </ul>
+        </details>
+      ))}
+    </div>
   </div>
 
   {/**
@@ -458,6 +474,10 @@ const jsonLd = {
     margin: 0 0 0.5rem;
   }
 
+  .areadir details { border-top: 1px solid rgba(0,0,0,.08); }
+  .areadir summary { cursor: pointer; padding: 12px 0; min-height: 44px; }
+  .areadir ul { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .areadir li a { display: inline-block; padding: 10px 0; }
   .paid-cta {
     margin: 1.5rem 0;
     padding: 1.25rem 1.25rem 1rem;
