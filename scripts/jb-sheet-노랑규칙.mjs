@@ -6,6 +6,8 @@
 import fs from 'node:fs';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 import { 시트손 } from './lib/gs-type.mjs';
+import { 알린다 as 바이라인규칙알린다 } from './lib/jb-byline-rule.mjs';
+바이라인규칙알린다();
 const [, , 범위, 찍을] = process.argv; const 첫 = 범위.match(/^([A-Z]+\d+)/)[1];
 const 수식 = `=AND(ISNUMBER(${첫}),${첫}>=100)`;
 const w = (m) => new Promise((r) => setTimeout(r, m));
