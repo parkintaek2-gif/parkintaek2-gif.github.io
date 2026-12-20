@@ -1,4 +1,8 @@
-﻿# backup-3beon-to-onedrive.ps1 - 3-beon(100yearmap unit) session transcripts + memory + key docs, backed up to OneDrive daily
+﻿# RETIRED 2026-12-20 (owner approved): unit 3 no longer runs; its session folder was archived to OneDrive.
+# The scheduled task needs admin rights to disable, so the script exits here instead.
+exit 0
+
+# backup-3beon-to-onedrive.ps1 - 3-beon(100yearmap unit) session transcripts + memory + key docs, backed up to OneDrive daily
 #
 # Owner instruction (2026-09-05, ~22:00 KST): worried that if a Claude session dies,
 # its conversation transcript is lost. Answer: back it up to OneDrive daily at 01:00.
