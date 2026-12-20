@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 import { 한갈래넣기 } from './lib/중부매일-묶음관련.mjs';
+import { 제목본문검사, 원고에서 } from './lib/제목본문-일치.mjs';
 
 const 뿌리 = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const 인자 = (이름, 기본 = '') => {
@@ -295,6 +296,10 @@ if (process.argv.includes('--본다')) {
 if (process.argv.includes('--첫걸음')) {
   const 원고탈 = 원고검사(기사);
   if (원고탈.length) { console.error('🔴 원고 검사에 걸렸다 — 번호를 잡지 않았다\n  · ' + 원고탈.join('\n  · ')); process.exit(1); }
+  /* 🔴 사장님 2026-12-20 「연결해」 — 제목·부제의 숫자·인용·핵심 단어가 본문에 없으면 번호를 잡지 않는다 (scripts/lib/제목본문-일치.mjs) */
+  { const 맞나 = 제목본문검사(원고에서(기사));
+    if (맞나.확인 && 맞나.확인.length) console.log('⚠ 제목·본문 확인 필요\n  · ' + 맞나.확인.join('\n  · '));
+    if (맞나.판정 === '실패') { console.error('🔴 제목·부제에 본문에 없는 내용이 있다 — 번호를 잡지 않았다\n  · ' + 맞나.까닭.join('\n  · ')); process.exit(1); } }
   /* 🔴 사장님 2026-12-06 「뉴시스 사진 못씀」 「연합뉴스 사진만 씀」 「협회, 구단 사진은 써도 된다고 했잖아」
      언론사 사진은 연합뉴스만. 협회·연맹·구단(KOVO 등)이 낸 사진은 쓴다. 다른 언론사 이름이 출처면 번호를 잡지 않는다 */
   for (const 장 of 기사.사진) {
