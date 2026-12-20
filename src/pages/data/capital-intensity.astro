@@ -1,0 +1,375 @@
+---
+/**
+ * `/data/capital-intensity` — 시가총액 상위 상장사의 직원 수(연도별)와 직원 1인당 시가총액.
+ *
+ * ── 왜 (2026-12-20 · 사장님 지시 「AI 대담 영상 응용 보고서」 6-2·6-3) ──
+ *   「인당 시가총액」「고용을 줄였다·못 줄였다」 같은 말이 출처 없이 오간다.
+ *   이 페이지는 그 말을 회사가 직접 신고한 숫자로 받는다. 숫자마다 접수번호와 받은 날을 붙인다.
+ *
+ * ── ⛔ 지키는 것 ──
+ *   ⛔ 시가총액 ÷ 인원을 productivity 라 부르지 않는다 — capital intensity 다.
+ *   ⛔ 조언·전망·판정 문장을 쓰지 않는다. 신고된 값과 우리가 센 수만 놓는다.
+ *   ⛔ 못 잰 것은 「not measured」로 적는다. 빈 값을 0 으로 대신 넣지 않는다.
+ *   ⛔ 미국 비교는 넣지 않았다 — 공식 출처에서 받지 못했다. 그 사실을 화면에 적는다.
+ *
+ * 자료: src/data/korea-headcount-history.json ← scripts/collect-headcount-history.mjs
+ * CSV:  /data/korea-headcount-capital-intensity.csv (같은 파일에서 나온다)
+ */
+import Base from '../../layouts/Base.astro';
+import { SITE_URL } from '../../consts';
+import 자료 from '../../data/korea-headcount-history.json';
+
+const M = (자료 as any)._meta;
+const 회사들 = (자료 as any).rows as any[];
+const 해들: string[] = 회사들[0].years.map((y: any) => y.year);
+const 첫해 = 해들[0];
+const 끝해 = 해들[해들.length - 1];
+
+const 수 = (n: number | null | undefined) => (n == null ? null : n.toLocaleString('en-US'));
+const 조 = (n: number | null | undefined) => (n == null ? null : (n / 1e12).toFixed(1));
+const 십억 = (n: number | null | undefined) => (n == null ? null : (n / 1e9).toFixed(2));
+const 공시주소 = (no: string) => `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`;
+const 해칸 = (c: any, 해: string) => c.years.find((y: any) => y.year === 해);
+
+/* 자본집약도 — 큰 순서. 못 잰 회사는 뒤에 그대로 남긴다 */
+const 비율순 = [...회사들].sort((a, b) => (b.marketCapPerEmployeeKrw ?? -1) - (a.marketCapPerEmployeeKrw ?? -1));
+const 잰비율 = 비율순.filter((c) => c.marketCapPerEmployeeKrw != null);
+const 정렬값 = 잰비율.map((c) => c.marketCapPerEmployeeKrw as number).sort((a, b) => a - b);
+const 중앙값 = 정렬값.length
+  ? (정렬값.length % 2 ? 정렬값[(정렬값.length - 1) / 2] : (정렬값[정렬값.length / 2 - 1] + 정렬값[정렬값.length / 2]) / 2)
+  : null;
+const 가장큰 = 잰비율[0];
+const 가장작은 = 잰비율[잰비율.length - 1];
+const 천명미만 = 회사들.filter((c) => {
+  const y = 해칸(c, String(c.latestYear));
+  return y?.employees != null && y.employees < 1000;
+}).length;
+
+/* 첫 해와 끝 해가 둘 다 잰 회사만 견준다 */
+const 양끝 = 회사들.filter((c) => 해칸(c, 첫해)?.employees != null && 해칸(c, 끝해)?.employees != null);
+const 늘어난 = 양끝.filter((c) => 해칸(c, 끝해).employees > 해칸(c, 첫해).employees).length;
+const 줄어든 = 양끝.filter((c) => 해칸(c, 끝해).employees < 해칸(c, 첫해).employees).length;
+const 같은 = 양끝.length - 늘어난 - 줄어든;
+
+const 삼성 = 회사들.find((c) => c.ticker === '005930');
+const 삼성첫 = 삼성 ? 해칸(삼성, 첫해) : null;
+const 삼성끝 = 삼성 ? 해칸(삼성, 끝해) : null;
+
+/* 못 잰 칸 — 회사마다 어느 해인지 */
+const 못잰 = 회사들
+  .map((c) => ({ c, 해: c.years.filter((y: any) => y.employees == null) }))
+  .filter((x) => x.해.length > 0);
+
+const 주소 = `${SITE_URL}/data/capital-intensity`;
+const CSV = '/data/korea-headcount-capital-intensity.csv';
+const TITLE = `Market cap per employee in Korea — headcount by year for the ${M.companies} largest listed companies`;
+const DESC =
+  `Employees as filed to DART for the ${M.companies} largest Korean listed companies, fiscal years ${첫해}–${끝해}, `
+  + `and market capitalisation per employee (capital intensity) at the ${M.priceDate} close. `
+  + 'Every figure carries its filing receipt number and the day it was read. Free CSV.';
+const 인용문 =
+  `SeoulMarkets (${String(M.builtOn).slice(0, 4)}). Korea headcount history and capital intensity: `
+  + `${M.companies} largest listed companies, fiscal years ${첫해}–${끝해}. `
+  + `Employees from DART annual-report filings read on ${M.pulledOnLast}; market capitalisation at the KRX close of ${M.priceDate}. `
+  + `${주소}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Korea headcount history and capital intensity',
+  alternateName: 'Market capitalisation per employee, largest Korean listed companies',
+  description: DESC,
+  url: 주소,
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  temporalCoverage: `${첫해}/${끝해}`,
+  dateModified: M.builtOn,
+  spatialCoverage: { '@type': 'Place', name: 'South Korea' },
+  creator: { '@type': 'Organization', name: 'SeoulMarkets', url: SITE_URL },
+  publisher: { '@type': 'Organization', name: 'SeoulMarkets', url: SITE_URL },
+  citation: 인용문,
+  isBasedOn: [
+    { '@type': 'CreativeWork', name: 'DART Open API — employee status (empSttus), annual reports', url: 'https://opendart.fss.or.kr/' },
+    { '@type': 'CreativeWork', name: 'KRX listed-stock daily close, published on data.go.kr', url: 'https://www.data.go.kr/' },
+  ],
+  measurementTechnique:
+    'Employees are read from the employee table each company files in its annual report. '
+    + 'Market capitalisation per employee is the closing market capitalisation of the listed common share line '
+    + 'divided by the employees of the most recent measured fiscal year.',
+  variableMeasured: [
+    { '@type': 'PropertyValue', name: 'employees', description: 'Employees of the filing legal entity at fiscal year end, as filed', unitText: 'persons' },
+    { '@type': 'PropertyValue', name: 'market_cap_krw', description: `KRX closing market capitalisation on ${M.priceDate}, common share line`, unitText: 'KRW' },
+    { '@type': 'PropertyValue', name: 'market_cap_per_employee_krw', description: 'Capital intensity: market capitalisation divided by employees', unitText: 'KRW per person' },
+    { '@type': 'PropertyValue', name: 'dart_receipt_no', description: 'Receipt number of the DART filing each figure was read from' },
+  ],
+  distribution: [{
+    '@type': 'DataDownload',
+    encodingFormat: 'text/csv',
+    contentUrl: `${SITE_URL}${CSV}`,
+  }],
+};
+---
+
+<Base title={TITLE} description={DESC} jsonLd={jsonLd}>
+  <div class="wrap">
+    <article class="pp">
+      <p class="kicker">SeoulMarkets · data</p>
+      <h1>Market cap per employee in Korea, and headcount by year</h1>
+      <p class="sample">
+        {M.companies} largest listed companies · fiscal years {첫해}–{끝해} · market cap at the {M.priceDate} close ·
+        filings read {M.pulledOnLast} · built {M.builtOn} KST
+      </p>
+      <p class="lead">
+        Claims about how many people large companies employ, and how much market value sits behind each
+        employee, are often repeated without a source. This page gives the filed numbers. Each Korean
+        listed company reports its employees once a year in its annual report. We read that table for
+        the {M.companies} largest companies by market capitalisation, year by year, and divide the latest
+        market capitalisation by the latest filed headcount.
+      </p>
+
+      <ol class="five">
+        <li><b>What is measured</b> — {M.cellsMeasured} company-years of filed headcount out of {M.cells}{' '}
+          requested. {M.cellsNotMeasured} are marked not measured, each with a reason.</li>
+        <li><b>What the ratio is</b> — market capitalisation per employee is a <b>capital-intensity</b>{' '}
+          ratio. Market capitalisation is the price investors put on future earnings; it is not output
+          produced by employees, so the ratio is not a productivity measure.</li>
+        <li><b>What a headcount covers</b> — the filing legal entity only. Subsidiaries and overseas units
+          are not in the table. {천명미만} of the {M.companies} companies filed fewer than 1,000 employees.</li>
+        <li><b>Where each number comes from</b> — every headcount links to the DART filing it was read
+          from. The receipt number and the day we read it are in the CSV.</li>
+        <li><b>This is a statistic, not a verdict</b> — the page states what was filed. It does not say
+          why a headcount moved, and it is not investment advice.</li>
+      </ol>
+
+      <section class="blk">
+        <h2>① Market capitalisation per employee</h2>
+        <p>
+          Market capitalisation at the KRX close of {M.priceDate}, divided by the employees filed for the
+          most recent measured fiscal year.
+          {가장큰 && 가장작은 && 중앙값 != null && (
+            <span>
+              {' '}Across the {잰비율.length} companies with both figures, the ratio runs from
+              ₩{십억(가장작은.marketCapPerEmployeeKrw)}bn ({가장작은.nameEn}) to
+              ₩{십억(가장큰.marketCapPerEmployeeKrw)}bn ({가장큰.nameEn}); the median is ₩{십억(중앙값)}bn.
+            </span>
+          )}
+        </p>
+        <div class="scroll">
+          <table class="press">
+            <thead>
+              <tr>
+                <th>Company</th><th>Ticker</th>
+                <th class="r">Market cap (₩tn)</th>
+                <th class="r">Employees</th>
+                <th class="r">Fiscal year</th>
+                <th class="r">Per employee (₩bn)</th>
+                <th>Headcount source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {비율순.map((c) => {
+                const y = c.latestYear ? 해칸(c, String(c.latestYear)) : null;
+                return (
+                  <tr>
+                    <td class="axis">{c.slug ? <a href={`/company/${c.slug}`}>{c.nameEn}</a> : c.nameEn}</td>
+                    <td>{c.ticker}</td>
+                    <td class="r">{조(c.marketCapKrw) ?? 'not measured'}</td>
+                    <td class="r">{수(y?.employees) ?? 'not measured'}</td>
+                    <td class="r">{c.latestYear ?? '—'}</td>
+                    <td class="r">{십억(c.marketCapPerEmployeeKrw) ?? 'not measured'}</td>
+                    <td class="src">{y?.rceptNo
+                      ? <a href={공시주소(y.rceptNo)} rel="noopener nofollow">DART {y.rceptNo}</a>
+                      : 'not measured'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">
+          Market capitalisation: KRX daily close on {M.priceDate}, listed common share line only. Other
+          share classes, such as preferred shares, are not added. Employees: annual report filed to DART;
+          the link opens the filing. Headcounts were read on {M.pulledOnLast}.
+        </p>
+      </section>
+
+      <section class="blk">
+        <h2>② Employees by fiscal year, {첫해}–{끝해}</h2>
+        <p>
+          Employees at fiscal year end, as filed. Each number links to the filing it was read from.
+          {삼성첫?.employees != null && 삼성끝?.employees != null && (
+            <span>
+              {' '}Samsung Electronics filed {수(삼성첫.employees)} employees for {첫해} and{' '}
+              {수(삼성끝.employees)} for {끝해}.
+            </span>
+          )}
+          {' '}Of the {양끝.length} companies with a filed figure in both {첫해} and {끝해}, {늘어난} filed more
+          employees in {끝해} than in {첫해}, {줄어든} filed fewer{같은 > 0 ? `, and ${같은} filed the same number` : ''}.
+          A company can move between years because of a merger, a spin-off or a change to a holding-company
+          structure; the filing itself is the place to read which.
+        </p>
+        <div class="scroll">
+          <table class="press years">
+            <thead>
+              <tr>
+                <th>Company</th>
+                {해들.map((해) => <th class="r">{해}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {회사들.map((c) => (
+                <tr>
+                  <td class="axis">{c.slug ? <a href={`/company/${c.slug}`}>{c.nameEn}</a> : c.nameEn}</td>
+                  {c.years.map((y: any) => (
+                    <td class="r">
+                      {y.employees != null
+                        ? <a href={공시주소(y.rceptNo)} rel="noopener nofollow" title={`DART receipt ${y.rceptNo}, period end ${y.periodEnd}, read ${y.pulledOn}`}>{수(y.employees)}</a>
+                        : <span class="nm" title={y.reason}>n.m.</span>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">
+          n.m. = not measured. It does not mean zero. Companies are listed in order of market
+          capitalisation on {M.priceDate}. Names are the English names registered with DART.
+        </p>
+      </section>
+
+      <section class="blk">
+        <h2>③ Definitions</h2>
+        <table class="kv">
+          <tbody>
+            <tr><th>Employees</th><td>The total in the employee table of the annual report (report code
+              11011), read through the DART Open API endpoint <code>empSttus</code>. Where a company files
+              a company-total row, that row is used; where it files business segments only, the segments
+              are added. Each company states its own counting basis in the notes to the table, for example
+              whether employees on leave are included.</td></tr>
+            <tr><th>Scope of a headcount</th><td>The filing legal entity. Employees of subsidiaries,
+              including overseas subsidiaries, are not included. A holding company therefore files a small
+              headcount against the market capitalisation of the whole group: the two figures in its ratio
+              do not cover the same scope.</td></tr>
+            <tr><th>Market capitalisation</th><td>Closing price × listed shares of the common share line
+              on {M.priceDate}, from KRX daily closing data published on data.go.kr.</td></tr>
+            <tr><th>Market cap per employee</th><td>Market capitalisation ÷ employees of the most recent
+              measured fiscal year. One point in time. The price date and the fiscal year end are
+              different days.</td></tr>
+            <tr><th>Selection</th><td>The {M.companies} largest listed companies by market capitalisation
+              on {M.priceDate}. Share lines without their own filer record
+              {M.skippedShareLines?.length ? ` (${M.skippedShareLines.map((s: any) => s.ticker).join(', ')})` : ''}{' '}
+              are skipped, because they have no separate headcount.</td></tr>
+            <tr><th>Dates</th><td>Filings read on {M.pulledOnLast}. Page data built on {M.builtOn} (KST).
+              Later amendments to a filing are picked up only when the data is rebuilt.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="blk">
+        <h2>④ Not measured</h2>
+        <ul class="arrows">
+          <li><b>United States comparison</b> — not measured. Employee counts in SEC filings were not
+            collected for this page, so no US company appears here and no Korea–US comparison is made.</li>
+          <li><b>Market cap per employee for earlier years</b> — not measured. Only the {M.priceDate}{' '}
+            market capitalisation is used; year-end market capitalisation for {첫해}–{끝해} was not collected,
+            so the ratio is a single point, not a series.</li>
+          <li><b>Group-wide (consolidated) headcount</b> — not measured. The filed table is for the legal
+            entity.</li>
+          <li><b>Reasons for a change in headcount</b> — not measured. The table carries counts, not causes.</li>
+          {못잰.length > 0 && (
+            <li><b>{M.cellsNotMeasured} company-years with no figure</b> — DART returned no annual-report
+              employee table for these years. The source does not state why:
+              <ul>
+                {못잰.map(({ c, 해 }) => (
+                  <li>{c.nameEn} ({c.ticker}): {해.map((y: any) => y.year).join(', ')}</li>
+                ))}
+              </ul>
+            </li>
+          )}
+        </ul>
+      </section>
+
+      <section class="blk">
+        <h2>⑤ Download and cite</h2>
+        <p>
+          <a href={CSV} download>Download the CSV</a> — one row per company per fiscal year, with the
+          DART receipt number, the filing link, the period end, the day the filing was read and, for
+          years with no figure, the reason. Free to download; use is under our{' '}
+          <a href="/terms">terms of use</a>.
+        </p>
+        <p><b>How to cite</b></p>
+        <p class="cite">{인용문}</p>
+        <p class="fine">
+          When quoting a single number, cite the company filing as the primary source: the DART receipt
+          number is on each figure. Underlying sources: Financial Supervisory Service, DART (
+          <a href="https://dart.fss.or.kr" rel="noopener nofollow">dart.fss.or.kr</a>) for employees; KRX
+          daily close for market capitalisation.
+        </p>
+        <p class="fine">
+          Related: <a href="/rankings">company rankings</a> ·{' '}
+          <a href="/data/people">workforce, tenure and pay</a> ·{' '}
+          <a href="/data/korean-listed-workforce.csv">all listed companies, latest year (CSV)</a> ·{' '}
+          <a href="/data">all data</a>
+        </p>
+      </section>
+
+      <p class="fine bottom">
+        Figures are as filed by each company. SeoulMarkets parsed and tabulated them and did not adjust
+        them. Not investment advice.
+      </p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .pp { max-width: 60rem; margin: 0 auto; }
+  .pp .kicker { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+                font-weight: 700; margin: 1.2rem 0 .3rem; }
+  .pp h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.2; margin: 0 0 .5rem; letter-spacing: -.02em; }
+  .pp .sample { font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums;
+                margin: 0 0 1.4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .pp .lead { font-size: 1.05rem; line-height: 1.7; margin: 0 0 1.8rem; }
+
+  .five { margin: 0 0 2.4rem; padding: 1.1rem 1.2rem 1.1rem 2.4rem; background: var(--card);
+          border: 1px solid var(--line); border-radius: 8px; }
+  .five li { margin: 0 0 .5rem; font-size: .92rem; line-height: 1.6; }
+  .five li:last-child { margin-bottom: 0; }
+  .five li b { color: var(--ink); }
+
+  .blk { margin: 0 0 2.2rem; }
+  .blk h2 { font-size: 1.15rem; margin: 0 0 .8rem; letter-spacing: -.01em; }
+  .blk p { line-height: 1.7; margin: 0 0 .8rem; }
+
+  .scroll { overflow-x: auto; margin: 0 0 .8rem; }
+  table.kv, table.press { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  table.kv th, table.kv td, table.press th, table.press td {
+    padding: .5rem .55rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.kv th { font-weight: 600; color: var(--ink); white-space: nowrap; width: 1%; }
+  table.kv td { line-height: 1.6; }
+  table.press th { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em;
+                   color: var(--muted); font-weight: 600; white-space: nowrap; }
+  table.press td.axis { font-weight: 600; color: var(--ink); min-width: 11rem; }
+  table.press td.src { font-size: .78rem; white-space: nowrap; }
+  table.years { font-size: .8rem; }
+  table.years td.r a { border-bottom: 0; color: var(--ink); }
+  table.years td.r a:hover { color: var(--accent); }
+  .r { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nm { color: var(--muted); }
+
+  .arrows { padding-left: 1.1rem; margin: 0 0 .8rem; }
+  .arrows li { margin: 0 0 .5rem; line-height: 1.65; }
+  .arrows li b { color: var(--ink); }
+  .arrows ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .88rem; }
+  .arrows ul li { margin: 0 0 .15rem; }
+
+  .cite { padding: .8rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          font-size: .9rem; line-height: 1.6; overflow-wrap: anywhere; }
+  code { font-family: var(--mono, ui-monospace, monospace); font-size: .86em;
+         background: var(--card); padding: .1em .35em; border-radius: 4px; }
+  .pp a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+  .pp a:hover { color: var(--ink); }
+
+  .fine { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+  .fine.bottom { margin: 2.4rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+</style>

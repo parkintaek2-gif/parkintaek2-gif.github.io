@@ -406,11 +406,6 @@ export const SISTER_SITES = [
     what: 'Korean schools and majors, by the numbers',
   },
   {
-    name: 'K Culture Wire',
-    url: 'https://www.kculturewire.com/',
-    what: 'K-pop, drama and film, counted with the numbers behind them',
-  },
-  {
     name: 'KLifeMap',
     url: 'https://klifemap.ai/?lang=en',
     what: 'Korean fortune-telling, read as data',
