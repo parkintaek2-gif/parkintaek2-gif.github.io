@@ -1,0 +1,10 @@
+@echo off
+rem Daily Naver Search Advisor crawl requests (50 a day) for 100yearmap pages missing from the Naver index. Queue: docs/100y-naver-crawl-queue.txt
+chcp 65001 >nul
+set "CLAUDE_SEAT=5"
+set "CDP_ROOT=http://[::1]:9222"
+cd /d C:\Users\User\Documents\GitHub\dataeconomics
+if errorlevel 1 exit /b 9
+echo == %date% %time% >> docs\naver-sa-crawl.log
+node scripts\naver-sa-crawl.mjs https://100yearmap.com docs\100y-naver-crawl-queue.txt 50 >> docs\naver-sa-crawl.log 2>&1
+exit /b %ERRORLEVEL%
