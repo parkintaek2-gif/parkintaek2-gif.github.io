@@ -36,6 +36,7 @@
  *   node scripts/check-바깥채널-로그인.mjs --자가시험
  */
 
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -158,7 +159,7 @@ if (내가실행됐다) {
   const 결과 = [];
   try {
     for (const 곳 of 볼곳) {
-      const p = await b.newPage();
+      const p = await 프로필탭(b, 'Profile 1');
       탭.push(p);
       let 글 = '';
       try {

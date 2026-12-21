@@ -22,6 +22,7 @@
  *   node scripts/고친다-회차의-유사도기준.mjs --적는다
  *   node scripts/고친다-회차의-유사도기준.mjs --자가시험
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -79,7 +80,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json');
   const puppeteer = require('puppeteer-core');
   const b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   let 흠 = 0;
   try {
     await page.goto('https://claude.ai/recents', { waitUntil: 'domcontentloaded', timeout: 90000 });

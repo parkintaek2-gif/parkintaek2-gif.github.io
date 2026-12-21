@@ -3,6 +3,7 @@
 // Types only the account id, leaves the id box with Tab and looks whether Chrome filled the saved password by itself. The password is never typed or read
 // (only whether the box is filled). Presses 로그인 only when the id matches and the password box is filled. A captcha stops it.
 // usage: node scripts/naver-login-saved-by-id.mjs <naver id> <return url>
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json');
@@ -10,7 +11,7 @@ const puppeteer = require('puppeteer-core');
 const [, , want, back] = process.argv;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 120000 });
-const page = await b.newPage();
+const page = await 프로필탭(b, 'Profile 1');
 try {
   await page.bringToFront();
   await page.goto('https://nid.naver.com/nidlogin.login?url=' + encodeURIComponent(back), { waitUntil: 'domcontentloaded', timeout: 60000 });

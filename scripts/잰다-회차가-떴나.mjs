@@ -27,6 +27,7 @@
  * 쓰는 법  node scripts/잰다-회차가-떴나.mjs --자가시험
  *          node scripts/잰다-회차가-떴나.mjs
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -146,7 +147,7 @@ async function 잰다() {
   const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json');
   const puppeteer = require('puppeteer-core');
   const b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   let 나쁨 = 0;
   const 적을것 = [];
   const 옛글 = fs.existsSync(대장) ? fs.readFileSync(대장, 'utf8') : '';

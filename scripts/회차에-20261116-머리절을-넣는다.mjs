@@ -33,6 +33,7 @@
  *   node scripts/회차에-20261116-머리절을-넣는다.mjs --적는다   실제로 써넣는다
  *   node scripts/회차에-20261116-머리절을-넣는다.mjs --자가시험
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -185,7 +186,7 @@ if (이파일이진입점) {
   const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:' + 포트, defaultViewport: null, protocolTimeout: 240000 });
   const 탭들 = [];
   try {
-    const p = await b.newPage(); 탭들.push(p);
+    const p = await 프로필탭(b, 'Default'); 탭들.push(p);
     await p.goto('https://claude.ai/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     await new Promise((r) => setTimeout(r, 4000));
 

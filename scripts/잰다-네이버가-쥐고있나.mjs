@@ -10,6 +10,7 @@
  * ⛔ 대조군을 반드시 함께 잰다 — 아직 배포 안 된 중학교 지면.
  *   대조군이 「쥐고 있다」로 나오면 이 측정도 버린다.
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import { createRequire } from 'node:module';
 const require = createRequire(new URL('../package.json', import.meta.url));
 const puppeteer = require('puppeteer-core');
@@ -62,7 +63,7 @@ if (process.argv.includes('--selftest')) process.exit(자가시험() ? 0 : 1);
 const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 300000 });
 let p = null;
 try {
-  p = await b.newPage();
+  p = await 프로필탭(b, 'Profile 1');
   await p.setViewport({ width: 1180, height: 900 });
   console.log('\n📏 네이버가 그 지면을 쥐고 있나 — 지면의 제목 글귀로 묻는다\n');
   for (const v of 볼것) {

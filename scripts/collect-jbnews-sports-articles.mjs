@@ -18,6 +18,7 @@
  *          node scripts/collect-jbnews-sports-articles.mjs --시험    안 보내고 무엇을 보낼지만 본다
  *          node scripts/collect-jbnews-sports-articles.mjs --자가시험
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import { 쉬는날인가 as 오늘쉬는날인가 } from './한국-공휴일.mjs';
 /* 🔴 [2026-10-28 · 5번] 금지어 목록은 한 곳에서만 들고 있다 — 여기서 다시 적지 않는다 */
 import { 금지어 as 공용금지어 } from './순한글-금지어.mjs';
@@ -3275,7 +3276,7 @@ const 앞선인물 = (() => {
 if (앞선인물.length) console.log(`■ 그리고 ${앞선인물.length}건은 «인물»까지 맞대어 본다 (예고 중복을 막는다)`);
 
 const b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null, protocolTimeout: 30 * 60_000 });
-const page = await b.newPage();
+const page = await 프로필탭(b, 'Default');
 const 잠깐 = (ms) => new Promise((r) => setTimeout(r, ms));
 let 거둠 = 0, 건너 = 0, 없음 = 0;
 /* 🔴 [2026-10-03] 오늘이 쉬는 날이라고 회차가 적었나 — 끝에 그렇게 적으려고 둔다 */

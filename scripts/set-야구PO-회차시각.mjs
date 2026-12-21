@@ -32,6 +32,7 @@
  *   node scripts/set-야구PO-회차시각.mjs --되돌린다
  *   node scripts/set-야구PO-회차시각.mjs --자가시험
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -92,7 +93,7 @@ async function 돈다(무엇) {
   const puppeteer = require('puppeteer-core');
   const 쉼 = (ms) => new Promise((r) => setTimeout(r, ms));
   const b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null, protocolTimeout: 240000 });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   try {
     await page.goto('https://claude.ai', { waitUntil: 'domcontentloaded', timeout: 90000 });
     await 쉼(3000);

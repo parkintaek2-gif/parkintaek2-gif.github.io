@@ -1,6 +1,7 @@
 // 오늘의 운세가 네이버 뉴스 검색에 잡히는지, CMS 분류가 무엇으로 되어 있는지 확인해 사장님께 메일로 보고한다.
 // 사장님 2026-12-08 「오늘의 운세를 30분 뒤에 검색해봐, 생활/문화로 카테고리 바뀌엇는 지 확인해서 메일로 보고해」
 // PC 예약 작업 SeoulMarkets-jb-unse-check 가 한 번 부른다. 읽기만 한다(CMS·네이버 어느 것도 바꾸지 않는다).
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +19,7 @@ const 기사 = [
 const 검색 = [];
 {
   const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null });
-  const p = await b.newPage();
+  const p = await 프로필탭(b, 'Default');
   try {
     for (const [날, 요일, 띠, 별] of 기사.slice(0, 2)) {
       for (const [갈래, 번호] of [['띠별 운세', 띠], ['별자리 운세', 별]]) {

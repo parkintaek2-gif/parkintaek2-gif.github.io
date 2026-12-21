@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // naver-sa-sitemap.mjs — Naver Search Advisor (signed in, site verified): submits sitemap paths one by one and reads the list back.
 // Stops without retrying if a captcha box appears. usage: node scripts/naver-sa-sitemap.mjs https://klifemap.ai sitemap.xml sitemap-core.xml ...
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json');
@@ -8,7 +9,7 @@ const puppeteer = require('puppeteer-core');
 const [, , site, ...paths] = process.argv;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 120000 });
-const page = await b.newPage();
+const page = await 프로필탭(b, 'Profile 1');
 page.on('dialog', async (d) => { console.log('dialog: ' + d.message().slice(0, 120)); await d.accept().catch(() => {}); });
 try {
   await page.setViewport({ width: 1400, height: 1000 });

@@ -3,6 +3,7 @@
 // through the logged-in Chrome (9222) and saves everything under docs/중부매일-데스킹-v8/.
 // usage: node scripts/jb-desk-project-copy.mjs --list            list projects (name, uuid)
 //        node scripts/jb-desk-project-copy.mjs --copy <uuid>     save that project
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -11,7 +12,7 @@ const puppeteer = require('puppeteer-core');
 const org = '953d4e54-f96e-4d6d-b33e-33311fbd09ad';
 const root = 'C:/Users/User/Documents/GitHub/dataeconomics';
 const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 240000 });
-const page = await b.newPage();
+const page = await 프로필탭(b, 'Default');
 const get = (p) => page.evaluate(async (u) => { const r = await fetch(u, { headers: { accept: 'application/json' } }); return { s: r.status, t: await r.text() }; }, p);
 try {
   await page.goto('https://claude.ai/projects', { waitUntil: 'domcontentloaded', timeout: 90000 });

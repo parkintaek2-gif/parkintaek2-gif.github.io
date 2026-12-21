@@ -4,9 +4,10 @@
 // ⛔ 키보드를 누르지 않는다(12-08 에 키 입력이 멈추면서 CMS 크롬이 닫혔다). 칸이 스스로 채워졌는지만 보고 단추를 누른다.
 //   node scripts/중부매일-CMS-자동로그인.mjs                                   (CMS 크롬 [::1]:9222)
 //   CDP_ROOT=http://127.0.0.1:9222 node scripts/중부매일-CMS-자동로그인.mjs   (업무용 크롬)
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import puppeteer from 'puppeteer-core';
 const b = await puppeteer.connect({ browserURL: process.env.CDP_ROOT || 'http://[::1]:9222', defaultViewport: null, protocolTimeout: 30000 });
-const p = await b.newPage();
+const p = await 프로필탭(b, 'Default');
 p.on('dialog', async (d) => { console.log('알림창: ' + d.message().slice(0, 80)); await d.accept().catch(() => {}); });
 const 시험주소 = 'https://cms.jbnews.com/news/articleList.html?sc_area=A';
 const 들어갔나 = () => p.url().startsWith('https://cms.jbnews.com/news/articleList');

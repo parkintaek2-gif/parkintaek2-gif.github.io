@@ -34,6 +34,7 @@
  *   그러면 자는 그것을 모르는 인자로 보고 아무 일도 안 하면서 **exit 0** 을 낸다.
  *   조용히 성공한 척하는 것이 제일 나쁘다 — 2026-09-24 에 같은 것을 겪었다.
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,7 +70,7 @@ async function 돌린다(시, 기다림분) {
   const puppeteer = require('puppeteer-core');
 
   const b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null, protocolTimeout: 30 * 60_000 });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   try {
     await page.goto(`https://claude.ai/scheduled-task/${trig}`, { waitUntil: 'domcontentloaded', timeout: 90000 });
     await 잠깐(9000);

@@ -23,6 +23,7 @@
  *   node scripts/잰다-네이버에서-우리가-뜨나.mjs
  *   node scripts/잰다-네이버에서-우리가-뜨나.mjs --selftest
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import { createRequire } from 'node:module';
 const require = createRequire(new URL('../package.json', import.meta.url));
 const puppeteer = require('puppeteer-core');
@@ -79,7 +80,7 @@ async function 돈다() {
   let p = null;
   console.log('\n📏 네이버에 쳐서 우리 지면이 뜨나 — 손님이 하는 그대로\n');
   try {
-    p = await b.newPage();
+    p = await 프로필탭(b, 'Profile 1');
     await p.setViewport({ width: 1180, height: 900 });
     for (const v of 볼것) {
       const u = 'https://search.naver.com/search.naver?query=' + encodeURIComponent(v.말);

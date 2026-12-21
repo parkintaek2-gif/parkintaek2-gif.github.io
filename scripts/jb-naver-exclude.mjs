@@ -1,5 +1,6 @@
 // Batch "exclude from search" requests through the Search Advisor screen, one address at a time.
 // Sends a request only when the public address is confirmed closed. Stops on a security check, an error answer, or a missing answer.
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 const require = createRequire('file:///C:/Users/User/Documents/GitHub/dataeconomics/package.json');
@@ -8,7 +9,7 @@ const out = process.argv[2];
 const ids = process.argv.slice(3);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null });
-const page = await b.newPage();
+const page = await 프로필탭(b, 'Default');
 let keep = false;
 const log = [];
 try {

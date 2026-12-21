@@ -25,6 +25,7 @@
  *   node scripts/send-asiad-feature-brief.mjs --시늉      무엇을 넣을지 찍어만 본다
  *   node scripts/send-asiad-feature-brief.mjs --자가시험
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -271,7 +272,7 @@ if (내가진입점) {
   const 쉼 = (ms) => new Promise((r) => setTimeout(r, ms));
 
   const b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null, protocolTimeout: 15 * 60_000 });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   try {
     await page.setViewport({ width: 1500, height: 1000 });
     /* 🔴 [2026-09-29 · 사장님 「내일은 14시에 줘라」] 9/30 부터는 11시 회차에 넣는다 */

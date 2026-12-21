@@ -2,6 +2,7 @@
 // jb-slot-latest-run.mjs — reads what the latest run of a scheduled round (jbnews Claude account) wrote. Read-only.
 // Opens the scheduled-task page, finds the newest session link in the sidebar whose name matches, opens it and prints the assistant messages.
 // usage: node scripts/jb-slot-latest-run.mjs <trigger id> "<sidebar name part, e.g. 스포츠 11시>" [out.txt]
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json');
@@ -9,7 +10,7 @@ const puppeteer = require('puppeteer-core');
 const [, , trig, name, out] = process.argv;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 240000 });
-const page = await b.newPage();
+const page = await 프로필탭(b, 'Default');
 try {
   await page.goto('https://claude.ai/scheduled-task/' + trig, { waitUntil: 'domcontentloaded', timeout: 90000 });
   await wait(9000);

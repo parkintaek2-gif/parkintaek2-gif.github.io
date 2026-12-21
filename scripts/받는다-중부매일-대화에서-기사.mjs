@@ -15,6 +15,7 @@
  *   node scripts/받는다-중부매일-대화에서-기사.mjs --대화 <주소> --받는곳 docs/기사.txt
  *   node scripts/받는다-중부매일-대화에서-기사.mjs --자가시험
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -76,7 +77,7 @@ if (내가진입점) {
   const puppeteer = require('puppeteer-core');
   const 포트 = process.env.KLM_CHROME_PORT || '9222';
   const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:' + 포트, defaultViewport: null });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   let 끝값 = 1;
 
   const 해본다 = async () => {

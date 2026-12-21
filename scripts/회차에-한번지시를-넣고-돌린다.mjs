@@ -6,6 +6,7 @@
  *   node scripts/회차에-한번지시를-넣고-돌린다.mjs --slot=11 --걷는다
  * Without --적는다 it only shows what would change. --돌린다 presses "run now" and waits for the round to finish.
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const 조직 = '953d4e54-f96e-4d6d-b33e-33311fbd09ad';
@@ -24,7 +25,7 @@ export function 걷기(글) { if (!글.startsWith(첫줄)) return 글; const i =
 const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json');
 const puppeteer = require('puppeteer-core');
 const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 30 * 60_000 });
-const page = await b.newPage();
+const page = await 프로필탭(b, 'Default');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let bad = 0;
 try {

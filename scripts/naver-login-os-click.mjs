@@ -3,6 +3,7 @@
 // This one puts the Chrome window in front and clicks the id box with a real operating-system mouse click, then picks from the list with real key presses.
 // The password is never typed or read (only whether the box is filled). Presses 로그인 only when the wanted id and its password are filled.
 // usage: node scripts/naver-login-os-click.mjs <naver id> <return url>
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -12,7 +13,7 @@ const [, , want, back] = process.argv;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const ps = (code) => spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', code], { encoding: 'utf8' });
 const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 120000 });
-const page = await b.newPage();
+const page = await 프로필탭(b, 'Profile 1');
 try {
   const mark = 'NaverLogin' + Date.now();
   await page.goto('https://nid.naver.com/nidlogin.login?url=' + encodeURIComponent(back), { waitUntil: 'networkidle2', timeout: 60000 });

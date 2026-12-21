@@ -33,6 +33,7 @@
  *   node scripts/set-롤드컵-지시문.mjs --적는다
  *   node scripts/set-롤드컵-지시문.mjs --되돌린다
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -143,7 +144,7 @@ async function 돈다(무엇) {
   const 쉼 = (ms) => new Promise((r) => setTimeout(r, ms));
   fs.mkdirSync(백업방, { recursive: true });
   const b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null, protocolTimeout: 300000 });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   let 탈 = 0;
   try {
     const 조직 = await page.evaluate(async () => {

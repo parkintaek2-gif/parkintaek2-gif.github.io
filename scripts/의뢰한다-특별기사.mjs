@@ -25,6 +25,7 @@
  *   node scripts/의뢰한다-특별기사.mjs --주문=docs/특별기사-주문.md          (의뢰만)
  *   node scripts/의뢰한다-특별기사.mjs --주문=... --보낸다                   (데스킹→메일)
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -319,7 +320,7 @@ async function 의뢰한다(주문길, 보낼까) {
   let b;
   try {
     b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null });
-    const page = await b.newPage();
+    const page = await 프로필탭(b, 'Default');
     await page.goto('https://claude.ai/recents', { waitUntil: 'domcontentloaded', timeout: 120000 });
     await new Promise((r) => setTimeout(r, 3000));
 

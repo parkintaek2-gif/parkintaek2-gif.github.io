@@ -1,6 +1,7 @@
 // 12월 9일자 「오늘의 운세」가 나간 직후 네이버 뉴스 검색에 잡히는지 확인해 사장님께 메일로 보고한다.
 // 사장님 2026-12-08 「12월 9일 00시 10분, 40분에 각각 확인해」 (예약분을 수정·저장한 뒤 카테고리 변경이 반영되는지 보려는 것)
 // PC 예약 작업 SeoulMarkets-jb-unse-0010 · SeoulMarkets-jb-unse-0040 이 부른다. 읽기만 한다.
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,7 +28,7 @@ for (const x of 볼것) {
 let 최신 = [];
 try {
   const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null });
-  const p = await b.newPage();
+  const p = await 프로필탭(b, 'Default');
   try {
     for (const x of 볼것) {
       await p.goto('https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(x.글) + '&nso=' + encodeURIComponent('so:r,p:1w'), { waitUntil: 'domcontentloaded', timeout: 40000 });

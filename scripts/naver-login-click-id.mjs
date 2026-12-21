@@ -2,6 +2,7 @@
 // naver-login-click-id.mjs — boss 2026-12-21 "id를 클릭해야지": open the Naver login page, click the id box once (nothing cleared, nothing typed),
 // then pick from Chrome's saved-account list with the arrow keys. The password is never typed or read (only whether the box is filled).
 // Presses 로그인 only when the wanted id and its password are filled. usage: node scripts/naver-login-click-id.mjs <naver id> <return url>
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json');
@@ -9,7 +10,7 @@ const puppeteer = require('puppeteer-core');
 const [, , want, back] = process.argv;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 120000 });
-const page = await b.newPage();
+const page = await 프로필탭(b, 'Profile 1');
 let done = false;
 try {
   await page.bringToFront();

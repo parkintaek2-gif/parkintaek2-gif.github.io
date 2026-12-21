@@ -24,6 +24,7 @@
  * 쓰기:  node scripts/잰다-중부매일-문이-열려있나.mjs
  *       node scripts/잰다-중부매일-문이-열려있나.mjs --자가시험
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import { createRequire } from 'node:module';
 
 /** 중부매일 계정의 조직인가. ⛔ 못 받았으면 false 가 아니라 null 이다 */
@@ -50,7 +51,7 @@ async function 한포트(포트, 조직) {
   try {
     b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:' + 포트, defaultViewport: null });
   } catch { return { 포트, 상태: null, 계정: null }; }
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   try {
     await page.goto('https://claude.ai/new', { waitUntil: 'domcontentloaded', timeout: 30000 });
     await new Promise((r) => setTimeout(r, 2500));

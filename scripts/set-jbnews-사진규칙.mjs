@@ -39,6 +39,7 @@
  *
  * ⛔ 사장님 크롬 창을 닫지 않는다 — `disconnect()` 만. 언제나 새 탭.
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -296,7 +297,7 @@ if (내가실행됐다) {
 
   const puppeteer = 요구('puppeteer-core');
   const b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null });
-  const page = await b.newPage();          /* ⛔ 사장님 탭을 쓰지 않는다 */
+  const page = await 프로필탭(b, 'Default');          /* ⛔ 사장님 탭을 쓰지 않는다 */
   try {
     await page.goto('https://claude.ai/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     const 조직 = await page.evaluate(async () => {

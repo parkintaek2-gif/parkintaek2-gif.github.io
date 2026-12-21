@@ -4,6 +4,7 @@
 // until Chrome fills the wanted id together with its password. Only then presses 로그인. The password is never typed or read
 // (only whether the box is filled). A captcha or a list without the wanted id stops it without pressing anything.
 // usage: node scripts/naver-login-saved.mjs <naver id> <return url> [--logout-first]
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json');
@@ -11,7 +12,7 @@ const puppeteer = require('puppeteer-core');
 const [, , want, back] = process.argv;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 120000 });
-const page = await b.newPage();
+const page = await 프로필탭(b, 'Profile 1');
 try {
   await page.setViewport({ width: 1200, height: 900 });
   await page.bringToFront();

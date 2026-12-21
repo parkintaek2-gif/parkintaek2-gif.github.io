@@ -20,6 +20,7 @@
  *   node scripts/check-회차예약-한국시간인가.mjs --고친다   틀린 것을 그 자리에서 붙인다
  *   node scripts/check-회차예약-한국시간인가.mjs --자가시험
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { 회차 } from './회차-예약시각-당긴다.mjs';
@@ -91,7 +92,7 @@ async function 주다() {
   const 고친다 = process.argv.includes('--고친다');
   const puppeteer = await import('puppeteer-core');
   const b = await puppeteer.default.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null, protocolTimeout: 10 * 60_000 });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   const 잠깐 = (ms) => new Promise((r) => setTimeout(r, ms));
   let 틀림 = 0; let 못읽음 = 0;
   console.log('\n■ 회차 예약이 한국표준시로 도나 — 사장님 「한국표준시간으로 하는 걸 못박아놔」');

@@ -19,6 +19,7 @@
  *   node scripts/회차에-사진은-다른매체에서도-찾는다.mjs --적는다   실제로 써넣는다
  *   node scripts/회차에-사진은-다른매체에서도-찾는다.mjs --자가시험
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -91,7 +92,7 @@ if (내가진입점 && process.argv.includes('--자가시험')) {
   const puppeteer = require('puppeteer-core');
   const 포트 = process.env.KLM_CHROME_PORT || '9222';
   const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:' + 포트, defaultViewport: null, protocolTimeout: 240000 });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   let 탈 = 0;
   try {
     await page.goto('https://claude.ai/scheduled-task/' + 회차[0][1], { waitUntil: 'domcontentloaded', timeout: 90000 });

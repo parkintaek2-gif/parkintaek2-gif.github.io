@@ -3,6 +3,7 @@
 // Stops without retrying at a captcha box, at a limit/refusal message, or when a path does not show up in the list. Reuses the open Search Advisor tab and leaves it open.
 // Requested addresses are appended to docs/naver-sa-crawl-done.tsv and skipped on later runs (the console shows only the latest 50; the 51st request of a day was not accepted on 2026-12-20).
 // usage: node scripts/naver-sa-crawl.mjs https://100yearmap.com <file with one path or URL per line> [max=50]
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json');
@@ -15,7 +16,7 @@ let done = 0; const said = [];
 const doneFile = 'docs/naver-sa-crawl-done.tsv'; const already = new Set(fs.existsSync(doneFile) ? fs.readFileSync(doneFile, 'utf8').split(/\r?\n/).map((l) => l.split('\t')[2]).filter(Boolean) : []);
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 try {
-  const page = (await b.pages()).find((p) => /searchadvisor\.naver\.com/.test(p.url())) || await b.newPage();
+  const page = (await b.pages()).find((p) => /searchadvisor\.naver\.com/.test(p.url())) || await 프로필탭(b, 'Profile 1');
   page.on('dialog', async (d) => { said.push(d.message().slice(0, 140)); await d.accept().catch(() => {}); });
   await page.goto('https://searchadvisor.naver.com/console/site/request/crawl?site=' + encodeURIComponent(site), { waitUntil: 'domcontentloaded', timeout: 60000 });
   await wait(9000);

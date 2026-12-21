@@ -24,6 +24,7 @@
  * ⛔ b.close() 금지(사장님 창이 닫힌다) · 새 탭만 · 「연다」 걸음은 탭을 안 닫는다.
  */
 
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -88,7 +89,7 @@ if (내가실행됐다) {
   const 닫을탭 = [];
   try {
     if (걸음 === '본다') {
-      const p = await b.newPage(); 닫을탭.push(p);
+      const p = await 프로필탭(b, 'Profile 1'); 닫을탭.push(p);
       /* 🔴 [2026-10-22] 25초로는 모자랐다 — 이 화면이 느리다. 넉넉히 준다 */
       await p.goto('https://nid.naver.com/user2/help/myInfo', { waitUntil: 'domcontentloaded', timeout: 90000 });
       await new Promise((r) => setTimeout(r, 2500));
@@ -98,7 +99,7 @@ if (내가실행됐다) {
     }
 
     if (걸음 === '연다') {
-      const p = await b.newPage();            /* ⛔ 이 탭은 안 닫는다 — 다음 걸음에서 쓴다 */
+      const p = await 프로필탭(b, 'Profile 1');            /* ⛔ 이 탭은 안 닫는다 — 다음 걸음에서 쓴다 */
       await p.setViewport({ width: 1200, height: 900 });
       await p.goto('https://nid.naver.com/nidlogin.login', { waitUntil: 'domcontentloaded', timeout: 25000 });
       await new Promise((r) => setTimeout(r, 3000));

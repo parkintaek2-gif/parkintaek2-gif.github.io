@@ -4,6 +4,7 @@
  *   node scripts/회차에-20261203-스토브리그를-넣는다.mjs [--적는다|--자가시험]
  * Without --적는다 it only reports what would change. Safe to run twice.
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -80,7 +81,7 @@ if (이파일이진입점 && !process.argv.includes('--자가시험')) {
   const require = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json');
   const puppeteer = require('puppeteer-core');
   const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:' + (process.env.KLM_CHROME_PORT || '9222'), defaultViewport: null, protocolTimeout: 240000 });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   let 탈 = 0;
   try {
     await page.goto('https://claude.ai/scheduled-task/' + 회차[0][1], { waitUntil: 'domcontentloaded', timeout: 90000 }).catch((e) => console.log('goto ' + e.message));

@@ -26,6 +26,7 @@
  *   node scripts/잰다-네이버자리가-비었나.mjs --말파일 scratchpad/볼말.txt
  *   node scripts/잰다-네이버자리가-비었나.mjs --selftest
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 
@@ -109,7 +110,7 @@ const b = await puppeteer.connect({
 let p = null;
 let 거짓 = false;
 try {
-  p = await b.newPage();
+  p = await 프로필탭(b, 'Profile 1');
   await p.setViewport({ width: 1180, height: 900 });
   console.log('\n📏 네이버에서 그 자리에 누가 있나 — 적을수록 우리가 든다\n');
   for (const 말 of [...볼말, 대조군말]) {

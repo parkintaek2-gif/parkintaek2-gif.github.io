@@ -29,6 +29,7 @@
  *   node scripts/desk-jbnews-article.mjs --file=기사.txt        한 편을 데스킹해 본다
  *   node scripts/desk-jbnews-article.mjs --selftest
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -997,7 +998,7 @@ export async function 혼자데스킹(본문, 이름) {
      ⛔ 이 값을 지우거나 줄이지 않는다. 줄이면 데스킹이 «조용히» 안 걸리고,
        사장님이 「팩트가 틀린다」고 하셔서 만든 관문이 그대로 뚫린다. */
   const b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null, protocolTimeout: 30 * 60_000 });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   try {
     await page.goto(`https://claude.ai/project/${데스킹프로젝트}`, { waitUntil: 'domcontentloaded', timeout: 90000 });
     await 잠깐(7000);

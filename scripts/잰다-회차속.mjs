@@ -6,6 +6,7 @@
 
    쓰기: node scripts/잰다-회차속.mjs <회차id> [저장할파일]
 */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 
@@ -18,7 +19,7 @@ const puppeteer = require('puppeteer-core');
 const 쉼 = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null, protocolTimeout: 240000 });
-const page = await b.newPage();
+const page = await 프로필탭(b, 'Default');
 try {
   await page.goto('https://claude.ai', { waitUntil: 'domcontentloaded', timeout: 90000 });
   await 쉼(3000);

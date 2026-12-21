@@ -36,6 +36,7 @@
  * ⛔ 손으로 고치지 않는다. 아홉 개를 손으로 고치면 여덟 개만 고친 날이 반드시 온다.
  * ✅ **두 번 돌려도 안전하다** — 이미 들어 있으면 건드리지 않는다.
  */
+import { 프로필탭 } from './chrome-profile-page.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -2839,7 +2840,7 @@ if (내가진입점) {
   fs.mkdirSync(되돌릴방, { recursive: true });
 
   const b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null });
-  const page = await b.newPage();
+  const page = await 프로필탭(b, 'Default');
   let 고친수 = 0; let 그대로 = 0; let 탈 = 0;
   try {
     await page.goto(`https://claude.ai/scheduled-task/${회차[0][1]}`, { waitUntil: 'domcontentloaded', timeout: 90000 });
