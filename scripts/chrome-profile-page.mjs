@@ -24,6 +24,10 @@ const 연다 = async (b, ctx) => {
   } finally { await c.detach().catch(() => {}); }
 };
 export async function 프로필탭(b, 프로필) {
+  { // one window open (사장님 2026-12-21: everything runs in the parkintaek2 profile) — there is nothing to choose between
+    const c0 = await b.target().createCDPSession(); const { targetInfos: 전부 } = await c0.send('Target.getTargets'); await c0.detach().catch(() => {});
+    if (new Set(전부.filter((t) => t.type === 'page').map((t) => t.browserContextId)).size <= 1) return await b.newPage();
+  }
   if (!찾은것.has(프로필)) {
     const c = await b.target().createCDPSession();
     const { targetInfos } = await c.send('Target.getTargets'); await c.detach().catch(() => {});
