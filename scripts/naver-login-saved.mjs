@@ -15,6 +15,8 @@ const page = await b.newPage();
 try {
   await page.setViewport({ width: 1200, height: 900 });
   await page.bringToFront();
+  /* [2026-12-21] Chrome shows its saved-account list only when the window itself is on screen. A minimized window gave an empty list. */
+  try { const cdp = await page.target().createCDPSession(); const { windowId, bounds } = await cdp.send('Browser.getWindowForTarget'); console.log('window state: ' + bounds.windowState); if (bounds.windowState === 'minimized') { await cdp.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'normal' } }); await wait(1500); await page.bringToFront(); } } catch (e) { console.log('window state not read: ' + String(e.message).slice(0, 80)); }
   if (process.argv.includes('--logout-first')) { await page.goto('https://nid.naver.com/nidlogin.logout?returl=https://www.naver.com/', { waitUntil: 'domcontentloaded', timeout: 60000 }); await wait(3000); }
   await page.goto('https://nid.naver.com/nidlogin.login?url=' + encodeURIComponent(back), { waitUntil: 'domcontentloaded', timeout: 60000 });
   await wait(5000);

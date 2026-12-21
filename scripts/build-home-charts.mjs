@@ -27,6 +27,11 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const IN_DIR = path.resolve('archive/raw/indices');
+/* [2026-12-21] The local archive keeps only recent months; older days live in the OneDrive backup.
+   Read each day from the local archive first and from the backup when it is missing locally.
+   Before this, a rebuild lost the two-year window and every sector bar (the peak day 20260622 was not local). */
+const BACKUP_DIR = process.env.ARCHIVE_BACKUP_INDICES || 'C:/Users/User/OneDrive/우리업무/서버백업/archive/raw/indices';
+const 어디 = (f) => (existsSync(path.join(IN_DIR, f)) ? path.join(IN_DIR, f) : path.join(BACKUP_DIR, f));
 const OUT = path.resolve('src/data/home-charts.json');
 
 /** 첫 화면에 세울 것. **적게 고른다** — 많이 얹으면 아무것도 안 보인다 */
@@ -63,12 +68,12 @@ export function 선그리기(값들, 폭 = 640, 높이 = 120, 여백 = 4) {
 
 function main() {
   if (!existsSync(IN_DIR)) { console.error(`✕ ${IN_DIR} 가 없다. npm run collect:indices 를 먼저.`); process.exit(1); }
-  const 파일 = readdirSync(IN_DIR).filter((f) => f.endsWith('.ndjson')).sort();
+  const 파일 = [...new Set([...readdirSync(IN_DIR), ...(existsSync(BACKUP_DIR) ? readdirSync(BACKUP_DIR) : [])])].filter((f) => f.endsWith('.ndjson')).sort();
   /* 최근 2년만 그린다 — 6년을 한 줄에 그리면 최근 움직임이 안 보인다 */
   const 자름 = 파일.filter((f) => f >= '20240801');
   const 모음 = new Map();
   for (const f of 자름) {
-    for (const l of readFileSync(path.join(IN_DIR, f), 'utf8').split('\n')) {
+    for (const l of readFileSync(어디(f), 'utf8').split('\n')) {
       if (!l.trim()) continue;
       const r = JSON.parse(l);
       if (r.산출지수 || !r.종가) continue;
@@ -103,7 +108,7 @@ function main() {
   const 고점일 = '20260622';
   const 마지막 = 자름[자름.length - 1].slice(0, 8);
   const 읽 = (d) => {
-    const f = path.join(IN_DIR, `${d}.ndjson`);
+    const f = 어디(`${d}.ndjson`);
     if (!existsSync(f)) return [];
     return readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   };
