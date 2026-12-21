@@ -320,7 +320,7 @@ async function 의뢰한다(주문길, 보낼까) {
   try {
     b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null });
     const page = await b.newPage();
-    await page.goto('https://claude.ai/recents', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.goto('https://claude.ai/recents', { waitUntil: 'domcontentloaded', timeout: 120000 });
     await new Promise((r) => setTimeout(r, 3000));
 
     console.log('■ 특별 기사를 «기사 쓰는 계정»에 의뢰한다 — 내가 쓰지 않는다');
