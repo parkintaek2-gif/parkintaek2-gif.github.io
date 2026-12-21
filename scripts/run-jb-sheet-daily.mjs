@@ -48,4 +48,6 @@ if (!(count && forecast) && new Date().getHours() >= 6) {
   const r = spawnSync(process.execPath, ['scripts/send-mail.mjs', '--받는곳=parkintaek2@gmail.com', '--제목=[5번] 기자별 기사량 시트 갱신 실패 (' + today + ')', '--글=' + f, '--봤다', '--흐르게', '--보낸다'], { cwd: 뿌리, env, encoding: 'utf8' });
   console.log(now() + '실패 알림 메일 · ' + String(r.stdout || '').split('\n').filter((l) => /기록했다|🔴/.test(l)).join(' ').slice(0, 160));
 }
+/* 사장님 2026-12-21 고정 작업지시 2 — 월 100건을 넘은 기자가 생기면 바로 메일로 알린다. 기사량 갱신이 성공한 날만 판정한다 */
+if (count) { const r = spawnSync(process.execPath, ['--env-file=.env', path.join(뿌리, 'scripts', 'jb-over100-alert.mjs')], { cwd: 뿌리, env, encoding: 'utf8', timeout: 10 * 60 * 1000 }); console.log(now() + '월 100건 초과 확인 · 종료 ' + r.status + '\n' + String(r.stdout || '').split('\n').slice(0, 3).join('\n') + String(r.stderr || '').slice(-200)); }
 process.exit(count && forecast ? 0 : 1);
