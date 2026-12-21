@@ -1,0 +1,40 @@
+// chrome-profile-page.mjs — the work Chrome (9222) now runs two profiles at once (2026-12-21):
+//   'Default'   = admin@klifedesign.net — claude.ai (중부매일 account) and the CMS session live here
+//   'Profile 1' = parkintaek2@gmail.com — saved passwords (Naver and most channels) live here
+// b.newPage() lands in whichever window was used last, so a tool must say which profile it needs.
+// usage: import { 프로필탭 } from './chrome-profile-page.mjs'; const page = await 프로필탭(b, 'Profile 1');
+const 찾은것 = new Map();
+// Chrome refuses Target.createTarget for a profile's context, so a new tab is opened from a tab that profile already has.
+const 연다 = async (b, ctx) => {
+  const c = await b.target().createCDPSession();
+  try {
+    const { targetInfos } = await c.send('Target.getTargets');
+    const 앞 = targetInfos.filter((t) => t.type === 'page' && t.browserContextId === ctx);
+    for (const 닻 of [...앞.filter((t) => /^https?:/.test(t.url)), ...앞.filter((t) => !/^https?:/.test(t.url))]) {
+      const t = b.targets().find((x) => x._targetId === 닻.targetId); if (!t) continue;
+      const s = await t.createCDPSession();
+      try {
+        const 전 = new Set(b.targets().map((x) => x._targetId));
+        await s.send('Runtime.evaluate', { expression: "window.open('about:blank', '_blank')", userGesture: true });
+        const 새 = await b.waitForTarget((x) => x.type() === 'page' && !전.has(x._targetId) && x.url() === 'about:blank', { timeout: 8000 }).catch(() => null);
+        if (새) return await 새.page();
+      } catch { /* try the next tab of this profile */ } finally { await s.detach().catch(() => {}); }
+    }
+    return null;
+  } finally { await c.detach().catch(() => {}); }
+};
+export async function 프로필탭(b, 프로필) {
+  if (!찾은것.has(프로필)) {
+    const c = await b.target().createCDPSession();
+    const { targetInfos } = await c.send('Target.getTargets'); await c.detach().catch(() => {});
+    for (const ctx of [...new Set(targetInfos.filter((t) => t.type === 'page').map((t) => t.browserContextId))]) {
+      const p = await 연다(b, ctx); if (!p) continue;
+      await p.goto('chrome://version', { timeout: 15000 }).catch(() => {});
+      const path = await p.evaluate(() => (document.querySelector('#profile_path') || {}).textContent || '').catch(() => ''); await p.close().catch(() => {});
+      const name = path.trim().split(/[\\/]/).pop(); if (name) 찾은것.set(name, ctx);
+    }
+  }
+  if (!찾은것.has(프로필)) throw new Error('work Chrome has no open window for profile "' + 프로필 + '" (open: ' + [...찾은것.keys()].join(', ') + ')');
+  const p = await 연다(b, 찾은것.get(프로필)); if (!p) throw new Error('could not open a tab in profile "' + 프로필 + '"');
+  return p;
+}
