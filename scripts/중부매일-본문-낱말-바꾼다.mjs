@@ -24,7 +24,7 @@ await 새탭에서(서식, async (c) => {
   await 재기(c, '(() => { const t = document.querySelector("textarea[name=summary]"); if (t) { t.value = t.value.split(' + JSON.stringify(틀) + ').join(' + JSON.stringify(바) + '); t.dispatchEvent(new Event("change", { bubbles: true })); } return "요약"; })()', 15000);
   await 쉰다(2000);
   console.log('바꿀 곳 ' + 수 + ' · ' + String(await 재기(c, '(() => { for (const b of document.querySelectorAll("button, a, input[type=button], input[type=submit]")) { if (((b.innerText || b.value || "") + "").trim() === "저장") { b.click(); return "저장 눌렀다"; } } return "저장 단추 없음"; })()', 20000)));
-  await 쉰다(12000);
+  await 쉰다(30000);
 });
 await 새탭에서(서식, async (c) => {
   await 자리잡기(c, { 최대: 45000 }); await 쉰다(8000);
