@@ -20,7 +20,11 @@ try {
     let s = await st();
     // 사장님 2026-12-21: click the id box and choose the account from Chrome's saved-account list
     const clear = async () => { await page.click('#id'); await page.keyboard.down('Control'); await page.keyboard.press('KeyA'); await page.keyboard.up('Control'); await page.keyboard.press('Backspace'); await page.evaluate(() => { const w = document.querySelector('#pw'); if (w) w.value = ''; }); await wait(500); };
-    for (let k = 1; k <= 10 && !(s.id === want && s.pw); k++) {
+    if (!(s.id === want && s.pw)) { // first way: type the id, leave the box — Chrome fills the saved password for a matching id
+      await clear(); await page.keyboard.type(want, { delay: 90 }); await wait(1200); await page.keyboard.press('Tab'); await wait(2000); s = await st(); console.log('typed id: ' + JSON.stringify({ id: s.id, pwFilled: s.pw }));
+      if (s.id === want && !s.pw) { await page.click('#pw'); await wait(1500); await page.keyboard.press('ArrowDown'); await wait(500); await page.keyboard.press('Enter'); await wait(1800); s = await st(); console.log('password box list: ' + JSON.stringify({ id: s.id, pwFilled: s.pw })); }
+    }
+    for (let k = 1; k <= 4 && !(s.id === want && s.pw); k++) {
       await page.goto('https://nid.naver.com/nidlogin.login?url=https%3A%2F%2Fwww.naver.com', { waitUntil: 'networkidle2', timeout: 60000 }).catch(() => {}); await wait(2500); await clear(); await page.click('#id'); await wait(1500);
       for (let i = 0; i < k; i++) { await page.keyboard.press('ArrowDown'); await wait(450); }
       await page.keyboard.press('Enter'); await wait(1500); s = await st(); console.log('list entry ' + k + ': ' + JSON.stringify({ id: s.id, pwFilled: s.pw }));
