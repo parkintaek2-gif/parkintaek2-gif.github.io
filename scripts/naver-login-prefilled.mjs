@@ -17,5 +17,5 @@ try {
   if (s.id === null) console.log('no login form — already signed in: ' + page.url().slice(0, 90));
   else if (s.captcha) console.log('STOP captcha shown');
   else if (s.id !== want || !s.pwFilled) console.log('STOP Chrome filled "' + s.id + '", wanted ' + want);
-  else { await page.click('#loginBtn_row').catch(() => page.click('.btn_login')); await wait(9000); console.log('after login press: ' + page.url().slice(0, 100)); console.log((await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '))).slice(0, 250)); }
+  else { await page.click('#loginBtn_row').catch(() => page.click('.btn_login')); await wait(9000); if (/deviceConfirm/.test(page.url())) { /* 사장님 2026-12-21: register this browser so the screen stops appearing */ await page.evaluate(() => { const el = [...document.querySelectorAll('a,button')].find((e) => e.textContent.trim() === '등록'); if (el) el.click(); }); await wait(7000); } console.log('after login press: ' + page.url().slice(0, 100)); console.log((await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '))).slice(0, 250)); }
 } finally { await page.close().catch(() => {}); b.disconnect(); }
