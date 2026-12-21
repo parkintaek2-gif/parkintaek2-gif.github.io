@@ -1,10 +1,10 @@
 {
-  "records": 2927,
+  "records": 2939,
   "first_day": "2026-06-24",
-  "latest_day": "2026-12-18",
+  "latest_day": "2026-12-21",
   "brokers": 22,
-  "subjects": 852,
-  "with_target_price": 2298,
-  "generated_at_kst": "2026-12-21 07:00:05",
+  "subjects": 854,
+  "with_target_price": 2305,
+  "generated_at_kst": "2026-12-21 13:00:10",
   "note": "scripts/build-research-index.mjs 가 만든다. 손으로 고치지 말 것 — 다음 실행에 덮인다."
 }
