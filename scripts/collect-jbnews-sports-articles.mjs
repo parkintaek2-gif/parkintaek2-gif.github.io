@@ -575,6 +575,12 @@ export function 머리말인가(줄) {
      ⇒ 끝말을 하나씩 쫓지 않는다. **「~니다」로 끝나는 말은 에이전트가 나에게 하는 말**이다.
      ⚠ 기사 제목·부제는 그렇게 끝나지 않는다 — 신문 제목은 서술어를 자르지 붙이지 않는다. */
   if (/(니다|세요|줍니다|입니다)\s*[.。]?$/.test(t)) return true;
+  /* 🔴 [2026-12-21] 「(주관사 제공 대회 이미지입니다. 경기 현장 사진은 주소를 확인하지 못했습니다.)」가 메일 제목으로 나갔다.
+     괄호로 둘러싼 안내문, 닫는 괄호·따옴표가 붙은 「~니다.」 줄도 기사 제목이 아니다 */
+  if (/(니다|세요)\s*[.。]?\s*[)）\]」』'"”]+$/.test(t)) return true;
+  if (/^[(（][^)）]*[.。][^)）]*[)）]$/.test(t)) return true;
+  /* 칸 이름표(「[사진설명]」「[본문]」)와 사진설명 줄(▲)도 제목이 아니다 */
+  if (/^\[(사진\s*설명|본문|부제목?|제목|관련\s*기사|키워드)\]$/.test(t) || /^▲/.test(t)) return true;
   /* ⚠ 마침표로 끝나는 줄도 제목이 아니다 — 제목에 마침표를 찍는 신문은 없다.
      ⛔ 다만 「…」·「‥」로 끝나는 것은 제목의 흔한 꼴이라 건드리지 않는다. */
   if (/[.。]$/.test(t) && !/[…‥]$/.test(t)) return true;
@@ -1532,10 +1538,17 @@ export function 같은소재인가(새제목, 앞서보낸것, 문턱 = 0.7) {
   return null;
 }
 
+/* 🔴 [2026-12-21] 제목과 기자명 줄 사이에 사진 안내·「[사진설명]」·「[본문]」이 끼면 기사만() 이 제목을 잘라 낸다.
+   그때는 거르기 전 글에서 다시 찾는다(안내문·칸 이름표·사진설명 줄은 머리말인가() 가 거른다) */
 export function 제목뽑기(본문) {
+  const 첫 = 제목뽑기속(기사만(본문));
+  if (첫 !== '제목없음') return 첫;
+  return 제목뽑기속(String(본문 || '').replace(/\r/g, ''));
+}
+function 제목뽑기속(본문) {
   /* ⭐ 제목은 «기자명 줄 위»에서만 찾는다 — 본문 첫 문장이 제목 자리에 오면 안 된다 */
   const 다듬 = (s) => s.replace(/^#+\s*/, '').replace(/^\*+|\*+$/g, '').trim();
-  const 전부 = 기사만(본문).split('\n').map((s) => 다듬(s.trim()));
+  const 전부 = String(본문).split('\n').map((s) => 다듬(s.trim()));
   const k = 전부.findIndex((s) => /^\[중부매일/.test(s));
   /* ⛔ 머리말은 제목 후보에서 아예 뺀다 — 기사만() 이 놓친 자리가 있어도 여기서 막는다 */
   const 머리 = (k >= 0 ? 전부.slice(0, k) : 전부)
@@ -3638,7 +3651,29 @@ try {
     let 데스킹판정 = null;
     try {
       const D = await import('./desk-jbnews-article.mjs');
-      const dr = await D.데스킹하기(page, 기사만(본문), `[자동 데스킹] ${날} ${시}시`);
+      /* 🔴 [2026-12-21 · 사장님 「이거 해결해」] 같은 기사를 거둘 때마다 다시 데스킹해 네 번 통과한 뒤 다섯 번째에 429 로 막혔고,
+         데스킹 전 원문이 사진 안내문을 제목으로 달고 나갔다.
+         ① 통과한 데스킹 결과는 적어 두고 다시 쓴다 ② 잠시 막힌 것(429 등)이면 보내지 않고 다음 거둠에서 다시 한다 */
+      const 데스킹방 = path.join(뿌리, 'docs', '자국', '중부매일-데스킹-결과');
+      fs.mkdirSync(데스킹방, { recursive: true });
+      const 데스킹열쇠 = (await import('node:crypto')).createHash('sha1').update(기사만(본문)).digest('hex').slice(0, 20);
+      const 데스킹곳 = path.join(데스킹방, `${데스킹열쇠}.json`);
+      const 실패곳 = path.join(데스킹방, `${데스킹열쇠}.실패.json`);
+      let dr = null;
+      if (fs.existsSync(데스킹곳)) { try { dr = JSON.parse(fs.readFileSync(데스킹곳, 'utf8')); console.log(`  ${시}시 ↺ 앞서 통과한 데스킹 결과를 다시 쓴다 (${데스킹열쇠})`); } catch { dr = null; } }
+      if (!dr) {
+        dr = await D.데스킹하기(page, 기사만(본문), `[자동 데스킹] ${날} ${시}시`);
+        if (dr?.됐나 && dr.기사) { fs.writeFileSync(데스킹곳, JSON.stringify(dr), 'utf8'); try { fs.rmSync(실패곳, { force: true }); } catch { /* 없으면 넘어간다 */ } }
+        else if (/\((429|5\d\d|0)\)|못 만들었다|못 보냈다|너무 짧다/.test(String(dr?.까닭 ?? ''))) {
+          let 번 = 0; try { 번 = JSON.parse(fs.readFileSync(실패곳, 'utf8')).번 || 0; } catch { /* 처음 */ }
+          번 += 1; fs.writeFileSync(실패곳, JSON.stringify({ 번, 까닭: dr?.까닭, 때: new Date().toLocaleString('sv-SE') }), 'utf8');
+          if (번 <= 12) {
+            console.log(`  ${시}시 ⏸ 데스킹이 잠시 막혔다 (${dr?.까닭}) — 데스킹 전 원문을 보내지 않고 다음 거둠에서 다시 한다 (${번}번째)`);
+            없음++;
+            continue;
+          }
+        }
+      }
       사진못찾음 = !!dr?.사진못찾음;
       데스킹판정 = dr ?? null;
       if (dr?.됐나 && dr.기사) {
