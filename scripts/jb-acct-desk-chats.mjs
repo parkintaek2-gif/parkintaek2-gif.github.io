@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+/**
+ * jb-acct-desk-chats.mjs — reads today's "[자동 데스킹]" chats of the Jungbu account on claude.ai (work Chrome, port 9222).
+ * Why: since 2026-12-17 the account no longer mails its manuscript; the text exists only in its chats.
+ *      The mail-based watcher reported "0 manuscripts" on 2026-12-22 while an article was waiting.
+ *   node scripts/jb-acct-desk-chats.mjs                 one line per article title found today (JSON)
+ *   node scripts/jb-acct-desk-chats.mjs --원고 "<title>"  prints the latest desk result for that title
+ * Never calls b.close(); closes only the tab it opened.
+ */
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+let puppeteer; try { puppeteer = require('puppeteer-core'); } catch { puppeteer = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json')('puppeteer-core'); }
+const want = process.argv.includes('--원고') ? process.argv[process.argv.indexOf('--원고') + 1] : '';
+const today = new Date().toLocaleDateString('sv-SE');
+const b = await puppeteer.connect({ browserURL: process.env.CDP_ROOT || 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 120000 });
+const p = await b.newPage();
+let out = { ok: false, articles: [] };
+try {
+  await p.goto('https://claude.ai/recents', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+  await new Promise((r) => setTimeout(r, 5000));
+  out = await p.evaluate(async (today) => {
+    const res = await fetch('/api/organizations'); if (!res.ok) return { ok: false, why: 'organizations HTTP ' + res.status, articles: [] };
+    const orgs = await res.json(); const found = [];
+    for (const o of orgs) {
+      const list = await (await fetch('/api/organizations/' + o.uuid + '/chat_conversations?limit=30')).json(); if (!Array.isArray(list)) continue;
+      for (const c of list.filter((c) => /^\[(자동|특별 기사) 데스킹\]/.test(c.name) && new Date(c.updated_at).toLocaleDateString('sv-SE') === today)) {
+        const full = await (await fetch('/api/organizations/' + o.uuid + '/chat_conversations/' + c.uuid + '?tree=True&rendering_mode=messages')).json();
+        const msgs = (full.chat_messages || []).map((m) => ({ who: m.sender, text: (m.content || []).map((x) => x.text || '').join('\n') }));
+        const answer = (msgs.filter((m) => m.who === 'assistant').pop() || {}).text || '';
+        const t = /\*\*\[제목\]\*\*\s*\n+([^\n]+)/.exec(answer);
+        if (t) found.push({ title: t[1].trim(), chat: c.uuid, at: c.updated_at, answer });
+      }
+    }
+    return { ok: true, articles: found };
+  }, today);
+} finally { await p.close().catch(() => {}); b.disconnect(); }
+if (!out.ok) { console.log(JSON.stringify({ ok: false, why: out.why || 'could not read' })); process.exit(2); }
+const latest = new Map(); for (const a of out.articles.sort((x, y) => x.at.localeCompare(y.at))) latest.set(a.title, a);
+if (want) {
+  const hit = [...latest.values()].find((a) => a.title.includes(want) || want.includes(a.title));
+  if (!hit) { console.log('NOT FOUND'); process.exit(1); }
+  console.log(hit.answer.replace(/```\s*This block is not supported on your current device yet\.\s*```/g, '').replace(/\n{3,}/g, '\n\n'));
+} else console.log(JSON.stringify({ ok: true, titles: [...latest.values()].map((a) => ({ title: a.title, at: a.at, chat: a.chat })) }));
