@@ -65,7 +65,7 @@ const 읽는글 = [
 
 async function 한건(번호, 미리) {
   const 고친파일 = path.join(곳, process.env.JB_FOLDER || '고친것', 번호 + '.json');
-  const 원문파일 = path.join(곳, '원문', 번호 + '.json');
+  const 원문파일 = path.join(곳, process.env.JB_ORIG_FOLDER || '원문', 번호 + '.json');   /* 2026-12-22 — 이미 한 번 고친 기사를 다시 고칠 때는 지금 CMS 상태를 따로 받아 그것과 견준다 */
   if (!fs.existsSync(고친파일) || !fs.existsSync(원문파일)) return { 된것: false, 말: '🔴 고친 것이나 원문 파일이 없다' };
   const 고친 = JSON.parse(fs.readFileSync(고친파일, 'utf8'));
   const 원문 = JSON.parse(fs.readFileSync(원문파일, 'utf8'));
