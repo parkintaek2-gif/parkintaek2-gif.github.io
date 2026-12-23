@@ -17,6 +17,9 @@ const doneFile = 'docs/naver-sa-crawl-done.tsv'; const already = new Set(fs.exis
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 try {
   const page = (await b.pages()).find((p) => /searchadvisor\.naver\.com/.test(p.url())) || await 프로필탭(b, 'Profile 1');
+  // 2026-12-23: in a background tab the console stayed blank (its transitions wait for animation frames, which Chrome pauses). Run frames on a timer so the tab need not be brought to the front.
+  await page.evaluateOnNewDocument(() => { window.requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 16); window.cancelAnimationFrame = (n) => clearTimeout(n); });
+  const cdp = await page.createCDPSession(); await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true }).catch(() => {});
   page.on('dialog', async (d) => { said.push(d.message().slice(0, 140)); await d.accept().catch(() => {}); });
   await page.goto('https://searchadvisor.naver.com/console/site/request/crawl?site=' + encodeURIComponent(site), { waitUntil: 'domcontentloaded', timeout: 60000 });
   await wait(9000);

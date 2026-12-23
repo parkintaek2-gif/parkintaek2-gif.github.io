@@ -56,7 +56,7 @@ export const 도메인 = {
  *   주는 쪽이 아니라 받는 쪽을 보는 까닭 — 수집을 끌어오는 것은 «받는 링크»다.
  * ⛔ 이 수를 내릴 때는 왜 내리는지 함께 적는다. 그냥 맞추지 않는다.
  */
-export const 못박은_받는수 = { klifemap: 4, '100y': 3, kcw: 3, seoulmarkets: 3 };
+export const 못박은_받는수 = { klifemap: 4, '100y': 3, kcw: 0, seoulmarkets: 2 };   // 2026-11-22 K Culture Wire 를 접어 kcw 가 받는 링크와 kcw 가 주던 링크(서울마켓츠 1)가 없어졌다
 
 /** `<a href>` 안에 그 도메인이 든 것만 센다 — 글자만 적힌 것은 링크가 아니다 */
 export function 링크수(글, 꼴) {
@@ -160,7 +160,7 @@ export function 자가시험() {
   본다('⛔ 못 잰 곳은 막지 않는다 — 「못 쟀다」와 「깨졌다」는 다르다',
     판정({ klifemap: 0, '100y': 3, kcw: 3, seoulmarkets: 3 }, ['klifemap']).빛 === '⚠');
   본다('⛔ 하나만 줄어도 막는다',
-    판정({ klifemap: 4, '100y': 3, kcw: 3, seoulmarkets: 2 }).빛 === '🔴');
+    판정({ klifemap: 4, '100y': 3, kcw: 3, seoulmarkets: 1 }).빛 === '🔴');
   본다('늘면 못 박은 수를 올리라고 한다',
     판정({ klifemap: 9, '100y': 3, kcw: 3, seoulmarkets: 3 }).말.includes('올린다'));
 

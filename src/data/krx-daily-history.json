@@ -285,8 +285,27 @@
    "valTop1": 14.62,
    "valTop5": 37.89,
    "valTop10": 47.77
+  },
+  {
+   "date": "2026-12-22",
+   "issues": 2881,
+   "zeroTrade": 146,
+   "giniCap": 0.9329,
+   "giniTurnover": 0.9301,
+   "kospiCapPct": 90.79,
+   "kosdaqCapPct": 9.13,
+   "kospiValPct": 61.4,
+   "kosdaqValPct": 38.6,
+   "kospiVel": 2.83,
+   "kosdaqVel": 17.7,
+   "capTop1": 22.37,
+   "capTop5": 46.61,
+   "capTop10": 53.22,
+   "valTop1": 13.01,
+   "valTop5": 36.83,
+   "valTop10": 45.39
   }
  ],
- "asOf": "2026-12-21",
- "count": 15
+ "asOf": "2026-12-22",
+ "count": 16
 }

@@ -319,10 +319,14 @@ async function 의뢰한다(주문길, 보낼까) {
   const D = await import('./desk-jbnews-article.mjs');
   let b;
   try {
-    b = await puppeteer.connect({ browserURL: (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null });
-    const page = await 프로필탭(b, 'Default');
-    await page.goto('https://claude.ai/recents', { waitUntil: 'domcontentloaded', timeout: 120000 });
-    await new Promise((r) => setTimeout(r, 3000));
+    b = await puppeteer.connect({ browserURL: process.env.CDP_ROOT || (process.env.KLM_CHROME_PORT ? 'http://127.0.0.1:' + process.env.KLM_CHROME_PORT : 'http://127.0.0.1:9222'), defaultViewport: null });
+    /* 2026-12-23: a freshly opened tab got 403 on conversation create, while a claude.ai tab that was already open worked. Prefer an open one. */
+    let page = (await b.pages()).find((p) => /^https:\/\/claude\.ai\/(new|recents)/.test(p.url()));
+    if (!page) {
+      page = await 프로필탭(b, process.env.JB_CHROME_PROFILE || 'Default');
+      await page.goto('https://claude.ai/recents', { waitUntil: 'domcontentloaded', timeout: 120000 });
+      await new Promise((r) => setTimeout(r, 3000));
+    }
 
     console.log('■ 특별 기사를 «기사 쓰는 계정»에 의뢰한다 — 내가 쓰지 않는다');
     console.log('');
