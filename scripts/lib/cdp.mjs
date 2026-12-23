@@ -48,6 +48,8 @@
  *   node scripts/lib/cdp.mjs --자가시험    (붙지 않고 돌아가는 부분만 잰다)
  */
 
+import { 심사대상이면멈춘다 } from './jb-review-lock.mjs';   /* 2026-12-23 심사 대상 월 기사 수정 금지 */
+
 /* CDP_ROOT lets a run reach the Chrome that holds the logins when another Chrome has taken IPv4 9222 (2026-12-02: the login Chrome was listening on [::1] only) */
 export const 기본뿌리 = process.env.CDP_ROOT || 'http://127.0.0.1:9222';
 
@@ -101,6 +103,7 @@ export async function 탭붙기(ws주소) {
    */
   const 보내기 = (method, params = {}, 제한 = 30000) =>
     new Promise((맞다, 아니다) => {
+      if (method === 'Page.navigate') { try { 심사대상이면멈춘다(params.url); } catch (e) { 아니다(e); return; } }
       번호 += 1;
       const 이번 = 번호;
       기다리는것.set(이번, { 맞다, 아니다 });
@@ -127,6 +130,7 @@ export async function 탭붙기(ws주소) {
  * ⚠ 탭을 꼭 닫는다. 안 닫으면 `about:blank` 로 쌓인다 — 2026-09-08 에 7개를 봤다.
  */
 export async function 새탭에서(주소, 하는일, { 뿌리 = 기본뿌리 } = {}) {
+  심사대상이면멈춘다(주소);
   const 만들기 = await fetch(`${뿌리}/json/new?${encodeURIComponent(주소)}`, { method: 'PUT' });
   if (!만들기.ok) throw new Error(`새 탭을 못 만들었다 — HTTP ${만들기.status}`);
   const 탭 = await 만들기.json();
