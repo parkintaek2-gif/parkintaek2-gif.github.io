@@ -37,6 +37,7 @@ import fin from '../../data/korea-financials-tape.json';
 import ppl from '../../data/korea-people-tape.json';
 import 임원표 from '../../data/korea-executives-tape.json';
 import 개황표 from '../../data/korea-company-profile-tape.json';
+import 주주표 from '../../data/korea-shareholders-tape.json';
 import { 직위영문 } from '../../lib/exec-title-en.mjs';
 import { 주소표만들기 } from '../../lib/company-slug.mjs';
 import { 재무줄, 사람줄, 늘어난비, 시장말, 낼만한가, 지면낼만한가, 잰해만 } from '../../lib/company-page.mjs';
@@ -133,6 +134,7 @@ export async function getStaticPaths() {
         /* 🔴 [2026-10-11 · 5번] 설립일 — DART 기업개황에 3,931/3,931 이 처음부터 있었다.
            받아 두고 묶음에 안 담아 이 지면이 모르고 있었다. ⛔ 없으면 null — 안 그린다 */
         설립일: 설립표.get(h.code) ?? null,
+        주주: ((주주표 as any).byCode as any)[h.code] ?? null,
         리서치: 그리서치,
         /* 이 회사가 «표에» 든 업종 지면들(리서치가 있는 회사만 표에 든다) */
         업종지면: 업종지면표.filter((x) => x.코드.has(h.code)).map((x) => ({ path: x.s.path, plural: x.s.plural })),
@@ -144,7 +146,7 @@ export async function getStaticPaths() {
   return 길;
 }
 
-const { code, nameEn, nameKo, market, sector, sectorSlug, 줄들, 흑자기록, 사람, 대표들, 설립일, 같은업종, 업종회사수, 리서치, 매출없음, 업종지면 } = Astro.props as any;
+const { code, nameEn, nameKo, market, sector, sectorSlug, 줄들, 흑자기록, 사람, 대표들, 설립일, 주주, 같은업종, 업종회사수, 리서치, 매출없음, 업종지면 } = Astro.props as any;
 const 리서치메타 = (리서치표 as any)._meta;
 
 const 마지막 = 줄들[줄들.length - 1] ?? null;
@@ -463,6 +465,35 @@ const jsonLd = {
             </tr>
           </tbody>
         </table>
+      </section>
+    )}
+
+    {주주 && (
+      <section>
+        <h2>Who owns {nameEn}</h2>
+        <p>
+          {주주.group != null && 주주.top && <>The largest shareholder on file is {주주.top}{주주.topKo ? ` (${주주.topKo})` : ''}, with {주주.topShare}% of the common shares. {주주.holders > 1 && <>Together with related parties the group holds {주주.group}%. </>}</>}
+          {주주.group != null && !주주.top && <>The largest shareholder and its related parties hold {주주.group}% of the common shares. </>}
+          {주주.minority != null && <>Holders with less than 1% each own {주주.minority}%{주주.minorityHolders ? <> between them, {num(주주.minorityHolders)} holders in all</> : ''}. </>}
+          {주주.treasury > 0 && <>The company itself holds {pct(주주.treasury / 주주.issued)} of its common shares as treasury stock.</>}
+          {주주.treasury === 0 && <>The company reported no treasury shares.</>}
+        </p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Holder</th><th>Share of common stock</th></tr></thead>
+            <tbody>
+              {주주.top && <tr><td>{주주.top}, largest shareholder</td><td>{주주.topShare}%</td></tr>}
+              {주주.group != null && <tr><td>Largest shareholder and related parties, total</td><td>{주주.group}%</td></tr>}
+              {주주.minority != null && <tr><td>Holders with less than 1% each</td><td>{주주.minority}%</td></tr>}
+              {주주.treasury != null && <tr><td>Treasury shares held by the company</td><td>{주주.treasury === 0 ? 'None reported' : pct(주주.treasury / 주주.issued)}</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          From the {String(주주.asOf).slice(0, 4)} annual report, as of <time datetime={주주.asOf}>{주주.asOf}</time>. The lines do not add up to 100%:
+          investors between 1% and the largest group are not listed in this part of the filing. Stakes may have changed since.
+        </p>
+        {주주.topKo && <p class="note">The Roman spelling of the shareholder's name is ours, converted from the Korean filing.</p>}
       </section>
     )}
 
