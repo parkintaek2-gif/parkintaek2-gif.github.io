@@ -147,28 +147,36 @@ function 해석문(): string[] {
       `${uni.표시명}${조사(uni.표시명, '은는', '는')} 취업률이 나오지 않습니다. 대학정보공시에서 취업할 수 있는 자리에 있던 사람이 0명으로 집계됐기 때문입니다. 나눌 사람이 없으면 비율 자체가 만들어지지 않습니다.`,
     );
     조각.push(
-      `⚠ 이것을 「아무도 취업하지 못했다」로 읽으면 안 됩니다. 정반대에 가깝습니다 — 졸업 뒤의 길이 취업통계가 세는 방식과 아예 다른 학교들이 여기 들어갑니다. 학교에 직접 물어보시는 편이 정확합니다.`,
+      `취업한 졸업생이 없다는 뜻은 아닙니다. 졸업생의 진로가 취업통계의 집계 방식과 다른 학교가 여기에 해당합니다. 정확한 진로 현황은 학교에 문의하시는 것이 좋습니다.`,
     );
   } else if (취) {
     조각.push(
-      `${uni.표시명}${조사(uni.표시명, '을를', '를')} 졸업하고, 취업할 수 있는 자리에 있던 사람 가운데 ${취.값}%가 취업했습니다.` +
+      `${uni.표시명} 졸업생의 취업률은 ${취.값}%입니다.` +
         (견줌(취) ? ` ${견줌(취)}.` : '') +
         (uni.취업자 != null && uni.취업대상자 != null
-          ? ` 실제 수로는 ${uni.취업대상자.toLocaleString()}명 중 ${uni.취업자.toLocaleString()}명입니다.`
+          ? ` 취업대상자 ${uni.취업대상자.toLocaleString()}명 중 ${uni.취업자.toLocaleString()}명이 취업했습니다.`
           : ''),
     );
     조각.push(
-      `⚠ 나머지를 「놀고 있는 사람」으로 읽으면 안 됩니다 — 대학원에 간 사람, 군에 간 사람, 시험을 준비하는 사람은 애초에 취업대상자에서 빠집니다.`,
+      `대학원 진학자와 입대자 등은 취업대상자에 포함되지 않습니다.`,
     );
   }
 
   if (탈) {
     조각.push(
-      `이 학교에 다니던 학생 가운데 ${탈.값}%가 그 해에 학교를 떠났습니다.` +
+      `중도탈락률은 ${탈.값}%입니다.` +
         (견줌(탈) ? ` ${견줌(탈)}.` : ''),
     );
     조각.push(
-      `다만 이것을 학교의 성적표로 읽으면 안 됩니다 — 자퇴에는 편입, 반수, 재수, 전공을 바꾸려는 결정이 모두 섞여 있습니다. 떠난 사람이 많다는 것은 「나쁜 학교」라는 뜻이 아니라, 들어와 보고 생각이 달라진 사람이 그만큼 있었다는 뜻입니다.`,
+      `편입이나 반수, 전공 변경을 위해 그만둔 학생도 포함되므로 이 수치만으로 학교를 평가하기는 어렵습니다.`,
+    );
+  }
+
+  if (uni.재학생충원율) {
+    const 충 = uni.재학생충원율;
+    조각.push(
+      `재학생 충원율은 ${충.값}%입니다.` + (견줌(충) ? ` ${견줌(충)}.` : '') +
+        ` 편제정원 대비 재학생의 비율이며, 정원 외로 선발한 학생이 포함되어 100%를 넘을 수 있습니다.`,
     );
   }
   return 조각;
@@ -189,15 +197,18 @@ const 문단 = 해석문();
  * ⛔ 못 잰 48곳에는 여전히 안 붙인다 — 위 규칙 그대로다.
  * ⛔ 0% 는 넣지 않는다. 사실이어도 아무도 치지 않는 말이고 자리만 먹는다.
  */
+/* [2026-12-25] titles named one figure only, while the page also holds the dropout and enrolment rates people search for. */
+const 충 = uni.재학생충원율;
+const 덧붙임 = [탈 && Number(탈.값) > 0 && `중도탈락률 ${탈.값}%`, 충 && Number(충.값) > 0 && `충원율 ${충.값}%`].filter(Boolean).map((x) => `, ${x}`).join('');
 const 취값수 = 취 ? Number(취.값) : NaN;
 const 제목 = !취
   ? uni.표시명
   : (Number.isFinite(취값수) && 취값수 > 0
-    ? `${uni.표시명} 취업률 ${취.값}%`
+    ? `${uni.표시명} 취업률 ${취.값}%${덧붙임}`
     : `${uni.표시명} 취업률`);
 const desc = 취
-  ? `${제목}(${uni.지역} · ${uni.설립} ${uni.종류}) 졸업생 취업률은 ${취.값}%입니다. 전국 평균은 ${취.전국평균}%입니다. ${uni.공시연도}년 대학정보공시 기준입니다.`
-  : `${제목}(${uni.지역} · ${uni.설립} ${uni.종류})의 ${uni.공시연도}년 대학정보공시 자료입니다.`;
+  ? `${uni.공시연도}년 대학정보공시 기준 ${uni.표시명}(${uni.지역}, ${uni.설립} ${uni.종류})의 취업률은 ${취.값}%입니다.${탈 ? ` 중도탈락률은 ${탈.값}%` : ''}${충 ? `${탈 ? ', ' : ' '}재학생 충원율은 ${충.값}%` : ''}${탈 || 충 ? '입니다.' : ''}${이웃.length ? ` ${uni.지역} 지역 ${uni.종류}의 수치를 표로 비교했습니다.` : ''}`
+  : `${uni.표시명}(${uni.지역}, ${uni.설립} ${uni.종류})의 ${uni.공시연도}년 대학정보공시 자료입니다.`;
 
 /** ❷ 숫자 칸 — 값이 있는 것만 넣는다. 빈 칸을 「—」로 채우면 없는 것이 있는 것처럼 보인다 */
 const 칸 = [
@@ -230,6 +241,8 @@ const faqJsonLd =
             name: `${uni.표시명} 취업률`,
             acceptedAnswer: { '@type': 'Answer', text: 문단[0] },
           },
+          ...(탈 ? [{ '@type': 'Question', name: `${uni.표시명} 중도탈락률`, acceptedAnswer: { '@type': 'Answer', text: `${uni.공시연도}년 공시 기준 ${탈.값}%입니다.${견줌(탈) ? ` ${견줌(탈)}.` : ''}` } }] : []),
+          ...(uni.재학생충원율 ? [{ '@type': 'Question', name: `${uni.표시명} 재학생 충원율`, acceptedAnswer: { '@type': 'Answer', text: `${uni.공시연도}년 공시 기준 ${uni.재학생충원율.값}%입니다.${견줌(uni.재학생충원율) ? ` ${견줌(uni.재학생충원율)}.` : ''}` } }] : []),
         ],
       }
     : {
@@ -281,10 +294,10 @@ const faqJsonLd =
     취 && 셀대상없음 ? (
       /* 🔴 나눌 사람이 0명 — 큰 숫자로 「0%」를 내걸면 「전국 꼴찌」로 읽힌다. 숫자를 안 내건다 */
       <div class="answer">
-        <p class="answer-label">졸업하고, 취업할 수 있는 자리에 있던 사람</p>
+        <p class="answer-label">취업대상자</p>
         <p class="answer-num">0명</p>
         <p class="answer-sub">
-          셀 대상이 없어 <strong>취업률이 나오지 않습니다</strong> — 「취업이 0」이라는 뜻이 아닙니다
+          취업대상자가 없어 <strong>취업률이 산출되지 않습니다</strong>
         </p>
       </div>
     ) : 취 ? (
@@ -292,14 +305,14 @@ const faqJsonLd =
       <div class="answer">
         {/* ⚠ 큰 숫자를 「63명」으로 반올림해 놓고 바로 밑에서 62.8% 와 견주면 어긋나 보인다.
               **큰 숫자도 비교와 같은 자리수(62.7%)로 둔다.** 사람 수는 실제 수로 뒤에 붙인다 */}
-        <p class="answer-label">졸업하고, 취업할 수 있는 자리에 있던 사람 가운데 취업한 비율</p>
+        <p class="answer-label">{uni.공시연도}년 공시 졸업생 취업률</p>
         <p class="answer-num">{취.값}%</p>
         <p class="answer-sub">
           {견줌(취)}
           {/* ⚠ `uni.취업자 && …` 로 쓰면 안 된다 — 취업자가 **0명이면 JSX 가 그 0 을 그대로 찍는다.**
                 광주가톨릭대(취업률 0%) 지면에 「낮습니다0」이 나갔다. `!= null` 로 본다 */}
           {uni.취업자 != null && uni.취업대상자 != null && (
-            <> · 실제로는 {uni.취업대상자.toLocaleString()}명 중 {uni.취업자.toLocaleString()}명</>
+            <> · 취업대상자 {uni.취업대상자.toLocaleString()}명 중 {uni.취업자.toLocaleString()}명 취업</>
           )}
         </p>
       </div>
@@ -352,7 +365,7 @@ const faqJsonLd =
   {
     칸.length > 0 && (
       <>
-        <h2>숫자 {칸.length}개</h2>
+        <h2>{uni.표시명} 주요 지표</h2>
         <div class="nums">
           {칸.map(({ d, k }) => (
             <div class="num">
@@ -369,20 +382,7 @@ const faqJsonLd =
             </div>
           ))}
         </div>
-        <p class="warn">
-          ⚠ 「전국」은 <strong>대학정보공시가 발표한 평균</strong>입니다. 저희가 계산한 값이 아닙니다.
-          평균보다 높다고 좋은 학교, 낮다고 나쁜 학교가 아닙니다 —
-          학교마다 학과 구성이 다르고, 그것만으로 크게 갈립니다.
-        </p>
-        <p class="warn">
-          ⚠ 그리고 이 평균은 <strong>{무리이름}끼리만</strong> 낸 것입니다.
-          {/* ⚠ 89.6 − 62.8 = 26.8 이다. 처음에 「27%p 넘게」라고 썼다 — 안 넘는다.
-                카드를 만들며 자료에서 캐 보고 잡았다(2026-08-16). 어림수를 올려 쓰지 않는다 */}
-          다섯 지표 전부 구분마다 평균이 따로입니다 — 전임교원확보율은 대학교·교육대학 89.6%,
-          전문대학 62.8%로 <strong>26.8%p 벌어집니다</strong>.
-          그러니 <strong>다른 구분의 학교와 「전국 평균 대비」를 나란히 놓고 보시면 안 됩니다.</strong>{' '}
-          없는 차이가 보이거나, 있는 차이가 가려집니다.
-        </p>
+        <p class="note">전국 평균은 대학정보공시가 발표한 {무리이름} 평균입니다. 대학교와 전문대학의 평균이 서로 다르므로 같은 종류의 학교끼리 비교하십시오.</p>
       </>
     )
   }
@@ -404,17 +404,12 @@ const faqJsonLd =
         uni.졸업자 != null && (
           <p class="note">
             <strong>취업률 계산</strong> 졸업자 {uni.졸업자.toLocaleString()}명 가운데
-            취업할 수 있는 자리에 있던 사람이 {uni.취업대상자?.toLocaleString()}명이고,
+            취업대상자는 {uni.취업대상자?.toLocaleString()}명이고,
             그 가운데 {uni.취업자?.toLocaleString()}명이 취업했습니다.
             대학원 진학자·입대자 등은 <strong>취업대상자에서 빠집니다.</strong>
           </p>
         )
       }
-      <p class="note">
-        ⚠ 「전국 평균」은 공시가 함께 발표한 값을 그대로 옮긴 것입니다.
-        저희가 학교별 값을 모아 계산한 것이 아닙니다.
-      </p>
-      <p class="note">⛔ 저희는 대학에 순위를 매기지 않습니다. 이 페이지 어디에도 등수가 없습니다.</p>
     </div>
   </details>
 
@@ -422,16 +417,23 @@ const faqJsonLd =
   {
     이웃.length > 0 && (
       <>
-        <h2>{uni.지역}의 다른 {uni.종류}</h2>
-        <p class="note">가나다순입니다. 순위가 아닙니다.</p>
-        <ul class="neighbors">
-          {이웃.map((u) => (
-            <li>
-              <a href={href(u.url)}>{u.표시명}</a>
-              {u.취업률 && <span class="note"> 취업 {퍼센트(u.취업률.값)}</span>}
-            </li>
-          ))}
-        </ul>
+        <h2>{uni.지역} {uni.종류} 취업률·중도탈락률 비교</h2>
+        <div class="cmp-wrap">
+          <table class="cmp">
+            <thead><tr><th>학교</th><th>취업률</th><th>중도탈락률</th><th>충원율</th></tr></thead>
+            <tbody>
+              {[uni, ...이웃].filter((u) => 수치있음(u)).map((u) => (
+                <tr class={u.schlId === uni.schlId ? 'me' : ''}>
+                  <th scope="row">{u.schlId === uni.schlId ? u.표시명 : <a href={href(u.url)}>{u.표시명}</a>}</th>
+                  <td>{u.취업률 && u.취업대상자 !== 0 ? 퍼센트(u.취업률.값) : '-'}</td>
+                  <td>{u.중도탈락률 ? 퍼센트(u.중도탈락률.값) : '-'}</td>
+                  <td>{u.재학생충원율 ? 퍼센트(u.재학생충원율.값) : '-'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="note">이 학교 아래로 가나다순입니다. ‘-’는 공시된 수치가 없는 경우입니다. <a href="/university">전국 대학 전체 보기</a></p>
       </>
     )
   }
@@ -442,11 +444,8 @@ const faqJsonLd =
     관련연구.length > 0 && (
       <>
         <hr class="rule" />
-        <h2>왜 그렇게 되는지를 다룬 연구</h2>
-        <p class="note">
-          ⚠ <strong>{uni.표시명}에 대한 연구가 아닙니다.</strong> 대학이라는 길 자체를 다룬
-          것이라 주제가 닿을 뿐입니다. 저희가 쓴 글이 아니고, 누르면 원문으로 갑니다.
-        </p>
+        <h2>대학 진학과 취업을 다룬 연구</h2>
+        <p class="note">특정 학교가 아니라 대학 교육 전반을 다룬 국책연구기관 자료입니다. 누르면 원문으로 이동합니다.</p>
         <ul class="papers">
           {관련연구.map((r) => (
             <li>
@@ -534,6 +533,12 @@ const faqJsonLd =
     align-items: center;
     min-height: 44px;
   }
+  .cmp-wrap { overflow-x: auto; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+  .cmp th, .cmp td { padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cmp th:first-child { text-align: left; font-weight: 400; }
+  .cmp tr.me th, .cmp tr.me td { font-weight: 700; }
+  .cmp tbody a { display: inline-flex; align-items: center; min-height: 44px; }
   /* ⚠ 숫자가 넷이라 셋 기준 격자에 넣으면 하나가 혼자 남는다. 휴대폰은 2×2 로 접는다 */
   .nums {
     grid-template-columns: repeat(2, 1fr);
