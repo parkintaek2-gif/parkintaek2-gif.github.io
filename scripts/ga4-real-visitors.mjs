@@ -36,8 +36,10 @@ const all = fold(await run(['date', 'hostName'], days)), noSG = fold(await run([
 const kr = fold(await run(['date', 'hostName'], days, eq('country', 'South Korea')));
 const foreign = new Map();
 { const users = new Map(), eng = new Map();
-  for (const [date, host, country, u] of await run(['date', 'hostName', 'country'], days)) { if (country === 'South Korea' || country === 'Singapore') continue; users.set(date + '|' + host + '|' + country, u); }
-  for (const [date, host, country, e] of await runM(['date', 'hostName', 'country'], days)) eng.set(date + '|' + host + '|' + country, e);
+  // 2026-12-23: 26 US users in one hour, headless Chrome with an 800x600 screen and no referrer, each on a different article for about 60 seconds. 800x600 is left out for foreign visitors.
+  const headless = { filter: { fieldName: 'screenResolution', stringFilter: { value: '800x600' } } }, notHeadless = { notExpression: headless };
+  for (const [date, host, country, u] of await run(['date', 'hostName', 'country'], days, notHeadless)) { if (country === 'South Korea' || country === 'Singapore') continue; users.set(date + '|' + host + '|' + country, u); }
+  for (const [date, host, country, e] of await runM(['date', 'hostName', 'country'], days, notHeadless)) eng.set(date + '|' + host + '|' + country, e);
   for (const [k, u] of users) { const [date, host] = k.split('|'); const s = sites[host]; if (!s) continue; const kk = s + ' ' + date; foreign.set(kk, (foreign.get(kk) || 0) + Math.min(u, eng.get(k) || 0)); } }
 const real = new Map([...all.keys()].map((k) => [k, Math.max(0, (kr.get(k) || 0) - (own.get(k) || 0)) + (foreign.get(k) || 0)]));
 const dates = [...new Set([...all.keys()].map((k) => k.split(' ')[1]))].sort();

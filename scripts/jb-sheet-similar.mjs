@@ -9,6 +9,7 @@
  * 자료
  *   · 기존 측정분: docs/자국/중부매일-시트-일일/미충족-기존측정.json (2026-12-23 오전 임베딩 측정, 공개 기사번호 기준)
  *   · 뉴스룸 측정분: embed-tool/ncms-기록.json — 웹 출고된 기사의 마지막 판정이 미충족인 것. 공개 기사번호는 제목으로 찾는다.
+ *   · 하루 전체 측정분: 일일측정-<날짜>.jsonl (embed-tool/measure-day.mjs, 매일 00:05). 끝난 날은 이 결과만 쓴다 — 사장님 2026-12-24 「01시에 전날 기사 유사도 판정해서 넣어야지」
  * 기준: 유사 문장 0.85 이상 비율 55% 이상(4개 문장 미만 제외). 전날까지 그 달에 나간 기사.
  * 지키는 것: 시트는 「N월 자체기사 미충족」「N월 미충족 기사번호」 두 열만 고친다. 기자 줄은 이름으로 찾는다.
  *
@@ -39,6 +40,12 @@ const 탈 = [];
 const 기존곳 = 곳간 + '/미충족-기존측정.json';
 if (fs.existsSync(기존곳)) for (const x of JSON.parse(fs.readFileSync(기존곳, 'utf8'))) if (x.상태 === 200 && x.날짜.startsWith(달글) && x.날짜 <= 전날글) 넣기(x.기자, x.n);
 
+/* 하루 전체 측정이 끝난 날은 홈페이지에 나간 최종 기사를 잰 이 결과가 뉴스룸 측정보다 앞선다 */
+const 끝난날 = new Set();
+for (const f of fs.readdirSync(곳간)) { const m = f.match(/^일일측정-(\d{4}-\d\d-\d\d)\.jsonl$/); if (!m || !m[1].startsWith(달글) || m[1] > 전날글) continue;
+  if (fs.existsSync(곳간 + '/일일측정-' + m[1] + '.끝.json')) 끝난날.add(m[1]); else 탈.push(m[1] + ' 하루 측정이 끝나지 않음(측정된 것만 넣는다)');
+  for (const l of fs.readFileSync(곳간 + '/' + f, 'utf8').split('\n')) { if (!l) continue; const x = JSON.parse(l); if (x.판정 === '미충족') 넣기(x.기자, x.n); } }
+if (전날글 >= '2026-12-23' && !끝난날.has(전날글)) 탈.push('🔴 전날(' + 전날글 + ') 하루 측정이 끝나지 않았다');
 const 번호곳 = 곳간 + '/뉴스룸-공개번호.json';
 const 번호표 = fs.existsSync(번호곳) ? JSON.parse(fs.readFileSync(번호곳, 'utf8')) : {};
 async function 공개번호(제목) {
@@ -55,7 +62,7 @@ if (fs.existsSync(뉴스룸기록)) {
   const 마지막 = {};   // nid → 가장 나중에 측정한 판
   for (const [열쇠, v] of Object.entries(기록)) { const nid = 열쇠.split(':')[0]; if (!마지막[nid] || (v.잰때 || 0) > (마지막[nid].잰때 || 0)) 마지막[nid] = { ...v, nid }; }
   for (const v of Object.values(마지막)) {
-    if (v.판정 !== '미충족' || !v.출고 || !String(v.때 || '').startsWith(달글) || String(v.때).slice(0, 10) > 전날글) continue;
+    if (v.판정 !== '미충족' || !v.출고 || !String(v.때 || '').startsWith(달글) || String(v.때).slice(0, 10) > 전날글 || 끝난날.has(String(v.때).slice(0, 10))) continue;
     if (!번호표[v.nid]) { const p = await 공개번호(v.제목); await 쉰다(2500); if (p.번호) 번호표[v.nid] = p.번호; else { 탈.push(v.제목.slice(0, 30) + ' — ' + p.탈); continue; } }
     넣기(v.작성자, 번호표[v.nid]);
   }
@@ -68,6 +75,10 @@ fs.writeFileSync(곳간 + '/미충족-' + 전날글 + '.json', JSON.stringify({ 
 if (!process.argv.includes('--넣는다') && !process.argv.includes('--write')) process.exit(0);
 
 /* ── 2. 시트에 넣기 ── */
+/* 01시 기사량·예측 갱신이 같은 시트를 고치는 동안에는 기다린다(칸이 엇갈려 읽힌 일이 있다). 두 시간이 지나면 그냥 넣는다 */
+if (!process.argv.includes('--바로')) { const 표식 = 'docs/자국/jb-sheet-daily-ok/' + 지금.toLocaleDateString('sv-SE') + '.json'; const 한 = Date.now() + 120 * 60000;
+  const 끝났나 = () => { try { const j = JSON.parse(fs.readFileSync(표식, 'utf8')); return j.count && j.forecast; } catch { return false; } };
+  while (!끝났나() && Date.now() < 한) await 쉰다(60000); }
 const 표 = await 새탭에서('https://docs.google.com/spreadsheets/d/' + 시트id + '/gviz/tq?tqx=out:html&headers=0&sheet=' + encodeURIComponent(시트이름), async (c) => {
   await 자리잡기(c, { 최대: 60000 }); await 쉰다(3000);
   return JSON.parse(String(await 재기(c, `(() => JSON.stringify([...document.querySelectorAll('table tr')].map((tr) => [...tr.children].map((td) => td.textContent.trim()))))()`, 60000)));
