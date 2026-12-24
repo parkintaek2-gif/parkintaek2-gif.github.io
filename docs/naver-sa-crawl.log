@@ -3,3 +3,33 @@ already listed  report/area/서울특별시-용산구
 NOT LISTED report/area/경기도-안성시
 STOP
 requested 0 · list now:  최근 50개만 노출 No URL 등록일 1 /report/area/%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84-%EC%82%AC%EC%B2%9C%EC%8B%9C 26.12.20 22:53:44 2 /report/area/%EA%B2%BD%EA%B8%B0%EB%8F%84-%EC%88%98%EC%9B%90%EC%8B%9C-%EA%B6%8C%EC%84%A0%EA%B5%AC 26.12.20 22:53:36 3 /report/area/%EA%B2%BD%EA%B8%B0%EB%8F%84-%EC%97%AC%EC%A3%BC%
+== 2026-12-22  0:20:02.15 
+STOP no 확인 button
+requested 0 · list now: 
+== 2026-12-23  0:22:48.00 
+signed in as: klifemapai
+typed id: {"id":"parkintaek","pwFilled":false}
+password box list: {"id":"parkintaek","pwFilled":false}
+list entry 1: {"id":"","pwFilled":false}
+list entry 2: {"id":"","pwFilled":false}
+list entry 3: {"id":"","pwFilled":false}
+list entry 4: {"id":"","pwFilled":false}
+STOP Chrome did not fill the saved password for parkintaek
+STOP no 확인 button
+requested 0 · list now: 
+== 2026-12-24  0:20:02.34 
+signed in as: null
+typed id: {"id":"parkintaek","pwFilled":false}
+password box list: {"id":"parkintaek","pwFilled":false}
+list entry 1: {"id":"","pwFilled":false}
+list entry 2: {"id":"","pwFilled":false}
+list entry 3: {"id":"","pwFilled":false}
+list entry 4: {"id":"","pwFilled":false}
+STOP Chrome did not fill the saved password for parkintaek
+screen point: {"x":522,"y":391,"dpr":1,"sx":83,"sy":24}
+foreground=True clicked
+entry 1: before {"id":"","pwFilled":false,"captcha":false} after {"id":"parkintaek","pwFilled":true,"captcha":false}
+after login press: https://nid.naver.com/login/ext/deviceConfirm?svctype=1&locale=ko_KR&url=https%3A%2F%2Fsearchadvisor
+NAVER 새로운 기기(브라우저)에서 로그인되었습니다. 자주 사용하는 기기라면 등록해 주세요. 기기를 등록하면, 다음 로그인부터 이 화면이 표시되지 않으며, 알림이 발송되지 않습니다. 새로운 기기 등록 등록 등록안함 아이디 찾기 | 비밀번호 찾기 | 회원가입 이용약관 개인정보처리방침 책임의 한계와 법적고지 회원정보 고객센터 naver Copyright © 
+STOP no 확인 button
+requested 0 · list now: 

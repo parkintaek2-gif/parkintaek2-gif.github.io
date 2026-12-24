@@ -1094,3 +1094,627 @@ Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, li
    앞선 상태: 열림
    → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
 Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 10:17:01.76 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 10시 17분 1초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 11:17:01.73 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 11시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 12:17:01.79 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 12시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 13:17:01.75 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 13시 17분 1초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 14:17:01.80 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 14시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 15:17:01.80 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 15시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 16:17:01.83 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 16시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 17:17:01.80 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 17시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 18:17:01.87 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 18시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 19:17:01.82 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 19시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 20:17:01.83 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 20시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 21:17:02.10 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 21시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 22:17:01.84 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 22시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-21 23:17:01.83 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 21. 23시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22  0:17:01.82 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 0시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22  1:17:01.79 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 1시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22  2:17:01.79 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 2시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22  3:17:01.87 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 3시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22  4:17:02.06 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 4시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22  5:17:02.31 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 5시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22  6:17:01.84 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 6시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22  7:17:02.16 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 7시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22  8:17:01.96 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 8시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22  9:17:01.86 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 9시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 10:17:01.98 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 10시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 11:17:01.91 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 11시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 12:17:01.98 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 12시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 13:17:02.09 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 13시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 14:17:01.97 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 14시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 15:17:02.00 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 15시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 16:17:02.02 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 16시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 17:17:01.97 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 17시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 18:17:02.46 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 18시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 19:17:01.94 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 19시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 20:17:01.97 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 20시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 21:17:01.96 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 21시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 22:17:02.05 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 22시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-22 23:23:27.64 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 22. 23시 23분 31초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23  0:22:45.36 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 0시 22분 46초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+
+===== jbnews reachability 2026-12-23  1:17:03.63 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 1시 17분 4초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23  2:17:02.31 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 2시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23  3:17:03.78 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 3시 17분 4초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23  4:17:04.77 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 4시 17분 5초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23  5:17:02.26 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 5시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+
+===== jbnews reachability 2026-12-23  6:17:02.33 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 6시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23  7:17:02.64 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 7시 17분 3초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23  8:17:02.04 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 8시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23  9:17:02.05 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 9시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 10:17:02.12 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 10시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 11:17:02.06 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 11시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 12:17:02.25 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 12시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 13:17:02.25 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 13시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 14:17:02.25 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 14시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 15:17:02.85 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 15시 17분 3초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 16:17:02.41 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 16시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 17:17:02.17 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 17시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 18:17:02.28 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 18시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 19:17:02.24 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 19시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 20:17:02.63 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 20시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 21:17:02.27 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 21시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 22:17:02.17 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 22시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-23 23:17:02.31 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 23. 23시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24  0:17:02.35 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 0시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24  1:17:02.37 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 1시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24  2:17:02.38 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 2시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24  3:17:02.33 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 3시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24  4:17:02.55 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 4시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24  5:17:02.23 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 5시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24  6:17:02.23 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 6시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24  7:17:02.81 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 7시 17분 3초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24  8:17:02.23 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 8시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24  9:17:02.23 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 9시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24 10:17:02.35 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 10시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24 11:17:02.45 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 11시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+
+===== jbnews reachability 2026-12-24 12:17:02.44 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 12시 17분 2초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
+===== jbnews reachability 2026-12-24 13:17:02.44 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 13시 17분 2초)
+===== jbnews reachability 2026-12-24 14:17:04.01 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 14시 17분 4초)
+===== jbnews reachability 2026-12-24 15:17:02.42 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 15시 17분 2초)
+===== jbnews reachability 2026-12-24 16:17:02.95 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 16시 17분 3초)
+===== jbnews reachability 2026-12-24 17:17:02.99 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 17시 17분 3초)
+===== jbnews reachability 2026-12-24 18:17:02.44 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 18시 17분 2초)
+===== jbnews reachability 2026-12-24 19:17:02.38 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 19시 17분 2초)
+===== jbnews reachability 2026-12-24 20:17:03.92 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 20시 17분 4초)
+===== jbnews reachability 2026-12-24 21:17:02.41 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 21시 17분 2초)
+
+===== jbnews reachability 2026-12-24 22:17:09.45 =====
+✅ 중부매일 접속 — 열림   (2026. 12. 24. 22시 17분 10초)
+   본지   HTTP 200  →  열림
+   CMS  HTTP 307  →  열림
+   앞선 상태: 열림
+   → 상태가 바뀌지 않았다. 메일을 보내지 않는다.
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
