@@ -67,7 +67,7 @@ def mapsvg(label=True,cls=''):
 LEG='<div class="cbm-leg"><span>1년 인구 감소</span><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><span>증가</span></div>'
 JS=lambda base:'<script>\n'+open('scripts/cbmap-src.js',encoding='utf8').read().strip().replace("'__BASE__'","'"+base+"'")+'\n</script>'
 # ---------- shared pieces
-MENU=[('life.html','생활정보','신청·축제·일자리'),('budget.html',f'{Y}년 예산','우리 지역 살림'),('population.html','인구','1년과 5년의 변화'),('education.html','교육','학급·방과후·급식'),('care.html','의료와 돌봄','의사·병상·어린이집'),('living.html','생활환경','문화시설·빈집·청년')]
+MENU=[('issues.html','충청 쟁점','찬반과 여러 입장'),('life.html','생활정보','신청·축제·일자리'),('budget.html',f'{Y}년 예산','우리 지역 살림'),('population.html','인구','1년과 5년의 변화'),('education.html','교육','학급·방과후·급식'),('care.html','의료와 돌봄','의사·병상·어린이집'),('living.html','생활환경','문화시설·빈집·청년')]
 opt=''.join(f'<optgroup label="{SD[s]}">'+''.join(f'<option value="{full(n)}">{full(n)}</option>' for n in sorted(P,key=full) if P[n]['시도'].startswith(s))+'</optgroup>' for s in SD)
 pick='<label class="cbm-pick"><span>우리 지역 찾기</span><select data-cbm-region><option value="">시·군·구 선택</option>'+opt+'</select></label>'
 def nav(cur): return '<nav class="cbm-nav" aria-label="충청 변화지도 메뉴"><ul>'+''.join(f'<li><a href="{f}"{" class=on aria-current=page" if f==cur else ""}>{t}</a></li>' for f,t,_ in MENU)+'</ul></nav>'
@@ -88,7 +88,7 @@ def doc(f,title,desc,body,src):
 <div class="cbm-head"><div><h2>{e(title)}</h2><p>{e(desc)}</p></div>{pick}</div>
 {nav(f)}
 {body}
-<p class="cbm-src">{src}</p>
+<p class="cbm-src">{src if "자료 갱신" in src else src+" "+UP}</p>
 </div>
 {JS("")}
 <!-- 충청 변화지도 본문 끝 -->
@@ -96,6 +96,7 @@ def doc(f,title,desc,body,src):
 </html>
 '''
     open(f'{OUT}/{f}','w',encoding='utf8').write(h)
+UP='자료 갱신 2026년 12월 24일.'
 def cur(k): y=max(S[k]); return S[k][y],y
 def bars(t,v,unit,yr,d=1,sign=False,note='',hi='높은 3곳',lo='낮은 3곳'):
     assert len(v)==32; o=sorted(v,key=lambda n:-v[n]); m=max(abs(x) for x in v.values()); f=lambda x:(z(f'{x:+.{d}f}') if sign else f'{x:,.{d}f}')+unit
@@ -105,6 +106,18 @@ def table(cols,rows,cap): return f'<div class="cbm-tw"><table class="cbm-t" data
 rl=lambda n:(f'<a href="region.html#{full(n)}">{nm(n)}</a>',nm(n))
 def stats(keys,sortk): 
     ns=sorted(P,key=lambda n:-keys[sortk][1][n]); return table(['지역']+[k[0] for k in keys],[[rl(n)]+[((z(f'{k[1][n]:+.{k[3]}f}') if k[4] else f'{k[1][n]:,.{k[3]}f}')+k[2],k[1][n]) for k in keys] for n in ns],'충청 32곳 전체 표. 항목 이름을 누르면 순서가 바뀝니다.')
+# ---------- issues, follow-ups
+import sys; sys.path.insert(0,'scripts'); from cbmap_issues import ISSUES,AFTER,REPLY,FIX
+QA=json.load(open('docs/보고/충청변화지도-20261224/쟁점-기사.json',encoding='utf8'))
+ln=lambda n,t=None:f'<a href="https://www.jbnews.com/news/articleView.html?idxno={n}">{t or e(QA[n]["t"])}</a>'
+KD={'a':'찬성·추진','b':'반대','c':'조건·다른 의견','n':'기관 설명'}
+def stance(x): return f'<li class="k-{x[0]}"><em>{KD[x[0]]}</em><b>{e(x[1])}</b><p>{e(x[2])}</p>{ln(x[3],QA[x[3]]["d"]+" 기사")}</li>'
+def issue(i):
+    ns=list(dict.fromkeys([i['nn']]+[x[3] for x in i['s']]+[x[2] for x in i['h']])); al=''.join(f'<li>{ln(n)}<small>{e(QA[n]["a"])} 기자 · {QA[n]["d"]}</small></li>' for n in sorted(ns,key=lambda n:QA[n]['d'],reverse=True))
+    return f'<section class="cbm-issue" id="{i["id"]}"><p class="cbm-ir">{e(i["r"])}</p><h3>{e(i["t"])}</h3><p class="cbm-iq">{e(i["q"])}</p><p class="cbm-now"><b>지금 상황</b>{e(i["now"])}</p><ul class="cbm-st">{"".join(map(stance,i["s"]))}</ul><h4>지나온 과정</h4><ol class="cbm-ho">'+''.join(f'<li><time>{d}</time>{ln(n,e(t))}</li>' for d,t,n in i['h'])+f'</ol><details><summary>관련 기사 {len(ns)}건</summary><ul class="cbm-al">{al}</ul></details>'+(f'<p class="cbm-op"><b>사설·칼럼</b>{" ".join(ln(n) for n in i["op"])}</p>' if i['op'] else '')+'</section>'
+doc('issues.html','충청 쟁점',f'충청의 의견이 갈리는 {len(ISSUES)}가지 현안을 찬성과 반대, 조건을 붙인 의견까지 나란히 정리했습니다.','<ul class="cbm-toc">'+''.join(f'<li><a href="#{i["id"]}">{e(i["t"])}</a></li>' for i in ISSUES)+'</ul>'+''.join(map(issue,ISSUES)),f'입장은 중부매일 기사에 실린 내용을 요약했습니다. 날짜는 일이 있었던 날이거나 보도한 날입니다. 사설과 칼럼은 의견이므로 따로 표시했습니다. {UP}')
+FUP='<h3 class="cbm-h3">답변과 반박</h3><ul class="cbm-rp">'+''.join(f'<li><h4>{e(x["t"])}</h4><div><p><b>{e(x["f"])}</b>{e(x["ft"])} {ln(x["fn"],"기사")}</p><p class="o"><b>{e(x["o"])}</b>{e(x["ot"])} {ln(x["on"],"기사")}</p></div></li>' for x in REPLY)+'</ul><h3 class="cbm-h3">보도 뒤에 달라진 일</h3><ul class="cbm-rp">'+''.join(f'<li><h4>{e(x["t"])}</h4><div><p><b>보도</b>{e(x["b"])} {ln(x["l"][0][1],"기사")}</p><p class="o"><b>그 뒤</b>{e(x["a"])} {ln(x["l"][1][1],"기사")}</p></div></li>' for x in AFTER)+'</ul><h3 class="cbm-h3">2026년에 바로잡은 기록</h3><ul class="cbm-rp">'+''.join(f'<li><h4>{d}</h4><div><p><b>{e(t)}</b>{e(w)}</p><p class="o"><b>조치</b>{e(a)}{" "+ln(n,"반론보도") if n else ""}</p></div></li>' for d,t,w,a,n in FIX)+'</ul>'
+FUPN=f'「그 뒤」는 보도한 다음에 있었던 일입니다. 보도 외에 다른 이유가 함께 작용했을 수 있습니다. {UP}'
 # ---------- life
 I=[('에너지바우처','부여','충남','복지','기초생활수급 세대 가운데 노인·영유아·장애인·임산부 등이 있는 세대','1인 세대 29만 5천200원, 4인 이상 세대 70만 1천300원(1년)','12월 31일까지. 다만 연말에 2~3일간 접수를 중단하므로 미리 신청','읍·면 행정복지센터, 복지로. 에너지바우처 통합 상담센터 1600-3190','2026-12-31','1518662'),
 ('노인일자리 참여자 모집','논산','충남','일자리','일하기를 원하는 논산 어르신(모집 인원 4천983명)','공익활동 등 노인일자리 참여','12월 28일까지','논산시 100세행복과','2026-12-28','1517768'),
@@ -147,7 +160,7 @@ want=re.compile('인구|기본소득|예산|일자리|소상공인|학교|돌봄
 for n in P:
     q=(full(n) if n in('예산','세종') or P[n]['시도']=='대전' else n); c=[x for x in A.values() if q in x['t'] and want.search(x['t']) and not exr.search(x['t']) and not(n in('서구','중구','동구') and '대전' not in x['t'])]
     if n=='예산': c=[x for x in c if '예산군' in x['t']]
-    c=sorted(c,key=lambda x:x['때'],reverse=True)[:4]
+    c=sorted(c,key=lambda x:(x.get('분류')!='보도자료',x['때']),reverse=True)[:4]
     if len(c)<3: c+=[x for x in sorted(A.values(),key=lambda x:x['때'],reverse=True) if q in x['t'] and x not in c and not exr.search(x['t']) and not re.search('공천|시장 |군수|구청장|의원|여야|특검|피해|스포츠|선수|감독|연승|경찰|구속|음주',x['t']) and x.get('분류') not in('인사','결혼','부고','포토뉴스','외부칼럼','내부칼럼') and not(n in('서구','중구','동구') and '대전' not in x['t']) and not(n=='예산' and '예산군' not in x['t'])][:3-len(c)]
     RA[n]=[x['n'] for x in c]
 open(OUT+'/../충청변화지도-20261224/지역별-관련기사.txt','w',encoding='utf8').write('\n'.join(n+' | '+' / '.join(A[i]['t'][:46] for i in RA[n]) for n in P))
@@ -189,8 +202,17 @@ cat=f'''<!-- 충청 카테고리 기사 목록 위: 충청 변화지도 영역 (
 </div>
 <!-- 충청 변화지도 영역 끝 -->'''
 wrap=lambda b,w,t:f'<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{t}</title>\n<link rel="stylesheet" href="cbmap.css">\n<style>body{{margin:0;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}}main{{max-width:{w}px;margin:24px auto;padding:0 16px;box-sizing:content-box}}</style>\n</head>\n<body>\n<main>\n{b}\n</main>\n{JS("")}\n</body>\n</html>\n'
-inc=lambda b:re.sub(r'href="((?:life|budget|population|education|care|living|region)\.html)',r'href="/cbmap/\1',b)
+inc=lambda b:re.sub(r'href="((?:issues|life|budget|population|education|care|living|region)\.html)',r'href="/cbmap/\1',b)
 open(OUT+'/include-home.html','w',encoding='utf8').write(inc(home).replace('<!-- 충청 변화지도 입구 끝 -->',JS('/cbmap/')+'\n<!-- 충청 변화지도 입구 끝 -->')+'\n'); open(OUT+'/include-category.html','w',encoding='utf8').write(inc(cat).replace('<!-- 충청 변화지도 영역 끝 -->',JS('/cbmap/')+'\n<!-- 충청 변화지도 영역 끝 -->')+'\n')
+fup=f'''<!-- 「정정 및 반론 보도」 기사 목록 위: 반론·후속보도 시작 -->
+<div class="cbm cbm-fup">
+<h2>반론·후속보도</h2>
+<p class="cbm-fd">비판이나 의혹이 제기된 쪽의 답변과 보도 뒤에 달라진 일, 바로잡은 기록을 모았습니다.</p>
+{FUP}
+<p class="cbm-src">{FUPN}</p>
+</div>
+<!-- 반론·후속보도 끝 -->'''
+open(OUT+'/include-followup.html','w',encoding='utf8').write(inc(fup)+'\n'); open(OUT+'/preview-followup.html','w',encoding='utf8').write(wrap(fup,840,'정정 및 반론 보도 상단'))
 open(OUT+'/include-home-mobile.html','w',encoding='utf8').write(inc(mob)+'\n'); open(OUT+'/preview-home-mobile.html','w',encoding='utf8').write(wrap(mob,390,'모바일 첫 화면 지도'))
 open(OUT+'/preview-home.html','w',encoding='utf8').write(wrap(home,1180,'첫 화면 지역소식 입구')); open(OUT+'/preview-category.html','w',encoding='utf8').write(wrap(cat,840,'충청 카테고리 상단 영역'))
 import shutil; shutil.copy('scripts/cbmap-src.css',OUT+'/cbmap.css')
