@@ -4,6 +4,11 @@ import ArticleCard from '../components/ArticleCard.astro';
 import { CATEGORIES, SITE, SITE_URL } from '../consts';
 import { publishedArticles } from '../lib/articles';
 import tape from '../data/korea-index-tape.json';
+import val from '../data/korea-valuation-tape.json';
+import fin from '../data/korea-financials-tape.json';
+import research from '../data/company-research.json';
+import { 주소표만들기 } from '../lib/company-slug.mjs';
+import { 지면낼만한가 } from '../lib/company-page.mjs';
 
 export function getStaticPaths() {
   return CATEGORIES.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
@@ -16,11 +21,13 @@ const articles = await publishedArticles(cat.slug);
 // These are the site's own data tables for the section; labels state what each table holds. Add a row only for a page that exists.
 const DATA_LINKS: Record<string, { href: string; label: string }[]> = {
   equities: [
+    { href: '/data/korean-stock-market-holidays-2027', label: 'Market holidays 2027 and trading hours' },
     { href: '/data/kospi-weights', label: 'KOSPI market cap by company' },
     { href: '/data/valuation', label: 'PE, PBR and ROE by company' },
     { href: '/data/largest-companies', label: 'Largest Korean companies, ranked four ways' },
     { href: '/data/indices', label: 'All 168 KRX indices' },
     { href: '/data/target-price-accuracy', label: 'Broker target price accuracy' },
+    { href: '/data/treasury-stock', label: 'Treasury stock ranking' },
     { href: '/data/credit-balance', label: 'Margin-loan balance' },
     { href: '/data/screener', label: 'Stock screener' },
     { href: '/companies', label: 'Company pages A–Z' },
@@ -60,6 +67,16 @@ const dayOf = (s: string | null) => (s && s.length === 10
   ? new Date(Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)))).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
   : '');
 
+// [2026-12-25] visitors from Bing left after 7 seconds: the ten largest companies, each linked to its own page, and the next closing days now follow the index table.
+const topRows = cat.slug === 'equities' ? (() => {
+  const g = new Map<string, any[]>(); for (const r of (fin as any).rows as any[]) { if (!g.has(r.code)) g.set(r.code, []); g.get(r.code)!.push(r); }
+  const slugs = 주소표만들기([...g.entries()].map(([code, rs]) => ({ code, ...rs[0] })));
+  return ((val as any).rows as any[]).filter((r) => r.marketCap > 0 && r.nameEn).sort((a, b) => b.marketCap - a.marketCap).slice(0, 10)
+    .map((r) => ({ ...r, slug: g.has(r.ticker) && 지면낼만한가(g.get(r.ticker), ((research as any).byCode as any)[r.ticker] ?? null) ? slugs.get(r.ticker) : null }));
+})() : [];
+const kospi = snap.find((r) => r.name === '코스피');
+const h1 = cat.slug === 'equities' ? 'Korean stock market' : cat.label;
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -70,7 +87,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={('seoTitle' in cat && cat.seoTitle) ? cat.seoTitle : cat.label} description={`${cat.blurb} ${SITE.description}`} jsonLd={jsonLd}>
+<Base title={('seoTitle' in cat && cat.seoTitle) ? cat.seoTitle : cat.label} description={kospi && snapDate ? `KOSPI closed at ${lvl(kospi.close)} on ${snapDate}. KOSDAQ and KRX index closes, the ten largest Korean companies by market value, 2027 market holidays and trading hours.` : `${cat.blurb} ${SITE.description}`} jsonLd={jsonLd}>
   <div class="wrap">
     {/* 🔴🔴 [2026-11-15 · 사장님] 「**광고는 케이컬쳐만 승인 받은. 거기에만 광고 넣어. 더하지마**」
          승인된 것은 **케이컬처와이어 하나**다. 여기 있던 광고 자리를 뺐다.
@@ -79,7 +96,7 @@ const jsonLd = {
 
     <div class="page-head">
       <p class="kicker">Section</p>
-      <h1>{cat.label}</h1>
+      <h1>{h1}</h1>
       <p>{cat.blurb}</p>
     </div>
 
@@ -106,6 +123,38 @@ const jsonLd = {
         <p class="cat-snap__note">
           End-of-day figures, not live prices. Source: the Korean public-data portal and KRX index disclosures.{' '}
           <a href="/data/indices">All KRX indices</a> &middot; <a href="/data/kospi-weights">KOSPI market cap by company</a>. Not investment advice.
+        </p>
+      </section>
+    )}
+
+    {topRows.length > 0 && (
+      <section class="cat-snap" aria-label="Largest Korean companies">
+        <h2>The ten largest Korean companies by market value</h2>
+        <div class="cat-snap__scroll">
+          <table>
+            <thead><tr><th>Company</th><th>Value (trillion won)</th><th>P/E</th><th>P/B</th><th>Ticker</th></tr></thead>
+            <tbody>
+              {topRows.map((r) => (
+                <tr>
+                  <th scope="row">{r.slug ? <a href={`/company/${r.slug}`}>{r.nameEn}</a> : r.nameEn}</th>
+                  <td>{(r.marketCap / 1e12).toLocaleString('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
+                  <td>{r.per == null ? '\u2014' : r.per.toFixed(1)}</td>
+                  <td>{r.pbr == null ? '\u2014' : r.pbr.toFixed(2)}</td>
+                  <td>{r.ticker}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="cat-snap__note">
+          Common shares at the close of {snapDate}. P/E and P/B use fiscal {(val as any)._meta.fiscalYear} annual reports. A dash means the company made no net profit or the figure is missing.{' '}
+          <a href="/data/largest-companies">Full ranking</a> &middot; <a href="/data/valuation">P/E, P/B and ROE for all companies</a>
+        </p>
+        <h2 class="cat-snap__h">Is the Korean market open?</h2>
+        <p class="cat-snap__p">
+          The regular session runs from 09:00 to 15:30 Seoul time, Monday to Friday, except on public holidays and 31 December.{' '}
+          {Date.now() < Date.UTC(2027, 0, 4) && <>The market is closed on 25 and 31 December 2026 and 1 January 2027, and reopens on Monday 4 January at 10:00. </>}
+          <a href="/data/korean-stock-market-holidays-2027">All 2027 closing days and hours in your time zone</a>
         </p>
       </section>
     )}
@@ -151,5 +200,7 @@ const jsonLd = {
   .cat-snap td.up { color: #0a7a3d; }
   .cat-snap td.down { color: #b3261e; }
   .cat-snap__d { opacity: 0.65; font-size: 0.85em; }
+  .cat-snap__h { margin-top: 1.4rem !important; }
+  .cat-snap__p { margin: 0; line-height: 1.6; }
   .cat-snap__note { margin: 0.6rem 0 0; font-size: 0.82rem; opacity: 0.8; }
 </style>

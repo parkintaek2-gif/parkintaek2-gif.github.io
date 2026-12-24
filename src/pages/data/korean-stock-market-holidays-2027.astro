@@ -1,0 +1,105 @@
+---
+/*
+ * /data/korean-stock-market-holidays-2027: closing days of the Korea Exchange, the year-end schedule and trading hours abroad.
+ * Rule: Saturdays, public holidays (with substitute days), Labour Day and 31 December. The list was checked against published calendars (16 weekdays).
+ */
+import Base from '../../layouts/Base.astro';
+import { SITE_URL } from '../../consts';
+const D: [string, string, string][] = [
+  ['2026-12-25', 'Christmas Day', ''], ['2026-12-31', 'Year-end closing day', 'Last trading day of 2026: 30 December'],
+  ['2027-01-01', "New Year's Day", 'Trading resumes on 4 January at 10:00 KST'], ['2027-02-08', 'Seollal (Lunar New Year)', 'The holiday runs 6 to 8 February'], ['2027-02-09', 'Seollal, substitute holiday', ''],
+  ['2027-03-01', 'Independence Movement Day', ''], ['2027-05-03', 'Labour Day, substitute holiday', '1 May is a Saturday'], ['2027-05-05', "Children's Day", ''], ['2027-05-13', "Buddha's Birthday", ''],
+  ['2027-07-19', 'Constitution Day, substitute holiday', '17 July is a Saturday'], ['2027-08-16', 'Liberation Day, substitute holiday', '15 August is a Sunday'],
+  ['2027-09-14', 'Chuseok', 'Three weekdays in a row'], ['2027-09-15', 'Chuseok', ''], ['2027-09-16', 'Chuseok', ''],
+  ['2027-10-04', 'National Foundation Day, substitute holiday', '3 October is a Sunday'], ['2027-10-11', 'Hangeul Day, substitute holiday', '9 October is a Saturday'],
+  ['2027-12-27', 'Christmas Day, substitute holiday', '25 December is a Saturday'], ['2027-12-31', 'Year-end closing day', 'Last trading day of 2027: 30 December'],
+];
+const f = (s: string, o: Intl.DateTimeFormatOptions) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+const long = (s: string) => f(s, { day: 'numeric', month: 'long', year: 'numeric' }), wd = (s: string) => f(s, { weekday: 'long' });
+for (const [s] of D) if (['Saturday', 'Sunday'].includes(wd(s))) throw new Error(`weekend in the holiday list: ${s}`);
+const y27 = D.filter(([s]) => s.startsWith('2027'));
+if (y27.length !== 16) throw new Error('the 2027 list must hold 16 weekdays');
+const title = 'Korean stock market holidays 2027 (KRX) and year-end 2026 closing days';
+const description = 'The Korea Exchange is closed on 25 and 31 December 2026 and reopens on 4 January 2027 at 10:00 KST. All 16 weekday closures in 2027, with trading hours in New York and London time.';
+const qa = [
+  ['Is the Korean stock market open on 25 December?', 'No. The Korea Exchange is closed on Christmas Day. In 2027 the day falls on a Saturday, so the market closes on Monday 27 December instead.'],
+  ['Is the Korean stock market open on 31 December?', 'No. The exchange closes on 31 December every year. The last trading day of 2026 is Wednesday 30 December.'],
+  ['When does KOSPI reopen in 2027?', 'On Monday 4 January 2027. The regular session starts at 10:00 KST that day, one hour later than usual, and closes at 15:30 as normal.'],
+  ['When is the Korean market closed for Lunar New Year 2027?', 'On Monday 8 and Tuesday 9 February 2027. The holiday itself runs from Saturday 6 to Monday 8 February.'],
+];
+const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+const hours = [['Seoul (KST)', '09:00', '15:30'], ['New York, winter (EST)', '19:00 the previous day', '01:30'], ['New York, summer (EDT)', '20:00 the previous day', '02:30'], ['London, winter (GMT)', '00:00', '06:30'], ['London, summer (BST)', '01:00', '07:30'], ['Singapore, Hong Kong', '08:00', '14:30'], ['Dubai', '04:00', '10:30']];
+---
+
+<Base title={title} description={description} canonical={`${SITE_URL}/data/korean-stock-market-holidays-2027`} jsonLd={ld}>
+  <article class="wrap">
+    <h1>{title}</h1>
+    <p class="lead">
+      <b>KOSPI and KOSDAQ are closed on 25 December and 31 December 2026. The last trading day of the year is Wednesday 30 December,
+      and trading resumes on Monday 4 January 2027 at 10:00 KST</b>, one hour later than usual. In 2027 the exchange is closed on 16 weekdays.
+    </p>
+    <p id="now" class="now" data-days={D.map(([s]) => s).join(',')} hidden></p>
+
+    <h2>Year-end 2026 schedule</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Date</th><th>Day</th><th>Market</th></tr></thead>
+      <tbody>
+        <tr><td>25 December 2026</td><td>Friday</td><td>Closed</td></tr>
+        <tr><td>28 to 30 December 2026</td><td>Monday to Wednesday</td><td>Open, normal hours</td></tr>
+        <tr><td>31 December 2026</td><td>Thursday</td><td>Closed</td></tr>
+        <tr><td>1 January 2027</td><td>Friday</td><td>Closed</td></tr>
+        <tr><td>4 January 2027</td><td>Monday</td><td>Opens at 10:00 KST, closes at 15:30 KST</td></tr>
+      </tbody>
+    </table></div>
+    <p>31 December does not count as a settlement day. Trades settle two trading days later, so a trade made on 30 December settles on 5 January.</p>
+
+    <h2>Korea Exchange holidays in 2027</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Date</th><th>Day</th><th>Holiday</th><th>Note</th></tr></thead>
+      <tbody>{y27.map(([s, n, t]) => <tr><td>{long(s)}</td><td>{wd(s)}</td><td>{n}</td><td>{t}</td></tr>)}</tbody>
+    </table></div>
+    <p>Memorial Day, 6 June 2027, is a Sunday and has no substitute holiday. A temporary public holiday declared by the government would also close the market.</p>
+
+    <h2>Trading hours in other time zones</h2>
+    <p>The regular session runs from 09:00 to 15:30 in Seoul. Korea does not use daylight saving time.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>City</th><th>Open</th><th>Close</th></tr></thead>
+      <tbody>{hours.map((h) => <tr><td>{h[0]}</td><td>{h[1]}</td><td>{h[2]}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2>Questions</h2>
+    {qa.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+
+    <p class="note">
+      The exchange closes on Saturdays, Sundays, public holidays, Labour Day and 31 December. The year-end schedule follows the exchange's December 2026 notice as reported by
+      {' '}<a href="https://www.digitaltoday.co.kr/en/view/140655/south-korean-stock-market-to-close-dec-30-reopen-jan-4-at-10-a-m" rel="noopener">Digital Today</a>.
+      The rest of 2027 is worked out from the public-holiday calendar, and the exchange confirms it by notice. Not investment advice.
+    </p>
+    <p class="note">Related: <a href="/equities">Korean stock market today</a>, <a href="/data/indices">all KRX indices</a>, <a href="/data/kospi-weights">KOSPI market cap by company</a>, <a href="/data/treasury-stock">treasury stock ranking</a>.</p>
+  </article>
+</Base>
+
+<script is:inline>
+  (function () {
+    var e = document.getElementById('now'); if (!e) return;
+    var p = {}; new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, weekday: 'short' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    var d = p.year + '-' + p.month + '-' + p.day; if (d < '2026-12-25' || d > '2027-12-31') return;
+    var t = (Number(p.hour) % 24) * 60 + Number(p.minute), off = e.dataset.days.split(',').indexOf(d) >= 0 || p.weekday === 'Sat' || p.weekday === 'Sun', start = d === '2027-01-04' ? 600 : 540;
+    e.textContent = 'Now in Seoul: ' + d + ' ' + p.hour.replace('24', '00') + ':' + p.minute + '. ' + (off ? 'The market is closed today.' : t < start ? 'The regular session has not opened yet.' : t < 930 ? 'The regular session is open.' : 'The regular session has ended.');
+    e.hidden = false;
+  })();
+</script>
+
+<style>
+  .wrap { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .6rem; }
+  h2 { font-size: 1.12rem; margin: 1.8rem 0 .5rem; }
+  h3 { font-size: 1rem; margin: 1.1rem 0 .2rem; }
+  .lead, p { line-height: 1.65; }
+  .now { padding: .7rem .9rem; border-left: 4px solid var(--accent, #0f4c81); background: color-mix(in srgb, var(--accent, #0f4c81) 6%, transparent); }
+  .note { font-size: .85rem; color: var(--muted, #555); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .6rem 0; }
+  th, td { text-align: left; padding: .45rem .55rem; border-bottom: 1px solid var(--line, #eee); }
+  th { font-weight: 650; }
+</style>
