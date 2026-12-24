@@ -1,0 +1,126 @@
+---
+/*
+ * /data/treasury-stock: how much of itself each Korean listed company owns.
+ * Every figure comes from korea-shareholders-tape.json (annual report, share-count section) at build time.
+ * Company addresses come from the same function the company pages use, so a link never points at a page that is not there.
+ */
+import Base from '../../layouts/Base.astro';
+import { SITE_URL } from '../../consts';
+import fin from '../../data/korea-financials-tape.json';
+import tape from '../../data/korea-shareholders-tape.json';
+import research from '../../data/company-research.json';
+import { 주소표만들기 } from '../../lib/company-slug.mjs';
+import { 낼만한가, 지면낼만한가 } from '../../lib/company-page.mjs';
+import BuyBar from '../../components/BuyBar.astro';
+
+const groups = new Map<string, any[]>();
+for (const r of (fin as any).rows as any[]) { if (!groups.has(r.code)) groups.set(r.code, []); groups.get(r.code)!.push(r); }
+const heads = [...groups.entries()].map(([code, rs]) => ({ code, ...rs[0] }));
+const slugs = 주소표만들기(heads);
+const head = new Map(heads.map((h: any) => [h.code, h]));
+const hasPage = (code: string) => {
+  const rs = groups.get(code);
+  if (!rs || !지면낼만한가(rs, ((research as any).byCode as any)[code] ?? null)) return false;
+  return 낼만한가(rs) || !!String(head.get(code)?.name_en || '').trim();
+};
+/* No listed company has 20 billion common shares: such a filing has a unit error, so it is left out and counted below. */
+const all = Object.entries((tape as any).byCode as Record<string, any>).filter(([, x]) => x.issued > 0 && x.treasury != null);
+const ok = all.filter(([, x]) => x.issued < 2e10 && x.treasury <= x.issued);
+const dropped = all.length - ok.length;
+const rows = ok.map(([code, x]) => ({ code, ...x, share: x.treasury / x.issued, name: String(head.get(code)?.name_en || '').trim(), slug: hasPage(code) ? slugs.get(code) : null }))
+  .sort((a, b) => b.share - a.share || a.code.localeCompare(b.code));
+const n = rows.length;
+const N = (v: number) => Number(v).toLocaleString('en-US');
+const pc = (v: number, d = 1) => `${(v * 100).toFixed(d)}%`;
+const bands = [
+  ['None', (s: number) => s === 0], ['Under 1%', (s: number) => s > 0 && s < 0.01], ['1% to 5%', (s: number) => s >= 0.01 && s < 0.05],
+  ['5% to 10%', (s: number) => s >= 0.05 && s < 0.1], ['10% to 20%', (s: number) => s >= 0.1 && s < 0.2], ['20% or more', (s: number) => s >= 0.2],
+].map(([label, f]: any) => ({ label, count: rows.filter((r) => f(r.share)).length }));
+const over10 = rows.filter((r) => r.share >= 0.1).length;
+const over5 = rows.filter((r) => r.share >= 0.05).length;
+const top = rows.filter((r) => r.name).slice(0, 60);
+/* where treasury stock outweighs the holders under 1% */
+const outweigh = rows.filter((r) => r.minority != null && r.share * 100 > r.minority && r.share >= 0.05).length;
+const big = ['005930', '000660', '373220', '207940', '005380', '000270', '068270', '105560', '055550', '035420', '005490', '012330', '051910', '028260', '086790', '032830', '035720', '003550', '034730', '017670', '030200', '033780', '000810', '015760', '066570']
+  .map((c) => rows.find((r) => r.code === c)).filter((r: any) => r && r.name).sort((a: any, b: any) => b.share - a.share) as any[];
+const first = top[0];
+const title = 'Treasury stock in Korea: which listed companies own the most of themselves';
+const description = `${N(over10)} of ${N(n)} listed Korean companies hold 10% or more of their own common shares. The 60 largest stakes ahead of the 2027 cancellation deadline.`;
+const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: 'Treasury stock of Korean listed companies', description, url: `${SITE_URL}/data/treasury-stock`, creator: { '@type': 'Organization', name: 'Seoul Markets' }, isAccessibleForFree: true, spatialCoverage: 'South Korea', temporalCoverage: '2025', variableMeasured: 'Treasury shares as a share of common shares issued' };
+---
+
+<Base title={title} description={description} canonical={`${SITE_URL}/data/treasury-stock`}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <article class="wrap">
+    <h1>{title}</h1>
+    <p class="lead">
+      <b>{N(over10)} of {N(n)} listed Korean companies hold at least 10% of their own common shares.</b>
+      {' '}{N(over5)} hold 5% or more, and {N(bands[0].count)} hold none. The largest stake belongs to {first.name},
+      which owns {pc(first.share)} of itself. The figures come from the share-count section of each company's
+      2025 annual report.
+    </p>
+
+    <h2>How treasury stakes are spread</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Share of common stock held by the company</th><th class="num">Companies</th><th class="num">Portion</th></tr></thead>
+      <tbody>{bands.map((b) => <tr><td>{b.label}</td><td class="num">{N(b.count)}</td><td class="num">{pc(b.count / n)}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2>Large caps compared</h2>
+    <p>Samsung Electronics, SK hynix and other widely followed names, ranked by the portion of their own common stock they hold.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Company</th><th>Ticker</th><th class="num">Treasury shares</th><th class="num">Portion</th></tr></thead>
+      <tbody>{big.map((r) => <tr><td>{r.slug ? <a href={`/company/${r.slug}`}>{r.name}</a> : r.name}</td><td>{r.code}</td><td class="num">{N(r.treasury)}</td><td class="num">{r.treasury === 0 ? 'None' : pc(r.share, 2)}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2>The 60 largest treasury stakes</h2>
+    <p>
+      The third column shows the largest shareholder together with related parties. When both numbers are high,
+      few shares are left for outside investors.
+    </p>
+    <div class="scroll"><table>
+      <thead><tr><th class="num">#</th><th>Company</th><th>Ticker</th><th class="num">Treasury stock</th><th class="num">Largest shareholder group</th><th class="num">Holders under 1%</th></tr></thead>
+      <tbody>{top.map((r, i) => <tr><td class="num">{i + 1}</td><td>{r.slug ? <a href={`/company/${r.slug}`}>{r.name}</a> : r.name}</td><td>{r.code}</td><td class="num"><b>{pc(r.share)}</b></td><td class="num">{r.group == null ? '—' : `${r.group}%`}</td><td class="num">{r.minority == null ? '—' : `${r.minority}%`}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2>Why these stakes matter now</h2>
+    <p>
+      Korea's amended Commercial Act took effect on 6 March 2026. In principle a company must now cancel treasury shares within
+      one year of acquiring them. Shares already held on that date get six more months, which puts the deadline in early September 2027.
+      Every stake on this page was reported before the law took effect.
+    </p>
+    <ul>
+      <li><b>Exceptions exist.</b> A company can keep or dispose of treasury shares if shareholders approve a plan, for purposes such as employee compensation, employee stock ownership or a merger. Industries with a legal cap on foreign ownership, such as telecoms, have three years.</li>
+      <li><b>Cancelling raises each remaining share.</b> If a company that holds 20% of itself cancels all of it, every other share represents 25% more of the company.</li>
+      <li><b>Treasury shares carry no vote and no dividend.</b> The largest shareholder's effective vote is therefore higher than the stated percentage.</li>
+    </ul>
+    <p>At {N(outweigh)} companies, treasury stock of 5% or more is larger than everything held by investors with less than 1% each.</p>
+
+    <h2>How we counted</h2>
+    <p class="note">
+      Source: annual reports filed with Korea's Financial Supervisory Service (DART), fiscal 2025. Common shares only. Preferred shares are
+      not included. Most companies report as of 31 December 2025. Those with a different fiscal year report an earlier date.
+      {dropped > 0 && <> {N(dropped)} filings were left out because the share count was not usable.</>} Holdings may have changed since the filing.
+      The table does not show which companies have cancelled shares since. The legal summary follows client notes by
+      {' '}<a href="https://www.kimchang.com/en/insights/detail.kc?idx=34287" rel="noopener">Kim &amp; Chang</a> and
+      {' '}<a href="https://www.bkl.co.kr/law/insight/newsletter/6535" rel="noopener">BKL</a>. This page is not legal or investment advice.
+    </p>
+    <p class="note">Related: <a href="/data/ownership">ownership and insider filings</a>, <a href="/data/concentration">market concentration</a>, <a href="/data/largest-companies">largest companies</a>, <a href="/companies">all company pages</a>.</p>
+    <BuyBar />
+  </article>
+</Base>
+
+<style>
+  .wrap { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .6rem; }
+  h2 { font-size: 1.12rem; margin: 1.8rem 0 .5rem; }
+  .lead { line-height: 1.65; margin: 0 0 1.2rem; }
+  p, ul { line-height: 1.65; }
+  ul { padding-left: 1.2rem; } li { margin-bottom: .45rem; }
+  .note { font-size: .85rem; color: var(--muted, #555); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; margin: .6rem 0; }
+  th, td { text-align: left; padding: .45rem .55rem; border-bottom: 1px solid var(--line, #eee); }
+  th { font-weight: 650; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+</style>

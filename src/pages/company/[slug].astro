@@ -475,7 +475,7 @@ const jsonLd = {
           {주주.group != null && 주주.top && <>The largest shareholder on file is {주주.top}{주주.topKo ? ` (${주주.topKo})` : ''}, with {주주.topShare}% of the common shares. {주주.holders > 1 && <>Together with related parties the group holds {주주.group}%. </>}</>}
           {주주.group != null && !주주.top && <>The largest shareholder and its related parties hold {주주.group}% of the common shares. </>}
           {주주.minority != null && <>Holders with less than 1% each own {주주.minority}%{주주.minorityHolders ? <> between them, {num(주주.minorityHolders)} holders in all</> : ''}. </>}
-          {주주.treasury > 0 && <>The company itself holds {pct(주주.treasury / 주주.issued)} of its common shares as treasury stock.</>}
+          {주주.treasury > 0 && <>The company itself holds {pct(주주.treasury / 주주.issued)} of its common shares as treasury stock (<a href="/data/treasury-stock">compare with other Korean companies</a>).</>}
           {주주.treasury === 0 && <>The company reported no treasury shares.</>}
         </p>
         <div class="scroll">
