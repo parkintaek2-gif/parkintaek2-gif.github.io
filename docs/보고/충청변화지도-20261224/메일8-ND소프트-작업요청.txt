@@ -1,0 +1,27 @@
+[중부매일 홈페이지 작업 요청] 충청 변화지도 설치
+
+1. 파일 업로드
+- 첨부한 압축 파일의 cbmap 폴더를 사이트 최상위에 올림 (www.jbnews.com/cbmap/)
+
+2. PC 첫 화면
+- 위치: 「지역소식」 제목과 기사 사이
+- 넣을 파일: include-home.html
+
+3. 모바일 첫 화면
+- 위치: 「스포츠」와 「중부매일tv」 사이
+- 넣을 파일: include-home-mobile.html
+
+4. 충청 카테고리 (S1N32, PC와 모바일)
+- 위치: 기사 목록 위
+- 넣을 파일: include-category.html
+
+5. 하위 페이지 7개
+- life, budget, population, education, care, living, region (.html)
+- 사이트 공통 머리, 메뉴, 하단 안에 각 파일의 「본문 시작」부터 「본문 끝」까지 넣음
+
+6. 공통
+- 위 화면의 head에 /cbmap/cbmap.css 연결
+- 하위 페이지가 열리는 것을 확인한 뒤 2~4번을 공개
+- cbmap 폴더의 파일을 편집국에서 직접 교체할 수 있는 업로드 방법 안내
+
+화면 예시와 자세한 내용은 압축 파일 안의 「충청변화지도-적용안내」 문서에 있습니다.
