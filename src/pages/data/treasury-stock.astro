@@ -39,8 +39,6 @@ const bands = [
 const over10 = rows.filter((r) => r.share >= 0.1).length;
 const over5 = rows.filter((r) => r.share >= 0.05).length;
 const top = rows.filter((r) => r.name).slice(0, 60);
-/* where treasury stock outweighs the holders under 1% */
-const outweigh = rows.filter((r) => r.minority != null && r.share * 100 > r.minority && r.share >= 0.05).length;
 const big = ['005930', '000660', '373220', '207940', '005380', '000270', '068270', '105560', '055550', '035420', '005490', '012330', '051910', '028260', '086790', '032830', '035720', '003550', '034730', '017670', '030200', '033780', '000810', '015760', '066570']
   .map((c) => rows.find((r) => r.code === c)).filter((r: any) => r && r.name).sort((a: any, b: any) => b.share - a.share) as any[];
 const first = top[0];
@@ -70,31 +68,30 @@ const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: 'Treasu
     <p>Samsung Electronics, SK hynix and other widely followed names, ranked by the portion of their own common stock they hold.</p>
     <div class="scroll"><table>
       <thead><tr><th>Company</th><th>Ticker</th><th class="num">Treasury shares</th><th class="num">Portion</th></tr></thead>
-      <tbody>{big.map((r) => <tr><td>{r.slug ? <a href={`/company/${r.slug}`}>{r.name}</a> : r.name}</td><td>{r.code}</td><td class="num">{N(r.treasury)}</td><td class="num">{r.treasury === 0 ? 'None' : pc(r.share, 2)}</td></tr>)}</tbody>
+      <tbody>{big.map((r) => <tr><td>{r.slug ? <a href={`/company/${r.slug}`}>{r.name}</a> : r.name}</td><td>{r.code}</td><td class="num">{N(r.treasury)}</td><td class="num">{r.treasury === 0 ? 'None' : r.share < 0.0001 ? 'Under 0.01%' : pc(r.share, 2)}</td></tr>)}</tbody>
     </table></div>
 
     <h2>The 60 largest treasury stakes</h2>
     <p>
-      The third column shows the largest shareholder together with related parties. When both numbers are high,
-      few shares are left for outside investors.
+      The last column shows the largest shareholder together with related parties, as stated in the filing. When both numbers are high,
+      few shares are left for outside investors. A dash means the figure is missing or cannot be combined with the treasury stake.
     </p>
     <div class="scroll"><table>
-      <thead><tr><th class="num">#</th><th>Company</th><th>Ticker</th><th class="num">Treasury stock</th><th class="num">Largest shareholder group</th><th class="num">Holders under 1%</th></tr></thead>
-      <tbody>{top.map((r, i) => <tr><td class="num">{i + 1}</td><td>{r.slug ? <a href={`/company/${r.slug}`}>{r.name}</a> : r.name}</td><td>{r.code}</td><td class="num"><b>{pc(r.share)}</b></td><td class="num">{r.group == null ? '—' : `${r.group}%`}</td><td class="num">{r.minority == null ? '—' : `${r.minority}%`}</td></tr>)}</tbody>
+      <thead><tr><th class="num">#</th><th>Company</th><th>Ticker</th><th class="num">Treasury stock</th><th class="num">Largest shareholder group</th></tr></thead>
+      <tbody>{top.map((r, i) => <tr><td class="num">{i + 1}</td><td>{r.slug ? <a href={`/company/${r.slug}`}>{r.name}</a> : r.name}</td><td>{r.code}</td><td class="num"><b>{pc(r.share)}</b></td><td class="num">{r.group == null || r.group + r.share * 100 > 100 ? '—' : `${r.group}%`}</td></tr>)}</tbody>
     </table></div>
 
     <h2>Why these stakes matter now</h2>
     <p>
       Korea's amended Commercial Act took effect on 6 March 2026. In principle a company must now cancel treasury shares within
       one year of acquiring them. Shares already held on that date get six more months, which puts the deadline in early September 2027.
-      Every stake on this page was reported before the law took effect.
+      Every stake on this page is dated before the law took effect.
     </p>
     <ul>
       <li><b>Exceptions exist.</b> A company can keep or dispose of treasury shares if shareholders approve a plan, for purposes such as employee compensation, employee stock ownership or a merger. Industries with a legal cap on foreign ownership, such as telecoms, have three years.</li>
       <li><b>Cancelling raises each remaining share.</b> If a company that holds 20% of itself cancels all of it, every other share represents 25% more of the company.</li>
       <li><b>Treasury shares carry no vote and no dividend.</b> The largest shareholder's effective vote is therefore higher than the stated percentage.</li>
     </ul>
-    <p>At {N(outweigh)} companies, treasury stock of 5% or more is larger than everything held by investors with less than 1% each.</p>
 
     <h2>How we counted</h2>
     <p class="note">
