@@ -41,9 +41,7 @@ const S = [
     ['제10항 적용 시점 문구 정정\n(윤리강령, 고충처리인 안내, 활동상황 3곳)', '「11월 14일 이후 기사부터 적용(12월 게재)」으로 고쳐, 제출 자료가 사실과 다르게 읽히지 않게 하기 위해서입니다.', 'A-3 제작 정보 표기 (1점)\n제7조 ⑨ 허위 자료 방지', '요청 완료\n' + ND2],
   ]],
 ];
-let n = 0; const doc = [p('중부매일 네이버 심사 대비 홈페이지 작업 목록', { size: 30, bold: true, color: NAVY, align: AlignmentType.CENTER, after: 60 }), p('2026년 12월 25일 · 5번', { size: 17, color: '666666', align: AlignmentType.CENTER, after: 160 }),
-  p('기사는 수정하지 않았고, 홈페이지와 CMS 설정에서 한 작업만 모았습니다. 모두 ' + S.reduce((a, s) => a + s[1].length, 0) + '건입니다.'),
-  p('「ND소프트 설치 대기」와 「적용 대기」는 파일 제작과 요청을 마쳤고, ND소프트가 12월 28일부터 반영하는 항목입니다.', { after: 120 })];
+let n = 0; const doc = [p('중부매일 네이버 심사 대비 홈페이지 작업 목록', { size: 30, bold: true, color: NAVY, align: AlignmentType.CENTER, after: 160 })];
 for (const [ti, rows] of S) { doc.push(h(ti)); doc.push(tb(rows.map((r) => [String(++n), ...r]))); }
 doc.push(h('상태별 건수')); const cnt = {}; for (const [, rows] of S) for (const r of rows) { const k = r[3].split('\n').pop().replace(/\(.*\)/, '').trim() || r[3]; const key = /설치 대기/.test(r[3]) ? 'ND소프트 설치 대기' : /적용 대기/.test(r[3]) ? 'ND소프트 적용 대기' : /요청 예정/.test(r[3]) ? '12월 28일 뒤 요청 예정' : '완료 (적용, 게재, 측정)'; cnt[key] = (cnt[key] || 0) + 1; }
 for (const [k, v] of Object.entries(cnt)) doc.push(p('· ' + k + ': ' + v + '건', { after: 40 }));
