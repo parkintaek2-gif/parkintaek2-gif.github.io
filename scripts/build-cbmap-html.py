@@ -1,3 +1,4 @@
+import re
 # builds the hand-over HTML of 「충청 변화지도」: front-page entrance, category block, seven sub pages, shared css/js. usage: python <this> <outdir>
 import json,re,sys,math,html,glob,os
 D='docs/보고/충청변화지도-20261224/'; OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True); J=lambda f:json.load(open(D+f,encoding='utf8'))
@@ -67,7 +68,7 @@ def mapsvg(label=True,cls=''):
 LEG='<div class="cbm-leg"><span>1년 인구 감소</span><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><span>증가</span></div>'
 JS=lambda base:'<script>\n'+open('scripts/cbmap-src.js',encoding='utf8').read().strip().replace("'__BASE__'","'"+base+"'")+'\n</script>'
 # ---------- shared pieces
-MENU=[('issues.html','충청 쟁점','찬반과 여러 입장'),('life.html','생활정보','신청·축제·일자리'),('budget.html',f'{Y}년 예산','우리 지역 살림'),('population.html','인구','1년과 5년의 변화'),('education.html','교육','학급·방과후·급식'),('care.html','의료와 돌봄','의사·병상·어린이집'),('living.html','생활환경','문화시설·빈집·청년')]
+MENU=[('issues.html','충청 쟁점','찬반과 여러 입장'),('together.html','함께 사는 충청','노동·노인·장애·아동·이주'),('series.html','기획·연재','이어서 파고든 보도'),('life.html','생활정보','신청·축제·일자리'),('budget.html',f'{Y}년 예산','우리 지역 살림'),('population.html','인구','1년과 5년의 변화'),('education.html','교육','학급·방과후·급식'),('care.html','의료와 돌봄','의사·병상·어린이집'),('living.html','생활환경','문화시설·빈집·청년')]
 opt=''.join(f'<optgroup label="{SD[s]}">'+''.join(f'<option value="{full(n)}">{full(n)}</option>' for n in sorted(P,key=full) if P[n]['시도'].startswith(s))+'</optgroup>' for s in SD)
 pick='<label class="cbm-pick"><span>우리 지역 찾기</span><select data-cbm-region><option value="">시·군·구 선택</option>'+opt+'</select></label>'
 def nav(cur): return '<nav class="cbm-nav" aria-label="충청 변화지도 메뉴"><ul>'+''.join(f'<li><a href="{f}"{" class=on aria-current=page" if f==cur else ""}>{t}</a></li>' for f,t,_ in MENU)+'</ul></nav>'
@@ -119,9 +120,38 @@ def issue(i):
     ns=list(dict.fromkeys([i['nn']]+[x[3] for x in i['s']]+[x[2] for x in i['h']])); al=''.join(f'<li>{ln(n)}<small>{e(QA[n]["a"])} 기자 · {QA[n]["d"]}</small></li>' for n in sorted(ns,key=lambda n:QA[n]['d'],reverse=True))
     return f'<section class="cbm-issue" id="{i["id"]}"><p class="cbm-ir">{e(i["r"])}</p><h3>{e(i["t"])}</h3><p class="cbm-iq">{e(i["q"])}</p><p class="cbm-now"><b>지금 상황</b>{e(i["now"])}</p><ul class="cbm-st">{"".join(map(stance,i["s"]))}</ul><h4>지나온 과정</h4><ol class="cbm-ho">'+''.join(f'<li><time>{d}</time>{ln(n,e(t))}</li>' for d,t,n in i['h'])+f'</ol><details><summary>관련 기사 {len(ns)}건</summary><ul class="cbm-al">{al}</ul></details>'+(f'<p class="cbm-op"><b>사설·칼럼</b>{" ".join(ln(n) for n in i["op"])}</p>' if i['op'] else '')+'</section>'
 BASE['issues.html']=('중부매일 보도',[])
-doc('issues.html','충청 쟁점',f'충청의 의견이 갈리는 {len(ISSUES)}가지 현안을 찬성과 반대, 조건을 붙인 의견까지 나란히 정리했습니다.','<ul class="cbm-toc">'+''.join(f'<li><a href="#{i["id"]}">{e(i["t"])}</a></li>' for i in ISSUES)+'</ul>'+''.join(map(issue,ISSUES)),f'입장은 중부매일 기사에 실린 내용을 요약했습니다. 날짜는 일이 있었던 날이거나 보도한 날입니다. 사설과 칼럼은 의견이므로 따로 표시했습니다. {UP}')
+doc('issues.html','충청 쟁점',f'충청의 의견이 나뉘는 {len(ISSUES)}가지 현안을 찬성과 반대, 조건을 붙인 의견까지 나란히 정리했습니다.','<ul class="cbm-toc">'+''.join(f'<li><a href="#{i["id"]}">{e(i["t"])}</a></li>' for i in ISSUES)+'</ul>'+''.join(map(issue,ISSUES)),f'입장은 중부매일 기사에 실린 내용을 요약했습니다. 날짜는 일이 있었던 날이거나 보도한 날입니다. 사설과 칼럼은 의견이므로 따로 표시했습니다. {UP}')
 FUP='<h3 class="cbm-h3">답변과 반박</h3><ul class="cbm-rp">'+''.join(f'<li><h4>{e(x["t"])}</h4><div><p><b>{e(x["f"])}</b>{e(x["ft"])} {ln(x["fn"],"기사")}</p><p class="o"><b>{e(x["o"])}</b>{e(x["ot"])} {ln(x["on"],"기사")}</p></div></li>' for x in REPLY)+'</ul><h3 class="cbm-h3">보도 뒤에 달라진 일</h3><ul class="cbm-rp">'+''.join(f'<li><h4>{e(x["t"])}</h4><div><p><b>보도</b>{e(x["b"])} {ln(x["l"][0][1],"기사")}</p><p class="o"><b>그 뒤</b>{e(x["a"])} {ln(x["l"][1][1],"기사")}</p></div></li>' for x in AFTER)+'</ul><h3 class="cbm-h3">2026년에 바로잡은 기록</h3><ul class="cbm-rp">'+''.join(f'<li><h4>{d}</h4><div><p><b>{e(t)}</b>{e(w)}</p><p class="o"><b>조치</b>{e(a)}{" "+ln(n,"반론보도") if n else ""}</p></div></li>' for d,t,w,a,n in FIX)+'</ul>'
 FUPN=f'「그 뒤」는 보도한 다음에 있었던 일입니다. 보도 외에 다른 이유가 함께 작용했을 수 있습니다. {UP}'
+# ---------- together (약자·소수자 보도), series (기획·연재): 심사 대상 3개월 기사 목록에서 연결만 한다
+LQ={}
+for _m in ('04','08','11'):
+    for _x in json.load(open(f'docs/자국/중부매일-심사3개월-20261223/목록-{_m}.json',encoding='utf8')): LQ[_x['n']]={'t':_x['t'],'d':_x['때'][:10].replace('-','.'),'a':_x['기자'].replace(' 수습기자','').replace(' 기자','')}
+def al(ns):
+    for n in ns: assert n in LQ, n
+    return '<ul class="cbm-al">'+''.join(f'<li><a href="https://www.jbnews.com/news/articleView.html?idxno={n}">{e(LQ[n]["t"])}</a><small>{e(LQ[n]["a"])} 기자 · {LQ[n]["d"]}</small></li>' for n in sorted(ns,key=lambda n:LQ[n]['d'],reverse=True))+'</ul>'
+def grp(L): return '<ul class="cbm-toc">'+''.join(f'<li><a href="#g{i}">{e(t)}</a></li>' for i,(t,_,_) in enumerate(L))+'</ul>'+''.join(f'<section class="cbm-grp" id="g{i}"><h3>{e(t)}<small>{len(ns)}건</small></h3><p>{e(d)}</p>{al(ns)}</section>' for i,(t,d,ns) in enumerate(L))
+TG=[('일하는 사람','기간제 근로자, 환경미화원, 청소노동자, 예술단 단원 등 일터에서 생긴 문제를 다룬 보도입니다.',['1516129','1516358','1515335','1516207','1515701','1516824','1515696','1509194','1508811','1516901','1517031','1517159','1515140','1501951','1517269']),
+('노인','노인 일자리와 임금, 디지털 기기 이용, 노인을 노린 사기를 다룬 보도입니다.',['1510542','1510224','1509012','1516647','1515599','1514935']),
+('장애인','평생교육, 이동권, 장애아동 보호 대책을 다룬 보도입니다.',['1501648','1501975','1509095','1516125','1517162','1516781']),
+('아동·청소년','아동학대 사건과 대응, 은둔 청소년의 자립을 다룬 보도입니다.',['1502745','1509119','1509178','1509493','1516766','1516082']),
+('이주민','외국인 계절근로자, 다문화가정 지원, 유학생의 지역 정착을 다룬 보도입니다.',['1517055','1515036','1509702'])]
+_tn=sum(len(x[2]) for x in TG)
+BASE['together.html']=('중부매일 보도 (2026년 4월·8월·11월)',[])
+doc('together.html','함께 사는 충청',f'노동자, 노인, 장애인, 아동·청소년, 이주민의 처지에서 쓴 중부매일 보도 {_tn}건을 모았습니다.',grp(TG),'2026년 4월, 8월, 11월에 보도한 기사 가운데 골랐습니다.')
+def ser(pat): return [n for n,x in LQ.items() if re.search(pat,x['t'])]
+SR=[('충북도립교향악단 긴급점검','예술감독의 갑질 의혹을 세 차례에 걸쳐 점검했습니다.',ser(r'^\[긴급점검\] 충북도립교향악단')),
+('단양국유림관리소 기간제 근로자','계약 기간이 남은 기간제 근로자의 조기 종료 문제를 다뤘습니다.',ser(r'단양국유림관리소 기간제 조기 종료')),
+('오창 지식산업센터 건립 논란','중복 투자 논란과 주민 의견을 다뤘습니다.',ser(r'오창 지식산업센터 건립 논란')),
+('마을 이장 제도','일부 이장의 권한 남용과 자치단체의 대응을 다뤘습니다.',ser(r'절대 권력자’ 이장님')),
+('청주시 조직개편','정원 증원과 조직 신설 내용을 정리했습니다.',ser(r'청주시 조직개편 새판 짠다')),
+('충북 지방금고','자치단체 금고의 역할과 차기 금고 경쟁을 다뤘습니다.',ser(r'^\[충북 지방금고 현주소\]')),
+('저출생 위기 극복','충북의 저출생 대응 사업을 차례로 소개했습니다.',ser(r'^\[지역사회가 함께 극복하는 저출생위기\]')),
+('달천, 50주간의 생태기록','창간 36주년 특별기획으로 달천의 생태를 기록했습니다.',ser(r'달천, 50주간의 생태기록')),
+('사연이 있는 고건축 기행','충청의 옛 건축물과 그에 얽힌 역사를 소개했습니다.',ser(r'^\[사연이 있는 고건축 기행\]'))]
+for _t,_d,_n in SR: assert len(_n)>=2,(_t,_n)
+BASE['series.html']=('중부매일 보도 (2026년 4월·8월·11월)',[])
+doc('series.html','기획·연재',f'한 번의 보도로 끝내지 않고 이어서 파고든 기획과 연재 {len(SR)}묶음, {sum(len(x[2]) for x in SR)}건입니다.',grp(SR),'2026년 4월, 8월, 11월에 보도한 회차만 실었습니다. 그 밖의 달에 실린 회차는 빠져 있습니다.')
 # ---------- life
 I=[('에너지바우처','부여','충남','복지','기초생활수급 세대 가운데 노인·영유아·장애인·임산부 등이 있는 세대','1인 세대 29만 5천200원, 4인 이상 세대 70만 1천300원(1년)','12월 31일까지. 다만 연말에 2~3일간 접수를 중단하므로 미리 신청','읍·면 행정복지센터, 복지로. 에너지바우처 통합 상담센터 1600-3190','2026-12-31','1518662'),
 ('노인일자리 참여자 모집','논산','충남','일자리','일하기를 원하는 논산 어르신(모집 인원 4천983명)','공익활동 등 노인일자리 참여','12월 28일까지','논산시 100세행복과','2026-12-28','1517768'),
