@@ -208,10 +208,31 @@ print('기사 없는 지역',[n for n in P if not RA[n]],{n:len(v) for n,v in RA
 def rank(v,n): return 1+sum(x>v[n] for x in v.values())
 def rrow(t,k,u,d=1,s=False):
     v,y=cur(k); a=min(S[k]); f=lambda x:(z(f'{x:+.{d}f}') if s else f'{x:,.{d}f}')+u; return f'<tr><th scope="row">{t}</th><td><b>{f(v[n])}</b> <small>{y}년</small></td><td>{f(S[k][a][n])+f" <small>{a}년</small>" if a!=y else "-"}</td><td>{rank(v,n)}위</td></tr>'
+TOT={'청주':('외국인을 포함한 총인구는 2026년 8월 말 89만 명을 넘었습니다(내국인 86만 215명, 외국인 2만 9,870명, 청주시 집계).','1511476'),'천안':('외국인을 포함한 총인구는 2026년 8월 24일 71만 54명입니다(천안시 집계).','1510267')}
+def med(v): a=sorted(v.values()); return (a[15]+a[16])/2
+def expl(n):
+    o=[]; r1=rank({k:x['y5'] for k,x in P.items()},n); y5=P[n]['y5']; d=P[n]['2026']-P[n]['2021']
+    o.append(f'{nm(n)}의 주민등록 인구는 2021년 {P[n]["2021"]:,}명에서 {ASOF} {P[n]["2026"]:,}명으로 {abs(d):,}명 {"늘었습니다" if d>=0 else "줄었습니다"}. 5년 증감률은 32곳 가운데 {r1}위입니다.')
+    b,by=cur('합계출산율'); a,ay=cur('고령인구비율'); mb,ma=med(b),med(a)
+    o.append(f'합계출산율은 {b[n]:.2f}명으로 32곳 중앙값 {mb:.2f}명보다 {"높고" if b[n]>=mb else "낮고"}, 65세 이상 비율은 {a[n]:.1f}%로 중앙값 {ma:.1f}%보다 {"높습니다" if a[n]>=ma else "낮습니다"}.')
+    m,my=cur('의사수'); c=g('청년순이동률'); mm=med(m)
+    o.append(f'인구 1천 명당 의사는 {m[n]:.1f}명으로 중앙값 {mm:.1f}명보다 {"많습니다" if m[n]>=mm else "적습니다"}. 청년 인구는 {"들어온 사람이 더 많았습니다" if c[n]>0 else "나간 사람이 더 많았습니다" if c[n]<0 else "들어온 사람과 나간 사람이 같았습니다"}(순이동률 {z(f"{c[n]:+.1f}")}%).')
+    if n in TOT: o.insert(1,TOT[n][0]+f' <a href="https://www.jbnews.com/news/articleView.html?idxno={TOT[n][1]}">관련 기사</a>')
+    return '<div class="cbm-ex"><h3 class="cbm-h">한눈에 보기</h3>'+''.join(f'<p>{x}</p>' for x in o)+'<p class="cbm-exn">주민등록 인구는 내국인만 집계한 수치여서, 외국인을 포함한 총인구보다 적습니다.</p></div>'
+def chart(n):
+    ys=['2021','2025','2026']; v=[P[n][y] for y in ys]; lo=min(v)*0.97; hi=max(v); W,H=300,150
+    bar=''.join(f'<rect x="{30+i*90}" y="{20+(H-50)*(1-(x-lo)/(hi-lo)):.1f}" width="56" height="{(H-50)*(x-lo)/(hi-lo)+2:.1f}" rx="3" class="{"b1" if i==2 else "b0"}"/><text x="{58+i*90}" y="{14+(H-50)*(1-(x-lo)/(hi-lo)):.1f}" text-anchor="middle">{x/10000:.1f}만</text><text x="{58+i*90}" y="{H-8}" text-anchor="middle">{y}년</text>' for i,(y,x) in enumerate(zip(ys,v)))
+    a=f'<figure class="cbm-fg"><figcaption>인구 추이 <span>차이가 보이도록 막대 아랫부분을 생략했습니다</span></figcaption><svg viewBox="0 0 {W} {H}" role="img" aria-label="{nm(n)} 인구 추이. 2021년 {v[0]:,}명, 2025년 {v[1]:,}명, 2026년 {v[2]:,}명">{bar}</svg></figure>'
+    K=[('합계출산율','합계출산율','명',2),('65세 이상','고령인구비율','%',1),('1천 명당 의사','의사수','명',1),('빈집 비율','빈집비율','%',1)]; row=''
+    for i,(t,k,u,dd) in enumerate(K):
+        d=g(k); mx=max(d.values()); y=18+i*33
+        row+=f'<text x="0" y="{y+4}">{t}</text><rect x="92" y="{y-7}" width="{150*d[n]/mx:.1f}" height="9" rx="2" class="b1"/><text x="{96+150*d[n]/mx:.1f}" y="{y+2}">{d[n]:.{dd}f}{u}</text><rect x="92" y="{y+4}" width="{150*med(d)/mx:.1f}" height="9" rx="2" class="b0"/><text x="{96+150*med(d)/mx:.1f}" y="{y+13}">{med(d):.{dd}f}{u}</text>'
+    b=f'<figure class="cbm-fg"><figcaption>32곳 중앙값과 비교 <span><i class="b1"></i>{full(n)} <i class="b0"></i>중앙값</span></figcaption><svg viewBox="0 0 {W} {H}" role="img" aria-label="{nm(n)}와 충청 32곳 중앙값의 합계출산율, 65세 이상 비율, 의사 수, 빈집 비율 비교">{row}</svg></figure>'
+    return '<div class="cbm-fgs">'+a+b+'</div>'
 sec=''
 for n in sorted(P,key=full):
     li=[x for x in I if x[1]==n or (x[1]=='대전' and P[n]['시도']=='대전')]
-    sec+=f'<section class="cbm-reg" id="{full(n)}" data-cbm-reg><h2>{nm(n)}</h2><div class="cbm-kpi"><div class="{"" if P[n]["y1"]>=0 else "dn"}"><small>인구</small><b>{P[n]["2026"]:,}명</b><span>1년 {pc(P[n]["y1"])} · 5년 {pc(P[n]["y5"])}</span></div>'+(f'<div><small>{Y}년 예산{"(제출액)" if B[n]["상태"]=="제출" else ""}</small><b>{won(B[n]["2027억"])}</b><span>주민 1인당 {B[n]["1인당만원"]:,}만 원</span></div>' if n in B else '')+f'<div><small>청년 순이동률</small><b>{z(f"{g("청년순이동률")[n]:+.1f}")}%</b><span>32곳 중 {rank(g("청년순이동률"),n)}위</span></div></div>'+(f'<h3 class="cbm-h">생활정보</h3><ul class="cbm-is">{"".join(map(info,li))}</ul>' if li else '')+'<div class="cbm-2"><div><h3 class="cbm-h">지역 지표</h3><div class="cbm-tw"><table class="cbm-t"><thead><tr><th scope="col">항목</th><th scope="col">최근</th><th scope="col">이전</th><th scope="col">32곳 중</th></tr></thead><tbody>'+rrow('합계출산율','합계출산율','명',2)+rrow('학급당 학생(초등)','학급당학생수','명')+rrow('방과후학교 참여율(초등)',AS,'%')+rrow('인구 1천 명당 의사','의사수','명')+rrow('인구 1천 명당 병상','병상수','개')+rrow('병원에 못 간 사람','미충족의료율','%')+rrow('10만 명당 문화시설','문화기반시설','곳')+rrow('빈집 비율','빈집비율','%')+rrow('65세 이상','고령인구비율','%')+'</tbody></table></div></div><div>'+(arts(*RA[n]) if RA[n] else '')+'</div></div></section>'
+    sec+=f'<section class="cbm-reg" id="{full(n)}" data-cbm-reg><h2>{nm(n)}</h2><div class="cbm-kpi"><div class="{"" if P[n]["y1"]>=0 else "dn"}"><small>주민등록 인구</small><b>{P[n]["2026"]:,}명</b><span>1년 {pc(P[n]["y1"])} · 5년 {pc(P[n]["y5"])}</span></div>'+(f'<div><small>{Y}년 예산{"(제출액)" if B[n]["상태"]=="제출" else ""}</small><b>{won(B[n]["2027억"])}</b><span>주민 1인당 {B[n]["1인당만원"]:,}만 원</span></div>' if n in B else '')+f'<div><small>청년 순이동률</small><b>{z(f"{g("청년순이동률")[n]:+.1f}")}%</b><span>32곳 중 {rank(g("청년순이동률"),n)}위</span></div></div>'+expl(n)+chart(n)+(f'<h3 class="cbm-h">생활정보</h3><ul class="cbm-is">{"".join(map(info,li))}</ul>' if li else '')+'<div class="cbm-2"><div><h3 class="cbm-h">지역 지표</h3><div class="cbm-tw"><table class="cbm-t"><thead><tr><th scope="col">항목</th><th scope="col">최근</th><th scope="col">이전</th><th scope="col">32곳 중</th></tr></thead><tbody>'+rrow('합계출산율','합계출산율','명',2)+rrow('학급당 학생(초등)','학급당학생수','명')+rrow('방과후학교 참여율(초등)',AS,'%')+rrow('인구 1천 명당 의사','의사수','명')+rrow('인구 1천 명당 병상','병상수','개')+rrow('병원에 못 간 사람','미충족의료율','%')+rrow('10만 명당 문화시설','문화기반시설','곳')+rrow('빈집 비율','빈집비율','%')+rrow('65세 이상','고령인구비율','%')+'</tbody></table></div></div><div>'+(arts(*RA[n]) if RA[n] else '')+'</div></div></section>'
 BASE['region.html']=(f'인구 {ASOF}, 지표 2024~2026년',[('인구',f'행정안전부 주민등록 인구, {ASOF}'),('예산',f'{Y}년 본예산'),('교육·의료·생활 지표','국가통계포털과 학교알리미. 연도는 각 분야 페이지에 표시')])
 doc('region.html','우리 지역','시·군·구를 고르면 생활정보와 예산, 지역 지표, 관련 기사를 한눈에 볼 수 있습니다.',f'<div class="cbm-rmap" data-cbm-rmap><p class="cbm-rt">지도에서 지역을 누르거나 위에서 시·군·구를 고르십시오.</p>{mapsvg()}{LEG}</div>'+sec,NB+f'순위는 수치가 큰 순서입니다. 인구는 행정안전부({ASOF}), 지표는 국가통계포털과 학교알리미 자료입니다.')
 # ---------- the two blocks
