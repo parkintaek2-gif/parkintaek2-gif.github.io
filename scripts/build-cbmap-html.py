@@ -271,7 +271,7 @@ cat=f'''<!-- 충청 카테고리 기사 목록 위: 충청 변화지도 영역 (
 </div>
 <!-- 충청 변화지도 영역 끝 -->'''
 wrap=lambda b,w,t:f'<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{t}</title>\n<link rel="stylesheet" href="cbmap.css">\n<style>body{{margin:0;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}}main{{max-width:{w}px;margin:24px auto;padding:0 16px;box-sizing:content-box}}</style>\n</head>\n<body>\n<main>\n{b}\n</main>\n{JS("")}\n</body>\n</html>\n'
-inc=lambda b:re.sub(r'href="((?:issues|life|budget|population|education|care|living|region)\.html)',r'href="/cbmap/\1',b)
+inc=lambda b:re.sub(r'href="((?:issues|together|series|life|budget|population|education|care|living|region)\.html)',r'href="/cbmap/\1',b)
 open(OUT+'/include-home.html','w',encoding='utf8').write(inc(home).replace('<!-- 충청 변화지도 입구 끝 -->',JS('/cbmap/')+'\n<!-- 충청 변화지도 입구 끝 -->')+'\n'); open(OUT+'/include-category.html','w',encoding='utf8').write(inc(cat).replace('<!-- 충청 변화지도 영역 끝 -->',JS('/cbmap/')+'\n<!-- 충청 변화지도 영역 끝 -->')+'\n')
 fup=f'''<!-- 「정정 및 반론 보도」 기사 목록 위: 반론·후속보도 시작 -->
 <div class="cbm cbm-fup">
@@ -282,6 +282,14 @@ fup=f'''<!-- 「정정 및 반론 보도」 기사 목록 위: 반론·후속보
 <p class="cbm-src">{FUPN}</p>
 </div>
 <!-- 반론·후속보도 끝 -->'''
+art='''<!-- 기사 화면 본문 아래: 충청 변화지도 연결 시작 -->
+<div style="margin:24px 0;padding:16px 18px;border:1px solid #e5e5e5;border-left:4px solid #e8730c;border-radius:6px;font-size:15px;line-height:1.6">
+<strong style="display:block;font-size:16px;margin-bottom:4px">충청 변화지도</strong>
+<span style="color:#555">우리 지역의 인구, 예산, 교육, 의료 지표와 관련 기사를 지도에서 볼 수 있습니다.</span>
+<div style="margin-top:8px"><a href="/cbmap/region.html" style="color:#b85300;text-decoration:underline;margin-right:14px">우리 지역 보기</a><a href="/cbmap/issues.html" style="color:#b85300;text-decoration:underline;margin-right:14px">충청 쟁점</a><a href="/cbmap/together.html" style="color:#b85300;text-decoration:underline;margin-right:14px">함께 사는 충청</a><a href="/cbmap/series.html" style="color:#b85300;text-decoration:underline">기획·연재</a></div>
+</div>
+<!-- 충청 변화지도 연결 끝 -->'''
+open(OUT+'/include-article.html','w',encoding='utf8').write(art+'\n')
 open(OUT+'/include-followup.html','w',encoding='utf8').write(inc(fup)+'\n'); open(OUT+'/preview-followup.html','w',encoding='utf8').write(wrap(fup,840,'정정 및 반론 보도 상단'))
 open(OUT+'/include-home-mobile.html','w',encoding='utf8').write(inc(mob)+'\n'); open(OUT+'/preview-home-mobile.html','w',encoding='utf8').write(wrap(mob,390,'모바일 첫 화면 지도'))
 open(OUT+'/preview-home.html','w',encoding='utf8').write(wrap(home,1180,'첫 화면 지역소식 입구')); open(OUT+'/preview-category.html','w',encoding='utf8').write(wrap(cat,840,'충청 카테고리 상단 영역'))
