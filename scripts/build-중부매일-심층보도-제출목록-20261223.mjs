@@ -6,7 +6,7 @@ const 글 = fs.readFileSync('scripts/build-중부매일-심사3개월-평가-202
 const 심층 = new Function('return ' + 글.match(/const 심층 = (\[[\s\S]*?\n\]);/)[1])();
 const 목 = new Map(['04', '08', '11'].flatMap((m) => JSON.parse(fs.readFileSync('docs/자국/중부매일-심사3개월-20261223/목록-' + m + '.json', 'utf8'))).map((x) => [x.n, x]));
 const 메일 = new Map(JSON.parse(fs.readFileSync('docs/자국/중부매일-심층보도-판정-5-20261217.json', 'utf8')).rows.map((r) => [r.n, r.em]));
-for (const [n, e] of Object.entries({})) if (!메일.get(n)) 메일.set(n, e);   // 공개 페이지에서 읽은 주소
+for (const [n, e] of Object.entries({ 1515609: "sdb8709@jbnews.com", 1503165: "newsyja@jbnews.com" })) if (!메일.get(n)) 메일.set(n, e);   // 공개 페이지에서 읽은 주소
 const 예비 = [['사회', 1503200], ['경제', 1501801], ['사회', 1501585], ['경제', 1502000], ['사회', 1503264], ['사회', 1503293], ['사회', 1510437], ['경제', 1510224], ['사회', 1508750], ['경제', 1515049], ['스포츠', 1509291], ['스포츠', 1509211], ['생활/문화', 1516899], ['생활/문화', 1515499], ['스포츠', 1515584], ['사회', 1516630]];
 메일.set("1515280", "koomlin@jbnews.com"); for (const [n, e] of [["1508816", "rncjf61"], ["1508815", "swon247"], ["1509821", "rncjf61"], ["1515049", "pgija"], ["1515573", "starj3522"], ["1515403", "tpa_red"], ["1510546", "tpa_red"], ["1516630", "tpa_red"], ["1516836", "swon247"]]) if (!메일.get(n)) 메일.set(n, e + "@jbnews.com");
 // 우리 문서 금지어가 든 기사 제목 둘은 줄여 적는다. 제출할 때는 기사 URL 의 제목을 그대로 옮긴다.
