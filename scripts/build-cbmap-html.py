@@ -87,8 +87,9 @@ def doc(f,title,desc,body,src):
 <p class="cbm-crumb"><a href="https://www.jbnews.com/news/articleList.html?sc_section_code=S1N32&amp;view_type=sm">충청</a> <i>›</i> 충청 변화지도 <i>›</i> <b>{e(title)}</b></p>
 <div class="cbm-head"><div><h2>{e(title)}</h2><p>{e(desc)}</p></div>{pick}</div>
 {nav(f)}
+<p class="cbm-up"><b>자료 갱신</b> {UPD}{" · <b>기준</b> "+BASE[f][0] if f in BASE else ""}</p>
 {body}
-<p class="cbm-src">{src if "자료 갱신" in src else src+" "+UP}</p>
+<div class="cbm-srcb"><h3>출처와 기준</h3><p class="cbm-src">{src if "자료 갱신" in src else src+" "+UP}</p>{"<ul>"+"".join(f"<li><b>{a}</b> {b}</li>" for a,b in BASE[f][1])+"</ul>" if f in BASE and BASE[f][1] else ""}<p class="cbm-log"><b>갱신 기록</b> {" / ".join(d+": "+t for d,t in LOG)}</p></div>
 </div>
 {JS("")}
 <!-- 충청 변화지도 본문 끝 -->
@@ -96,7 +97,9 @@ def doc(f,title,desc,body,src):
 </html>
 '''
     open(f'{OUT}/{f}','w',encoding='utf8').write(h)
-UP='자료 갱신 2026년 12월 24일.'
+UPD='2026년 12월 25일'; UP=f'자료 갱신 {UPD}.'
+LOG=[('2026년 12월 25일','인구(2026년 11월), 2027년 예산, 교육·의료·생활 통계, 생활정보와 쟁점을 정리했습니다.')]
+BASE={}
 def cur(k): y=max(S[k]); return S[k][y],y
 def bars(t,v,unit,yr,d=1,sign=False,note='',hi='높은 3곳',lo='낮은 3곳'):
     assert len(v)==32; o=sorted(v,key=lambda n:-v[n]); m=max(abs(x) for x in v.values()); f=lambda x:(z(f'{x:+.{d}f}') if sign else f'{x:,.{d}f}')+unit
@@ -115,6 +118,7 @@ def stance(x): return f'<li class="k-{x[0]}"><em>{KD[x[0]]}</em><b>{e(x[1])}</b>
 def issue(i):
     ns=list(dict.fromkeys([i['nn']]+[x[3] for x in i['s']]+[x[2] for x in i['h']])); al=''.join(f'<li>{ln(n)}<small>{e(QA[n]["a"])} 기자 · {QA[n]["d"]}</small></li>' for n in sorted(ns,key=lambda n:QA[n]['d'],reverse=True))
     return f'<section class="cbm-issue" id="{i["id"]}"><p class="cbm-ir">{e(i["r"])}</p><h3>{e(i["t"])}</h3><p class="cbm-iq">{e(i["q"])}</p><p class="cbm-now"><b>지금 상황</b>{e(i["now"])}</p><ul class="cbm-st">{"".join(map(stance,i["s"]))}</ul><h4>지나온 과정</h4><ol class="cbm-ho">'+''.join(f'<li><time>{d}</time>{ln(n,e(t))}</li>' for d,t,n in i['h'])+f'</ol><details><summary>관련 기사 {len(ns)}건</summary><ul class="cbm-al">{al}</ul></details>'+(f'<p class="cbm-op"><b>사설·칼럼</b>{" ".join(ln(n) for n in i["op"])}</p>' if i['op'] else '')+'</section>'
+BASE['issues.html']=('중부매일 보도',[])
 doc('issues.html','충청 쟁점',f'충청의 의견이 갈리는 {len(ISSUES)}가지 현안을 찬성과 반대, 조건을 붙인 의견까지 나란히 정리했습니다.','<ul class="cbm-toc">'+''.join(f'<li><a href="#{i["id"]}">{e(i["t"])}</a></li>' for i in ISSUES)+'</ul>'+''.join(map(issue,ISSUES)),f'입장은 중부매일 기사에 실린 내용을 요약했습니다. 날짜는 일이 있었던 날이거나 보도한 날입니다. 사설과 칼럼은 의견이므로 따로 표시했습니다. {UP}')
 FUP='<h3 class="cbm-h3">답변과 반박</h3><ul class="cbm-rp">'+''.join(f'<li><h4>{e(x["t"])}</h4><div><p><b>{e(x["f"])}</b>{e(x["ft"])} {ln(x["fn"],"기사")}</p><p class="o"><b>{e(x["o"])}</b>{e(x["ot"])} {ln(x["on"],"기사")}</p></div></li>' for x in REPLY)+'</ul><h3 class="cbm-h3">보도 뒤에 달라진 일</h3><ul class="cbm-rp">'+''.join(f'<li><h4>{e(x["t"])}</h4><div><p><b>보도</b>{e(x["b"])} {ln(x["l"][0][1],"기사")}</p><p class="o"><b>그 뒤</b>{e(x["a"])} {ln(x["l"][1][1],"기사")}</p></div></li>' for x in AFTER)+'</ul><h3 class="cbm-h3">2026년에 바로잡은 기록</h3><ul class="cbm-rp">'+''.join(f'<li><h4>{d}</h4><div><p><b>{e(t)}</b>{e(w)}</p><p class="o"><b>조치</b>{e(a)}{" "+ln(n,"반론보도") if n else ""}</p></div></li>' for d,t,w,a,n in FIX)+'</ul>'
 FUPN=f'「그 뒤」는 보도한 다음에 있었던 일입니다. 보도 외에 다른 이유가 함께 작용했을 수 있습니다. {UP}'
@@ -138,20 +142,26 @@ def info(x):
     a=find(x[9]); t,g,s,k,who,what,when,ask,end=x[:9]; return f'<li class="cbm-i" data-s="{s}" data-k="{k}" data-end="{end}"><p class="cbm-tag"><b>{k}</b>{g}</p><h3>{t}</h3><dl><dt>대상</dt><dd>{who}</dd><dt>혜택</dt><dd>{what}</dd><dt>기간</dt><dd class="on">{when}</dd><dt>{"장소" if t.endswith("축제") else "배부처" if "시티패스" in t else "신청·문의"}</dt><dd>{ask}</dd></dl><a class="cbm-ia" href="{url(a["n"])}"><small>관련 기사</small>{e(a["t"])}</a></li>'
 I.sort(key=lambda x:x[8]); chip=lambda g,vs:f'<div class="cbm-chips" data-cbm-filter="{g}"><button type="button" class="on" data-v="">전체</button>'+''.join(f'<button type="button" data-v="{v}">{v}</button>' for v in vs)+'</div>'
 bi=[('괴산',20,'2027년 시작'),('단양',17,'2027년 시작'),('영동',16,'2027년 시작'),('서천',16,'2027년 시작'),('금산',15,'2027년 시작')]
+BASE['life.html']=('기사가 나간 날',[])
 doc('life.html','생활정보','지금 신청하거나 곧 이용할 수 있는 충청의 생활정보를 중부매일 기사와 함께 모았습니다.',chip('s',[s for s in SD if any(x[2]==s for x in I)])+chip('k',[k for k in KW if any(x[3]==k for x in I)])+f'<ul class="cbm-is">{"".join(map(info,I))}</ul><p class="cbm-empty" hidden>조건에 맞는 정보가 없습니다.</p><section class="cbm-box"><h3>{Y}년 새로 시작하는 농어촌 기본소득, 군마다 얼마나 다른가</h3><ul class="cbm-bi">'+''.join(f'<li><span>{full(a)}</span><em><i style="width:{b*5}%"></i></em><b>월 {b}만 원</b></li>' for a,b,c in bi)+f'</ul><p class="cbm-note">{Y}년에 새로 시작하는 5개 군의 주민 1인당 지급액입니다. 옥천군과 보은군, 청양군은 이미 시행하고 있습니다.</p></section>'+arts('1518668','1517603','1518503','1518061','1517752'),'기간과 금액은 기사가 나간 날을 기준으로 적었습니다. 신청 전에 해당 기관에 확인하십시오. 마감이 지난 정보는 자동으로 숨깁니다.')
 # ---------- budget
 won=lambda v:(f'{v//10000}조 {v%10000:,}억 원' if v%10000 else f'{v//10000}조 원') if v>=10000 else f'{v:,}억 원'
 sg=sorted([n for n in B if P[n]['시도']!='대전' and n!='세종'],key=lambda n:-B[n]['1인당만원']); dj=sorted([n for n in B if P[n]['시도']=='대전'],key=lambda n:-B[n]['1인당만원'])+['세종']
 br=lambda ns:[[rl(n),(won(B[n]['2027억'])+('<sup>*</sup>' if B[n]['상태']=='제출' else ''),B[n]['2027억']),(f'{B[n]["1인당만원"]:,}만 원',B[n]['1인당만원'])] for n in ns]
-doc('budget.html',f'{Y}년 예산',f'충청 시·군·구의 {Y}년 예산과 주민 1인당 금액을 비교합니다.',f'<div class="cbm-kpi"><div><small>예산이 가장 큰 곳</small><b>청주시</b><span>{won(B["청주"]["2027억"])}</span></div><div><small>주민 1인당 예산이 가장 많은 군</small><b>{full(sg[0])}</b><span>{B[sg[0]]["1인당만원"]:,}만 원</span></div><div><small>대전 초등학교 급식 지원 단가</small><b>한 끼 4,107원</b><span>2026년보다 534원 인상</span></div></div><div class="cbm-2"><div><h3 class="cbm-h">시·군</h3>'+table(['지역',f'{Y}년 예산','주민 1인당'],br(sg),'항목 이름을 누르면 순서가 바뀝니다.')+'</div><div><h3 class="cbm-h">대전 자치구와 세종시</h3>'+table(['지역',f'{Y}년 예산','주민 1인당'],br(dj),'시·군과 맡은 일이 달라 따로 비교합니다.')+f'<section class="cbm-box"><h3>청주시 예산이 크게 늘어난 이유</h3><p>청주시의 {Y}년 예산은 2026년 본예산보다 약 59% 많습니다. SK하이닉스가 내는 지방소득세가 크게 늘었기 때문입니다.</p></section>'+arts('1516301','1518674','1518261','1518508','1516817','1518446')+'</div></div>',f'* 표시는 의회에 제출한 금액이고, 나머지는 의회가 의결한 금액입니다. 홍성군과 청양군은 기금을 뺀 금액입니다. 홍성군과 청양군은 기금을 뺀 금액이고, 대전 동구는 금액이 확인되면 추가합니다. 인구는 행정안전부 주민등록 인구({ASOF}) 기준입니다.')
+BASE['budget.html']=(f'{Y}년 본예산, 인구 {ASOF}',[('예산',f'각 시·군·구의 {Y}년 본예산 총액. 의회 의결 28곳, 의회 제출 3곳'),('주민 1인당 예산',f'예산을 행정안전부 주민등록 인구({ASOF})로 나눈 값')])
+doc('budget.html',f'{Y}년 예산',f'충청 시·군·구의 {Y}년 예산과 주민 1인당 금액을 비교합니다.',f'<div class="cbm-kpi"><div><small>예산이 가장 큰 곳</small><b>청주시</b><span>{won(B["청주"]["2027억"])}</span></div><div><small>주민 1인당 예산이 가장 많은 군</small><b>{full(sg[0])}</b><span>{B[sg[0]]["1인당만원"]:,}만 원</span></div><div><small>대전 초등학교 급식 지원 단가</small><b>한 끼 4,107원</b><span>2026년보다 534원 인상</span></div></div><div class="cbm-2"><div><h3 class="cbm-h">시·군</h3>'+table(['지역',f'{Y}년 예산','주민 1인당'],br(sg),'항목 이름을 누르면 순서가 바뀝니다.')+'</div><div><h3 class="cbm-h">대전 자치구와 세종시</h3>'+table(['지역',f'{Y}년 예산','주민 1인당'],br(dj),'시·군과 맡은 일이 달라 따로 비교합니다.')+f'<section class="cbm-box"><h3>청주시 예산이 크게 늘어난 이유</h3><p>청주시의 {Y}년 예산은 2026년 본예산보다 약 59% 많습니다. SK하이닉스가 내는 지방소득세가 크게 늘었기 때문입니다.</p></section>'+arts('1516301','1518674','1518261','1518508','1516817','1518446')+'</div></div>',f'* 표시는 의회에 제출한 금액이고, 나머지는 의회가 의결한 금액입니다. 홍성군과 청양군은 기금을 뺀 금액이고, 대전 동구는 금액이 확인되면 추가합니다. 예산은 각 시·군·구가 발표한 2027년 본예산 총액이며 언론 보도로 확인했습니다. 인구는 행정안전부 주민등록 인구({ASOF}) 기준입니다.')
 # ---------- population
 r1=sorted(P,key=lambda n:-P[n]['y1']); rn=sorted(P,key=lambda n:-P[n]['n1']); up=sum(v['y1']>0 for v in P.values()); k4=lambda l,n,v,c='':f'<div class="{c}"><small>{l}</small><b>{nm(n)}</b><span>{v}</span></div>'
 f2=lambda n:f'{pc(P[n]["y1"])} ({P[n]["n1"]:+,}명)'
+BASE['population.html']=(f'행정안전부 주민등록 인구 {ASOF}',[('인구',f'행정안전부 주민등록 인구, {ASOF}'),('1년·5년 증감','2025년 11월, 2021년 11월과 비교'),('지도 경계','통계청 행정구역 경계')])
 doc('population.html','인구',f'충청 32곳 가운데 1년 사이 인구가 늘어난 곳은 {up}곳입니다.',f'<div class="cbm-kpi k4">{k4("인구 증가율 1위",r1[0],f2(r1[0]))}{k4("증가 인원 1위",rn[0],f2(rn[0]))}{k4("인구 감소율 1위",r1[-1],f2(r1[-1]),"dn")}{k4("감소 인원 1위",rn[-1],f2(rn[-1]),"dn")}</div><div class="cbm-2 m"><div class="cbm-mb">{mapsvg()}{LEG}<p class="cbm-tip" aria-live="polite">지도에서 지역을 누르면 자세한 내용이 열립니다.</p></div><div>'+table(['지역','인구','1년 증감률','1년 증감 인원','5년 증감률'],[[rl(n),(f'{P[n]["2026"]:,}',P[n]['2026']),(f'<b class="{"up" if P[n]["y1"]>0 else "dn"}">{pc(P[n]["y1"])}</b>',P[n]['y1']),(f'{P[n]["n1"]:+,}',P[n]['n1']),(pc(P[n]['y5']),P[n]['y5'])] for n in r1],'항목 이름을 누르면 순서가 바뀝니다.')+'</div></div>'+arts('1518832','1517752','청주시, 신규 아파트 입주 발맞춰'),f'행정안전부 주민등록 인구, {ASOF} 기준. 1년 전은 2025년 11월, 5년 전은 2021년 11월입니다. 지도 경계는 통계청 자료입니다.')
 # ---------- education, care, living
 el={n:(S['초등학생수']['2026'][n]/S['초등학생수']['2021'][n]-1)*100 for n in P}; AS,CK='방과후학교 참여율(초등)','급식 조리인력 1명당 학생(초등)'; g=lambda k:cur(k)[0]; NB='수치가 높다고 꼭 좋은 것은 아닙니다. '
+BASE['education.html']=('2026년',[('학급당 학생 수, 초등학생 수',f'국가통계포털, {cur("학급당학생수")[1]}년. 5년 변화는 2021년과 비교'),('방과후학교 참여율, 급식 조리인력, 급식 먹는 초등학생','학교알리미 공시, 2026년. 학교별 수치를 지역별로 합산')])
 doc('education.html','교육',f'초등학생 수는 5년 사이 32곳 가운데 {sum(x<0 for x in el.values())}곳에서 줄었습니다.','<div class="cbm-cs">'+bars('학급당 학생 수(초등)',g('학급당학생수'),'명','2026년')+bars('초등학생 수 5년 변화',el,'%','2021~2026년',1,True,'','늘었거나 덜 줄어든 3곳','많이 줄어든 3곳')+bars('방과후학교 참여율(초등)',g(AS),'%','2026년')+bars('급식 조리인력 1명당 학생(초등)',g(CK),'명','2026년')+'</div>'+stats([('학급당 학생',g('학급당학생수'),'명',1,0),('초등학생 5년 변화',el,'%',1,1),('방과후학교 참여율',g(AS),'%',1,0),('조리인력 1명당 학생',g(CK),'명',1,0),('급식 먹는 초등학생',U,'명',0,0)],0)+arts('1518446','충북 초등생 2만2천명 여름방학','1516583'),NB+'학급과 학생 수는 국가통계포털, 방과후학교와 급식은 학교알리미 공시를 지역별로 합쳐 계산했습니다.')
+BASE['care.html']=('2025년',[('의사, 병상',f'국가통계포털, {cur("의사수")[1]}년. 인구 1천 명당'),('어린이집',f'국가통계포털, {cur("보육시설")[1]}년. 0~5세 1천 명당'),('병원에 못 간 사람 비율',f'국가통계포털, {cur("미충족의료율")[1]}년. 표본조사')])
 doc('care.html','의료와 돌봄','의사와 병상, 어린이집이 지역마다 얼마나 다른지 비교합니다.','<div class="cbm-cs">'+bars('인구 1천 명당 의사',g('의사수'),'명','2025년')+bars('인구 1천 명당 병상',g('병상수'),'개','2025년',1,False,'요양병원 병상이 많은 지역은 수치가 높게 나올 수 있습니다.')+bars('0~5세 1천 명당 어린이집',g('보육시설'),'곳','2025년',1,False,'아이가 적은 지역은 수치가 높게 나올 수 있습니다.')+bars('병원에 못 간 사람 비율',g('미충족의료율'),'%','2025년',1,False,'최근 1년 동안 병원에 가야 했지만 못 간 적이 있는 사람')+'</div>'+stats([('1천 명당 의사',g('의사수'),'명',1,0),('1천 명당 병상',g('병상수'),'개',1,0),('0~5세 1천 명당 어린이집',g('보육시설'),'곳',1,0),('병원에 못 간 사람 비율',g('미충족의료율'),'%',1,0)],0)+arts('단양군보건의료원 개원 2년','1518259','1518372'),NB+'국가통계포털 시·군·구 통계입니다. 병원에 못 간 사람 비율은 표본조사라 오차가 있습니다.')
+BASE['living.html']=('2024~2025년',[('문화시설',f'국가통계포털, {cur("문화기반시설")[1]}년. 인구 10만 명당'),('빈집 비율',f'국가통계포털, {cur("빈집비율")[1]}년'),('청년 순이동률',f'국가통계포털, {cur("청년순이동률")[1]}년. 19~34세'),('65세 이상 인구 비율',f'국가통계포털, {cur("고령인구비율")[1]}년')])
 doc('living.html','생활환경','문화시설과 빈집, 청년의 이동을 지역별로 비교합니다.','<div class="cbm-cs">'+bars('인구 10만 명당 문화시설',g('문화기반시설'),'곳','2024년',1,False,'인구가 적은 지역은 수치가 높게 나올 수 있습니다.')+bars('빈집 비율',g('빈집비율'),'%','2025년',1,False,'조사일에 비어 있던 집의 비율입니다. 입주를 앞둔 새 아파트도 포함합니다.')+bars('청년 순이동률(19~34세)',g('청년순이동률'),'%','2025년',1,True,'0보다 크면 들어온 청년이 나간 청년보다 많다는 뜻입니다.')+bars('65세 이상 인구 비율',g('고령인구비율'),'%','2025년')+'</div>'+stats([('10만 명당 문화시설',g('문화기반시설'),'곳',1,0),('빈집 비율',g('빈집비율'),'%',1,0),('청년 순이동률',g('청년순이동률'),'%',1,1),('65세 이상',g('고령인구비율'),'%',1,0)],0)+arts('1518283','아산시, 서부권 도서관·교육센터','1518243'),NB+'국가통계포털 시·군·구 통계입니다. 문화시설은 도서관, 박물관, 미술관, 문예회관 등입니다.')
 # ---------- region
 RA={}
@@ -172,6 +182,7 @@ sec=''
 for n in sorted(P,key=full):
     li=[x for x in I if x[1]==n or (x[1]=='대전' and P[n]['시도']=='대전')]
     sec+=f'<section class="cbm-reg" id="{full(n)}" data-cbm-reg><h2>{nm(n)}</h2><div class="cbm-kpi"><div class="{"" if P[n]["y1"]>=0 else "dn"}"><small>인구</small><b>{P[n]["2026"]:,}명</b><span>1년 {pc(P[n]["y1"])} · 5년 {pc(P[n]["y5"])}</span></div>'+(f'<div><small>{Y}년 예산{"(제출액)" if B[n]["상태"]=="제출" else ""}</small><b>{won(B[n]["2027억"])}</b><span>주민 1인당 {B[n]["1인당만원"]:,}만 원</span></div>' if n in B else '')+f'<div><small>청년 순이동률</small><b>{z(f"{g("청년순이동률")[n]:+.1f}")}%</b><span>32곳 중 {rank(g("청년순이동률"),n)}위</span></div></div>'+(f'<h3 class="cbm-h">생활정보</h3><ul class="cbm-is">{"".join(map(info,li))}</ul>' if li else '')+'<div class="cbm-2"><div><h3 class="cbm-h">지역 지표</h3><div class="cbm-tw"><table class="cbm-t"><thead><tr><th scope="col">항목</th><th scope="col">최근</th><th scope="col">이전</th><th scope="col">32곳 중</th></tr></thead><tbody>'+rrow('합계출산율','합계출산율','명',2)+rrow('학급당 학생(초등)','학급당학생수','명')+rrow('방과후학교 참여율(초등)',AS,'%')+rrow('인구 1천 명당 의사','의사수','명')+rrow('인구 1천 명당 병상','병상수','개')+rrow('병원에 못 간 사람','미충족의료율','%')+rrow('10만 명당 문화시설','문화기반시설','곳')+rrow('빈집 비율','빈집비율','%')+rrow('65세 이상','고령인구비율','%')+'</tbody></table></div></div><div>'+(arts(*RA[n]) if RA[n] else '')+'</div></div></section>'
+BASE['region.html']=(f'인구 {ASOF}, 지표 2024~2026년',[('인구',f'행정안전부 주민등록 인구, {ASOF}'),('예산',f'{Y}년 본예산'),('교육·의료·생활 지표','국가통계포털과 학교알리미. 연도는 각 분야 페이지에 표시')])
 doc('region.html','우리 지역','시·군·구를 고르면 생활정보와 예산, 지역 지표, 관련 기사를 한눈에 볼 수 있습니다.',f'<div class="cbm-rmap" data-cbm-rmap><p class="cbm-rt">지도에서 지역을 누르거나 위에서 시·군·구를 고르십시오.</p>{mapsvg()}{LEG}</div>'+sec,NB+f'순위는 수치가 큰 순서입니다. 인구는 행정안전부({ASOF}), 지표는 국가통계포털과 학교알리미 자료입니다.')
 # ---------- the two blocks
 def top(v): return max(v,key=lambda n:v[n])
@@ -183,7 +194,7 @@ near=''.join(f'<li data-end="{x[8]}"><a href="life.html"><b>{x[1]} {x[0].replace
 home=f'''<!-- 첫 화면 「지역소식」 제목 아래: 충청 변화지도 입구 (폭 1180px) 시작 -->
 <div class="cbm cbm-home">
 <a class="cbm-hl-a" href="population.html"><small>충청 변화지도</small><strong>우리 지역은<br>얼마나 변했나</strong><span>충청 32곳의 인구와 {Y}년 예산, 생활정보를 <br>기사와 함께 비교합니다</span></a>
-<div class="cbm-hm">{mapsvg(True,"dark")}<p class="cbm-cap">지도 색은 1년 인구 증감률입니다. 주황색은 증가, 회색은 감소입니다.</p></div>
+<div class="cbm-hm">{mapsvg(True,"dark")}<p class="cbm-cap">지도 색은 1년 인구 증감률입니다. 주황색은 증가, 회색은 감소입니다. <span class="cbm-asof">행정안전부 {ASOF} 기준 · 자료 갱신 {UPD}</span></p></div>
 <div class="cbm-hr">{roll}{pick}<ul>{"".join(f'<li><a href="{f}">{t}</a></li>' for f,t,_ in MENU)}</ul></div>
 </div>
 <!-- 충청 변화지도 입구 끝 -->'''
@@ -191,13 +202,13 @@ mob=f'''<!-- 모바일 첫 화면 「중부매일TV」 위: 충청 변화지도 
 <div class="cbm cbm-mob">
 <h2><a href="population.html">충청 변화지도</a></h2>
 {mapsvg(True,"dark")}
-<p class="cbm-cap">지도 색은 1년 인구 증감률입니다. 주황색은 증가, 회색은 감소입니다.</p>
+<p class="cbm-cap">지도 색은 1년 인구 증감률입니다. 주황색은 증가, 회색은 감소입니다. <span class="cbm-asof">행정안전부 {ASOF} 기준 · 자료 갱신 {UPD}</span></p>
 </div>
 <!-- 모바일 충청 변화지도 끝 -->'''
 cat=f'''<!-- 충청 카테고리 기사 목록 위: 충청 변화지도 영역 (폭 840px, 정치 카테고리의 list-top 자리) 시작 -->
 <div class="cbm cbm-cat">
 <div class="cbm-ch"><div><h2>충청 변화지도</h2><p>충청 32곳의 변화와 생활정보를 기사와 함께 봅니다</p></div>{pick}</div>
-<div class="cbm-cb"><div class="cbm-cm">{mapsvg()}{roll}{LEG}</div>
+<div class="cbm-cb"><div class="cbm-cm">{mapsvg()}{roll}{LEG}<p class="cbm-asof2">행정안전부 {ASOF} 기준 · 자료 갱신 {UPD}</p></div>
 <div class="cbm-cr"><ul class="cbm-menu">{"".join(f'<li><a href="{f}"><b>{t}</b><span>{d}</span></a></li>' for f,t,d in MENU)}</ul><div class="cbm-near"><h3>지금 챙길 생활정보</h3><ul>{near}</ul></div></div></div>
 </div>
 <!-- 충청 변화지도 영역 끝 -->'''
