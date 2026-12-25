@@ -48,6 +48,7 @@ import { 이웃고르기 } from '../../lib/japan-company-page.mjs';
    ⚠ 「잇달아」는 «가장 최근부터» 센다 — 옛날에 흑자였다가 지금 적자면 그 줄은 끊긴 것이다. */
 import { 이은흑자해, 이은적자해, 해마다늘었나, 해줄 } from '../../lib/profit-streak.mjs';
 /* 🔴 화면에 한국어를 내지 않는다 — 자료의 업종이 한글이라 그대로 새던 자리다 */
+import { 모든행, 업종목록 } from '../../lib/industry-pages';
 import { 업종말, 업종주소 } from '../../lib/sector-en.mjs';
 /* 🔴 [2026-10-27 · 1번, 5번 지시] 증권사 리서치 — /v1/research 에 496개사가 있는데 이 지면엔 한 줄도 없었다.
    scripts/build-company-research.mjs 가 만든다(한글 없음·없는 값은 null). ⛔ 판정이 아니라 분포만 낸다 */
@@ -151,6 +152,11 @@ export async function getStaticPaths() {
 
 const { code, nameEn, nameKo, market, sector, sectorSlug, 줄들, 흑자기록, 사람, 대표들, 설립일, 주주, 공시, 같은업종, 업종회사수, 리서치, 매출없음, 업종지면 } = Astro.props as any;
 const 리서치메타 = (리서치표 as any)._meta;
+
+/* [2026-12-26 · 5번] 업종 수치표(/data/industry/<slug>)로 가는 링크.
+   자료(korea-valuation-tape)에 이 회사가 있고, 그 업종의 지면이 실제로 나올 때만 그린다. */
+const 업종행 = 모든행().find((r) => r.ticker === code) ?? null;
+const 업종자료 = 업종행?.industryEn ? (업종목록().find((x) => x.열쇠 === 업종행.industryEn) ?? null) : null;
 
 const 마지막 = 줄들[줄들.length - 1] ?? null;
 const 처음해 = 줄들[0]?.year ?? null;
@@ -636,6 +642,13 @@ const jsonLd = {
           {같은업종.map((p: any) => (<li><a href={`/company/${p.slug}`}>{p.name}</a></li>))}
         </ul>
         {sectorSlug && <p><a class="more" href={`/sector/${sectorSlug}`}>See the whole {sector} list →</a></p>}
+      </section>
+    )}
+
+    {업종자료 && (
+      <section>
+        <h2>Valuation table for this industry</h2>
+        <p><a class="more" href={`/data/industry/${업종자료.slug}`}>{업종자료.영문}: market cap, PER, PBR and ROE for {업종자료.곳} listed companies →</a></p>
       </section>
     )}
 
