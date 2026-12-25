@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+// Trial score for the Naver review with the website work reflected, item by item. node <this> <out.docx>
+import fs from 'node:fs'; import { createRequire } from 'node:module';
+const D = createRequire(import.meta.url)('docx'); const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, ShadingType, BorderStyle, VerticalAlign, PageOrientation } = D;
+const F = '맑은 고딕', NAVY = '1D3A6B';
+const t = (s, o = {}) => new TextRun({ text: s, font: F, size: o.size || 19, bold: o.bold, color: o.color });
+const p = (s, o = {}) => new Paragraph({ alignment: o.align, keepNext: o.keepNext, spacing: { after: o.after ?? 90, before: o.before ?? 0, line: 300 }, children: [t(s, o)] });
+const h = (s) => p(s, { size: 23, bold: true, color: NAVY, before: 260, after: 110, keepNext: true });
+const bd = { style: BorderStyle.SINGLE, size: 4, color: 'BFBFBF' };
+const cell = (c, w, hd, left) => { const o = typeof c === 'object' ? c : { g: c }; return new TableCell({ width: { size: w, type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER, margins: { top: 30, bottom: 30, left: 90, right: 90 }, borders: { top: bd, bottom: bd, left: bd, right: bd }, shading: hd ? { type: ShadingType.CLEAR, fill: NAVY, color: 'auto' } : o.y ? { type: ShadingType.CLEAR, fill: 'FFF2CC', color: 'auto' } : undefined, children: String(o.g).split('\n').map((l) => new Paragraph({ alignment: left && !hd ? AlignmentType.LEFT : AlignmentType.CENTER, spacing: { line: 270 }, children: [t(l, { size: 17, bold: hd || o.b, color: hd ? 'FFFFFF' : undefined })] })) }); };
+const tb = (W, rows, leftCols = []) => new Table({ width: { size: W.reduce((a, b) => a + b, 0), type: WidthType.DXA }, columnWidths: W, rows: rows.map((r, i) => { if (r.length !== W.length) throw new Error('칸 수 ' + JSON.stringify(r)); return new TableRow({ tableHeader: i === 0, cantSplit: true, children: r.map((c, j) => cell(c, W[j], i === 0, leftCols.includes(j))) }); }) });
+const y = (g) => ({ g, y: true, b: true });
+const N = ['A-1 사실 검증, 사실·의견 분리', 'A-2 출처·취재원의 투명성', 'A-3 제작 정보 표기', 'B-1 사회적 의제·여론 형성', 'B-2 선정적·자극적 보도 제한', 'B-3 피해자 보호', 'C-1 보도의 균형', 'C-2 반론 기회 부여', 'D-1 약자·소수자 입장 배려', 'D-2 의제와 시각 다양성', 'E 지역성', 'F-1 제목·본문 일치, 교열', 'F-2 전재·번역의 투명성', 'F-3 후속 조치', 'G-1 새로운 사실 발굴', 'G-2 완성도 높은 구성', 'G-3 깊이 있는 맥락', 'G-4 입체적 취재·균형성', 'G-5 공익적 성과', 'H 광고윤리', 'I 이용자 편의성'];
+const B = [2, 2, 1, 2, 2, 1, 2, 2, 2, 2, 4, 1, 1, 1, 2, 2, 2, 2, 2, 10, 5];
+const V = { u: [1.2, 1.2, 0.6, 1.2, 1.2, 0.6, 0.92, 1.28, 1.28, 1.28, 2.8, 0.4, 0.6, 0.8, 1.2, 1.2, 1.2, 1.28, 1.2, 10, 3.35],
+  a: [1.2, 1.2, 0.6, 1.2, 1.2, 0.6, 0.8, 1.2, 1.4, 0.8, 2.8, 0.4, 0.6, 0.7, 1.2, 1.2, 1.2, 1.4, 1.2, 10, 4.7],
+  b: [1.2, 1.2, 0.6, 1.2, 1.2, 0.6, 1.2, 1.2, 1.2, 1.2, 3.2, 0.4, 0.6, 0.8, 1.2, 1.2, 1.2, 1.2, 1.2, 6.7, 3.35],
+  j: [1.2, 1.2, 0.6, 1.2, 1.2, 0.6, 1.0, 1.2, 1.2, 1.2, 2.8, 0.4, 0.6, 0.8, 1.2, 1.2, 1.2, 1.2, 1.2, 9.51, 3.68] };
+const sum = (k) => Math.round(V[k].reduce((x, y) => x + y, 0) * 100) / 100, f2 = (x) => x.toFixed(2); const T = { u: sum('u'), a: sum('a'), b: sum('b'), j: sum('j') };
+if (B.reduce((x, y) => x + y, 0) !== 50 || T.u !== 34.79 || T.a !== 35.6 || T.b !== 31.85 || T.j !== 34.39) throw new Error(JSON.stringify(T));
+const doc = [p('중부매일 네이버 심사 재가채점 표', { size: 30, bold: true, color: NAVY, align: AlignmentType.CENTER, after: 160 }),
+  h('1. 채점 주체별 총점'),
+  tb([3400, 1500, 1700, 1700, 1700, 4600], [['채점한 곳', '정량', '정성', '답에 적힌 총점', '검산한 총점', '비고'],
+    [y('5번'), y('50.0'), y(f2(T.u)), y('86.5'), y(f2(50 + T.u)), y('이용자 편의성을 1단계에서 2단계로 낮춤')],
+    ['제미나이', '50.0', f2(T.a), '85.8', f2(50 + T.a), '표의 점수를 더하면 35.60'],
+    ['ChatGPT', '50.0', f2(T.b), '80.85', f2(50 + T.b), '후속 조치 2단계 0.80, 합계 검산'],
+    ['중부계정', '50.0', f2(T.j), '84.4', f2(50 + T.j), '검산 결과 같음']], [5]),
+  h('2. 정성평가 세부 항목별 점수 (50점)'),
+  tb([4600, 1100, 1800, 2300, 2300, 1800], [['세부 항목', '배점', '5번', '제미나이', 'ChatGPT', '중부계정'], ...N.map((n, i) => [n, String(B[i]), f2(V.u[i]), f2(V.a[i]), f2(V.b[i]), f2(V.j[i])]), [y('정성 합계'), y('50'), y(f2(T.u)), y(f2(T.a)), y(f2(T.b)), y(f2(T.j))], [y('총점 (정량 50점 포함)'), y('100'), y(f2(50 + T.u)), y(f2(50 + T.a)), y(f2(50 + T.b)), y(f2(50 + T.j))]], [0]),
+  p('', { after: 40 }),
+
+  p('· ChatGPT는 광고윤리를 감점 사유 없이 2단계(6.70)로 두었습니다. 1단계(10.00)로 두면 총점은 85.15점입니다.'),
+  p('· 5번은 모바일 로딩이 6초 이하로 줄면 이용자 편의성을 1단계(5.00)로 보며, 그때 총점은 86.44점입니다.')];
+fs.writeFileSync(process.argv[2], await Packer.toBuffer(new Document({ sections: [{ properties: { page: { size: { orientation: PageOrientation.LANDSCAPE, width: 11906, height: 16838 }, margin: { top: 800, bottom: 700, left: 1000, right: 1000 } } }, children: doc }] }))); console.log(T);
