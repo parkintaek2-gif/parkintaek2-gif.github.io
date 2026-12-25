@@ -94,11 +94,11 @@ export const 차례 = [
   { 키: 'industrial-accident-sick-pay-rates', 나이: 40, 주소: '/industrial-accident-sick-pay-rates', 말: '일하다 다쳤을 때 · 산재 휴업급여, 지급 구간별' },
   { 키: 'employment-insurance-rate-by-company-size', 나이: 30, 주소: '/employment-insurance-rate-by-company-size', 말: '일하는 동안 · 고용보험료율, 사업장 규모별' },
   { 키: 'weekly-overtime-limit-rules', 나이: 30, 주소: '/weekly-overtime-limit-rules', 말: '일하는 동안 · 주 52시간, 연장근로 한도 구간별' },
-  { 키: 'health-insurance-rate-and-who-pays', 나이: 30, 주소: '/health-insurance-rate-and-who-pays', 말: '일하는 동안 · 건강보험료율, 가입자 유형별' },
+  { 키: 'health-insurance-rate-and-who-pays', 나이: 30, 주소: '/health-insurance-rate-and-who-pays', 말: '일하는 동안 · 2027년 건강보험료율과 월급별 보험료' },
   { 키: 'child-tax-credit-age-by-year', 나이: 35, 주소: '/child-tax-credit-age-by-year', 말: '30대 · 자녀세액공제, 자녀 수별 금액과 나이 기준(2026~2029년 단계)' },
   { 키: 'pension-account-tax-credit-rates', 나이: 40, 주소: '/pension-account-tax-credit-rates', 말: '40대 · 연금저축 세액공제, 소득 구간별 15%·12%와 납입 한도' },
   { 키: 'monthly-rent-tax-credit-rates', 나이: 30, 주소: '/monthly-rent-tax-credit-rates', 말: '30대 · 월세 세액공제, 총급여 구간별 17%·15%와 연 1,000만 원 한도' },
-  { 키: 'nps-premium-rate-by-year', 나이: 30, 주소: '/nps-premium-rate-by-year', 말: '일하는 동안 · 국민연금 보험료율, 2026년 9.5%에서 2033년 13%까지' },
+  { 키: 'nps-premium-rate-by-year', 나이: 30, 주소: '/nps-premium-rate-by-year', 말: '일하는 동안 · 국민연금 보험료율, 2027년 10%에서 2033년 13%까지' },
   { 키: 'infertility-treatment-leave-days', 나이: 33, 주소: '/infertility-treatment-leave-days', 말: '30대 · 난임치료휴가, 연 6일 중 최초 4일 유급' },
   { 키: 'childcare-reduced-hours-rules', 나이: 35, 주소: '/childcare-reduced-hours-rules', 말: '30~40대 · 육아기 근로시간 단축, 주 15~35시간과 1년' },
   { 키: 'donation-tax-credit-rates', 나이: 40, 주소: '/donation-tax-credit-rates', 말: '40대 · 기부금 세액공제, 1천만 원 이하 15%·초과 30%' },
@@ -118,7 +118,7 @@ export const 차례 = [
   { 키: 'juvenile-criminal-responsibility-age', 나이: 15, 주소: '/juvenile-criminal-responsibility-age', 말: '10대 · 형사책임 나이, 10세·12세·14세·18세·19세를 가르는 형법과 소년법 조문' },
   { 키: 'driver-license-minimum-age-by-class', 나이: 20, 주소: '/driver-license-minimum-age-by-class', 말: '10대 후반 · 운전면허 나이, 원동기 16세·일반 18세·대형 19세, 갱신 주기는 65세·75세부터 짧아짐' },
   { 키: 'statutory-interest-rate-by-situation', 나이: 40, 주소: '/statutory-interest-rate-by-situation', 말: '모든 나이 · 법정이자율, 민사 연 5%·상사 연 6%·소송 판결 뒤 연 12%·약정 상한 연 20%' },
-  { 키: 'median-income-by-household-size', 나이: 45, 주소: '/median-income-by-household-size', 말: '모든 나이 · 기준 중위소득 2026, 1인 256만 원·4인 649만 원, 생계급여는 32%·의료 40%·주거 48%·교육 50%' },
+  { 키: 'median-income-by-household-size', 나이: 45, 주소: '/median-income-by-household-size', 말: '모든 나이 · 2027년 기준 중위소득과 비율별 금액, 생계급여 선정기준' },
   { 키: 'earned-income-deduction-brackets', 나이: 35, 주소: '/earned-income-deduction-brackets', 말: '근로자 · 근로소득공제는 총급여 500만 원 이하 70%에서 1억 원 초과 2%까지 내려가고 한도는 2,000만 원' },
   { 키: 'car-tax-rates-by-engine-size', 나이: 40, 주소: '/car-tax-rates-by-engine-size', 말: '차를 가진 나이 · 자동차세는 1,600cc 이하 cc당 140원, 1,600cc를 넘으면 200원으로 뜀' },
   { 키: 'comprehensive-real-estate-tax-rates', 나이: 55, 주소: '/comprehensive-real-estate-tax-rates', 말: '집을 가진 나이 · 종합부동산세 주택 공제 9억 원(1세대 1주택 12억 원), 세율 0.5%에서 2.7%, 3주택 이상은 5%까지' },
@@ -270,8 +270,8 @@ const 곁 = 온줄.filter((r) => r.키 !== 키);
 ---
 
 {(앞 || 뒤 || 온줄인가) && (
-  <nav class="agewalk" aria-label="나이 차례로 옆 지면">
-    <p class="agewalk-title">나이 차례로 옆 지면</p>
+  <nav class="agewalk" aria-label="나이 순서로 이어 보기">
+    <p class="agewalk-title">나이 순서로 이어 보기</p>
     {온줄인가 ? (
       <p class="agewalk-row">
         이 지면은 <strong>0세부터 100세까지 한 살씩</strong> 잽니다 — 줄 위의 한 점이 아닙니다.

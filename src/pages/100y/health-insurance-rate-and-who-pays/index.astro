@@ -1,97 +1,90 @@
 ---
 /**
- * /100y/health-insurance-rate-and-who-pays — 건강보험료율 7.19% — 직장가입자는 반반, 장기요양보험료율 0.9448%
+ * /100y/health-insurance-rate-and-who-pays — 2027년 건강보험료율·장기요양보험료율과 월급별 보험료
  *
- * 출처  국가법령정보센터 국민건강보험법 시행령 제44조 [시행 2026. 12. 1.]·국민건강보험법 제76조·노인장기요양보험법 시행령 제4조 [시행 2026. 5. 12.] 2026-12-11 직접 열어 확인. «계산» 표시는 조문 숫자로 계산한 값.
- * 근거표 docs/근거-20261211-백년지도.md
+ * 출처  국민건강보험법 제76조·시행령 제44조(국가법령정보센터, 2026-12-11 확인), 건강보험정책심의위원회 2026-09 결정(2027년 7.19% 동결),
+ *       노인장기요양보험법 시행령 개정(2026-12-22 국무회의 의결, 2027-01-01 시행, 0.9994%). [2026-12-25] 2027년 기준으로 다시 썼다.
  */
 import HundredYear from '../../../layouts/HundredYear.astro';
 import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
 import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
 
-const TITLE = "건강보험료율 7.19% — 직장가입자는 반반, 장기요양보험료율 0.9448%";
-const desc = "국민건강보험법 시행령 제44조(시행 2026-12-01, 2026-12-11 확인): 직장·지역가입자 보험료율은 1만분의 719(7.19%), 직장가입자 보험료는 가입자와 사업주가 50%씩 부담하며, 장기요양보험료율은 100만분의 9,448입니다.";
+const N = (v: number) => v.toLocaleString('ko-KR');
+const HI = 0.0719, LTC26 = 0.009448, LTC27 = 0.009994;
+const cut = (v: number) => Math.floor(Math.round(v * 100) / 100 / 10) * 10;
+const hi = (w: number) => cut((w * HI) / 2);
+const ltc = (w: number, r: number) => cut((w * r) / 2);
+const PAY = [2000000, 2500000, 3000000, 3500000, 4000000, 5000000, 6000000, 7000000, 8000000, 10000000];
 
-const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "건강보험료율은 얼마인가요?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "국민건강보험법 시행령 제44조 제1항에 따라 직장가입자와 지역가입자 모두 1만분의 719(7.19%)입니다."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "직장가입자 보험료는 누가 내나요?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "국민건강보험법 제76조 제1항에 따라 근로자인 직장가입자와 사업주가 각각 보험료액의 100분의 50씩 부담합니다."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "장기요양보험료율은 얼마인가요?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "노인장기요양보험법 시행령 제4조에 따라 100만분의 9,448입니다."
-        }
-      }
-    ]
-  }
+const TITLE = '2027년 건강보험료율 7.19% 동결, 장기요양보험료율 0.9994% — 월급별 보험료 표';
+const desc = '2027년 건강보험료율은 7.19%로 2026년과 같고 근로자는 절반인 3.595%를 냅니다. 장기요양보험료율은 0.9448%에서 0.9994%로 오릅니다. 월급 200만 원부터 1,000만 원까지 본인부담 보험료를 표로 정리했습니다.';
+const qa: [string, string][] = [
+  ['2027년 건강보험료율은 얼마인가요?', '7.19%입니다. 2026년과 같습니다. 직장가입자는 본인과 회사가 절반씩 부담하므로 본인부담은 3.595%입니다.'],
+  ['2027년 장기요양보험료율은 얼마인가요?', '소득의 0.9994%입니다. 2026년 0.9448%에서 올랐습니다. 건강보험료를 기준으로 하면 약 13.90%입니다.'],
+  ['월급 300만 원이면 건강보험료는 얼마인가요?', `본인부담 건강보험료는 월 ${N(hi(3000000))}원, 장기요양보험료는 ${N(ltc(3000000, LTC27))}원으로 합계 ${N(hi(3000000) + ltc(3000000, LTC27))}원입니다.`],
+  ['언제부터 적용되나요?', '2027년 1월분 보험료부터 적용됩니다.'],
 ];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, t]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: t } })) }];
 ---
 
 <HundredYear title={TITLE} description={desc} jsonLd={jsonLd}>
-  <h1>건강보험료율 7.19%<br class="pcbr" /> 누가 얼마씩 내나</h1>
-  <p class="sub">
-    국민건강보험법 시행령(국가법령정보센터, 2026-12-11 확인, 시행 2026-12-01)과 국민건강보험법·노인장기요양보험법 시행령의 요율 구간을 놓았습니다.
-  </p>
+  <h1>2027년 건강보험료율<br class="pcbr" /> 월급별 건강보험료와 장기요양보험료</h1>
+  <p class="sub">2027년 1월분부터 적용되는 보험료율입니다.</p>
 
   <div class="answer">
-    <p class="answer-label">건강보험료율</p>
-    <p class="answer-num">1만분의 719 (7.19%)</p>
-    <p class="answer-sub">직장가입자·지역가입자 같은 요율이고, 직장가입자 보수월액보험료는 가입자와 사업주가 반반 냅니다.</p>
+    <p class="answer-label">2027년 건강보험료율</p>
+    <p class="answer-num">7.19%</p>
+    <p class="answer-sub">2026년과 같습니다. 직장가입자 본인은 3.595%를 냅니다. 장기요양보험료율은 0.9448%에서 0.9994%로 올랐습니다.</p>
   </div>
 
-  <h2>가입자 구간별 (시행령 제44조, 법 제76조)</h2>
+  <h2>2026년과 2027년 비교</h2>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>구간</th><th>보험료율·부담</th></tr></thead>
+      <thead><tr><th>구분</th><th>2026년</th><th>2027년</th><th>직장가입자 본인부담</th></tr></thead>
       <tbody>
-        <tr><th>직장가입자(근로자) 보수월액보험료</th><td>7.19%, 가입자 50%·사업주 50%(법 제76조 제1항)</td></tr>
-        <tr><th>직장가입자 보수 외 소득월액보험료</th><td>직장가입자가 부담(법 제76조 제2항)</td></tr>
-        <tr><th>직장가입자가 사립학교 교원</th><td>가입자 50%·학교 사용자 30%·국가 20%(법 제76조 제1항 단서)</td></tr>
-        <tr><th>지역가입자</th><td>7.19%, 세대의 지역가입자 전원이 연대하여 부담(법 제76조 제3항). 재산보험료부과점수당 211.5원(시행령 제44조 제2항)</td></tr>
+        <tr><th>건강보험</th><td>7.19%</td><td><strong>7.19%</strong></td><td>3.595%</td></tr>
+        <tr><th>장기요양보험</th><td>0.9448%</td><td><strong>0.9994%</strong></td><td>0.4997%</td></tr>
+        <tr><th>국민연금</th><td>9.5%</td><td><strong>10.0%</strong></td><td>5.0%</td></tr>
       </tbody>
     </table>
   </div>
-  <h2>장기요양보험료율 (노인장기요양보험법 시행령 제4조, 시행 2026-05-12)</h2>
+
+  <h2>2027년 월급별 본인부담 보험료 (월, 원)</h2>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>항목</th><th>값</th></tr></thead>
+      <thead><tr><th>월급(보수월액)</th><th>건강보험</th><th>장기요양</th><th>합계</th><th>2026년보다</th></tr></thead>
+      <tbody>{PAY.map((w) => <tr><th>{N(w / 10000)}만 원</th><td>{N(hi(w))}</td><td>{N(ltc(w, LTC27))}</td><td><strong>{N(hi(w) + ltc(w, LTC27))}</strong></td><td>+{N(ltc(w, LTC27) - ltc(w, LTC26))}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p>비과세 식대 등을 뺀 보수월액을 기준으로 하며 10원 미만은 버리고 계산했습니다. 회사도 같은 금액을 부담합니다.</p>
+
+  <h2>보험료는 누가 부담하는가</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>가입자</th><th>부담 방식</th></tr></thead>
       <tbody>
-        <tr><th>장기요양보험료율</th><td>100만분의 9,448(계산: 0.9448%)</td></tr>
+        <tr><th>직장가입자(근로자)</th><td>본인 50%, 회사 50%</td></tr>
+        <tr><th>월급 외 소득이 있는 직장가입자</th><td>월급 외 소득에 대한 보험료는 본인이 전액 부담</td></tr>
+        <tr><th>사립학교 교원</th><td>본인 50%, 학교 30%, 국가 20%</td></tr>
+        <tr><th>지역가입자</th><td>세대의 지역가입자가 함께 부담하며 소득과 재산을 반영</td></tr>
       </tbody>
     </table>
   </div>
-  <p>7.19%는 «1만분의 719»를 퍼센트로 바꾼 값(계산)입니다.</p>
-  <h2>이 글이 말하지 않는 것</h2>
-  <ul>
-    <li>보수월액·소득월액의 상한과 하한 금액은 이 글에서 확인하지 못했습니다.</li>
-    <li>장기요양보험료를 누가 얼마 부담하는지는 확인하지 못했습니다.</li>
-    <li>연도별 요율 추이는 다루지 않았습니다.</li>
-  </ul>
+
+  <h2>자주 묻는 질문</h2>
+  {qa.map(([q, t]) => <><h3>{q}</h3><p>{t}</p></>)}
 
   <p class="note">
-    출처 — 국가법령정보센터 국민건강보험법 시행령 제44조 [시행 2026. 12. 1.]·국민건강보험법 제76조·노인장기요양보험법 시행령 제4조 [시행 2026. 5. 12.] (https://www.law.go.kr/법령/국민건강보험법시행령). 2026-12-11 확인. 법령은 개정될 수 있습니다.
+    출처: 국민건강보험법 제76조와 시행령 제44조, 노인장기요양보험법 시행령(<a href="https://www.law.go.kr" rel="noopener">국가법령정보센터</a>), 2027년 보험료율에 관한 보건복지부 발표. 2026년 12월 25일 확인.
   </p>
 
   <p class="note">
+    <a href="/median-income-by-household-size">→ 2027년 기준 중위소득과 건강보험료 환산</a>
+    <br />
+    <a href="/nps-premium-rate-by-year">→ 2027년 국민연금 보험료율</a>
+    <br />
+    <a href="/minimum-wage-by-year">→ 2027년 최저임금</a>
+    <br />
     <a href="/long-term-care-grade-score">→ 장기요양 등급 점수</a>
     <br />
     <a href="/out-of-pocket-cap-by-decile">→ 본인부담상한액</a>
