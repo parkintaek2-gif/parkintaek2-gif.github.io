@@ -54,3 +54,9 @@ Free API tier and free dated samples. Full-file trials: https://seoulmarkets.com
 ## Contact
 
 admin@klifedesign.net. We work in writing and answer within one business day (Korea Standard Time).
+
+## Submitted on 25 December 2026
+
+Company profile published. Four listings are pending review by Neudata: Asian company financial statement data,
+Korean convertible bond filing data, Korean share ownership filing data, Korean company workforce data.
+UAE data is not listed. Risk Check and DDQ are not submitted.
