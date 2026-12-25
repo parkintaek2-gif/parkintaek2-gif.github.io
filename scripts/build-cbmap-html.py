@@ -127,9 +127,12 @@ FUPN=f'「그 뒤」는 보도한 다음에 있었던 일입니다. 보도 외�
 LQ={}
 for _m in ('04','08','11'):
     for _x in json.load(open(f'docs/자국/중부매일-심사3개월-20261223/목록-{_m}.json',encoding='utf8')): LQ[_x['n']]={'t':_x['t'],'d':_x['때'][:10].replace('-','.'),'a':_x['기자'].replace(' 수습기자','').replace(' 기자','')}
+TQ={x['n']:x for x in J('당사자발언-36건.json')}
+def tq(n):
+    x=TQ.get(n) or {}; return (f'<blockquote class="cbm-q">“{e(x["quote"])}”<cite>{e(x["who"])}</cite></blockquote>' if x.get('quote') else '')+(f'<p class="cbm-af"><b>이후 경과</b>{e(x["after"])}</p>' if x.get('after') else '')
 def al(ns):
     for n in ns: assert n in LQ, n
-    return '<ul class="cbm-al">'+''.join(f'<li><a href="https://www.jbnews.com/news/articleView.html?idxno={n}">{e(LQ[n]["t"])}</a><small>{e(LQ[n]["a"])} 기자 · {LQ[n]["d"]}</small></li>' for n in sorted(ns,key=lambda n:LQ[n]['d'],reverse=True))+'</ul>'
+    return '<ul class="cbm-al">'+''.join(f'<li><a href="https://www.jbnews.com/news/articleView.html?idxno={n}">{e(LQ[n]["t"])}</a><small>{e(LQ[n]["a"])} 기자 · {LQ[n]["d"]}</small>{tq(n)}</li>' for n in sorted(ns,key=lambda n:LQ[n]['d'],reverse=True))+'</ul>'
 def grp(L): return '<ul class="cbm-toc">'+''.join(f'<li><a href="#g{i}">{e(t)}</a></li>' for i,(t,_,_) in enumerate(L))+'</ul>'+''.join(f'<section class="cbm-grp" id="g{i}"><h3>{e(t)}<small>{len(ns)}건</small></h3><p>{e(d)}</p>{al(ns)}</section>' for i,(t,d,ns) in enumerate(L))
 TG=[('일하는 사람','기간제 근로자, 환경미화원, 청소노동자, 예술단 단원 등 일터에서 생긴 문제를 다룬 보도입니다.',['1516129','1516358','1515335','1516207','1515701','1516824','1515696','1509194','1508811','1516901','1517031','1517159','1515140','1501951','1517269']),
 ('노인','노인 일자리와 임금, 디지털 기기 이용, 노인을 노린 사기를 다룬 보도입니다.',['1510542','1510224','1509012','1516647','1515599','1514935']),
@@ -138,7 +141,7 @@ TG=[('일하는 사람','기간제 근로자, 환경미화원, 청소노동자, 
 ('이주민','외국인 계절근로자, 다문화가정 지원, 유학생의 지역 정착을 다룬 보도입니다.',['1517055','1515036','1509702'])]
 _tn=sum(len(x[2]) for x in TG)
 BASE['together.html']=('중부매일 보도 (2026년 4월·8월·11월)',[])
-doc('together.html','함께 사는 충청',f'노동자, 노인, 장애인, 아동·청소년, 이주민의 처지에서 쓴 중부매일 보도 {_tn}건을 모았습니다.',grp(TG),'2026년 4월, 8월, 11월에 보도한 기사 가운데 골랐습니다.')
+doc('together.html','함께 사는 충청',f'노동자, 노인, 장애인, 아동·청소년, 이주민의 처지에서 쓴 중부매일 보도 {_tn}건을 모았습니다.',f'<div class="cbm-kpi"><div><small>모은 보도</small><b>{_tn}건</b><span>5개 분야</span></div><div><small>당사자 발언이 실린 보도</small><b>{sum(1 for x in TQ.values() if x.get("quote"))}건</b><span>기사에 실린 발언을 그대로 옮겼습니다</span></div><div><small>이후 경과가 확인된 보도</small><b>{sum(1 for x in TQ.values() if x.get("after"))}건</b><span>기사에 적힌 조치와 결과</span></div></div>'+grp(TG),'2026년 4월, 8월, 11월에 보도한 기사 가운데 골랐습니다. 발언과 이후 경과는 해당 기사 본문에 실린 내용입니다.')
 def ser(pat): return [n for n,x in LQ.items() if re.search(pat,x['t'])]
 SR=[('충북도립교향악단 긴급점검','예술감독의 갑질 의혹을 세 차례에 걸쳐 점검했습니다.',ser(r'^\[긴급점검\] 충북도립교향악단')),
 ('단양국유림관리소 기간제 근로자','계약 기간이 남은 기간제 근로자의 조기 종료 문제를 다뤘습니다.',ser(r'단양국유림관리소 기간제 조기 종료')),
