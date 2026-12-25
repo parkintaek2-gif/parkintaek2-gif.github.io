@@ -21,6 +21,7 @@ import { SITE_URL } from '../../consts';
 import fin from '../../data/korea-financials-tape.json';
 import { 주소표만들기 } from '../../lib/company-slug.mjs';
 import { 낼만한가, 시장말, 조원억 } from '../../lib/company-page.mjs';
+import { 모든행, 업종목록 } from '../../lib/industry-pages';
 import { 업종말, 업종주소 } from '../../lib/sector-en.mjs';
 
 export async function getStaticPaths() {
@@ -80,6 +81,14 @@ export async function getStaticPaths() {
 }
 
 const { sector, 회사, 합, 가운데, 가장큰몫, 해 } = Astro.props as any;
+
+/* [2026-12-26 · 5번] 이 업종의 회사들이 속한 수치표(/data/industry/<slug>)를 가리킨다.
+   회사 셋 이상이 든 수치표만, 많은 차례로 셋까지. 수치표가 없으면 구역을 그리지 않는다. */
+const 표짝 = new Map<string, string | null>(모든행().map((r) => [String(r.ticker), r.industryEn]));
+const 센것 = new Map<string, number>();
+for (const c of 회사 as any[]) { const k = 표짝.get(String(c.code)); if (k) 센것.set(k, (센것.get(k) ?? 0) + 1); }
+const 수치표들 = 업종목록().filter((x) => (센것.get(x.열쇠) ?? 0) >= 3)
+  .sort((x, y) => (센것.get(y.열쇠) ?? 0) - (센것.get(x.열쇠) ?? 0)).slice(0, 3);
 
 const bn = (n: number | null) =>
   n == null ? '—' : n.toLocaleString('en-GB', { maximumFractionDigits: 0 });
@@ -156,6 +165,15 @@ const jsonLd = {
         </table>
       </div>
     </section>
+
+    {수치표들.length > 0 && (
+      <section>
+        <h2>Valuation tables for these companies</h2>
+        <ul>
+          {수치표들.map((x) => (<li><a href={`/data/industry/${x.slug}`}>{x.영문}: market cap, PER, PBR and ROE for {x.곳} listed companies</a></li>))}
+        </ul>
+      </section>
+    )}
 
     <footer class="src">
       <p>
