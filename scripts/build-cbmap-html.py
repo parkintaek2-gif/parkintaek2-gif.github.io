@@ -219,6 +219,7 @@ fup=f'''<!-- 「정정 및 반론 보도」 기사 목록 위: 반론·후속보
 <div class="cbm cbm-fup">
 <h2>반론·후속보도</h2>
 <p class="cbm-fd">비판이나 의혹이 제기된 쪽의 답변과 보도 뒤에 달라진 일, 바로잡은 기록을 모았습니다.</p>
+<div class="cbm-how"><h3>반론이나 정정을 요청하는 방법</h3><p>중부매일 윤리강령은 「독자에게 반론 등 의견 개진의 기회를 주며 이를 기사에 반영하도록 노력한다」(제6조)고 정하고 있습니다. 보도와 관련한 반론과 정정 요청은 고충처리인이 접수합니다.</p><ul><li><a href="https://www.jbnews.com/com/complaint-1.html">고충처리인 안내</a><span>전화 070-7204-0632, 우편, 팩스, 이메일</span></li><li><a href="https://www.jbnews.com/com/bp.html">불편신고</a><span>온라인 접수</span></li><li><a href="https://www.jbnews.com/com/com-7.html">윤리강령</a><span>반론권과 정정 원칙</span></li></ul></div>
 {FUP}
 <p class="cbm-src">{FUPN}</p>
 </div>
