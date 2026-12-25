@@ -18,8 +18,8 @@ in Japan, the TWSE OpenAPI in Taiwan, and the disclosure pages of ADX and DFM in
 ## Why investors use it
 
 - **Korean small and mid caps in English.** 2,709 listed companies, most of which publish filings only in Korean.
-- **Convertible bonds and warrants.** 5,084 Korean CB, BW and EB filings, with refixing floors where the filing states them.
-- **Ownership changes.** 21,785 substantial-shareholding filings and 32,535 officer and major-shareholder filings.
+- **Convertible bonds and warrants.** 5,218 Korean CB, BW and EB filings, with refixing floors where the filing states them.
+- **Ownership changes.** 25,004 substantial-shareholding filings and 36,672 officer and major-shareholder filings.
 - **Workforce.** Headcount, tenure and pay by gender for 2,924 Korean companies.
 
 ## Data products
@@ -28,8 +28,8 @@ in Japan, the TWSE OpenAPI in Taiwan, and the disclosure pages of ADX and DFM in
 |---|---|---|---|---|
 | Korea Financials | 2,709 companies, 13,545 company-years | Fiscal 2021 to 2025 | After each annual filing season | None |
 | Korea Valuation | 2,709 companies (PER 1,574, PBR 2,534, ROE 2,562) | Latest snapshot, dated releases kept | Trading-day prices, annual accounts | None |
-| Korea Mezzanine | 5,084 CB, BW and EB filings | As filed in DART | Periodic rebuild | None |
-| Korea Ownership Ledger | 21,785 filings of 5% or more, 32,535 insider filings | As filed in DART | Periodic rebuild | Names as publicly filed |
+| Korea Mezzanine | 5,218 CB, BW and EB filings | As filed in DART | Periodic rebuild | None |
+| Korea Ownership Ledger | 25,004 filings of 5% or more, 36,672 insider filings | As filed in DART | Periodic rebuild | Names as publicly filed |
 | Korea People Panel | 2,924 companies | Latest annual report | Annual | Officer names in one table |
 | Japan Financials | 3,718 companies | Latest annual period | After EDINET filings | None |
 | Taiwan Financials | 1,102 companies | Latest quarter | Quarterly | None |
