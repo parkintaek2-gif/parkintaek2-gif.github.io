@@ -1,78 +1,78 @@
 {
- "builtOn": "2026-09-19",
- "builtFrom": "korea-mezzanine-book-2026-09-11.csv",
+ "builtOn": "2026-12-25",
+ "builtFrom": "korea-mezzanine-book-2026-12-25.csv",
  "source": "DART filings for convertible bonds (CB), bonds with warrants (BW) and exchangeable bonds (EB), collected by us and published as our licensed file. This page counts the same file we sell, so the free figures and the paid figures cannot disagree.",
- "rows": 5084,
- "naiveLineCount": 5564,
+ "rows": 5218,
+ "naiveLineCount": 5712,
  "columns": 20,
- "companies": 1296,
+ "companies": 1316,
  "byType": {
-  "CB": 4324,
-  "BW": 332,
-  "EB": 428
+  "CB": 4446,
+  "BW": 337,
+  "EB": 435
  },
  "placement": {
-  "private": 4998,
-  "public": 86,
+  "private": 5133,
+  "public": 85,
   "notRecorded": 0
  },
  "couponZero": {
-  "count": 2240,
-  "ofCbWithACoupon": 4115,
-  "pct": 54.4
+  "count": 2314,
+  "ofCbWithACoupon": 4227,
+  "pct": 54.7
  },
  "refix": {
   "CB": {
-   "hasFloor": 1895,
+   "hasFloor": 1953,
    "notApplicable": 0,
-   "notRecorded": 2429
+   "notRecorded": 2493
   },
   "BW": {
-   "hasFloor": 139,
+   "hasFloor": 140,
    "notApplicable": 0,
-   "notRecorded": 193
+   "notRecorded": 197
   },
   "EB": {
    "hasFloor": 0,
-   "notApplicable": 428,
+   "notApplicable": 435,
    "notRecorded": 0
   }
  },
  "fill": {
   "strike_price_krw": {
-   "filled": 4920,
-   "of": 5084,
-   "pct": 96.8
+   "filled": 5044,
+   "of": 5218,
+   "pct": 96.7
   },
   "strike_ratio_pct": {
-   "filled": 4921,
-   "of": 5084,
-   "pct": 96.8
+   "filled": 5045,
+   "of": 5218,
+   "pct": 96.7
   },
   "total_face_value_krw": {
-   "filled": 4913,
-   "of": 5084,
-   "pct": 96.6
+   "filled": 5037,
+   "of": 5218,
+   "pct": 96.5
   },
   "coupon_rate_pct": {
-   "filled": 4838,
-   "of": 5084,
-   "pct": 95.2
+   "filled": 4962,
+   "of": 5218,
+   "pct": 95.1
   },
   "maturity_date": {
-   "filled": 4913,
-   "of": 5084,
+   "filled": 5038,
+   "of": 5218,
    "pct": 96.6
   },
   "subscription_date": {
-   "filled": 4725,
-   "of": 5084,
+   "filled": 4850,
+   "of": 5218,
    "pct": 92.9
   },
   "payment_date": {
-   "filled": 4917,
-   "of": 5084,
-   "pct": 96.7
+   "filled": 5042,
+   "of": 5218,
+   "pct": 96.6
   }
  },
  "whatThisIs": "Every convertible, warrant and exchangeable bond filing in our window, counted from the same file we license.",

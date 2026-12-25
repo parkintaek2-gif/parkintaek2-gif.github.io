@@ -24,6 +24,8 @@ import Base from '../../layouts/Base.astro';
 import { SITE_URL } from '../../consts';
 import data from '../../data/seoulmarkets-mezzanine.json';
 import BuyBar from '../../components/BuyBar.astro';
+import { latestMezzanine } from '../../lib/latest-filings.mjs';
+import { slugFor } from '../../lib/filing-slug.mjs';
 
 const 수 = (v) => (v == null ? '—' : Number(v).toLocaleString('en-US'));
 const t = data.byType;
@@ -31,7 +33,9 @@ const p = data.placement;
 const z = data.couponZero;
 const 사모몫 = Math.round((p.private / data.rows) * 1000) / 10;
 
-const TITLE = `Only ${수(p.public)} of ${수(data.rows)} Korean convertible issues were offered to the public`;
+const recent = latestMezzanine(25);
+const bn = (v) => (v / 1e9).toLocaleString('en-US', { maximumFractionDigits: 1 });
+const TITLE = `Korean convertible bonds: ${수(data.rows)} CB, BW and EB issues, latest filings and terms`;
 const SAMPLE = `${수(data.rows)} filings · ${수(data.companies)} companies · CB ${수(t.CB)} · BW ${수(t.BW)} · EB ${수(t.EB)}`;
 const DESC =
   `Korean convertible bonds, bonds with warrants and exchangeable bonds as filed: `
@@ -72,6 +76,41 @@ const 긴이름 = { CB: 'Convertible bond', BW: 'Bond with warrant', EB: 'Exchan
         and put no value on them. <b>We also never model dilution:</b> what a conversion would do to
         a share count depends on facts this file does not contain.
       </aside>
+
+      <section class="blk">
+        <h2>Latest Korean convertible bond issues</h2>
+        <p>The {recent.rows.length} most recent issues by board decision date, up to {recent.last}. Amounts are in billions of won.</p>
+        <div class="tw">
+          <table class="press">
+            <thead><tr><th>Board date</th><th>Company</th><th>Type</th><th class="r">Amount (KRW bn)</th><th class="r">Coupon</th><th class="r">Conversion price (KRW)</th><th>Maturity</th></tr></thead>
+            <tbody>
+              {recent.rows.map((r) => (
+                <tr>
+                  <td>{r.boardResolutionDate}</td>
+                  <td>{slugFor(r.ticker) ? <a href={`/company/${slugFor(r.ticker)}`}>{r.nameEn ?? r.ticker}</a> : (r.nameEn ?? r.ticker)}</td>
+                  <td>{r.instrumentType}</td>
+                  <td class="r">{bn(r.totalFaceValueKrw)}</td>
+                  <td class="r">{r.couponRatePct == null ? '—' : `${r.couponRatePct}%`}</td>
+                  <td class="r">{수(r.strikePriceKrw)}</td>
+                  <td>{r.maturityDate ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">CB: convertible bond. BW: bond with warrant. EB: exchangeable bond. Terms are as first filed and may be amended or withdrawn later.</p>
+      </section>
+
+      <section class="blk">
+        <h2>Issues by year</h2>
+        <div class="tw">
+          <table class="press">
+            <thead><tr><th>Year</th><th class="r">Filings</th><th class="r">Total amount (KRW bn)</th></tr></thead>
+            <tbody>{recent.byYear.map(([y, v]) => <tr><td class="axis">{y}{y === recent.last.slice(0, 4) ? ` (to ${recent.last})` : ''}</td><td class="r">{수(v.filings)}</td><td class="r">{bn(v.krw)}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="fine">Companies listed today. Issues by companies that have since been delisted are not included.</p>
+      </section>
 
       <section class="blk">
         <h2>Who it was sold to</h2>

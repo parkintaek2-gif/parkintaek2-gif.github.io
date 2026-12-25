@@ -5,6 +5,6 @@
   "brokers": 22,
   "subjects": 871,
   "with_target_price": 2333,
-  "generated_at_kst": "2026-12-25 10:00:08",
+  "generated_at_kst": "2026-12-25 13:00:10",
   "note": "scripts/build-research-index.mjs 가 만든다. 손으로 고치지 말 것 — 다음 실행에 덮인다."
 }

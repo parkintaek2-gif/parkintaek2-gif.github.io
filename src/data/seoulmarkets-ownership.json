@@ -1,118 +1,118 @@
 {
- "builtOn": "2026-09-09",
+ "builtOn": "2026-12-25",
  "source": "DART large-holding reports (the Korean 5% rule) and officer/major-shareholder reports, collected by us through the official open API.",
  "windowFirstDay": "2024-09-09",
- "windowLastDay": "2026-09-09",
- "filingDays": 487,
- "companiesScanned": 2541,
- "companiesThatFiled": 2414,
- "filings": 21774,
- "officerFilings": 32514,
+ "windowLastDay": "2026-12-24",
+ "filingDays": 559,
+ "companiesScanned": 2544,
+ "companiesThatFiled": 2429,
+ "filings": 25004,
+ "officerFilings": 36672,
  "counts": {
-  "stakeUp": 8994,
-  "stakeDown": 6772,
-  "sharesMovedStakeFlat": 631,
-  "noChange": 5377,
+  "stakeUp": 10521,
+  "stakeDown": 7589,
+  "sharesMovedStakeFlat": 721,
+  "noChange": 6173,
   "unmeasured": 0
  },
  "byForm": {
-  "일반": 15626,
-  "약식": 6148
+  "일반": 17969,
+  "약식": 7035
  },
  "byYear": {
-  "2024": 3010,
-  "2025": 9864,
-  "2026": 8900
+  "2024": 2977,
+  "2025": 9854,
+  "2026": 12173
  },
  "filingsPerCompany": {
-  "mean": 9,
-  "median": 6,
-  "max": 91
+  "mean": 10.3,
+  "median": 7,
+  "max": 113
  },
  "busiest": [
   {
    "ticker": "001270",
    "name": "BOOKOOK SECURITIES CO.,LTD",
-   "filings": 91
+   "filings": 113
   },
   {
    "ticker": "010580",
    "name": "SM BEXEL CO.,LTD",
-   "filings": 88
+   "filings": 91
   },
   {
    "ticker": "008930",
    "name": "Hanmi Science Co.,Ltd",
-   "filings": 77
+   "filings": 84
   },
   {
    "ticker": "086520",
    "name": "ECOPRO CO.,LTD",
-   "filings": 69
+   "filings": 78
   },
   {
    "ticker": "178320",
    "name": "SEOJIN SYSTEM CO.,LTD",
-   "filings": 64
-  },
-  {
-   "ticker": "007460",
-   "name": "Aprogen, Inc",
-   "filings": 61
+   "filings": 72
   },
   {
    "ticker": "015360",
    "name": "INVENI Co., Ltd.",
-   "filings": 60
+   "filings": 70
   },
   {
-   "ticker": "012700",
-   "name": "The LEADCORP, Inc.",
-   "filings": 57
-  },
-  {
-   "ticker": "033290",
-   "name": "LOGEN Co., Ltd.",
-   "filings": 57
-  },
-  {
-   "ticker": "255440",
-   "name": "YAS Co., Ltd",
-   "filings": 56
+   "ticker": "007460",
+   "name": "Aprogen, Inc",
+   "filings": 70
   },
   {
    "ticker": "010780",
    "name": "IS DONGSEO CO., LTD.",
-   "filings": 56
+   "filings": 67
+  },
+  {
+   "ticker": "033290",
+   "name": "LOGEN Co., Ltd.",
+   "filings": 67
+  },
+  {
+   "ticker": "012700",
+   "name": "The LEADCORP, Inc.",
+   "filings": 64
   },
   {
    "ticker": "033160",
    "name": "MKElectron",
-   "filings": 55
+   "filings": 62
   },
   {
-   "ticker": "043260",
-   "name": "SUNGHO ELECTRONICS CORP.",
-   "filings": 53
+   "ticker": "247540",
+   "name": "ECOPRO BM CO.,LTD.",
+   "filings": 62
   },
   {
-   "ticker": "019490",
-   "name": "EXICURE HITRON INC.",
-   "filings": 52
+   "ticker": "302550",
+   "name": "REMED CO.,LTD.",
+   "filings": 60
   },
   {
-   "ticker": "204620",
-   "name": "Global Tax Free Co., Ltd.",
-   "filings": 51
+   "ticker": "255440",
+   "name": "YAS Co., Ltd",
+   "filings": 58
+  },
+  {
+   "ticker": "288980",
+   "name": "Moadata Co., Ltd.",
+   "filings": 57
   }
  ],
  "sharesMovedStakeFlat": {
-  "count": 631,
+  "count": 721,
   "shareOfAll": 2.9,
   "reasons": {
-   "consolidationOrSplit": 81,
-   "relatedParty": 274,
-   "other": 276
+   "consolidationOrSplit": 95,
+   "relatedParty": 319,
+   "other": 307
   },
   "largestShareChange": 904500000,
   "largestExample": {

@@ -24,13 +24,17 @@ import Base from '../../layouts/Base.astro';
 import { SITE_URL } from '../../consts';
 import data from '../../data/seoulmarkets-ownership.json';
 import BuyBar from '../../components/BuyBar.astro';
+import { latestOwnership } from '../../lib/latest-filings.mjs';
+import { slugFor } from '../../lib/filing-slug.mjs';
 
 const 수 = (v) => (v == null ? '—' : Number(v).toLocaleString('en-US'));
 const c = data.counts;
 const f = data.sharesMovedStakeFlat;
 const 몫 = (n) => Math.round((n / data.filings) * 1000) / 10;
 
-const TITLE = 'Korean shareholder ownership filings — a quarter report no change, 631 hide one';
+const recent = latestOwnership(15, 30);
+const sign = (v) => `${v > 0 ? '+' : ''}${v.toFixed(2)}`;
+const TITLE = `Korean shareholder filings: largest stake changes at listed companies, ${수(data.filings)} 5% reports`;
 const SAMPLE = `${수(data.filings)} large-holding filings · ${수(data.companiesThatFiled)} companies · `
   + `${data.windowFirstDay} to ${data.windowLastDay}`;
 const DESC =
@@ -89,6 +93,25 @@ const 해들 = Object.entries(data.byYear).sort();
           ours.</li>
         <li><b>Not complete history</b> — the window starts when our collection starts.</li>
       </ol>
+
+      <section class="blk">
+        <h2>Largest stake changes in the last 30 days</h2>
+        <p>{수(recent.filings)} reports were filed between {recent.first} and {recent.last}. Holder names are not shown on this page.</p>
+        <h3>Stakes raised</h3>
+        <div class="tw">
+          <table class="press">
+            <thead><tr><th>Filed</th><th>Company</th><th class="r">Change (points)</th><th class="r">Stake after</th></tr></thead>
+            <tbody>{recent.up.map((r) => <tr><td>{r.filedOn}</td><td>{slugFor(r.ticker) ? <a href={`/company/${slugFor(r.ticker)}`}>{r.nameEn ?? r.ticker}</a> : (r.nameEn ?? r.ticker)}</td><td class="r">{sign(r.stakeChangePct)}</td><td class="r">{r.stakePct}%</td></tr>)}</tbody>
+          </table>
+        </div>
+        <h3>Stakes cut</h3>
+        <div class="tw">
+          <table class="press">
+            <thead><tr><th>Filed</th><th>Company</th><th class="r">Change (points)</th><th class="r">Stake after</th></tr></thead>
+            <tbody>{recent.down.map((r) => <tr><td>{r.filedOn}</td><td>{slugFor(r.ticker) ? <a href={`/company/${slugFor(r.ticker)}`}>{r.nameEn ?? r.ticker}</a> : (r.nameEn ?? r.ticker)}</td><td class="r">{sign(r.stakeChangePct)}</td><td class="r">{r.stakePct}%</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
 
       <section class="blk">
         <h2>What the filing did to the stake</h2>
