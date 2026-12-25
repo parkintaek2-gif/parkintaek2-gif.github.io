@@ -18,3 +18,12 @@ export function latestOwnership(n = 25, days = 30) {
   const pick = (up) => win.filter((r) => (up ? r.stakeChangePct > 0 : r.stakeChangePct < 0)).sort((a, b) => (up ? b.stakeChangePct - a.stakeChangePct : a.stakeChangePct - b.stakeChangePct)).slice(0, n);
   return { last, first: new Date(day(last) - (days - 1) * DAY).toISOString().slice(0, 10), filings: win.length, up: pick(true), down: pick(false) };
 }
+/* Per-company rows for /company/[slug]: the five latest ownership reports (no holder names) and convertible issues, with counts. */
+export function filingsByTicker() {
+  const out = new Map(); const get = (t) => { if (!out.has(t)) out.set(t, { own: [], ownCount: 0, cb: [], cbCount: 0, cbKrw: 0 }); return out.get(t); };
+  const own = read('korea-ownership-filings-tape.json'); const last = own.rows.reduce((a, r) => (r.filedOn > a ? r.filedOn : a), ''); const yearAgo = new Date(day(last) - 365 * DAY).toISOString().slice(0, 10);
+  for (const r of own.rows) { if (!r.ticker || !r.filedOn) continue; const g = get(r.ticker); if (r.filedOn > yearAgo) g.ownCount += 1; g.own.push({ d: r.filedOn, ch: r.stakeChangePct, st: r.stakePct }); }
+  for (const r of read('korea-mezzanine-tape.json').rows) { if (!r.ticker || !r.boardResolutionDate || !r.totalFaceValueKrw) continue; const g = get(r.ticker); g.cbCount += 1; g.cbKrw += r.totalFaceValueKrw || 0; g.cb.push({ d: r.boardResolutionDate, t: r.instrumentType, krw: r.totalFaceValueKrw, c: r.couponRatePct, p: r.strikePriceKrw, m: r.maturityDate }); }
+  for (const g of out.values()) { g.own = g.own.sort((a, b) => b.d.localeCompare(a.d)).slice(0, 5); g.cb = g.cb.sort((a, b) => b.d.localeCompare(a.d)).slice(0, 5); }
+  return { byTicker: out, last, yearAgo };
+}

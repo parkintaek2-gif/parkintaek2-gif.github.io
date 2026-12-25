@@ -52,6 +52,7 @@ import { 업종말, 업종주소 } from '../../lib/sector-en.mjs';
 /* 🔴 [2026-10-27 · 1번, 5번 지시] 증권사 리서치 — /v1/research 에 496개사가 있는데 이 지면엔 한 줄도 없었다.
    scripts/build-company-research.mjs 가 만든다(한글 없음·없는 값은 null). ⛔ 판정이 아니라 분포만 낸다 */
 import 리서치표 from '../../data/company-research.json';
+import { filingsByTicker } from '../../lib/latest-filings.mjs';
 /* [2026-10-27 · 1번] 반도체 지면(/data/korea-semiconductor-target-prices)에 든 회사는 리서치 구역에서 그 지면을 가리킨다 */
 import 반도체표 from '../../data/korea-semiconductor-targets.json';
 /* [2026-10-27 · 1번] 업종 지면을 넓혔다 — 조선·방산·2차전지·제약바이오도 같은 꼴로 가리킨다(src/lib/sector-targets.mjs) */
@@ -65,6 +66,7 @@ export async function getStaticPaths() {
   /* ⚠ getStaticPaths 는 따로 떼어 돈다 — 머리말 상수를 못 본다. 그래서 여기서 만든다 */
   const 업종지면표 = [['semiconductor', 반도체표], ['shipbuilding', 조선표], ['defense', 방산표], ['battery', 전지표], ['biotech', 바이오표]]
     .map(([k, d]: any) => ({ s: 목표업종(k) as any, 코드: new Set(((d as any).rows as any[]).map((x: any) => x.code)) }));
+  const 공시표 = filingsByTicker();
   const 행들 = (fin as any).rows as any[];
   const 사람들 = (ppl as any).rows as any[];
 
@@ -135,6 +137,7 @@ export async function getStaticPaths() {
            받아 두고 묶음에 안 담아 이 지면이 모르고 있었다. ⛔ 없으면 null — 안 그린다 */
         설립일: 설립표.get(h.code) ?? null,
         주주: ((주주표 as any).byCode as any)[h.code] ?? null,
+        공시: 공시표.byTicker.get(h.code) ? { ...공시표.byTicker.get(h.code), last: 공시표.last } : null,
         리서치: 그리서치,
         /* 이 회사가 «표에» 든 업종 지면들(리서치가 있는 회사만 표에 든다) */
         업종지면: 업종지면표.filter((x) => x.코드.has(h.code)).map((x) => ({ path: x.s.path, plural: x.s.plural })),
@@ -146,7 +149,7 @@ export async function getStaticPaths() {
   return 길;
 }
 
-const { code, nameEn, nameKo, market, sector, sectorSlug, 줄들, 흑자기록, 사람, 대표들, 설립일, 주주, 같은업종, 업종회사수, 리서치, 매출없음, 업종지면 } = Astro.props as any;
+const { code, nameEn, nameKo, market, sector, sectorSlug, 줄들, 흑자기록, 사람, 대표들, 설립일, 주주, 공시, 같은업종, 업종회사수, 리서치, 매출없음, 업종지면 } = Astro.props as any;
 const 리서치메타 = (리서치표 as any)._meta;
 
 const 마지막 = 줄들[줄들.length - 1] ?? null;
@@ -494,6 +497,44 @@ const jsonLd = {
           investors between 1% and the largest group are not listed in this part of the filing. Stakes may have changed since.
         </p>
         {주주.topKo && <p class="note">The Roman spelling of the shareholder's name is ours, converted from the Korean filing.</p>}
+      </section>
+    )}
+
+    {공시 && (공시.own.length > 0 || 공시.cb.length > 0) && (
+      <section>
+        <h2>Recent filings: stake changes and convertible bonds</h2>
+        {공시.own.length > 0 && (
+          <>
+            <p>
+              Holders of 5% or more of {nameEn} filed {공시.ownCount} ownership {공시.ownCount === 1 ? 'report' : 'reports'} in the twelve months to {공시.last}.
+              The latest {공시.own.length === 1 ? 'report on file is' : `${공시.own.length} reports on file are`} below. Holder names are not shown here.
+            </p>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Filed</th><th>Change in stake (points)</th><th>Stake after</th></tr></thead>
+                <tbody>{공시.own.map((r: any) => <tr><td><time datetime={r.d}>{r.d}</time></td><td>{r.ch == null ? '—' : `${r.ch > 0 ? '+' : ''}${r.ch.toFixed(2)}`}</td><td>{r.st == null ? '—' : `${r.st}%`}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </>
+        )}
+        {공시.cb.length > 0 && (
+          <>
+            <p>
+              {nameEn} has {공시.cbCount} convertible bond, bond-with-warrant or exchangeable bond {공시.cbCount === 1 ? 'issue' : 'issues'} on file with a stated amount,
+              KRW {(공시.cbKrw / 1e9).toLocaleString('en-GB', { maximumFractionDigits: 1 })} billion in total. {공시.cbCount > 5 ? 'The five latest are below.' : ''}
+            </p>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Board date</th><th>Type</th><th>Amount (KRW bn)</th><th>Coupon</th><th>Conversion price (KRW)</th><th>Maturity</th></tr></thead>
+                <tbody>{공시.cb.map((r: any) => <tr><td><time datetime={r.d}>{r.d}</time></td><td>{r.t}</td><td>{r.krw == null ? '—' : (r.krw / 1e9).toLocaleString('en-GB', { maximumFractionDigits: 1 })}</td><td>{r.c == null ? '—' : `${r.c}%`}</td><td>{r.p == null ? '—' : Math.round(r.p).toLocaleString('en-GB')}</td><td>{r.m ?? '—'}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </>
+        )}
+        <p class="note">
+          From filings in DART, the disclosure system of the Financial Supervisory Service, up to {공시.last}. CB: convertible bond. BW: bond with warrant. EB: exchangeable bond. Terms are as first filed.
+          See <a href="/data/ownership">all ownership filings</a> and <a href="/data/mezzanine">all convertible issues</a>.
+        </p>
       </section>
     )}
 
