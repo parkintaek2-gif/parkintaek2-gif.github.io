@@ -1,0 +1,3 @@
+checked 258
+in index:     128 pages, 2032 users, with visitors 75
+not in index: 130 pages, 6 users, with visitors 4

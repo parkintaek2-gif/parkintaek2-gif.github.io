@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // naver-sa-crawl.mjs — Naver Search Advisor (signed in, site verified): files "웹 페이지 수집" requests one by one from a list of paths, reads the request list back.
-// Stops without retrying at a captcha box, at a limit/refusal message, or when a path does not show up in the list. Reuses the open Search Advisor tab and leaves it open.
+// Stops without retrying at a captcha box, at a limit/refusal message, or when a path does not show up in the list. Opens its own tab and closes it.
 // Requested addresses are appended to docs/naver-sa-crawl-done.tsv and skipped on later runs (the console shows only the latest 50; the 51st request of a day was not accepted on 2026-12-20).
 // usage: node scripts/naver-sa-crawl.mjs https://100yearmap.com <file with one path or URL per line> [max=50]
 import { 프로필탭 } from './chrome-profile-page.mjs';
@@ -12,11 +12,12 @@ const [, , site, file, max] = process.argv;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const paths = fs.readFileSync(file, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter(Boolean).map((u) => decodeURIComponent(u.replace(site, '')).replace(/^\//, ''));
 const b = await puppeteer.connect({ browserURL: process.env.CDP_ROOT || 'http://[::1]:9222', defaultViewport: null, protocolTimeout: 120000 });
-let done = 0; const said = [];
+let done = 0; let page = null; const said = [];
 const doneFile = 'docs/naver-sa-crawl-done.tsv'; const already = new Set(fs.existsSync(doneFile) ? fs.readFileSync(doneFile, 'utf8').split(/\r?\n/).map((l) => l.split('\t')[2]).filter(Boolean) : []);
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 try {
-  const page = (await b.pages()).find((p) => /searchadvisor\.naver\.com/.test(p.url())) || await 프로필탭(b, 'Profile 1');
+  // 2026-12-27: reusing a Search Advisor tab left open (another profile or a stale page) gave "no 확인 button" and 0 requests from 12-24 to 12-27. Always open a fresh tab in the signed-in profile and close it at the end.
+  page = await 프로필탭(b, 'Profile 1');
   // 2026-12-23: in a background tab the console stayed blank (its transitions wait for animation frames, which Chrome pauses). Run frames on a timer so the tab need not be brought to the front.
   await page.evaluateOnNewDocument(() => { window.requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 16); window.cancelAnimationFrame = (n) => clearTimeout(n); });
   const cdp = await page.createCDPSession(); await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true }).catch(() => {});
@@ -46,4 +47,4 @@ try {
     done++; fs.appendFileSync(doneFile, today() + '\t' + site + '\t' + site + '/' + p + '\n'); await wait(1500);
   }
   console.log('requested ' + done + ' · list now: ' + (await listed()).slice(0, 300));
-} finally { b.disconnect(); }
+} finally { if (page) await page.close().catch(() => {}); b.disconnect(); }
