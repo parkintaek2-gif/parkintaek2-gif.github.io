@@ -40,5 +40,23 @@ export async function 프로필탭(b, 프로필) {
   }
   if (!찾은것.has(프로필)) throw new Error('work Chrome has no open window for profile "' + 프로필 + '" (open: ' + [...찾은것.keys()].join(', ') + ')');
   const p = await 연다(b, 찾은것.get(프로필)); if (!p) throw new Error('could not open a tab in profile "' + 프로필 + '"');
+  // 2026-12-26: browser.newPage() opens in the window that was active last. After a tab is opened in the Default profile (the jbnews Claude account),
+  // every tool that uses newPage() for the CMS landed in that profile, saw "로그인을 해주세요" and the article registration failed.
+  // So when a tab of another profile is closed, hand the front back to the main profile ("Profile 1").
+  if (프로필 !== 'Profile 1' && 찾은것.has('Profile 1')) {
+    const 닫기 = p.close.bind(p);
+    p.close = async (...a) => { try { return await 닫기(...a); } finally { await 주프로필앞으로(b).catch(() => {}); } };
+  }
   return p;
+}
+
+/** make a tab of the main profile ("Profile 1") the active one, so that newPage() opens there */
+export async function 주프로필앞으로(b) {
+  const ctx = 찾은것.get('Profile 1'); if (!ctx) return false;
+  const c = await b.target().createCDPSession();
+  try {
+    const { targetInfos } = await c.send('Target.getTargets');
+    const t = targetInfos.find((x) => x.type === 'page' && x.browserContextId === ctx); if (!t) return false;
+    await c.send('Target.activateTarget', { targetId: t.targetId }); return true;
+  } finally { await c.detach().catch(() => {}); }
 }
