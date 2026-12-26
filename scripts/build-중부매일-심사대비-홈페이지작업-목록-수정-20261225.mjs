@@ -8,8 +8,9 @@ const p = (s, o = {}) => new Paragraph({ alignment: o.align, keepNext: o.keepNex
 const h = (s) => p(s, { size: 23, bold: true, color: NAVY, before: 260, after: 110, keepNext: true });
 const bd = { style: BorderStyle.SINGLE, size: 4, color: 'BFBFBF' };
 const cell = (g, w, hd, left) => new TableCell({ width: { size: w, type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER, margins: { top: 50, bottom: 50, left: 90, right: 90 }, borders: { top: bd, bottom: bd, left: bd, right: bd }, shading: hd ? { type: ShadingType.CLEAR, fill: NAVY, color: 'auto' } : undefined, children: String(g).split('\n').map((l) => new Paragraph({ alignment: left && !hd ? AlignmentType.LEFT : AlignmentType.CENTER, spacing: { line: 270 }, children: [t(l, { size: 17, bold: hd, color: hd ? 'FFFFFF' : undefined })] })) });
-const W = [500, 3500, 4300, 2900, 2700];
-const tb = (rows) => new Table({ width: { size: W.reduce((a, b) => a + b, 0), type: WidthType.DXA }, columnWidths: W, rows: [['번호', '작업', '작업한 이유', '심사 항목', '상태'], ...rows].map((r, i) => { if (r.length !== 5) throw new Error('칸 수 ' + r[1]); return new TableRow({ tableHeader: i === 0, cantSplit: true, children: r.map((c, j) => cell(c, W[j], i === 0, j === 1 || j === 2)) }); }) });
+const 상태없이 = process.argv.includes('--상태없이');   /* 사장님 2026-12-26: 상태 열을 뺀 판 */
+const W = 상태없이 ? [600, 4300, 5700, 3300] : [500, 3500, 4300, 2900, 2700];
+const tb = (rows) => new Table({ width: { size: W.reduce((a, b) => a + b, 0), type: WidthType.DXA }, columnWidths: W, rows: [['번호', '작업', '작업한 이유', '심사 항목', '상태'], ...rows].map((r, i) => { if (r.length !== 5) throw new Error('칸 수 ' + r[1]); if (상태없이) r = r.slice(0, 4); return new TableRow({ tableHeader: i === 0, cantSplit: true, children: r.map((c, j) => cell(c, W[j], i === 0, j === 1 || j === 2)) }); }) });
 const ND = 'ND소프트 설치 대기', ND2 = 'ND소프트 적용 대기';
 const S = [
   ['1. 새로 만든 페이지', [
@@ -53,7 +54,7 @@ const S = [
 ];
 let n = 0; const doc = [p('중부매일 네이버 심사 대비 홈페이지 작업 목록', { size: 30, bold: true, color: NAVY, align: AlignmentType.CENTER, after: 160 })];
 for (const [ti, rows] of S) { doc.push(h(ti)); doc.push(tb(rows.map((r) => [String(++n), ...r]))); }
-doc.push(h('상태별 건수')); const cnt = {}; for (const [, rows] of S) for (const r of rows) { const k = r[3].split('\n').pop().replace(/\(.*\)/, '').trim() || r[3]; const key = /설치 대기/.test(r[3]) ? 'ND소프트 설치 대기' : /적용 대기/.test(r[3]) ? 'ND소프트 적용 대기' : /요청 예정/.test(r[3]) ? '12월 28일 뒤 요청 예정' : '완료 (적용, 게재, 측정, 목록 작성)'; cnt[key] = (cnt[key] || 0) + 1; }
-for (const [k, v] of Object.entries(cnt)) doc.push(p('· ' + k + ': ' + v + '건', { after: 40 }));
-doc.push(p('· ND소프트에 내는 요청은 「[앞의 업무요청 전부 취소] 중부매일 홈페이지 작업 통합 요청서」 1건(17건: 디자인 1, 개발 14, 디자인+개발 2)으로 정리했습니다.', { after: 40 }));
+if (!상태없이) doc.push(h('상태별 건수')); const cnt = {}; for (const [, rows] of S) for (const r of rows) { const k = r[3].split('\n').pop().replace(/\(.*\)/, '').trim() || r[3]; const key = /설치 대기/.test(r[3]) ? 'ND소프트 설치 대기' : /적용 대기/.test(r[3]) ? 'ND소프트 적용 대기' : /요청 예정/.test(r[3]) ? '12월 28일 뒤 요청 예정' : '완료 (적용, 게재, 측정, 목록 작성)'; cnt[key] = (cnt[key] || 0) + 1; }
+if (!상태없이) for (const [k, v] of Object.entries(cnt)) doc.push(p('· ' + k + ': ' + v + '건', { after: 40 }));
+if (!상태없이) doc.push(p('· ND소프트에 내는 요청은 「[앞의 업무요청 전부 취소] 중부매일 홈페이지 작업 통합 요청서」 1건(17건: 디자인 1, 개발 14, 디자인+개발 2)으로 정리했습니다.', { after: 40 }));
 fs.writeFileSync(process.argv[2], await Packer.toBuffer(new Document({ sections: [{ properties: { page: { size: { orientation: PageOrientation.LANDSCAPE, width: 11906, height: 16838 }, margin: { top: 900, bottom: 800, left: 1000, right: 1000 } } }, children: doc }] }))); console.log(n, JSON.stringify(cnt));
