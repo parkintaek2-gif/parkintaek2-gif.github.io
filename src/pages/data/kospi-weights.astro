@@ -31,6 +31,10 @@ import { SITE_URL } from '../../consts';
 import tape from '../../data/korea-valuation-tape.json';
 import BuyBar from '../../components/BuyBar.astro';
 import CiteAs from '../../components/CiteAs.astro';
+import fin from '../../data/korea-financials-tape.json';
+import researchTable from '../../data/company-research.json';
+import { 낼만한가, 지면낼만한가 } from '../../lib/company-page.mjs';
+import { 주소표만들기 } from '../../lib/company-slug.mjs';
 /* 🔴 [2026-11-09 · 5번] **이 화면에 광고 자리가 없었다.**
    28일 실측으로 서울마켓츠에서 손님이 가장 많이 내려앉는 /data 화면인데(23세션 ·
    ChatGPT 13 · 빙 7 · 팀즈 3) 광고 단위가 한 개도 없었다. 자동 광고만 돌고 안 채워진다.
@@ -85,6 +89,23 @@ const bands = [
   };
 });
 const bandMax = Math.max(1, ...bands.map((b) => b.n));
+
+/* [2026-12-26] The title promises every constituent but the page listed 25. The full list below gives rank, name and code only;
+   the values stay in the licensed file. A name is linked only when /companies would link it (same filter), so no link leads to a 404. */
+const byCode = new Map<string, any[]>();
+for (const r of (fin as any).rows as any[]) {
+  if (!byCode.has(r.code)) byCode.set(r.code, []);
+  byCode.get(r.code)!.push(r);
+}
+const slugs = 주소표만들기([...byCode.entries()].map(([code, rs]) => ({ code, ...rs[0] })));
+const pageOf = (code: string | null): string | null => {
+  const rs = byCode.get(String(code));
+  if (!rs || !지면낼만한가(rs, ((researchTable as any).byCode ?? {})[String(code)] ?? null)) return null;
+  if (!낼만한가(rs) && !String(rs[0].name_en || rs[0].nameEn || '').trim()) return null;
+  const slug = slugs.get(String(code));
+  return slug ? `/company/${slug}` : null;
+};
+const everyone = kospi.map((r, i) => ({ rank: i + 1, name: r.nameEn, code: r.ticker, href: pageOf(r.ticker) }));
 
 const num = (n: number) => n.toLocaleString('en-GB');
 const trn = (n: number | null) => (n === null ? '—'
@@ -251,6 +272,19 @@ const jsonLd = [datasetLd, faqLd];
     </section>
 
     <section>
+      <h2>Full list of KOSPI constituents</h2>
+      <p class="note">
+        All {num(everyone.length)} companies in order of market capitalisation on {priceDate}, with the
+        six-digit stock code. A linked name opens that company&rsquo;s filed financials.
+      </p>
+      <ol class="all">
+        {everyone.map((c) => (
+          <li><span class="rk">{c.rank}</span>{' '}{c.href ? <a href={c.href}>{c.name}</a> : <span>{c.name}</span>}{' '}<span class="code">{c.code}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <section>
       <h2>How the market is distributed</h2>
       <p class="note">
         A distribution, not an average. Each band shows how many companies fall in it and how much
@@ -363,6 +397,10 @@ const jsonLd = [datasetLd, faqLd];
   .ind { color: #555; font-size: .84rem; }
   .scroll { overflow-x: auto; }
   .scroll .grid { min-width: 42rem; }
+  .all { list-style: none; margin: 0; padding: 0; columns: 17rem; column-gap: 1.4rem; font-size: .88rem; }
+  .all li { break-inside: avoid; padding: .16rem 0; line-height: 1.4; }
+  .all .rk { display: inline-block; min-width: 2.1rem; font-variant-numeric: tabular-nums; }
+  .all .code { color: #666; font-size: .8rem; font-variant-numeric: tabular-nums; }
   .dist th { text-align: left; padding: .3rem .5rem .3rem 0; font-weight: 500; white-space: nowrap; }
   .dist td { padding: .3rem .4rem; }
   .dist .bar { width: 50%; }
@@ -380,7 +418,7 @@ const jsonLd = [datasetLd, faqLd];
     .stat { border-color: #333; background: #1b1b1b; }
     .grid th, .grid td { border-bottom-color: #2c2c2c; }
     .grid thead th { border-bottom-color: #3a3a3a; }
-    .ind, .rk, .cum, .dist .p { color: #a0a0a0; }
+    .ind, .rk, .cum, .dist .p, .all .code { color: #a0a0a0; }
     a { color: #7ab3e8; }
     .licence-cta { border-color: #333; background: #1b1b1b; }
   }
