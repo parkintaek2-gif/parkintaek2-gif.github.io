@@ -1,0 +1,12 @@
+#!/usr/bin/env node
+// ga4-klm-checkout-drop.mjs — 케이라이프맵 결제창에 온 한국 방문자가 얼마나 머물고 어디로 가는지 센다(읽기 전용). 사용: node … [일수=28]
+import fs from 'node:fs'; import { 토큰받기 } from './ga4-report.mjs';
+const days = Number(process.argv[2] || 28); const t = await 토큰받기(JSON.parse(fs.readFileSync(process.env.GOOGLE_APPLICATION_CREDENTIALS.trim(), 'utf8'))); const 토큰 = t.토큰 || t;
+const F = (f, v, m = 'CONTAINS') => ({ filter: { fieldName: f, stringFilter: { matchType: m, value: v } } });
+const q = async (dims, mets, 더 = []) => { const r = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${process.env.GA4_PROPERTY || '549135289'}:runReport`, { method: 'POST', headers: { authorization: 'Bearer ' + 토큰, 'content-type': 'application/json' }, body: JSON.stringify({ dateRanges: [{ startDate: days + 'daysAgo', endDate: 'yesterday' }], dimensions: dims.map((name) => ({ name })), metrics: mets.map((name) => ({ name })), limit: 3000, dimensionFilter: { andGroup: { expressions: [F('hostName', 'klifemap.ai'), F('country', 'South Korea', 'EXACT'), ...더] } } }) }); const j = await r.json(); if (j.error) throw new Error(j.error.message); return (j.rows || []).map((x) => [...(x.dimensionValues || []).map((d) => d.value), ...x.metricValues.map((m) => Number(m.value))]); };
+const C = F('pagePath', '/checkout');
+console.log('결제창 유입 경로(명·열람·머문 초/명)'); for (const x of (await q(['sessionSource'], ['totalUsers', 'screenPageViews', 'userEngagementDuration'], [C])).sort((a, b) => b[1] - a[1]).slice(0, 8)) console.log('  ', x[0], x[1], x[2], Math.round(x[3] / x[1]));
+console.log('상품별'); const m = new Map(); for (const x of await q(['pagePathPlusQueryString'], ['totalUsers', 'userEngagementDuration'], [C, F('sessionSource', 'naver')])) { const s = (x[0].match(/(?:service|topup|type)=([A-Za-z]+)/) || [])[1] || '없음'; const o = m.get(s) || [0, 0]; o[0] += x[1]; o[1] += x[2]; m.set(s, o); } for (const [k, o] of m) console.log('  ', k, o[0], Math.round(o[1] / o[0]) + '초');
+console.log('결제창 바로 다음 페이지'); for (const x of (await q(['pagePath', 'pageReferrer'], ['totalUsers'], [F('pageReferrer', '/checkout'), F('sessionSource', 'naver')])).sort((a, b) => b[2] - a[2]).slice(0, 14)) console.log('  ', x[2], x[0]);
+console.log('기기'); for (const x of await q(['deviceCategory', 'browser'], ['totalUsers'], [C, F('sessionSource', 'naver')])) console.log('  ', x.join(' '));
+console.log('결제창 행동'); for (const x of await q(['eventName'], ['eventCount', 'totalUsers'], [C, F('sessionSource', 'naver')])) console.log('  ', x.join(' '));
