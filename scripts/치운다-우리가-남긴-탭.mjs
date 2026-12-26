@@ -40,13 +40,28 @@ export function 닫아도되나(url, title = '') {
   return false;
 }
 
+/** 하나씩 남기는 곳 — 로그인이 걸려 있어 다시 여는 데 시간이 드는 화면 */
+export const 자주쓰는곳 = ['cms.jbnews.com', 'mail.google.com', 'search.google.com', 'app.cloudtype.io', 'searchadvisor.naver.com'];
+
 /** 남길 탭 수 — 창이 닫히지 않게 적어도 하나는 둔다 */
 export const 남길것 = 1;
 
 /** 닫을 목록을 고른다. ⛔ 전부 닫지 않는다 */
 export function 닫을것고르기(탭들) {
   const 것 = (탭들 ?? []).filter((t) => t && t.type === 'page');
-  const 닫을것 = 것.filter((t) => 닫아도되나(t.url, t.title));
+  /* 🔴 [2026-12-26 · 사장님] 「난 이 pc를 안써. 터미널에서 작업지시 + 로그인하는 경우 외에는 전혀 안써」
+     ⇒ 이 크롬의 탭은 전부 우리가 연 것이다. 자주 쓰는 곳은 «하나씩»만 남기고 나머지는 닫는다.
+       그 밖의 주소(로그인 화면·광고·한 번 본 사이트)는 닫는다. 확장 프로그램·chrome:// 화면은 두고 본다. */
+  const 본곳 = new Set();
+  const 닫을것 = 것.filter((t) => {
+    if (닫아도되나(t.url, t.title)) return true;
+    const u = String(t.url ?? '');
+    if (!/^https?:\/\//.test(u)) return false;
+    let 곳 = ''; try { 곳 = new URL(u).host; } catch { return false; }
+    if (!자주쓰는곳.includes(곳)) return true;
+    if (본곳.has(곳)) return true;
+    본곳.add(곳); return false;
+  });
   /* 닫고 나면 몇 개가 남나 — 하나도 안 남으면 마지막 하나는 살린다 */
   const 남는수 = 것.length - 닫을것.length;
   if (남는수 >= 남길것) return 닫을것;
@@ -64,7 +79,13 @@ export function 자가시험() {
   본다('우리 사이트 탭은 닫는다', 닫아도되나('https://klifemap.ai/horoscope.html'));
   본다('🔴 ⛔ 사장님 콘솔 탭은 «안» 닫는다', !닫아도되나('https://app.cloudtype.io/@parkintaek2/klifemap:main'));
   본다('🔴 ⛔ 메일 탭은 «안» 닫는다', !닫아도되나('https://mail.google.com/mail/u/0/'));
-  본다('🔴 ⛔ 모르는 주소는 «안» 닫는다 — 사장님 것으로 본다', !닫아도되나('https://www.yna.co.kr/view/AKR123'));
+  {
+    const 탭 = (u) => ({ type: 'page', url: u });
+    const 고른 = 닫을것고르기([탭('https://cms.jbnews.com/a'), 탭('https://cms.jbnews.com/b'), 탭('https://cms.jbnews.com/c'), 탭('https://www.yna.co.kr/view/1'), 탭('https://mail.google.com/mail/u/0/')]).map((t) => t.url);
+    본다('🔴 같은 곳의 탭은 하나만 남긴다', 고른.includes('https://cms.jbnews.com/b') && 고른.includes('https://cms.jbnews.com/c') && !고른.includes('https://cms.jbnews.com/a'));
+    본다('🔴 자주 쓰지 않는 주소는 닫는다', 고른.includes('https://www.yna.co.kr/view/1'));
+    본다('메일 탭 하나는 남긴다', !고른.includes('https://mail.google.com/mail/u/0/'));
+  }
   본다('⛔ 확장 프로그램 화면은 «안» 닫는다', !닫아도되나('chrome-extension://efaid/x.pdf'));
 
   const 탭예 = [
