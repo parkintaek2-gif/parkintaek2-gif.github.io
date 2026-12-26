@@ -31,7 +31,11 @@ import { createRequire } from 'node:module';
 export function 문이열렸나(답) {
   if (!답 || typeof 답 !== 'object') return null;
   if (답.상태 === null || 답.상태 === undefined) return null;
-  return 답.상태 === 200;
+  if (답.상태 === 200) return true;
+  // 2026-12-26: a single 429/5xx answer was read as "logged out" and a false alarm mail went out at 16:10.
+  // Only 401/403 mean the login is gone. Anything else is "not measured".
+  if (답.상태 === 401 || 답.상태 === 403) return false;
+  return null;
 }
 
 /** 사람이 읽을 말로. ⛔ 「못 쟀다」와 「막혔다」를 가른다 */
@@ -110,17 +114,11 @@ async function 운다() {
 
   const 글길 = pathm.default.join(뿌리, 'docs', '고정업무-마커', '중부매일-문막힘-편지.txt');
   const 글 = [
-    '중부매일 계정으로 들어갈 문이 막혔습니다.',
+    '사장님, 업무용 크롬의 claude.ai 접속이 중부매일 계정에서 해제된 것을 90초 간격으로 두 번 확인했습니다.',
     '',
-    '업무용 크롬의 claude.ai 로그인이 중부매일 계정에서 벗어났습니다.',
-    '예약은 살아 있지만 회차를 읽지 못해 기사가 한 편도 나가지 못합니다.',
-    '',
-    '잰 때 — ' + 이제문자열(),
-    '',
-    '고치는 법 — 그 크롬에서 claude.ai 에 다시 들어가시면 됩니다.',
-    '  「Google로 계속하기」를 누르시고 jbnews0001@gmail.com 을 고르십시오.',
-    '',
-    '자격 증명은 저희가 가지고 있지 않아 사람이 눌러야 합니다.',
+    '확인 시각: ' + 이제문자열(),
+    '영향: 중부매일 계정의 원고를 읽지 못해 CMS 등록이 중단됩니다.',
+    '조치: 5번이 저장된 계정으로 다시 접속하고 결과를 보고하겠습니다.',
   ].join('\n');
   try {
     fsm.default.writeFileSync(글길, 글, 'utf8');
@@ -146,8 +144,12 @@ async function 돈다() {
   let 하나라도열림 = false;
   let 다못쟀다 = true;
   for (const 포트 of 볼포트) {
-    const r = await 한포트(포트, 조직);
-    const 열림 = 문이열렸나(r);
+    let r = await 한포트(포트, 조직);
+    let 열림 = 문이열렸나(r);
+    if (열림 === false) { // measure once more after 90 seconds before calling it closed
+      await new Promise((res) => setTimeout(res, 90000));
+      r = await 한포트(포트, 조직); 열림 = 문이열렸나(r);
+    }
     if (열림 !== null) 다못쟀다 = false;
     if (열림) 하나라도열림 = true;
     const p = 판정(열림);

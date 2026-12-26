@@ -38,6 +38,9 @@ export async function 프로필탭(b, 프로필) {
       const name = path.trim().split(/[\\/]/).pop(); if (name) 찾은것.set(name, ctx);
     }
   }
+  // 2026-12-26 (사장님: the bookmark 중부매일 > Claude project in this Chrome opens the jbnews account): the parkintaek2 profile ("Profile 1")
+  // is signed in to the same claude.ai account, so tools that asked for "Default" use "Profile 1" and never leave the profile that holds the CMS session.
+  if (프로필 === 'Default' && 찾은것.has('Profile 1')) 프로필 = 'Profile 1';
   if (!찾은것.has(프로필)) throw new Error('work Chrome has no open window for profile "' + 프로필 + '" (open: ' + [...찾은것.keys()].join(', ') + ')');
   const p = await 연다(b, 찾은것.get(프로필)); if (!p) throw new Error('could not open a tab in profile "' + 프로필 + '"');
   // 2026-12-26: browser.newPage() opens in the window that was active last. After a tab is opened in the Default profile (the jbnews Claude account),
