@@ -86,6 +86,16 @@ const byMarket = ['Y', 'K', 'N'].map((k) => ({
   withPer: rows.filter((r) => r.market === k && r.per !== null).length,
 }));
 
+/* [2026-12-26] Search Console (28 days): "kospi pe ratio", "kospi p/e ratio", "korea pe ratio" reach this page at rank 73-79.
+ * The searcher wants one figure per market and the page only had per-company rows. The median of the company PE ratios is computed from the rows here. */
+const mid = (v: number[]) => { const a = [...v].sort((x, y) => x - y); const n = a.length; return n === 0 ? null : n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2; };
+const medianByMarket = ['Y', 'K'].map((k) => {
+  const per = rows.filter((r) => r.market === k && r.per !== null).map((r) => r.per as number);
+  const pbr = rows.filter((r) => r.market === k && r.pbr !== null).map((r) => r.pbr as number);
+  return { label: marketNames[k], n: per.length, per: mid(per), pbr: mid(pbr) };
+});
+const f1 = (n: number | null) => (n === null ? 'n/a' : n.toFixed(1));
+
 const priceDate = fmtDd(meta.priceAsOf);
 const fiscalYear = meta.fiscalYear;
 
@@ -215,6 +225,23 @@ const trn = (n: number | null) => (n === null ? '—' : `${(n / 1e12).toFixed(1)
       <div class="stat"><b>{withPer.toLocaleString('en-GB')}</b><span>have a PER</span></div>
       <div class="stat"><b>{withPbr.toLocaleString('en-GB')}</b><span>have a PBR</span></div>
       <div class="stat"><b>{withRoe.toLocaleString('en-GB')}</b><span>have an ROE</span></div>
+    </section>
+
+    <section>
+      <h2>KOSPI PE ratio and KOSDAQ PE ratio (median company)</h2>
+      <table>
+        <thead><tr><th>Market</th><th>Median PE ratio</th><th>Median PBR</th><th>Companies with a PE ratio</th></tr></thead>
+        <tbody>
+          {medianByMarket.map((m) => (
+            <tr><td>{m.label}</td><td>{f1(m.per)}</td><td>{f1(m.pbr)}</td><td>{m.n.toLocaleString('en-GB')}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="note">
+        Median of the company PE ratios in the table below, market capitalisation on {priceDate} against {fiscalYear} annual earnings.
+        Loss-making companies have no PE ratio and are left out. This is not the index-level PE ratio that Korea Exchange publishes,
+        which weights companies by size.
+      </p>
     </section>
 
     <section>
