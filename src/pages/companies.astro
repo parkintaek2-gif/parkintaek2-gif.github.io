@@ -74,7 +74,10 @@ const 갈래목록 = [...갈래.entries()].map(([slug, v]) => ({ slug, ...v }))
    ⚠ 주소는 회사 낱장을 찍는 [slug].astro 와 «같은 자»로 만든다. 따로 지으면 어긋난다. */
 const 회사머리 = [...묶음.entries()].map(([code, rs]) => ({ code, ...rs[0] }));
 const 주소표 = 주소표만들기(회사머리);
-const 업종별회사 = new Map<string, Array<{ slug: string; name: string; rev: number | null }>>();
+const 업종별회사 = new Map<string, Array<{ slug: string; name: string; rev: number | null; code: string; mkt: string }>>();
+/* [2026-12-27] People search "kosdaq companies list" and "korea stock exchange company search"; the page had no market, no stock code and no search. */
+const MKT: Record<string, string> = { Y: 'KOSPI', K: 'KOSDAQ', N: 'KONEX' };
+const marketCount: Record<string, number> = { KOSPI: 0, KOSDAQ: 0, KONEX: 0 };
 let 걸린회사 = 0;
 for (const [code, rs] of 묶음) {
   if (!지면낼만한가(rs, 리서치(code))) continue;
@@ -86,7 +89,8 @@ for (const [code, rs] of 묶음) {
   if (!slug || !key || !name) continue;
   if (!업종별회사.has(key)) 업종별회사.set(key, []);
   const 최근 = [...rs].sort((a, b) => b.year - a.year)[0];
-  업종별회사.get(key)!.push({ slug, name, rev: 조원억(최근.revenue_krw) });
+  업종별회사.get(key)!.push({ slug, name, rev: 조원억(최근.revenue_krw), code: String(code), mkt: MKT[rs[0].market] ?? '' });
+  if (MKT[rs[0].market]) marketCount[MKT[rs[0].market]] += 1;
   걸린회사 += 1;
 }
 for (const v of 업종별회사.values()) v.sort((a, b) => a.name.localeCompare(b.name, 'en'));
@@ -98,8 +102,8 @@ const 해들 = [...new Set(행들.map((r) => r.year))].sort();
 const bn = (n: number | null) =>
   n == null ? '—' : n.toLocaleString('en-GB', { maximumFractionDigits: 0 });
 
-const title = 'Korean listed companies — filed financials, company by company';
-const description = `Reported revenue, operating profit, net profit, assets and equity for ${낸회사.toLocaleString('en-GB')} companies listed in Korea, ${해들[0]}–${해들[해들.length - 1]}, taken from the regulator's own disclosure database. One page per company, ${갈래목록.length} industry classifications.`;
+const title = 'Korean listed companies: KOSPI and KOSDAQ list with stock codes, searchable';
+const description = `Searchable list of Korean stock exchange companies: ${marketCount.KOSPI.toLocaleString('en-GB')} on KOSPI, ${marketCount.KOSDAQ.toLocaleString('en-GB')} on KOSDAQ, ${marketCount.KONEX} on KONEX, with stock codes. Reported revenue, operating profit, net profit, assets and equity for ${낸회사.toLocaleString('en-GB')} companies listed in Korea, ${해들[0]}–${해들[해들.length - 1]}, taken from the regulator's own disclosure database. One page per company, ${갈래목록.length} industry classifications.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -119,6 +123,11 @@ const jsonLd = {
         revenue, operating profit, net profit, assets and equity for {해들[0]}–{해들[해들.length - 1]},
         one page each. The figures are the companies' own, as lodged with the regulator.
         We do not rank them.
+      </p>
+      <p class="lede">
+        {marketCount.KOSPI.toLocaleString('en-GB')} are on KOSPI, {marketCount.KOSDAQ.toLocaleString('en-GB')} on
+        KOSDAQ and {marketCount.KONEX.toLocaleString('en-GB')} on KONEX.{' '}
+        <a href="#find">Search by name or stock code</a>.
       </p>
     </header>
 
@@ -152,7 +161,17 @@ const jsonLd = {
     </section>
 
     <section>
-      <h2>Every company</h2>
+      <h2 id="find">Every company</h2>
+      <div class="find">
+        <label for="q">Company name or six-digit stock code</label>
+        <input id="q" type="search" autocomplete="off" placeholder="e.g. Samsung or 005930" />
+        <div class="mk" role="group" aria-label="Market">
+          {['All', 'KOSPI', 'KOSDAQ', 'KONEX'].map((m, i) => (
+            <button type="button" data-m={m === 'All' ? '' : m} aria-pressed={i === 0 ? 'true' : 'false'}>{m}</button>
+          ))}
+        </div>
+        <p id="found" class="note" aria-live="polite"></p>
+      </div>
       <p class="note">
         All {걸린회사.toLocaleString('en-GB')} companies with a page, grouped under the classification
         they file under and listed alphabetically within it. The figure beside each name is the most
@@ -171,8 +190,8 @@ const jsonLd = {
           </h3>
           <ul class="alllist">
             {(업종별회사.get(g.slug) ?? []).map((c) => (
-              <li>
-                <a href={`/company/${c.slug}`}>{c.name}</a>
+              <li data-m={c.mkt} data-c={c.code}>
+                <span><a href={`/company/${c.slug}`}>{c.name}</a> <span class="cd">{c.code} {c.mkt}</span></span>
                 <span class="rev">{bn(c.rev)}</span>
               </li>
             ))}
@@ -198,7 +217,43 @@ const jsonLd = {
   </article>
 </Base>
 
+<script>
+  const q = document.getElementById('q') as HTMLInputElement | null;
+  const found = document.getElementById('found');
+  const groups = [...document.querySelectorAll<HTMLElement>('.allgrp')];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.mk button')];
+  let market = '';
+  const run = () => {
+    const w = (q?.value ?? '').trim().toLowerCase();
+    let n = 0;
+    for (const g of groups) {
+      let any = false;
+      for (const li of g.querySelectorAll<HTMLElement>('li')) {
+        const ok = (!market || li.dataset.m === market)
+          && (!w || (li.dataset.c ?? '').startsWith(w) || (li.querySelector('a')?.textContent ?? '').toLowerCase().includes(w));
+        li.hidden = !ok; if (ok) { n += 1; any = true; }
+      }
+      g.hidden = !any;
+    }
+    if (found) found.textContent = w || market ? `${n.toLocaleString('en-GB')} ${n === 1 ? 'company' : 'companies'} found` : '';
+  };
+  q?.addEventListener('input', run);
+  for (const b of buttons) b.addEventListener('click', () => {
+    market = b.dataset.m ?? '';
+    for (const x of buttons) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    run();
+  });
+</script>
+
 <style>
+  .find { margin: 0 0 1.2rem; }
+  .find label { display: block; font-size: .88rem; color: #445; margin-bottom: .3rem; }
+  .find input { width: 100%; max-width: 26rem; padding: .6rem .7rem; font-size: 1rem; border: 1px solid #c8cfdb; border-radius: .4rem; box-sizing: border-box; }
+  .mk { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .mk button { padding: .4rem .8rem; font-size: .88rem; border: 1px solid #c8cfdb; border-radius: .4rem; background: #fff; color: #2a4d8f; cursor: pointer; }
+  .mk button[aria-pressed="true"] { background: #2a4d8f; color: #fff; border-color: #2a4d8f; }
+  .alllist li[hidden], .allgrp[hidden] { display: none; }
+  .alllist .cd { color: #889; font-size: .76rem; white-space: nowrap; }
   .wrap { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
   h1 { font-size: 2rem; margin: 0 0 .6rem; }
   .lede { font-size: 1.08rem; color: #334; margin: 0 0 1.6rem; max-width: 46rem; }
