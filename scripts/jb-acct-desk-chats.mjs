@@ -13,7 +13,9 @@ let puppeteer; try { puppeteer = require('puppeteer-core'); } catch { puppeteer 
 const want = process.argv.includes('--원고') ? process.argv[process.argv.indexOf('--원고') + 1] : '';
 const today = new Date().toLocaleDateString('sv-SE');
 const b = await puppeteer.connect({ browserURL: process.env.CDP_ROOT || 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 120000 });
-const p = await b.newPage();
+// 2026-12-26: with two profile windows open, newPage() lands in the parkintaek2 profile and reads the wrong account (0 titles for 4 hours)
+const { 프로필탭 } = await import('./chrome-profile-page.mjs');
+const p = await 프로필탭(b, 'Default');
 let out = { ok: false, articles: [] };
 try {
   await p.goto('https://claude.ai/recents', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
@@ -27,14 +29,20 @@ try {
         const full = await (await fetch('/api/organizations/' + o.uuid + '/chat_conversations/' + c.uuid + '?tree=True&rendering_mode=messages')).json();
         const msgs = (full.chat_messages || []).map((m) => ({ who: m.sender, text: (m.content || []).map((x) => x.text || '').join('\n') }));
         const answer = (msgs.filter((m) => m.who === 'assistant').pop() || {}).text || '';
-        const t = /\*\*\[제목\]\*\*\s*\n+([^\n]+)/.exec(answer);
-        if (t) found.push({ title: t[1].trim(), chat: c.uuid, at: c.updated_at, answer });
+        // 2026-12-26: one desk chat can hold two articles ("# 1. …" / "# 2. …", split by ---), and the title may sit on the same line as **[제목]**
+        for (const part of answer.split(/\n---\s*\n(?=#\s)/)) {
+          const t = /\*\*\[제목\]\*\*[ \t]*\n*[ \t]*([^\n]+)/.exec(part);
+          if (t) found.push({ title: t[1].trim(), chat: c.uuid, name: c.name, at: c.updated_at, answer: part });
+        }
       }
     }
     return { ok: true, articles: found };
   }, today);
 } finally { await p.close().catch(() => {}); b.disconnect(); }
 if (!out.ok) { console.log(JSON.stringify({ ok: false, why: out.why || 'could not read' })); process.exit(2); }
+// the same slot ("[자동 데스킹] 날짜 09시") is desked again after a rewrite: keep only the newest chat of each name, or one game is registered twice under two titles
+const 새대화 = new Map(); for (const a of out.articles) if (!새대화.has(a.name) || 새대화.get(a.name).at < a.at) 새대화.set(a.name, a);
+out.articles = out.articles.filter((a) => 새대화.get(a.name).chat === a.chat);
 const latest = new Map(); for (const a of out.articles.sort((x, y) => x.at.localeCompare(y.at))) latest.set(a.title, a);
 if (want) {
   const hit = [...latest.values()].find((a) => a.title.includes(want) || want.includes(a.title));
