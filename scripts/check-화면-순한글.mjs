@@ -24,7 +24,7 @@ for (const [f, 글] of [...파일들.map((x) => [x, null]), ...글묶음]) for (
   for (const w of r) { 셈[w] = (셈[w] || 0) + 1; const b = (보기[w] ||= new Map()); const k = 뼈.slice(0, 120); const v = b.get(k) || { 수: 0, f: 글 === null ? path.relative(폴더, f) : 'content/' + f }; v.수 += 1; b.set(k, v); }
 }
 // 자동 변환이 만든 조사 오류. 기준과 관계없이 1건이라도 있으면 중단한다(2026-12-27 「7명 이상이가 남자」가 공개된 일이 있었다).
-const 조사오류 = [...본.keys()].filter((k) => /이상이가|이상가 |을를|은는|이가 이|하서일|하고는지|값을은|(?<![가-힣])0세에 (?:한|두|아홉|일곱)/.test(k));
+const 조사오류 = [...본.keys()].filter((k) => /이유(?:은|을|과|으로)(?=[ ,.])|이유이 |(?:유형|명칭)(?:로|는|를|가)(?=[ ,.])|이상이가|이상가 |을를|은는|이가 이|하서일|하고는지|값을은|(?<![가-힣])0세에 (?:한|두|아홉|일곱)/.test(k));
 if (조사오류.length) { console.log('🔴 배포 중단: 조사 오류 ' + 조사오류.length + '종'); for (const k of 조사오류.slice(0, 12)) console.log('   ' + k.slice(0, 150)); process.exit(1); }
 const 합 = Object.values(셈).reduce((a, b) => a + b, 0); const 기준파일 = path.join(뿌리, 'docs/자국/화면-순한글-기준-' + 사이트 + '.json');
 console.log(`화면 순한글 검사 · ${사이트} · ${파일들.length}페이지 · 표현 ${Object.keys(셈).length}종 ${합}회`);
