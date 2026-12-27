@@ -27,6 +27,8 @@ const 뿌리 = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ORG = '101';
 export const TBL = 'DT_1B42';
 export const 항목 = { 전체: 'T6', 남자: 'T16', 여자: 'T26' };
+/** 출생아 10만 명 가운데 그 나이까지 생존한 사람 수. 1,000 으로 나누면 생존율(%)이다 (2026-12-28) */
+export const 생존항목 = { 생존전체: 'T2', 생존남자: 'T12', 생존여자: 'T22' };
 /** ⛔ 「계」는 나이가 아니다. 나이 칸과 같은 자리에 놓으면 한 줄이 늘어난다 */
 export const 계말 = '계';
 
@@ -67,7 +69,7 @@ if (내가직접불렸나) {
   const KEY = fs.readFileSync(path.join(뿌리, '.env'), 'utf8').match(/KOSIS_API_KEY\s*=\s*(.+)/)[1].trim();
   const 받기 = async (cnt) => {
     const u = 'https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=' + KEY
-      + `&itmId=${Object.values(항목).join('+')}&objL1=ALL&format=json&jsonVD=Y&orgId=${ORG}&tblId=${TBL}&prdSe=Y&newEstPrdCnt=${cnt}`;
+      + `&itmId=${Object.values({ ...항목, ...생존항목 }).join('+')}&objL1=ALL&format=json&jsonVD=Y&orgId=${ORG}&tblId=${TBL}&prdSe=Y&newEstPrdCnt=${cnt}`;
     const j = await (await fetch(u)).json();
     if (!Array.isArray(j)) throw new Error(JSON.stringify(j).slice(0, 150));
     return j;
@@ -85,7 +87,8 @@ if (내가직접불렸나) {
       const n = 나이수(이름);
       if (n == null) continue;
       const 값 = (itm) => 한자리(수로(줄.find((x) => x.C1_NM === 이름 && x.ITM_ID === itm)?.DT));
-      나이별.push({ 나이: n, 이름, 전체: 값(항목.전체), 남자: 값(항목.남자), 여자: 값(항목.여자) });
+      나이별.push({ 나이: n, 이름, 전체: 값(항목.전체), 남자: 값(항목.남자), 여자: 값(항목.여자),
+        ...Object.fromEntries(Object.entries(생존항목).map(([k, id]) => { const v = 수로(줄.find((x) => x.C1_NM === 이름 && x.ITM_ID === id)?.DT); return [k, v == null ? null : Math.round(v) / 1000]; })) });
     }
     나이별.sort((a, b) => a.나이 - b.나이);
     return 나이별;
@@ -111,14 +114,16 @@ if (내가직접불렸나) {
     만든날: 오늘(),
     최신, 첫해, 해수: 해들.length,
     단위: '년',
-    출처: { 기관: '국가데이터처', 표: '완전생명표(1세별)', 창구: 'KOSIS', orgId: ORG, tblId: TBL },
+    출처: { 기관: '국가데이터처', 표: '완전생명표(1세별)', 창구: 'KOSIS', orgId: ORG, tblId: TBL, 이용허락범위: 'KOSIS 통계정보 활용약관 제8조 — 상업적 활용 가능' },
     '⚠ 이 자료가 못 가르는 것': [
-      '기대여명은 한 사람의 남은 해가 아닙니다. 그 나이 사람들 전체의 평균입니다 — 「당신은 몇 살까지 삽니다」가 아닙니다.',
-      '지금의 사망률이 앞으로도 그대로라고 놓고 센 값입니다. 앞날의 예측이 아닙니다.',
-      '「100세이상」은 한 칸으로 묶여 있습니다. 101세와 110세를 이 표는 가르지 않습니다.',
-      '병이 있는지, 어디 사는지, 무슨 일을 하는지는 이 표에 없습니다.',
+      '기대여명은 같은 나이인 사람 전체의 평균이며, 개인의 수명을 나타내지 않습니다.',
+      '현재의 사망률이 앞으로도 유지된다고 가정한 계산값입니다. 미래 예측값이 아닙니다.',
+      '100세 이상은 한 구간으로 집계되어 101세와 110세를 구분할 수 없습니다.',
+      '질병 여부, 거주 지역, 직업에 따른 차이는 이 통계에 포함되지 않습니다.',
     ],
     나이별: 견줌,
+    // 건강수명 표는 2년마다 나와서 한 해 늦다. 같은 해끼리 비교할 수 있게 직전 해 기대여명도 남긴다 (2026-12-28)
+    직전: { 해: 해들[해들.length - 2], 전체: Object.fromEntries(한해(해들[해들.length - 2]).map((r) => [r.나이, r.전체])) },
     자가대조: {
       뜻: '나이가 한 살 늘면 「몇 살까지」는 줄지 않아야 한다 — 생명표의 성질이다',
       어긋난칸: 어긋난곳.length, 어긋난곳: 어긋난곳.slice(0, 5),
