@@ -1,5 +1,14 @@
+!/2027-ddi.html
+/content/2027-gonghyuil-daeche-seollal-yeonhyu-geunmuilsu
+/content/january-born-ddi-ipchun-saju-ddi-table-1970-2027
+/content/age-table-2027-birth-year-1937-2027-ddi-man-nai-yeon-nai
+/content/data-single-syllable-names
+!/content/12ganji-sibiji-order-ddi-hour-month-ohaeng-table
+/mingli-gunghap.html
+/mingli-taekil.html
+/mingli-sungmyung.html
+/contents.html
 /lunar-calculator.html
-/2027-ddi.html
 /ireum-gunghap.html
 /content/samjae-2027-pig-rabbit-goat-nal-samjae-birth-years
 /content/jeongmi-2027-gapja-44th-hwangap-1967-sixty-cycle-table
@@ -36,9 +45,6 @@
 /content/jijichung-meaning-six-pairs-ja-o-chuk-mi-in-sin-myo-yu-jin-sul-sa-hae-seventh-letter-rule
 /content/napeum-ohaeng-table-60-ganji-30-napeum-haejunggeum-to-daehaesu-number-add-rule
 /content/samhap-banghap-meaning-four-triads-four-seasons-table-saeng-wang-go-rule
-/mingli-gunghap.html
-/mingli-taekil.html
-/mingli-sungmyung.html
 /content/tti-2027-jwi
 /content/tti-2027-so
 /content/tti-2027-horangi
@@ -135,7 +141,6 @@
 /content/taekil-wedding-2027-10
 /content/taekil-wedding-2027-11
 /content/taekil-wedding-2027-12
-/contents.html
 /daily.html
 /coaching.html
 /intelligence.html

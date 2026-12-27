@@ -26,10 +26,12 @@ try {
   await wait(9000);
   const text = async () => (await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ')));
   const listed = async () => (await text()).split('수집 요청 내역')[1] || '';
-  for (const p of paths) {
+  for (const p0 of paths) {
+    // 2026-12-28: a line starting with ! is a page changed after its last request, so it is requested again once a day until the mark is removed below
+    const again = p0.startsWith('!'); const p = p0.replace(/^!/, '').replace(/^\//, '');
     if (done >= Number(max || 50)) break;
-    if (already.has(site + '/' + p)) continue;
-    if ((await listed()).replace(/\s+/g, '').includes(encodeURI('/' + p).slice(0, 60))) { console.log('already listed  ' + p); continue; }
+    if (!again && already.has(site + '/' + p)) continue;
+    if (!again && (await listed()).replace(/\s+/g, '').includes(encodeURI('/' + p).slice(0, 60))) { console.log('already listed  ' + p); continue; }
     const box = await page.evaluateHandle(() => [...document.querySelectorAll('input[type=text], input:not([type])')].filter((e) => e.getBoundingClientRect().width > 100).pop() || null);
     const el = box.asElement(); if (!el) { console.log('STOP no input box'); break; }
     await el.click(); await page.keyboard.down('Control'); await page.keyboard.press('KeyA'); await page.keyboard.up('Control'); await page.keyboard.press('Backspace'); await wait(300);
@@ -44,7 +46,7 @@ try {
     let ok = false; for (let k = 0; k < 8 && !ok; k++) { ok = (await listed()) !== list0; if (!ok) await wait(1000); }
     console.log((ok ? 'requested  ' : 'NOT LISTED ') + p + (msg.trim() ? '  | ' + msg.trim() : ''));
     if (!ok) { console.log('STOP'); break; }
-    done++; fs.appendFileSync(doneFile, today() + '\t' + site + '\t' + site + '/' + p + '\n'); await wait(1500);
+    done++; fs.appendFileSync(doneFile, today() + '\t' + site + '\t' + site + '/' + p + '\n'); if (again) fs.writeFileSync(file, fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => (l === p0 ? l.slice(1) : l)).join('\n')); await wait(1500);
   }
   console.log('requested ' + done + ' · list now: ' + (await listed()).slice(0, 300));
 } finally { if (page) await page.close().catch(() => {}); b.disconnect(); }
