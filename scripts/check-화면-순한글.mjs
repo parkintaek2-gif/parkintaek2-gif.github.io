@@ -15,10 +15,13 @@ const 파일들 = []; const 훑다 = (d) => { for (const e of fs.readdirSync(d, 
 // 케이라이프맵: 십이지지 「축」, 「쓰는 자리」, 한자 풀이의 「~이라는 뜻이다」는 오인이므로 제외한다. 결제 페이지는 코드 주석이 잡히므로 제외한다.
 const 제외 = 사이트 === '케이라이프맵' ? new Set(['축', '쓰는 자', '뜻이다', '네 말', '자가시험']) : new Set();
 const 셈 = {}, 보기 = {}, 본 = new Map();
-for (const f of 파일들) for (let 줄 of 화면글(fs.readFileSync(f, 'utf8')).split('\n')) {
+// 케이라이프맵 콘텐츠 글은 HTML 파일이 아니라 저장된 글로 만들어지므로, 화면에 낼 때와 같은 변환을 거친 뒤 함께 검사한다.
+const 글묶음 = [];
+if (사이트 === '케이라이프맵') { const { createRequire } = await import('node:module'); const 부른다 = createRequire(path.resolve(폴더, '../content/render.js')); const { 현대한국어 } = 부른다('./현대한국어.js'); for (const p of 부른다('./generated-posts.json')) if ((p.lang || 'ko') === 'ko') 글묶음.push([p.slug, ['title', 'summary', 'content'].map((k) => 현대한국어(p[k], p.slug)).join('\n').split('\n').filter((l) => !/^>.*[一-鿿]{4}/.test(l)).join('\n')]); }
+for (const [f, 글] of [...파일들.map((x) => [x, null]), ...글묶음]) for (let 줄 of (글 ?? 화면글(fs.readFileSync(f, 'utf8'))).split('\n')) {
   줄 = 줄.trim(); if (줄.length < 2 || !/[가-힣]/.test(줄)) continue; const 뼈 = 줄.replace(/\d[\d,.]*/g, '0');
   let r = 본.get(뼈); if (!r) { r = 재기(줄, { 샵은주석이아니다: true }).map((x) => x.말).filter((w) => !제외.has(w)); 본.set(뼈, r); }
-  for (const w of r) { 셈[w] = (셈[w] || 0) + 1; const b = (보기[w] ||= new Map()); const k = 뼈.slice(0, 120); const v = b.get(k) || { 수: 0, f: path.relative(폴더, f) }; v.수 += 1; b.set(k, v); }
+  for (const w of r) { 셈[w] = (셈[w] || 0) + 1; const b = (보기[w] ||= new Map()); const k = 뼈.slice(0, 120); const v = b.get(k) || { 수: 0, f: 글 === null ? path.relative(폴더, f) : 'content/' + f }; v.수 += 1; b.set(k, v); }
 }
 // 자동 변환이 만든 조사 오류. 기준과 관계없이 1건이라도 있으면 중단한다(2026-12-27 「7명 이상이가 남자」가 공개된 일이 있었다).
 const 조사오류 = [...본.keys()].filter((k) => /이상이가|이상가 |을를|은는|이가 이|하서일|하고는지|값을은|(?<![가-힣])0세에 (?:한|두|아홉|일곱)/.test(k));
