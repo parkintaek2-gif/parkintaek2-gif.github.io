@@ -12,7 +12,7 @@ const 연다 = async (b, ctx) => {
     const 앞 = targetInfos.filter((t) => t.type === 'page' && t.browserContextId === ctx);
     for (const 닻 of [...앞.filter((t) => /^https?:/.test(t.url)), ...앞.filter((t) => !/^https?:/.test(t.url))]) {
       const t = b.targets().find((x) => x._targetId === 닻.targetId); if (!t) continue;
-      const s = await t.createCDPSession();
+      const s = await t.createCDPSession().catch(() => null); if (!s) continue; // 2026-12-27: a tab closed by another job in between is skipped
       try {
         const 전 = new Set(b.targets().map((x) => x._targetId));
         await s.send('Runtime.evaluate', { expression: "window.open('about:blank', '_blank')", userGesture: true });
