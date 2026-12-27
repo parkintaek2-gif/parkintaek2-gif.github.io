@@ -21,14 +21,12 @@ import 원본 from '../../../data/100yearmap/care.json';
 import 남은해원본 from '../../../data/100yearmap/years-left.json';
 import 계속일원본 from '../../../data/100yearmap/keep-working.json';
 import HundredAgeWalk from '../../../components/HundredAgeWalk.astro';
-import HundredCardnews from '../../../components/HundredCardnews.astro';
 
 const 자료 = 원본 as any;
 const 남은해 = 남은해원본 as any;
 const 계속일 = 계속일원본 as any;
 const 나이별 = 자료.나이별 as any[];
 const 전체 = 자료.전체;
-const 대조 = 자료.자가대조;
 const 흐름 = 자료.흐름 as any[];
 const 넘는칸 = 자료.열에하나넘는첫칸;
 
@@ -42,10 +40,16 @@ const 첫흐름 = 흐름[0], 끝흐름 = 흐름[흐름.length - 1];
 /** 일흔다섯에 남은 해 — 저쪽 자료에서 읽는다 */
 const 일흔다섯남은해 = (남은해.나이별 as any[]).find((r) => r.나이 === 75)?.전체;
 
+const 수 = (n: number) => n.toLocaleString('ko-KR');
+const 여든 = 칸('80~84세');
+const 등급들 = (여든다섯.등급별 as { 등급: string }[]).map((g) => g.등급);
+const 등급합 = (g: string) => 나이별.reduce((t, r) => t + (r.등급별.find((x: any) => x.등급 === g)?.사람 ?? 0), 0);
+const 배수 = (끝흐름.인정 / 첫흐름.인정).toFixed(1);
+
 const desc =
-  `${자료.최신}년 노인장기요양 인정을 받은 사람은 ${전체.인정.toLocaleString()}명입니다. ` +
-  `65~69세에서는 그 나이 인구의 ${예순다섯.몫}%인데 85세 이상에서는 ${여든다섯.몫}%입니다. ` +
-  `⛔ 판정받은 ${전체.판정.toLocaleString()}명에서 등급외 ${전체.등급외.toLocaleString()}명을 뺀 수입니다.`;
+  `${자료.최신}년 노인장기요양 인정자는 ${수(전체.인정)}명입니다. ` +
+  `연령대별 인정률은 65~69세 ${예순다섯.몫}%, 80~84세 ${여든.몫}%, 85세 이상 ${여든다섯.몫}%입니다. ` +
+  `1~5등급과 인지지원등급별 인정자 수, ${첫흐름.해}년 이후 변화를 정리했습니다.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -60,145 +64,84 @@ const jsonLd = {
 };
 ---
 
-<HundredYear title={`몇 살부터 돌봄이 필요해지나 — 85세 이상 ${여든다섯.몫}%`} description={desc} jsonLd={jsonLd}>
-  <h1>몇 살부터<br />돌봄이 필요해질까요?</h1>
+<HundredYear title={`장기요양등급 인정자 ${자료.최신}년 ${수(전체.인정)}명 — 등급별 인원과 나이별 인정률(85세 이상 ${여든다섯.몫}%)`} description={desc} jsonLd={jsonLd}>
+  <h1>장기요양등급 인정자 수와 나이별 인정률</h1>
   <p class="sub">
-    {자료.최신}년 노인장기요양 <strong>인정을 받은 사람이 {전체.인정.toLocaleString()}명</strong>입니다.
-    {' '}그런데 나이칸마다 아주 다릅니다 —
-    {' '}<strong>65~69세는 {예순다섯.몫}%</strong>, <strong>85세 이상은 {여든다섯.몫}%</strong>입니다.
+    {자료.최신}년 노인장기요양 인정자는 <strong>{수(전체.인정)}명</strong>입니다.
+    {' '}인정률은 <strong>65~69세 {예순다섯.몫}%</strong>, <strong>85세 이상 {여든다섯.몫}%</strong>로 나이가 많을수록 높습니다.
   </p>
 
   <div class="answer">
-    <p class="answer-label">85세 이상 · 장기요양 인정</p>
+    <p class="answer-label">85세 이상 장기요양 인정률</p>
     <p class="answer-num">{여든다섯.몫}%</p>
-    <p class="answer-sub">
-      {여든다섯.인정.toLocaleString()}명 — {자료.최신}년 · 같은 해 인구총조사로 나눈 값
-    </p>
+    <p class="answer-sub">{자료.최신}년 인정자 {수(여든다섯.인정)}명</p>
   </div>
 
-  {/* ⛔ 이 지면에서 제일 먼저 짚어야 하는 것. 나중에 놓으면 이미 부푼 수로 읽힌 뒤다 */}
-  <h2>⛔ 먼저 짚습니다 — 「판정」과 「인정」은 다릅니다</h2>
-  <p>
-    이 표의 「계」에는 <strong>등급외</strong>가 들어 있습니다.
-    {' '}등급외는 <strong>신청했지만 인정되지 않은 사람</strong>입니다.
-  </p>
+  <h2>장기요양등급별 인정자 수</h2>
   <div class="tablewrap">
     <table>
-      <thead><tr><th></th><th>사람</th></tr></thead>
+      <thead><tr><th>등급</th><th>인정자</th><th>비중</th></tr></thead>
       <tbody>
-        <tr><td>판정을 받은 사람(표의 「계」)</td><td>{전체.판정.toLocaleString()}명</td></tr>
-        <tr><td>그 가운데 등급외</td><td>−{전체.등급외.toLocaleString()}명</td></tr>
-        <tr><td><strong>인정받은 사람</strong></td><td><strong>{전체.인정.toLocaleString()}명</strong></td></tr>
+        {등급들.map((g) => (
+          <tr><td>{g}</td><td>{수(등급합(g))}명</td><td>{((등급합(g) / 전체.인정) * 100).toFixed(1)}%</td></tr>
+        ))}
+        <tr><td><strong>합계</strong></td><td><strong>{수(전체.인정)}명</strong></td><td>100%</td></tr>
       </tbody>
     </table>
   </div>
   <p class="note">
-    저희는 <strong>빼고 세었습니다.</strong> 안 빼면 {(전체.판정 - 전체.인정).toLocaleString()}명이 더 얹혀
-    {' '}「돌봄 받는 사람」이 부풀어 오릅니다.
-    {' '}이 아래의 모든 수는 <strong>등급외를 뺀 수</strong>입니다.
+    등급 판정을 받은 {수(전체.판정)}명 가운데 등급외 판정 {수(전체.등급외)}명을 제외한 수입니다.
+    {' '}등급외 판정자는 장기요양급여 대상이 아닙니다.
   </p>
 
-  <h2>나이칸마다 몇 %가 인정을 받나</h2>
+  <h2>나이별 장기요양 인정률</h2>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>나이</th><th>인정받은 사람</th><th>그 나이 인구의</th></tr></thead>
+      <thead><tr><th>나이</th><th>인정자</th><th>인정률</th></tr></thead>
       <tbody>
         {몫있는칸.map((r) => (
-          <tr>
-            <td>{r.칸}</td>
-            <td>{r.인정.toLocaleString()}명</td>
-            <td><strong>{r.몫}%</strong></td>
-          </tr>
+          <tr><td>{r.칸}</td><td>{수(r.인정)}명</td><td><strong>{r.몫}%</strong></td></tr>
         ))}
       </tbody>
     </table>
   </div>
   <p>
-    <strong>{예순다섯.칸}에서는 {예순다섯.몫}%</strong>입니다 — 쉰 명에 한 명꼴입니다.
-    {' '}열에 하나를 <strong>처음 넘는 칸은 {넘는칸.칸}({넘는칸.몫}%)</strong>이고,
-    {' '}{여든다섯.칸}에서는 <strong>{여든다섯.몫}%</strong>가 됩니다.
+    인정률은 {넘는칸.칸}({넘는칸.몫}%)부터 10%를 넘습니다.
+    {' '}65세 미만 인정자도 {수(미만.인정)}명입니다. 치매와 뇌혈관질환 등 노인성 질병이 있으면 65세 미만도 신청할 수 있습니다.
   </p>
-  <p class="note">
-    ⛔ <strong>몫의 밑수는 다른 표에서 왔습니다.</strong> {자료['⛔ 몫의 밑수가 다른 표에서 온다']}
-    {' '}다만 <strong>해는 맞췄습니다</strong> — 둘 다 {자료.밑수해}년입니다.
-  </p>
-  <p class="note">
-    ⚠ {미만.칸}도 {미만.인정.toLocaleString()}명 있습니다. 노인성 질병이면 65세 미만도 신청할 수 있습니다.
-    {' '}다만 그 칸은 <strong>몫을 내지 않았습니다</strong> — 밑수로 삼을 나이칸이 표에 없습니다.
-  </p>
+  <p class="note">{자료.정의}</p>
 
-  <h2>{첫흐름.해}년부터 {끝흐름.해}년까지</h2>
+  <h2>{첫흐름.해}~{끝흐름.해}년 인정자 수 변화</h2>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>해</th><th>인정받은 사람</th></tr></thead>
+      <thead><tr><th>연도</th><th>인정자</th></tr></thead>
       <tbody>
-        {흐름.filter((_, i, a) => i % 3 === 0 || i === a.length - 1).map((r) => (
-          <tr><td>{r.해}년</td><td>{r.인정.toLocaleString()}명</td></tr>
+        {[...흐름].reverse().map((r) => (
+          <tr><td>{r.해}년</td><td>{수(r.인정)}명</td></tr>
         ))}
       </tbody>
     </table>
   </div>
-  <p>
-    {/* ⛔ 「표에 몇 해가 있나」와 「내가 몇 해를 냈나」는 다르다. 흐름의 해수를 쓴다 —
-        자료.해수 를 쓰면 「12해 동안 2014→2024」처럼 자기와 모순된 말이 된다 */}
-    {자료.흐름해수}해 동안 {첫흐름.인정.toLocaleString()}명에서 {끝흐름.인정.toLocaleString()}명이 되었습니다 —
-    {' '}<strong>{Math.round((끝흐름.인정 / 첫흐름.인정) * 10) / 10}배</strong>입니다.
-  </p>
-  {자료.등급외를더해살린해.length > 0 && (
-    <p class="note">
-      ⭐ <strong>{자료['⚠ 옛 해는 등급외 합계 칸이 없다']}</strong>
-      {' '}처음에 저희 것도 한 해가 빠져 있었습니다 — <strong>「자료가 없다」고 적기 전에
-      「내가 다 받았나」를 먼저 물어</strong> 찾았습니다.
-      {' '}지금은 표의 {자료.해수}해를 <strong>하나도 빠뜨리지 않았습니다.</strong>
-    </p>
-  )}
+  <p>{첫흐름.해}년 {수(첫흐름.인정)}명에서 {끝흐름.해}년 {수(끝흐름.인정)}명으로 {배수}배가 됐습니다.</p>
 
-  <h2>그 나이의 다른 자리</h2>
-  <p>
-    {일흔다섯남은해 == null ? '' : `일흔다섯에 남은 해가 평균 ${일흔다섯남은해}년입니다. `}
-    {' '}<a href="/years-left">앞으로 몇 해가 남았는지</a>는 나이 한 살마다 적어 두었고,
-    {' '}그 가운데 <a href="/healthy-years">건강한 해가 몇 해인지</a>도 따로 잽니다.
-    {' '}그리고 그 앞자리에서는 <a href="/keep-working">{계속일.원함몫}%가 계속 일하고 싶다</a>고 답했습니다.
-  </p>
-
-  <h2>저희가 맞춰 본 것</h2>
-  <p class="note">
-    ⭐ <strong>등급 1~5등급과 인지지원등급을 다 더하니 {대조['등급 1~5·인지지원을 다 더하면 인정'].합.toLocaleString()}명</strong>으로
-    {' '}저희가 뺀 「인정」 {대조['등급 1~5·인지지원을 다 더하면 인정'].인정.toLocaleString()}명과
-    {' '}<strong>{대조['등급 1~5·인지지원을 다 더하면 인정'].맞나 ? '같습니다' : '어긋납니다'}</strong>.
-    {' '}{대조.뜻}
-  </p>
-  <p class="note">
-    그리고 나이칸을 다 더하면 표의 계와
-    {' '}<strong>{대조['나이칸을 다 더하면 계'].맞나 ? '같고' : '어긋나고'}</strong>,
-    {' '}남자와 여자를 더한 것도
-    {' '}<strong>{대조['남자+여자 = 인정'].맞나 ? '같습니다' : '어긋납니다'}</strong>.
-  </p>
-
-  <h2>⚠ 이 자료로 말할 수 없는 것</h2>
+  <h2>자료를 읽을 때 유의할 점</h2>
   <ul>
-    {(자료['⚠ 이 자료가 못 가르는 것'] as string[]).map((s) => <li>{s}</li>)}
+    {(자료['⚠ 이 자료가 못 가르는 것'] as string[]).map((t) => <li>{t}</li>)}
   </ul>
   <p class="note">
-    저희는 몇 살이면 어떻게 된다고 쓰지 않습니다.
-    {' '}{여든다섯.칸}에서도 <strong>{Math.round((100 - 여든다섯.몫) * 10) / 10}%</strong>는 인정을 받지 않았습니다.
-  </p>
-  <p class="note">
-    출처 — {자료.출처.기관} {자료.출처.표}, {자료.출처.창구}에서 받았습니다
-    {' '}({자료.출처.orgId} · {자료.출처.tblId}). 받은 날 {자료.만든날}.
+    출처: {자료.출처.기관}({자료.출처.창구} {자료.출처.tblId}). 수집일 {자료.만든날}.
   </p>
 
-  {/* 🔴 2번 11:2x — 밖에서 들어온 손님은 지면 하나로 떨어진다. 여기서 옆 문이 보여야 한다 */}
+  <h2>관련 통계</h2>
+  <ul>
+    <li><a href="/years-left">나이별 생존율과 기대수명</a>{일흔다섯남은해 == null ? '' : ` — 75세의 기대여명 ${일흔다섯남은해}년`}</li>
+    <li><a href="/healthy-years">나이별 건강수명</a></li>
+    <li><a href="/keep-working">고령층의 계속 근로 희망 비율 {계속일.원함몫}%</a></li>
+  </ul>
+
   <HundredAgeWalk 키="care" />
 
-  <p class="note">
-    <a href="/ages">← 나이로 보는 문 — 0세부터 100세까지 한 자리에</a>
-    <br />
-    {/* 🔴 2번 10:2x — 지면에서도 «방으로» 가게 한다 */}
-    <a href="/community">← 커뮤니티 — 「0~100세 · 남은 해를 세어 보는 사람」 방</a>
-  </p>
+  <p class="note"><a href="/ages">0세부터 100세까지 나이별 페이지 목록</a></p>
 
-  <HundredCardnews 벌="몇살부터돌봄" 장수={6} 머리="이 페이지를 카드 여섯 장으로" />
-
-  <NextQuestionBrief 모은것="장기요양 자료" />
+  <NextQuestionBrief 모은것="노인장기요양보험통계 자료" />
 </HundredYear>

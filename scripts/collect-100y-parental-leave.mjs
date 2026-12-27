@@ -22,8 +22,9 @@ import { fileURLToPath } from 'node:url';
 
 const 뿌리 = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ORG = '101';
-export const TBL = 'DT_CC2024D002';
-export const 해수 = 10;
+/** 2026-12-28: 2025년 값부터 표 번호가 DT_CC2024D002 에서 바뀌었다. 옛 표는 2024년에서 멈춘다 */
+export const TBL = 'DT_CC2026D002';
+export const 해수 = 11;
 
 const 나이순서 = ['30세 미만', '30~34세', '35~39세', '40세 이상'];
 
@@ -66,6 +67,25 @@ if (내가직접불렸나) {
     해별[해] = { 계, 부, 모, 나이별 };
   }
 
+  const 받기 = async (t, c2, n) => {
+    const j = await (await fetch('https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=' + KEY
+      + `&itmId=ALL&objL1=ALL${c2 ? '&objL2=ALL' : ''}&format=json&jsonVD=Y&orgId=${ORG}&tblId=${t}&prdSe=Y&newEstPrdCnt=${n}`)).json();
+    if (!Array.isArray(j)) throw new Error(t + ' ' + JSON.stringify(j).slice(0, 120)); return j;
+  };
+  const 인원날 = await 받기('DT_CC2024A001', false, 16);
+  const 인원 = [...new Set(인원날.map((x) => x.PRD_DE))].sort().map((해) => ({ 해, ...Object.fromEntries(['계', '부', '모'].map((k) => [k, 수로(인원날.find((x) => x.PRD_DE === 해 && x.C1_NM === k)?.DT)])) }));
+  const 표로 = (날들, 이름들) => 이름들.map((칸) => ({ 칸, ...Object.fromEntries(['계', '부', '모'].map((k) => [k, 수로(날들.find((x) => x.PRD_DE === 최신 && x.C1_NM === 칸 && x.C2_NM === k)?.DT)])) }));
+  const 규모별 = 표로(await 받기('DT_CC2026D003', true, 1), ['300명 이상', '50~299명', '5~49명', '4명 이하']);
+  const 시도날 = await 받기('DT_CC2026I001', true, 1);
+  const 시도별 = 표로(시도날, [...new Set(시도날.map((x) => x.C1_NM))].filter((n) => n !== '전국' && !/통합특별시/.test(n)));
+  if (시도별.length !== 17 || [...규모별, ...시도별].some((r) => r.계 == null)) throw new Error('시도·규모 칸이 비었다 ' + 시도별.length);
+  /* 자가 대조 — 사용률이 정말 「육아휴직자 ÷ 대상자」인지 인원으로 다시 계산한다 */
+  const 합 = (날들) => 날들.filter((x) => x.PRD_DE === 최신);
+  const 대상 = 합(await 받기('DT_CC2026C002', false, 1)), 사용 = 합(await 받기('DT_CC2024B002', false, 1));
+  const 명 = (a, k) => 수로(a.find((x) => x.C1_NM === k && /육아휴직/.test(x.ITM_NM))?.DT);
+  const 검증 = { 대상자: 명(대상, '계'), 육아휴직자: 명(사용, '계') }; 검증.계산값 = Math.round((검증.육아휴직자 / 검증.대상자) * 1000) / 10;
+  if (검증.계산값 !== 해별[최신].계) throw new Error('사용률 검산 불일치 ' + JSON.stringify(검증));
+
   const 이번 = 해별[최신];
   const 처음 = 해별[해들[0]];
   const 최고 = 이번.나이별.reduce((a, b) => (b.계 != null && (a.계 == null || b.계 > a.계) ? b : a));
@@ -73,14 +93,16 @@ if (내가직접불렸나) {
   const 낸다 = {
     무엇: '부모 나이대별 육아휴직 사용률',
     만든날: 오늘(),
-    출처: { 기관: '통계청', 표: '출생아 부모의 육아휴직 사용률', 창구: '국가데이터처 KOSIS', orgId: ORG, tblId: TBL },
+    출처: { 기관: '국가데이터처', 표: '육아휴직통계 — 연령대별 출생아 부모의 출생연도 육아휴직 사용률', 창구: 'KOSIS', orgId: ORG, tblId: TBL, 이용허락범위: 'KOSIS 통계정보 활용약관 제8조 — 상업적 활용 가능' },
     단위: '%',
-    정의: '그 해에 아이가 태어난 부모 가운데 육아휴직을 쓴 사람의 비율입니다. 육아휴직을 쓸 수 없는 처지(자영업·미가입 등)인 부모까지 합친 전체 부모의 비율이 아닙니다.',
+    정의: '그해 출생아의 부모 가운데 육아휴직 대상자(임금근로자 등) 중 그해에 육아휴직을 시작한 사람의 비율입니다. 자영업자처럼 육아휴직 대상이 아닌 부모는 분모에서 제외됩니다.',
     '⚠ 이 자료가 못 가르는 것': [
-      '분모가 「그 해 출생아의 부모」입니다 — 고용보험에 가입 안 된 부모(자영업 등)는 애초에 이 표의 모집단에서 빠질 수 있어, 실제 체감보다 비율이 높게 보일 수 있습니다.',
-      '몇 개월을 썼는지(하루만 쓴 사람과 1년 다 쓴 사람)는 이 표로 못 가릅니다 — 「썼는지 안 썼는지」만 잽니다.',
-      '부·모 나이가 다른 부부는 부·모 각각 자기 나이대에 잡힙니다 — 부부를 한 쌍으로 묶은 값이 아닙니다.',
+      '아이가 태어난 해에 시작한 육아휴직만 집계합니다. 다음 해 이후에 사용한 육아휴직은 포함되지 않습니다.',
+      '육아휴직 기간의 길이는 이 비율에 반영되지 않습니다.',
+      '아버지와 어머니를 각각 집계하므로 부부 단위의 사용률이 아닙니다.',
+      '2025년 값은 잠정치로, 이후 바뀔 수 있습니다.',
     ],
+    검증, 인원, 규모별, 시도별,
     해들, 최신, 해별,
   };
   const 낼곳 = path.join(뿌리, 'src/data/100yearmap/parental-leave.json');

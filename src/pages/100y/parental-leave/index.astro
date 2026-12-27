@@ -5,8 +5,8 @@
  * ⭐ 자동완성 실측(2026-08-25) — 「육아휴직 사용률」 10줄(공시·계산·남성/여성/한국/OECD·
  *   대기업/기업별 육아휴직 사용률 등) — 오늘 잰 것 중 등산 다음으로 강한 신호.
  *
- * 통계청 「출생아 부모의 육아휴직 사용률」(org 101 · DT_CC2024D002). 2015~2024 10년치가
- * 다 있고 매해 이름이 같아 그대로 이었다(collect-100y-parental-leave.mjs 참고).
+ * 국가데이터처 육아휴직통계(org 101 · DT_CC2026D002). 분모는 육아휴직 대상자다
+ * (collect-100y-parental-leave.mjs 가 인원으로 검산한다).
  */
 import HundredYear from '../../../layouts/HundredYear.astro';
 import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
@@ -21,7 +21,7 @@ const 나이별 = 이번.나이별 as { 칸: string; 계: number; 부: number; �
 
 const 최고 = 나이별.reduce((a, b) => (b.계 != null && (a.계 == null || b.계 > a.계) ? b : a));
 
-/** ⛔ 라이브러리를 쓰지 않는다. 선 하나라 손으로 그린다(다른 지면과 같은 방식) */
+/** ⛔ 라이브러리를 쓰지 않는다. 선 하나라 손으로 그린다(다른 페이지와 같은 방식) */
 const 흐름 = (() => {
   const 값들 = 해들.map((해) => ({ 해, 률: 자료.해별[해].계 as number }));
   const 최대 = Math.max(...값들.map((v) => v.률));
@@ -33,85 +33,90 @@ const 흐름 = (() => {
   return { 값들, 최대, 최소, 폭, 높, 선, x, y };
 })();
 
-const desc =
-  `${최신}년 기준 부모 나이대별 육아휴직 사용률은 ${최고.칸}가 ${최고.계}%로 가장 높습니다. ` +
-  `전체는 ${해들[0]}년 ${처음.계}%에서 ${최신}년 ${이번.계}%로 증가했고, 어머니(${이번.모}%)와 아버지(${이번.부}%) 사용률 차이가 큽니다.`;
+const 인원 = 자료.인원 as { 해: string; 계: number; 부: number; 모: number }[];
+const 올해인원 = 인원[인원.length - 1];
+const 작년인원 = 인원[인원.length - 2];
+const 규모별 = 자료.규모별 as { 칸: string; 계: number; 부: number; 모: number }[];
+const 시도별 = [...(자료.시도별 as { 칸: string; 계: number; 부: number; 모: number }[])].sort((a, b) => b.계 - a.계);
+const 명 = (n: number) => n.toLocaleString('ko-KR');
+const 비중 = (r: { 계: number; 부: number }) => ((r.부 / r.계) * 100).toFixed(1);
+const 증가율 = (((올해인원.계 - 작년인원.계) / 작년인원.계) * 100).toFixed(1);
+const 대기업 = 규모별[0];
+const 소기업 = 규모별[규모별.length - 1];
 
-/** ⭐ FAQPage — 6번이 검증한 지렛대. 자동완성 실측(「육아휴직 사용률」10줄, 오늘 등산 다음
- *   강신호 — 「남성/여성 육아휴직 사용률」 변형까지) 그대로 질문으로 쓴다 */
+const desc =
+  `${최신}년 육아휴직 사용률은 ${이번.계}%이며 남성 ${이번.부}%, 여성 ${이번.모}%입니다. ` +
+  `육아휴직자는 ${명(올해인원.계)}명이고 남성 비중은 ${비중(올해인원)}%입니다. 기업 규모별·시도별·나이별 사용률을 표로 정리했습니다.`;
+
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    {
-      '@type': 'Question',
-      name: '육아휴직 사용률',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${최신}년 기준 그 해 아이가 태어난 부모 중 육아휴직을 쓴 비율은 전체 ${이번.계}%입니다. ${해들[0]}년 ${처음.계}%에서 계속 늘었습니다.`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '여성 육아휴직 사용률',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${최신}년 기준 어머니의 육아휴직 사용률은 ${이번.모}%입니다.`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '남성 육아휴직 사용률',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${최신}년 기준 아버지의 육아휴직 사용률은 ${이번.부}%입니다. 어머니(${이번.모}%)보다 훨씬 낮습니다.`,
-      },
-    },
-  ],
+    ['육아휴직 사용률은 얼마인가요?', `${최신}년 육아휴직 사용률은 ${이번.계}%입니다. ${해들[0]}년 ${처음.계}%에서 증가했습니다. 그해 출생아의 부모 중 육아휴직 대상자를 기준으로 계산합니다.`],
+    ['남성 육아휴직 사용률은 얼마인가요?', `${최신}년 남성 육아휴직 사용률은 ${이번.부}%입니다. 전체 육아휴직자 중 남성 비중은 ${비중(올해인원)}%입니다.`],
+    ['여성 육아휴직 사용률은 얼마인가요?', `${최신}년 여성 육아휴직 사용률은 ${이번.모}%입니다.`],
+    ['대기업과 소기업의 육아휴직 사용률은 얼마나 다른가요?', `${최신}년 사용률은 ${대기업.칸} 기업이 ${대기업.계}%, ${소기업.칸} 기업이 ${소기업.계}%입니다.`],
+    ['육아휴직 사용률은 어떻게 계산하나요?', `그해 출생아의 부모 중 육아휴직자를 육아휴직 대상자로 나눕니다. ${최신}년에는 육아휴직자 ${명(자료.검증.육아휴직자)}명을 대상자 ${명(자료.검증.대상자)}명으로 나눠 ${이번.계}%입니다.`],
+  ].map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
 };
 ---
 
-<HundredYear title={`부모 나이대별 육아휴직 사용률 — ${최신}년 ${최고.칸} ${최고.계}%가 가장 높다`} description={desc} jsonLd={faqJsonLd} ogImage="https://100yearmap.com/og/parental-leave.png">
-  <h1>육아휴직은<br />몇 살 부모가 가장 많이 쓸까요?</h1>
+<HundredYear title={`육아휴직 사용률 ${최신}년 ${이번.계}% — 남성 ${이번.부}%·여성 ${이번.모}%, 기업 규모별·시도별·나이별`} description={desc} jsonLd={faqJsonLd} ogImage="https://100yearmap.com/og/parental-leave.png">
+  <h1>{최신}년 육아휴직 사용률</h1>
   <p class="sub">
-    <strong>{최신}년 기준 {최고.칸} 부모가 {최고.계}%로 가장 높습니다.</strong>
-    {' '}전체는 {해들[0]}년 {처음.계}%에서 {최신}년 {이번.계}%로 늘었습니다.
-  </p>
-
-  <p class="note">
-    ⚠ 그 해에 아이가 태어난 부모 가운데 육아휴직을 쓴 사람의 비율입니다. 육아휴직을
-    {' '}쓸 수 없는 처지(자영업·미가입 등)까지 합친 <strong>전체 부모의 비율이 아닙니다</strong>.
+    <strong>{최신}년 육아휴직 사용률은 {이번.계}%입니다.</strong>
+    {' '}남성은 {이번.부}%, 여성은 {이번.모}%입니다. {해들[0]}년에는 전체 {처음.계}%였습니다.
   </p>
 
   <div class="answer">
-    <p class="answer-label">{최신}년, 육아휴직 사용률이 가장 높은 부모 나이대</p>
-    <p class="answer-num">{최고.칸} {최고.계}%</p>
-    <p class="answer-sub">아버지 {이번.부}% · 어머니 {이번.모}% (전체 평균 {이번.계}%)</p>
+    <p class="answer-label">{올해인원.해}년 육아휴직을 시작한 사람</p>
+    <p class="answer-num">{명(올해인원.계)}명</p>
+    <p class="answer-sub">남성 {명(올해인원.부)}명({비중(올해인원)}%) · 여성 {명(올해인원.모)}명 · 전년 대비 {증가율}% 증가</p>
   </div>
 
-  <h2>부모 나이대로 봅니다</h2>
+  <p class="note">{자료.정의}</p>
+
+  <h2>기업 규모별 육아휴직 사용률</h2>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>부모 나이대</th><th>전체</th><th>아버지</th><th>어머니</th></tr></thead>
+      <thead><tr><th>기업 규모</th><th>전체</th><th>남성</th><th>여성</th></tr></thead>
       <tbody>
-        {나이별.map((r) => (
-          <tr>
-            <td>{r.칸}</td>
-            <td>{r.계 == null ? '못 잼' : `${r.계}%`}</td>
-            <td>{r.부 == null ? '못 잼' : `${r.부}%`}</td>
-            <td>{r.모 == null ? '못 잼' : `${r.모}%`}</td>
-          </tr>
+        {규모별.map((r) => (
+          <tr><td>{r.칸}</td><td>{r.계}%</td><td>{r.부}%</td><td>{r.모}%</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>시도별 육아휴직 사용률</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>시도</th><th>전체</th><th>남성</th><th>여성</th></tr></thead>
+      <tbody>
+        {시도별.map((r) => (
+          <tr><td>{r.칸}</td><td>{r.계}%</td><td>{r.부}%</td><td>{r.모}%</td></tr>
         ))}
       </tbody>
     </table>
   </div>
   <p class="note">
-    <strong>나이가 어릴수록 사용률이 높고, 나이가 들수록 낮아집니다.</strong>
-    {' '}어느 나이대든 어머니 사용률이 아버지보다 훨씬 높습니다 — {최신}년 40세 이상에서도
-    {' '}어머니 {나이별.find((r) => r.칸 === '40세 이상')?.모}% 대 아버지 {나이별.find((r) => r.칸 === '40세 이상')?.부}%입니다.
+    전체 사용률은 {시도별[0].칸}({시도별[0].계}%)가 가장 높고 {시도별[시도별.length - 1].칸}({시도별[시도별.length - 1].계}%)가 가장 낮습니다.
   </p>
 
-  <h2>{해들.length}해 동안 전체는 어떻게 움직였나</h2>
+  <h2>부모 나이별 육아휴직 사용률</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>부모 나이</th><th>전체</th><th>남성</th><th>여성</th></tr></thead>
+      <tbody>
+        {나이별.map((r) => (
+          <tr><td>{r.칸}</td><td>{r.계}%</td><td>{r.부}%</td><td>{r.모}%</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">전체 사용률은 {최고.칸}가 {최고.계}%로 가장 높습니다.</p>
+
+  <h2>{해들[0]}~{최신}년 육아휴직 사용률 변화</h2>
   <div class="tablewrap">
     <svg viewBox={`0 0 ${흐름.폭} ${흐름.높}`} width="100%" style="max-width:640px" role="img"
          aria-label={`육아휴직 사용률(전체) — ${흐름.값들.map((v) => `${v.해}년 ${v.률}%`).join(', ')}`}>
@@ -128,37 +133,53 @@ const faqJsonLd = {
       ))}
     </svg>
   </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>연도</th><th>전체</th><th>남성</th><th>여성</th></tr></thead>
+      <tbody>
+        {[...해들].reverse().map((y) => (
+          <tr><td>{y}년</td><td>{자료.해별[y].계}%</td><td>{자료.해별[y].부}%</td><td>{자료.해별[y].모}%</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 
-  <h2>⚠ 이 자료로 말할 수 없는 것</h2>
-  <ul>
-    {(자료['⚠ 이 자료가 못 가르는 것'] as string[]).map((s) => <li>{s}</li>)}
-  </ul>
-  <p class="note">
-    출처 — {자료.출처.기관} 「{자료.출처.표}」, {자료.출처.창구}에서 받았습니다
-    {' '}({자료.출처.orgId} · {자료.출처.tblId}). 받은 날 {자료.만든날}.
-  </p>
+  <h2>연도별 육아휴직자 수</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>연도</th><th>전체</th><th>남성</th><th>여성</th><th>남성 비중</th></tr></thead>
+      <tbody>
+        {[...인원].reverse().map((r) => (
+          <tr><td>{r.해}년</td><td>{명(r.계)}명</td><td>{명(r.부)}명</td><td>{명(r.모)}명</td><td>{비중(r)}%</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">육아휴직자 수에는 그 전에 태어난 자녀를 위해 휴직한 부모도 포함됩니다.</p>
 
-  {/* ⭐ 5번의 벤치마킹(2026-08-25, 1위 지면 실측) — 화면에 보이는 FAQ도 있어야 한다.
-       구조화데이터만으론 손님 눈에 안 보인다. FAQPage와 같은 문답을 그대로 보여준다 */}
-  <h2>자주 묻는 말</h2>
-  {faqJsonLd.mainEntity.map((q: any) => (
+  <h2>자주 묻는 질문</h2>
+  {faqJsonLd.mainEntity.map((q) => (
     <div class="note">
       <p><strong>{q.name}</strong></p>
       <p>{q.acceptedAnswer.text}</p>
     </div>
   ))}
 
+  <h2>자료를 읽을 때 유의할 점</h2>
+  <ul>
+    {(자료['⚠ 이 자료가 못 가르는 것'] as string[]).map((t) => <li>{t}</li>)}
+  </ul>
   <p class="note">
-    <a href="/nursery">← 어린이집이 한 곳도 없는 지역이 있습니다</a>
-    <br />
-    <a href="/nursery-fill">← 어린이집 정원 대비 현원 — 채움률은 얼마나 될까요?</a>
-    <br />
-    <a href="/ages">← 나이로 보는 문 — 0세부터 100세까지 한 자리에</a>
-    <br />
-    <a href="/community">← 커뮤니티 — 「0~5세 · 아이를 맡길 데를 찾는 사람」 방</a>
-    <br />
-    <a href="/community/0to5">← 0~5세 아이를 키우는 사람의 방 — 동네별 유치원·소아과·어린이집을 한 자리에</a>
+    출처: {자료.출처.기관} 「육아휴직통계」({자료.출처.창구} {자료.출처.tblId} 등). 수집일 {자료.만든날}.
   </p>
 
-  <NextQuestionBrief 모은것="부모 나이대별 육아휴직 사용률 자료" />
+  <p class="note">
+    <a href="/maternity-leave-days">출산휴가 기간</a> ·
+    {' '}<a href="/childcare-reduced-hours-rules">육아기 근로시간 단축</a> ·
+    {' '}<a href="/family-care-leave-days">가족돌봄휴가</a> ·
+    {' '}<a href="/nursery-fill">어린이집 정원 충족률</a> ·
+    {' '}<a href="/ages">나이별 페이지 목록</a>
+  </p>
+
+  <NextQuestionBrief 모은것="육아휴직통계 자료" />
 </HundredYear>
