@@ -173,6 +173,7 @@ try {
  */
 if (결과 === 0) {
   try {
+    spawnSync(process.execPath, ['scripts/build-100y-rss-naver.mjs'], { cwd: 뿌리, stdio: 'inherit', timeout: 60000 }); // 2026-12-27 네이버용 RSS — 실패해도 배포는 계속한다
     const md결과 = spawnSync(process.execPath, ['scripts/build-100y-markdown.mjs'], {
       cwd: 뿌리,
       stdio: 'inherit',

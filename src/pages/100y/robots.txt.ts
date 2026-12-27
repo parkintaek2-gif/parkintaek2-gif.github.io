@@ -50,6 +50,7 @@ Allow: /
 Sitemap: https://100yearmap.com/sitemap.xml
 Sitemap: https://100yearmap.com/sitemap-image.xml
 Sitemap: https://100yearmap.com/sitemap-video.xml
+Sitemap: https://100yearmap.com/rss-naver.xml
 `,
     { headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
   );
