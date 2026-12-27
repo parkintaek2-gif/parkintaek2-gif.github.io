@@ -13,6 +13,7 @@
  *   node scripts/중부매일-스포츠-등록.mjs --기사=docs/자국/…json --첫걸음      새로 열어 채우고 저장
  *   node scripts/중부매일-스포츠-등록.mjs --기사=…json --번호=1516999 --본다     저장된 것을 읽기만
  */
+import { 기사검사 } from './기사-순한글검사.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,6 +60,8 @@ async function 관련을넣는다(붙음, 내번호, 번호들) {
 const 시간대말 = new Set(['아침', '낮', '낮엔', '밤', '오전', '오후', '저녁', '새벽']);
 export function 원고검사(것) {
   const 탈 = [];
+  /* 2026-12-27 사장님 「중부매일 기사 데스킹 때도 마찬가지야」 — 순한글이 있으면 등록하지 않는다. 직접 인용은 제외한다 */
+  for (const x of 기사검사([것?.제목, 것?.부제, ...(것?.문단 || []), ...(것?.사진 || []).map((장) => 장.설명)].join('\n'))) 탈.push('순한글 「' + x.말 + '」 → ' + x.대신 + ' (' + x.보기 + ')');
   const 제목 = String(것?.제목 || '');
   const 부제 = String(것?.부제 || '');
   if (!(것?.사진 || []).length) 탈.push('사진이 없다 — 본문에 넣을 사진을 먼저 구한다');
