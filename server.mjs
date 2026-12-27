@@ -239,7 +239,7 @@ const BASE_HEADERS = {
 function cacheFor(pathname, ext) {
   if (pathname.startsWith('/_astro/')) return 'public, max-age=31536000, immutable';
   if (ext === '.html') return 'public, max-age=0, must-revalidate';
-  if (ext === '.xml') return 'public, max-age=3600';
+  if (ext === '.xml' || pathname.endsWith('/robots.txt')) return 'public, max-age=3600';
   return 'public, max-age=604800';
 }
 
