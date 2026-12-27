@@ -1,0 +1,6 @@
+// 중부매일 CMS 수정 화면을 열어 본문과 상태만 읽는다. 저장하지 않는다. node scripts/jb-cms-run-in-main-profile.mjs scripts/jb-cms-body-look.mjs <idxno>
+import { createRequire } from 'node:module'; const puppeteer = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json')('puppeteer-core');
+const n = process.argv[2]; const b = await puppeteer.connect({ browserURL: process.env.CDP_ROOT || 'http://127.0.0.1:9222', defaultViewport: null }); const p = await b.newPage();
+try { p.on('dialog', (d) => d.dismiss().catch(() => {})); await p.goto('https://cms.jbnews.com/news/adminArticleWriteForm.html?mode=modify&idxno=' + n, { waitUntil: 'domcontentloaded', timeout: 60000 }); await new Promise((r) => setTimeout(r, 6000));
+  console.log(await p.evaluate(() => { const t = (document.querySelector('textarea[name=FCKeditor1],textarea[name=content],textarea')?.value || '') + Object.values(window.CKEDITOR?.instances || {}).map((e) => e.getData()).join(''); const s = document.body.innerText.replace(/\s+/g, ' '); return JSON.stringify({ 주소: location.href.slice(0, 80), 예매처: t.includes('YES24'), 전화: t.includes('7454'), 길이: t.length, 끝: t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(-120), 이력: (s.match(/.{0,40}20\d\d-\d\d-\d\d \d\d:\d\d(:\d\d)?.{0,40}/g) || []).slice(0, 14) }, null, 1); }));
+} finally { await p.close().catch(() => {}); b.disconnect(); }
