@@ -1,0 +1,12 @@
+@echo off
+rem Daily Naver exposure and click numbers (klifemap, 100yearmap). Results: docs/ (naver expose tsv). Log: docs/naver-expose-daily.log
+chcp 65001 >nul
+set "CLAUDE_SEAT=5"
+set "CDP_ROOT=http://[::1]:9222"
+cd /d C:\Users\User\Documents\GitHub\dataeconomics
+if errorlevel 1 exit /b 9
+echo == %date% %time% >> docs\naver-expose-daily.log
+node scripts\naver-as.mjs parkintaek >> docs\naver-expose-daily.log 2>&1
+if errorlevel 1 node scripts\naver-login-os-click.mjs parkintaek https://searchadvisor.naver.com/console/board >> docs\naver-expose-daily.log 2>&1
+node scripts\naver-expose-daily.mjs >> docs\naver-expose-daily.log 2>&1
+exit /b %ERRORLEVEL%
