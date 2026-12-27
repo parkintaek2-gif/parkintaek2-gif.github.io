@@ -5,7 +5,6 @@ import Analytics from '../components/Analytics.astro';
 import PrivacyGate from '../components/PrivacyGate.astro';
 import { ADS } from '../consts';
 import path from 'node:path';
-import { 자매링크 } from '../lib/sister-link';
 import ContentRail from '../components/ContentRail.astro';
 import PreferredSource from '../components/선호출처.astro';
 
@@ -590,47 +589,11 @@ const 광고요청 =
         <a href="/terms">이용약관</a> ·{' '}
         <a href="/privacy">개인정보 처리방침</a> · <a href="/refund">환불 규정</a>
       </p>
-      <p>
-        백년지도는 학원을 팔지 않습니다.<br class="pcbr" /> 그래서 안 다녀도 된다고 말할 수 있습니다.
-      </p>
-      {/*
-        ⭐ **자매 사이트.** 우리 마케팅은 검색 유입과 **자사 사이트 간 유입** 둘뿐인데,
-           2026-08-05 에 재 보니 사이트 사이 링크가 **0개**였다. 축 하나가 없었다.
-           인바운드 링크가 없으면 검색엔진이 찾아올 길도 없다 —
-           그날 24시간 동안 검색엔진 크롤러가 **0건**이었다.
-
-        ⚠ 독자가 겹치지 않는다(학부모·수험생 vs 투자자). **크게 밀지 않는다.**
-           한 줄로 「같은 곳에서 만든다」만 남긴다. 광고처럼 보이면 신뢰가 깎인다.
-
-        🔴 [2026-09-04] **KLifeMap 을 더한다.** 8/5 에는 klifemap.ai 가 PG 승인 보류라 뺐다
-           (`src/consts.ts` 주석 참조). 오늘 실측하니 klifemap.ai 는 이미 라이브고 실제
-           검색 유입이 있다(GSC gsc-klifemap-*.json) — 그 보류 사유가 없어졌다.
-           사장님이 승인하신 「9월 방문자 방향 셋」 중 «사이트 교차 링크»(2번 17:1x 제안,
-           1번·3번이 논의)를 이 한 줄로 시작한다. klifemap 은 우리와 같은 **한국어** 독자다
-           (수험생·학부모가 사주도 본다) — 이 점에서 세오울마켓츠·KCW(영문 매체)와 다르다.
-           ⚠ klifemap 으로 가는 **더 깊은** 문은 이미 있었다(`src/lib/klifemap.ts` ·
-           `KLifeMapNext.astro`, 8/07~8/23) — 지면마다 다른 물음을 지어 붙인 것이다.
-           이 푸터 줄은 그것과 겹치지 않는다. 그 문이 없는 지면(가로) 전부를 덮는
-           «같은 회사다」 한 줄일 뿐이다.
-
-        🔴 [2026-09-04] 이 세 링크에 `자매링크()`(5번, 2026-08-28)를 처음 물렸다.
-           5번이 8/28 에 "3번의 지면 간 자사 링크 중 딱지 붙은 것이 0개"라고 짚었는데,
-           그건 klifemap.ts 쪽 얘기였고 **정작 이 푸터는 그 뒤로도 안 고쳐진 채였다.**
-           오늘 klifemap 을 더 넣으며 알아채서 셋 다 같이 고친다 — `from=100y&at=footer`.
-      */}
-      <p>
-        같은 곳에서 만드는 <a href={자매링크('https://seoulmarkets.com/', 'footer', '100y')} rel="noopener">SeoulMarkets</a>
-        — 한국 금융시장 데이터를 영문으로 냅니다 · <a href={자매링크('https://klifemap.ai/', 'footer', '100y')} rel="noopener">KLifeMap</a>
-        — 생년월일로 보는 사주·명리를 냅니다.
-      </p>
-      {/* 🔴 [2026-10-06 · 1번] KCW `/exports` 실물 분석(5번 21:45) — AI 인용이 실제 유입을
-          만드는 열 가지 중 가장 값싸고 센 것(⑩ 인용 문장)을 꼬리말 하나로 전 지면에 건다.
-          글을 새로 쓰지 않아도 되는 자리 — ⛔ 주소·제목은 지어내지 않고 이 지면 자신의
-          canonical·title 그대로 쓴다. */}
+      {/* 2026-12-27 사장님 「<이 페이지를 인용하려면. 아래처럼 적어 주십시오 — 100 Year Map, 대학 다음까지 보는 진로 지도> 만 남기고 지워」
+          꼬리말의 학원 문장, 다른 사이트 소개, 연도·주소·오류 신고 문구를 지웠다. 여기에 다른 문구를 더하지 않는다. */}
       <p class="cite">
         <strong>이 페이지를 인용하려면.</strong> 아래처럼 적어 주십시오 —{' '}
-        <span class="cite-line">100 Year Map, {title}, 2026, {canonical}</span>
-        {' '}— 숫자가 틀렸으면 <a href="/contact">알려 주십시오</a>.
+        <span class="cite-line">100 Year Map, {title}</span>
       </p>
       {/* 구글 「선호 출처」 — 자격이 서는 날 저절로 켜진다. 안 서면 아무것도 안 낸다 */}
       <PreferredSource lang="ko" />
