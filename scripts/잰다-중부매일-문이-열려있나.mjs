@@ -26,6 +26,8 @@
  */
 import { 프로필탭 } from './chrome-profile-page.mjs';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 /** 중부매일 계정의 조직인가. ⛔ 못 받았으면 false 가 아니라 null 이다 */
 export function 문이열렸나(답) {
@@ -97,42 +99,23 @@ export function 오늘울었나(적힌것, 오늘) {
  *   2026-10-15 에 같은 일을 겪고 이 검사를 만들었는데 «우는 곳»을 안 두었다.
  * ⛔ 하루 한 번만 운다 — 같은 말이 열 번 가면 다음 진짜를 안 열어 보신다.
  */
-async function 운다() {
-  const fsm = await import('node:fs');
-  const pathm = await import('node:path');
-  const cpm = await import('node:child_process');
-  const 뿌리 = 'C:/Users/User/Documents/GitHub/dataeconomics';
-  const 오늘 = new Date().toLocaleDateString('sv-SE');
-  const 자국길 = pathm.default.join(뿌리, 울었다자국);
-  try {
-    if (fsm.default.existsSync(자국길)
-      && 오늘울었나(fsm.default.readFileSync(자국길, 'utf8'), 오늘)) {
-      console.log('   (오늘은 이미 알려 드렸다 — 두 번 보내지 않는다)');
-      return;
-    }
-  } catch { /* 자국을 못 읽어도 운다 — 안 우는 쪽이 더 나쁘다 */ }
-
-  const 글길 = pathm.default.join(뿌리, 'docs', '고정업무-마커', '중부매일-문막힘-편지.txt');
-  const 글 = [
-    '사장님, 업무용 크롬의 claude.ai 접속이 중부매일 계정에서 해제된 것을 90초 간격으로 두 번 확인했습니다.',
-    '',
-    '확인 시각: ' + 이제문자열(),
-    '영향: 중부매일 계정의 원고를 읽지 못해 CMS 등록이 중단됩니다.',
-    '조치: 5번이 저장된 계정으로 다시 접속하고 결과를 보고하겠습니다.',
-  ].join('\n');
-  try {
-    fsm.default.writeFileSync(글길, 글, 'utf8');
-    cpm.default.execFileSync(process.execPath, [
-      pathm.default.join(뿌리, 'scripts', 'send-mail.mjs'),
-      '--받는곳=parkintaek2@gmail.com',
-      '--제목=[5번] 중부매일 계정 로그인이 끊겼습니다 — 기사가 안 나갑니다',
-      '--글=' + 글길, '--보낸다',
-    ], { cwd: 뿌리, stdio: 'inherit', timeout: 180000, env: { ...process.env, CLAUDE_SEAT: '5' } });
-    fsm.default.writeFileSync(자국길, 오늘, 'utf8');
-    console.log('   ✉ 사장님께 알려 드렸다');
-  } catch (e) {
-    console.log('   🔴 알리지 못했다 — ' + String(e && e.message ? e.message : e).slice(0, 120));
-  }
+/* 🔴 2026-12-27 사장님 「또 클로드 로그아웃 얘기 하지 않도록」 — 사장님께 메일을 보내지 않는다.
+ * 북마크(중부매일 > 클로드 project)의 주소를 parkintaek2 프로필에서 다시 열고, 그래도 안 되면 5번이 볼 기록만 남긴다.
+ * ⛔ 이 자리에 메일 발송을 다시 넣지 않는다. */
+export const 북마크주소 = 'https://claude.ai/projects';
+export const 할일기록 = 'docs/고정업무-마커/중부매일-접속-5번할일.txt';
+async function 북마크로연다() {
+  const puppeteer = createRequire('file:///C:/Users/User/Documents/GitHub/klifemap/package.json')('puppeteer-core');
+  let b; try { b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null }); } catch { return false; }
+  let page; try {
+    page = await 프로필탭(b, 'Profile 1'); await page.goto(북마크주소, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await new Promise((r) => setTimeout(r, 12000)); return !/\/login/.test(page.url());
+  } catch { return false; } finally { if (page) await page.close().catch(() => {}); await b.disconnect(); }
+}
+async function 기록만남긴다() {
+  const fs = await import('node:fs');
+  const 줄 = 이제문자열() + ' 중부계정 접속 해제. 5번이 할 일: 업무용 크롬을 Profile 1 로 다시 띄우고 ' + 북마크주소 + ' 를 연다. 사장님께 알리지 않는다.\n';
+  fs.default.appendFileSync('C:/Users/User/Documents/GitHub/dataeconomics/' + 할일기록, 줄, 'utf8'); console.log('   기록했다 — ' + 할일기록);
 }
 
 async function 돈다() {
@@ -166,16 +149,15 @@ async function 돈다() {
     console.log('✅ 들어갈 길이 있다.');
     process.exit(0);
   }
-  console.log('🔴🔴 중부매일 계정으로 들어갈 길이 «하나도 없다» — 오늘 기사가 안 나간다.');
-  console.log('   고치는 법 — 그 크롬에서 claude.ai 에 다시 로그인한다:');
-  console.log('     「Google로 계속하기」 → jbnews0001@gmail.com');
-  console.log('   ⛔ 자격증명은 우리가 못 가진다. 사람이 눌러야 한다.');
-  await 운다();
+  console.log('🔴 접속이 해제됐다 — 북마크 주소를 다시 연다.');
+  if (await 북마크로연다()) { const r = await 한포트(9222, 조직); if (문이열렸나(r)) { console.log('✅ 북마크로 다시 열어 정상이다.'); process.exit(0); } }
+  await 기록만남긴다();
   process.exit(1);
 }
 
 /* ── 자가시험 ─────────────────────────────────────────────────────── */
 function 자가시험() {
+  const 내글 = readFileSync(fileURLToPath(import.meta.url), 'utf8');
   let 통 = 0, 탈 = 0;
   const T = (뜻, 참) => { if (참) { 통++; console.log('  ✅ ' + 뜻); } else { 탈++; console.log('  🔴 ' + 뜻); } };
 
@@ -205,6 +187,7 @@ function 자가시험() {
   T('⛔ 자국이 비었으면 운다', 오늘울었나('', '2026-11-20') === false);
   T('⛔ 자국이 없어도 안 터진다', 오늘울었나(null, '2026-11-20') === false);
   T('뒤에 글이 더 붙어 있어도 날짜로 읽는다', 오늘울었나('2026-11-20 08:30 보냄', '2026-11-20') === true);
+  T('🔴 사장님께 메일을 보내는 코드가 없다 (2026-12-27)', !/send-mail\.mj[s]/.test(내글));
   T('따로 띄운 자리(9224)도 본다', 볼포트.includes(9224));
 
   console.log('\n자가시험 — 통과 ' + 통 + ' · 실패 ' + 탈);
