@@ -61,11 +61,11 @@ export function 진학말(비율: number | null | undefined): string | null {
 export function 남녀말(여졸: number | null | undefined, 졸업자: number | null | undefined): string | null {
   if (여졸 == null || 졸업자 == null || !졸업자) return null;
   const 여 = Math.round((여졸 / 졸업자) * 1000) / 10;
-  if (여 >= 90) return '졸업생이 **열에 아홉 넘게 여자**입니다';
+  if (여 >= 90) return '졸업생 **열에 아홉 넘게 여자**입니다';
   if (여 >= 70) return '졸업생 **열에 일곱 넘게가 여자**입니다';
   if (여 >= 55) return '졸업생이 **여자 쪽으로 기울어** 있습니다';
   if (여 > 45) return '졸업생이 **남녀 반반**입니다';
   if (여 > 30) return '졸업생이 **남자 쪽으로 기울어** 있습니다';
   if (여 > 10) return '졸업생 **열에 일곱 넘게가 남자**입니다';
-  return '졸업생이 **열에 아홉 넘게 남자**입니다';
+  return '졸업생 **열에 아홉 넘게 남자**입니다';
 }
