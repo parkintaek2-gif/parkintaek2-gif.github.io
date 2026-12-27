@@ -1,103 +1,170 @@
 ---
 /**
- * /100y/networth-lifecycle — 순자산은 몇 살에 가장 많을까
- *
- * 재료: 국가데이터처 KOSIS 「가계금융복지조사」(101/DT_1HDAAA06, 2025년)를 3번이
- * 2026-09-15 KOSIS Open API로 직접 받았다. wealth-gap 지면(총자산 기준, 29세이하 vs
- * 60세이상만 비교)의 짝 지면 — 여기는 순자산(부채 뺀 값)으로 전체 나이 곡선을 본다.
+ * /100y/networth-lifecycle — 가구주 연령별 순자산 평균·중앙값, 상위 % 경계값
+ * 자료: scripts/collect-100y-networth.mjs (가계금융복지조사, KOSIS 101/DT_1HDAAA06·DT_1HDAAA21·DT_1HDAAD03)
+ * 2026-12-28: 「40대 순자산 중위값」·「가구 순자산 순위」 검색에 맞춰 중앙값과 분위 경계값을 넣었다.
  */
 import HundredYear from '../../../layouts/HundredYear.astro';
 import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
 import 원본 from '../../../data/100yearmap/networth-lifecycle.json';
 
 const 자료 = 원본 as any;
-const 정점 = 자료.정점;
-const 배율 = 자료.배율;
-const 억원 = (만원: number) => (만원 / 10000).toFixed(2);
+const 해 = 자료.출처.기준연도 as string;
+const 나이별 = 자료.나이별 as any[];
+const 전체 = 자료.전체;
+const 경계 = 자료.경계 as Record<string, number>;
+const 흐름 = 자료.흐름 as any[];
+const 열 = ['29세 이하', '30~39세', '40~49세', '50~59세', '60세 이상'];
+/** 만원 단위를 「5억 2,020만원」으로 표기한다 */
+const 돈 = (v: number) => {
+  const 음 = v < 0 ? '-' : '';
+  const a = Math.abs(v), 억 = Math.floor(a / 10000), 만 = a % 10000;
+  return 음 + (억 ? `${억}억${만 ? ` ${만.toLocaleString('ko-KR')}만` : ''}원` : `${만.toLocaleString('ko-KR')}만원`);
+};
+const 연령 = (n: string) => 나이별.find((r) => r.가구주연령 === n);
+const 사십 = 연령('40~49세');
+const 오십 = 연령('50~59세');
+const 삼십 = 연령('30~39세');
+const 최고 = [...나이별].sort((a, b) => b.순자산_만원 - a.순자산_만원)[0];
+const 상위십 = 자료.십분위[9];
 
 const desc =
-  `국가데이터처 「가계금융복지조사」(2025년)를 보면, 가구주 연령별(29세 이하부터 60세 이상까지) 평균 자산과 순자산 가운데 순자산은 ${정점.연령}에 ` +
-  `${억원(정점.순자산_만원)}억원으로 가장 많습니다. 순자산 기준 60세 이상 ÷ 29세 이하 배율은 ${배율.순자산_60이상_대_29이하}배입니다.`;
+  `${해}년 가구 순자산 중앙값은 30대 ${돈(삼십.중앙값_만원)}, 40대 ${돈(사십.중앙값_만원)}, 50대 ${돈(오십.중앙값_만원)}입니다. ` +
+  `전체 평균은 ${돈(전체.순자산_만원)}, 상위 10% 기준은 ${돈(경계['90'])}입니다. 나이별 평균과 상위 % 기준을 표로 정리했습니다.`;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Dataset',
-  name: 자료.이름,
-  description: desc,
-  temporalCoverage: 자료.출처.기준연도,
-  creator: { '@type': 'Organization', name: '백년지도' },
-};
+const 문답 = [
+  ['40대 순자산 중위값은 얼마인가요?', `${해}년 가구주가 40대인 가구의 순자산 중앙값은 ${돈(사십.중앙값_만원)}이고 평균은 ${돈(사십.순자산_만원)}입니다.`],
+  ['50대 순자산 평균은 얼마인가요?', `${해}년 가구주가 50대인 가구의 평균 순자산은 ${돈(오십.순자산_만원)}이고 중앙값은 ${돈(오십.중앙값_만원)}입니다.`],
+  ['가구 순자산 상위 10%는 얼마부터인가요?', `${해}년 기준 ${돈(경계['90'])} 이상입니다. 상위 20%는 ${돈(경계['80'])}, 상위 30%는 ${돈(경계['70'])} 이상입니다.`],
+  ['평균과 중앙값이 다른 이유는 무엇인가요?', `순자산이 매우 많은 일부 가구가 평균을 높이기 때문입니다. 중앙값은 가구를 순자산 순서로 배열했을 때 한가운데에 있는 가구의 금액입니다.`],
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Dataset', name: 자료.이름, description: desc, temporalCoverage: 해, creator: { '@type': 'Organization', name: '백년지도' }, sourceOrganization: { '@type': 'Organization', name: '국가데이터처' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 문답.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+];
 ---
 
 <HundredYear
-  title="연령대별 평균 자산·순자산은 몇 살에 가장 많을까요?"
+  title={`나이별 순자산 평균·중위값 ${해}년 — 40대 중위값 ${돈(사십.중앙값_만원)}, 50대 ${돈(오십.중앙값_만원)}, 상위 10% ${돈(경계['90'])}`}
   description={desc}
   jsonLd={jsonLd}
 >
-  <h1>순자산은<br class="pcbr" /> 몇 살에 가장 많을까요?</h1>
-
+  <h1>{해}년 나이별 순자산 평균과 중위값</h1>
   <p class="sub">
-    국가데이터처 KOSIS 「가계금융복지조사」({자료.출처.기준연도}년)로 가구주 연령대별
-    {' '}평균 자산·부채·순자산을 봤습니다. <a href="/wealth-gap">wealth-gap 페이지</a>가
-    {' '}총자산(부채를 빼기 전)으로 29세 이하와 60세 이상만 비교했다면, 여기는
-    {' '}<strong>부채까지 뺀 순자산</strong>으로 전체 나이 곡선을 봅니다.
+    전체 가구의 순자산은 <strong>평균 {돈(전체.순자산_만원)}, 중앙값 {돈(전체.중앙값_만원)}</strong>입니다.
+    {' '}평균 순자산이 가장 많은 연령대는 {최고.가구주연령}({돈(최고.순자산_만원)})입니다.
   </p>
 
-  <h2>가구주 연령별 자산·부채·순자산</h2>
+  <h2>가구주 나이별 순자산</h2>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>가구주 연령</th><th>자산</th><th>부채</th><th>순자산</th></tr></thead>
+      <thead><tr><th>가구주 나이</th><th>중앙값</th><th>평균</th></tr></thead>
       <tbody>
-        {
-          (자료.나이별 as any[]).map((r) => (
-            <tr>
-              <td>{r.가구주연령}</td>
-              <td>{억원(r.자산_만원)}억원</td>
-              <td>{억원(r.부채_만원)}억원</td>
-              <td>{억원(r.순자산_만원)}억원</td>
-            </tr>
-          ))
-        }
+        {나이별.map((r) => (
+          <tr><td>{r.가구주연령}</td><td><strong>{돈(r.중앙값_만원)}</strong></td><td>{돈(r.순자산_만원)}</td></tr>
+        ))}
+        <tr><td>65세 이상</td><td><strong>{돈(자료.고령65.중앙값_만원)}</strong></td><td>{돈(자료.고령65.순자산_만원)}</td></tr>
+        <tr><td><strong>전체</strong></td><td><strong>{돈(전체.중앙값_만원)}</strong></td><td>{돈(전체.순자산_만원)}</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">
-    순자산은 <strong>{정점.연령}에 {억원(정점.순자산_만원)}억원으로 가장 많고</strong>,
-    {' '}60세 이상부터 조금씩 줄어듭니다. 부채는 30~40대에 가장 크고 나이가 들수록
-    {' '}줄어드는 모습입니다.
-  </p>
+  <p class="note">{자료.출처.정의} 65세 이상은 60세 이상에도 포함됩니다.</p>
 
-  <h2>부채까지 빼면 격차가 더 벌어집니다</h2>
+  <h2>우리 가구 순자산은 상위 몇 %일까</h2>
   <p>
-    총자산 기준 60세 이상 ÷ 29세 이하 배율은 <strong>{배율.총자산_60이상_대_29이하}배</strong>지만,
-    {' '}부채까지 뺀 순자산 기준으로는 <strong>{배율.순자산_60이상_대_29이하}배</strong>로 더
-    {' '}벌어집니다. {배율.설명}
+    <label for="nw">가구 순자산(만원) </label>
+    <input type="number" id="nw" inputmode="numeric" placeholder="예: 30000" />
+  </p>
+  <p id="nwout" class="note" aria-live="polite">자산에서 부채를 뺀 금액을 입력하면 전체 가구 중 위치를 보여 줍니다. 입력한 금액은 저장하지 않습니다.</p>
+
+  <h2>가구 순자산 상위 % 기준 금액</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>전체 가구 중 위치</th><th>순자산 기준</th></tr></thead>
+      <tbody>
+        {[90, 80, 70, 60, 50, 40, 30, 20, 10].map((p) => (
+          <tr><td>상위 {100 - p}%</td><td><strong>{돈(경계[String(p)])}</strong> 이상</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    순자산 상위 10% 가구의 평균은 {돈(상위십.평균_만원)}이며, 전체 순자산의 {상위십.점유율}%를 보유하고 있습니다.
   </p>
 
-  <h2>이 자료가 말하지 않는 것</h2>
+  <h2>가구주 나이별 자산과 부채</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>가구주 나이</th><th>평균 자산</th><th>평균 부채</th></tr></thead>
+      <tbody>
+        {나이별.map((r) => (
+          <tr><td>{r.가구주연령}</td><td>{돈(r.자산_만원)}</td><td>{돈(r.부채_만원)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>연도별 순자산 중앙값</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>연도</th>{열.map((n) => <th>{n}</th>)}</tr></thead>
+      <tbody>
+        {[...흐름].reverse().map((r) => (
+          <tr><td>{r.해}년</td>{열.map((n) => <td>{r[n] == null ? '—' : r[n].toLocaleString('ko-KR')}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">단위: 만원. 물가 상승은 반영하지 않은 금액입니다.</p>
+
+  <h2>자주 묻는 질문</h2>
+  {문답.map(([q, a]) => (
+    <div class="note"><p><strong>{q}</strong></p><p>{a}</p></div>
+  ))}
+
+  <h2>자료를 읽을 때 유의할 점</h2>
+  <ul>{(자료.이자료가못가르는것 as string[]).map((t) => <li>{t}</li>)}</ul>
+  <p class="note">출처: {자료.출처.이름} {해}년({자료.출처.표}). 수집일 {자료.출처.받은때}.</p>
+
+  <h2>관련 통계</h2>
   <ul>
-    {(자료.이자료가못가르는것 as string[]).map((s: string) => <li>{s}</li>)}
+    <li><a href="/wealth-gap">60세 이상과 29세 이하 가구의 자산 격차</a></li>
+    <li><a href="/retire-income">나이별 가구 소득과 은퇴 후 소득 변화</a></li>
+    <li><a href="/home">연령대별 주택 소유 가구 비중</a></li>
+    <li><a href="/lifecycle-deficit">나이별 소득과 소비</a></li>
   </ul>
-  <p class="note">
-    순자산이 많고 적음을 100yearmap이
-    {' '}좋다·나쁘다로 판정하지 않습니다. 나이에 따라 평균이 어떻게 바뀌는지만
-    {' '}보여드립니다.
-  </p>
 
-  <p class="note">
-    출처 — {자료.출처.이름}({자료.출처.기준연도}년 기준, {자료.출처.표}).
-  </p>
+  <NextQuestionBrief 모은것="가계금융복지조사 자료" />
 
-  <p class="note">
-    <a href="/wealth-gap">← 청년과 고령 가구, 총자산은 몇 배 차이일까요?</a>
-    <br />
-    <a href="/lifecycle-deficit">← 몇 살에 가장 많이 쓰고, 몇 살에 가장 많이 벌까요?</a>
-  </p>
-
-  <NextQuestionBrief 모은것="국가데이터처 KOSIS 「가계금융복지조사」 — 연령별 자산·부채" />
-
-  {/* 2번의 자체 댓글 시스템(2026-08-31, 무쿠키·무IP) */}
-  <h2>어떻게 생각하십니까</h2>
+  <h2>의견 남기기</h2>
   <script src="/comments-widget.js" defer></script>
   <div data-comments-page="/networth-lifecycle"></div>
 </HundredYear>
+
+<style>
+  #nw {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.8rem;
+    font-size: var(--fs-body);
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+  }
+</style>
+
+<script is:inline define:vars={{ B: 경계 }}>
+  (function () {
+    var i = document.getElementById('nw'), o = document.getElementById('nwout');
+    if (!i || !o) return;
+    var first = o.textContent;
+    i.addEventListener('input', function () {
+      if (i.value.trim() === '' || !isFinite(Number(i.value))) { o.textContent = first; return; }
+      var v = Number(i.value), hit = 0;
+      [10, 20, 30, 40, 50, 60, 70, 80, 90].forEach(function (p) { if (v >= B[p]) hit = p; });
+      o.textContent = hit === 90 ? '전체 가구 중 상위 10% 이내입니다.' : hit === 0 ? '전체 가구 중 하위 10%에 해당합니다.' : '전체 가구 중 상위 ' + (90 - hit) + '~' + (100 - hit) + '% 구간입니다.';
+    });
+  })();
+</script>

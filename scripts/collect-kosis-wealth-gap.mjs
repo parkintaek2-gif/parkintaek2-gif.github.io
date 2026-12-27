@@ -98,6 +98,7 @@ if (시늉) {
 fs.writeFileSync(
   path.join(ROOT, 'src', 'data', '100yearmap', 'wealth-gap-age.json'),
   JSON.stringify({
+    정의: '배율 = 60세 이상 가구 평균 총자산 ÷ 29세 이하 가구 평균 총자산',
     출처,
     받은때: 오늘(),
     기준연도,

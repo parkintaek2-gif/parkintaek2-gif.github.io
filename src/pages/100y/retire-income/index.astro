@@ -7,7 +7,6 @@
  */
 import HundredYear from '../../../layouts/HundredYear.astro';
 import NextQuestionBrief from '../../../components/NextQuestionBrief.astro';
-import HundredCardnews from '../../../components/HundredCardnews.astro';
 import 원본 from '../../../data/100yearmap/retire-income.json';
 
 const 자료 = 원본 as any;
@@ -16,9 +15,14 @@ const 소득낙차 = 자료['⭐ 소득이 가장 크게 떨어지는 구간'];
 const 자산낙차 = 자료['⭐ 자산이 떨어지는 구간(비교용)'];
 const 만원 = (n: number) => n.toLocaleString();
 
+const 행 = (n: string) => 나이별.find((r) => r.칸 === n);
+const 앞 = 행(소득낙차.전칸), 뒤 = 행(소득낙차.후칸);
+const 감소 = Math.abs(소득낙차.변화율);
+const 월 = (v: number) => Math.round(v / 12).toLocaleString('ko-KR');
+
 const desc =
-  `${자료.최신}년 기준 가구 소득은 ${소득낙차.전칸}에서 ${소득낙차.후칸}으로 넘어갈 때 ${소득낙차.변화율}% 줄어 가장 크게 떨어지지만, ` +
-  `같은 구간 자산은 ${자산낙차.변화율}%만 줄어듭니다.`;
+  `${자료.최신}년 조사에서 가구주 나이별 연 소득은 50대 ${만원(앞.경상소득)}만원, 60세 이상 ${만원(뒤.경상소득)}만원으로 ${감소}% 차이가 납니다. ` +
+  `나이별 경상소득, 처분가능소득, 자산, 부채를 표로 정리했습니다.`;
 
 const datasetJsonLd = {
   '@context': 'https://schema.org',
@@ -32,107 +36,73 @@ const datasetJsonLd = {
   variableMeasured: ['나이대별 가구 경상소득', '나이대별 가구 자산·부채'],
 };
 
-/** ⭐ FAQPage — 6번이 검증한 지렛대. 자동완성 실측(「은퇴 후 소득」) 그대로 질문으로 쓴다.
-    ⛔ Dataset 을 지우지 않는다 — 한 script 태그에 배열로 같이 낸다(구글이 지원하는 꼴) */
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    {
-      '@type': 'Question',
-      name: '은퇴 후 소득',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${자료.최신}년 기준 가구 소득은 ${소득낙차.전칸}에서 ${소득낙차.후칸}으로 넘어갈 때 ${소득낙차.변화율}% 줄어듭니다. 같은 구간 자산은 ${자산낙차.변화율}%만 줄어 소득보다 덜 떨어집니다.`,
-      },
-    },
-  ],
+    ['은퇴 후 소득은 얼마나 줄어드나요?', `${자료.최신}년 조사에서 60세 이상 가구의 평균 경상소득은 50대 가구보다 ${감소}% 적습니다. 같은 사람을 추적한 값이 아니라 서로 다른 연령대 가구를 비교한 결과입니다.`],
+    ['60세 이상 가구의 한 달 소득은 얼마인가요?', `연간 경상소득 ${만원(뒤.경상소득)}만원을 12개월로 나누면 월 ${월(뒤.경상소득)}만원입니다. 세금과 사회보험료 등을 뺀 처분가능소득은 월 ${월(뒤.처분가능소득)}만원입니다.`],
+  ].map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
 };
 const jsonLd = [datasetJsonLd, faqJsonLd];
 ---
 
-<HundredYear title={`은퇴 후 소득 — ${소득낙차.전칸}→${소득낙차.후칸} ${소득낙차.변화율}% 줄어든다`} description={desc} jsonLd={jsonLd}>
-  <h1>은퇴 후 소득은<br />얼마나 줄어들까요?</h1>
+<HundredYear title={`은퇴 후 소득 ${자료.최신}년 — 60세 이상 가구 연 ${만원(뒤.경상소득)}만원, 50대보다 ${감소}% 적다`} description={desc} jsonLd={jsonLd}>
+  <h1>나이별 가구 소득과 은퇴 후 소득 변화</h1>
   <p class="sub">
-    {자료.최신}년 기준, 가구 소득은 <strong>{소득낙차.전칸}에서 {소득낙차.후칸}으로 넘어갈 때
-    {소득낙차.변화율}%</strong> 줄어 어느 나이 구간 전환보다 크게 떨어집니다.
+    {자료.최신}년 조사에서 60세 이상 가구의 평균 경상소득은 <strong>연 {만원(뒤.경상소득)}만원(월 {월(뒤.경상소득)}만원)</strong>으로,
+    {' '}50대 가구({만원(앞.경상소득)}만원)보다 <strong>{감소}%</strong> 적습니다.
   </p>
 
-  <h2>나이대로 봅니다</h2>
+  <h2>가구주 나이별 소득</h2>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>나이대</th><th>경상소득</th><th>처분가능소득</th><th>자산</th><th>부채</th><th>순자산</th></tr></thead>
+      <thead><tr><th>나이</th><th>연 경상소득</th><th>연 처분가능소득</th><th>월 처분가능소득</th></tr></thead>
       <tbody>
         {나이별.map((r) => (
-          <tr>
-            <td>{r.칸}</td>
-            <td><strong>{만원(r.경상소득)}만원</strong></td>
-            <td>{만원(r.처분가능소득)}만원</td>
-            <td>{만원(r.자산)}만원</td>
-            <td>{만원(r.부채)}만원</td>
-            <td>{만원(r.순자산)}만원</td>
-          </tr>
+          <tr><td>{r.칸}</td><td><strong>{만원(r.경상소득)}만원</strong></td><td>{만원(r.처분가능소득)}만원</td><td>{월(r.처분가능소득)}만원</td></tr>
         ))}
       </tbody>
     </table>
   </div>
+  <p class="note">소득은 조사 전년도의 연간 금액입니다. 처분가능소득은 세금, 사회보험료, 이자 등을 뺀 금액입니다.</p>
 
-  <h2>⭐ 소득은 절벽처럼 줄지만 자산은 그렇지 않습니다</h2>
-  <p class="note">
-    {소득낙차.전칸} 가구 평균 경상소득 {만원(나이별.find((r) => r.칸 === 소득낙차.전칸).경상소득)}만원이
-    {소득낙차.후칸}에서 {만원(나이별.find((r) => r.칸 === 소득낙차.후칸).경상소득)}만원으로{' '}
-    <strong>{소득낙차.변화율}%</strong> 떨어집니다. 그런데 같은 두 구간의 자산은
-    {만원(나이별.find((r) => r.칸 === 소득낙차.전칸).자산)}만원에서{' '}
-    {만원(나이별.find((r) => r.칸 === 소득낙차.후칸).자산)}만원으로{' '}
-    <strong>{자산낙차.변화율}%</strong>만 줄어듭니다 — 소득은 급격히 줄어도 자산(주로 부동산)은
-    상대적으로 유지되는 모습입니다.
+  <h2>가구주 나이별 자산과 부채</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>나이</th><th>자산</th><th>부채</th><th>순자산</th></tr></thead>
+      <tbody>
+        {나이별.map((r) => (
+          <tr><td>{r.칸}</td><td>{만원(r.자산)}만원</td><td>{만원(r.부채)}만원</td><td>{만원(r.순자산)}만원</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    60세 이상 가구의 평균 자산은 50대보다 {Math.abs(자산낙차.변화율)}% 적어, 소득보다 차이가 작습니다.
+    {' '}평균 대신 중앙값이 필요하면 <a href="/networth-lifecycle">나이별 순자산 평균과 중위값</a>을 확인하세요.
   </p>
 
-  <h2>저희가 맞춰 본 것</h2>
-  <p class="note">
-    처분가능소득(세금·이자 등을 뺀 뒤)은 경상소득(세전)을 넘어설 수 없어야 합니다 —{' '}
-    <strong>{자료.자가대조['처분가능소득 ≤ 경상소득'].맞나 ? '전부 맞습니다' : `어긋난 칸 ${자료.자가대조['처분가능소득 ≤ 경상소득'].어긋난칸수}개`}</strong>.
-  </p>
+  <h2>자주 묻는 질문</h2>
+  {faqJsonLd.mainEntity.map((q) => (
+    <div class="note"><p><strong>{q.name}</strong></p><p>{q.acceptedAnswer.text}</p></div>
+  ))}
 
-  <h2>⚠ 이 자료로 말할 수 없는 것</h2>
+  <h2>자료를 읽을 때 유의할 점</h2>
   <ul>
-    {(자료['⚠ 이 자료가 못 가르는 것'] as string[]).map((s) => <li>{s}</li>)}
+    <li>가구주 나이별 평균이며 개인의 소득이 아닙니다.</li>
+    <li>60세 이상에는 은퇴한 가구와 일하는 가구가 모두 포함됩니다.</li>
+    <li>연령대가 60세 이상까지만 구분돼 70대와 80대를 따로 확인할 수 없습니다.</li>
   </ul>
-  <p class="note">
-    저희는 노후를 어떻게 준비해야 한다고
-    쓰지 않습니다 — {자료.최신}년에 나이대별 가구주 평균이 얼마였는지가 저희가 셀 수 있는
-    전부입니다.
-  </p>
-  <p class="note">
-    출처 — {자료.출처.기관} {자료.출처.표}, {자료.출처.창구}에서 받았습니다
-    {' '}({자료.출처.orgId} · {자료.출처.tblId}).
-    {' '}받은 날 {자료.만든날}.
-  </p>
-  <p class="note">
-    생년월일시로 인생의 흐름을 읽는 것은 이 통계와는 다른 전통적인 셈법입니다 —
-    {' '}<a href="https://klifemap.ai/mansecalendar.html?from=100y&at=body" target="_blank" rel="noopener">klifemap.ai의 만세력 페이지</a>는
-    {' '}판정 없이 그 틀을 설명합니다.
-  </p>
+  <p class="note">출처: {자료.출처.기관} {자료.출처.표}({자료.출처.창구} {자료.출처.tblId}). 수집일 {자료.만든날}.</p>
 
-  <p class="note">
-    <a href="/lifelong">← 성인은 몇 %가 계속 배우고 있을까, 나이 들수록 한 번도 안 꺾이고 내려간다</a>
-    <br />
-    <a href="/oneperson">← 1인가구는 어느 나이대에 가장 많을까, 짐작과 달랐다</a>
-    <br />
-    <a href="/exercise">← 몇 %가 규칙적으로 운동하나, 동호회로 하는 사람은 얼마나 되나?</a>
-    <br />
-    <a href="/promotion">← 승진에 만족하는 사람은 몇 %일까, 임원급에서 성별 차가 제일 크다</a>
-    <br />
-    <a href="/pets">← 몇 %가 반려동물을 기르나, 나이대로 다른가</a>
-    <br />
-    <a href="/travel">← 1년에 국내여행을 며칠이나 갈까, 나이대로 다른가</a>
-    <br />
-    <a href="/ages">← 나이로 보는 문 — 0세부터 100세까지 한 자리에</a>
-    <br />
-    <a href="/community">← 커뮤니티 — 「은퇴 앞둔·은퇴한 사람」 방</a>
-  </p>
+  <h2>관련 통계</h2>
+  <ul>
+    <li><a href="/keep-working">고령층의 계속 근로 희망 비율</a></li>
+    <li><a href="/longest-job">가장 오래 근무한 직장을 그만둔 나이</a></li>
+    <li><a href="/years-left">나이별 생존율과 기대수명</a></li>
+    <li><a href="/ages">나이별 페이지 목록</a></li>
+  </ul>
 
-  <HundredCardnews 벌="은퇴후소득" 장수={5} 머리="이 페이지를 카드 다섯 장으로" />
-
-  <NextQuestionBrief 모은것="나이대별 가구 소득·자산 자료" />
+  <NextQuestionBrief 모은것="가계금융복지조사 자료" />
 </HundredYear>
