@@ -509,9 +509,9 @@ const 최종jsonLd = 합친jsonLd.length > 1 ? 합친jsonLd : 합친jsonLd[0];
       <>
         <h2>{구} 고등학교 종류</h2>
         <p>{구} 고등학교 {곳들.length}곳은 {종류글}입니다.</p>
-        <ul>
+        <ul style="list-style:none;padding:0;margin:0">
           {종류별.map(([이름, 줄]) => (
-            <li><strong>{이름} {줄.length}곳</strong>: {줄.map((x, k) => <>{k > 0 ? ', ' : ''}<a href={`/school/${x.code}`}>{x.title}</a></>)}</li>
+            <li style="margin:0 0 8px"><strong>{이름} {줄.length}곳</strong>: {줄.map((x, k) => <>{k > 0 ? ', ' : ''}<a href={`/school/${x.code}`}>{x.title}</a></>)}</li>
           ))}
         </ul>
       </>
