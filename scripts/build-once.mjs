@@ -173,6 +173,8 @@ try {
  */
 if (결과 === 0) {
   try {
+    // 2026-12-27 사장님 「모든 건 순한글X. 현대 한국어로」 — 화면 문장을 현대 한국어로 바꾼 뒤 RSS 와 글 파일을 만든다
+    spawnSync(process.execPath, ['scripts/화면-현대한국어로.mjs', 'dist/100y'], { cwd: 뿌리, stdio: 'inherit', timeout: 300000 });
     spawnSync(process.execPath, ['scripts/build-100y-rss-naver.mjs'], { cwd: 뿌리, stdio: 'inherit', timeout: 60000 }); // 2026-12-27 네이버용 RSS — 실패해도 배포는 계속한다
     const md결과 = spawnSync(process.execPath, ['scripts/build-100y-markdown.mjs'], {
       cwd: 뿌리,

@@ -1,0 +1,29 @@
+#!/usr/bin/env node
+// 공개될 화면(빌드된 HTML)에서 방문자가 읽는 문장만 꺼내 순한글 금지 표현을 센다. 배포 과정이 이 검사를 부르며, 기준보다 늘면 종료 코드 1로 배포를 막는다.
+// 사장님 2026-12-27 「모든 건 순한글X. 현대 한국어로」「강제 장치를 만들라고도 수십번, 백번은 말했다」.
+// 사용 방법: node scripts/check-화면-순한글.mjs <HTML 폴더> <사이트 이름> [--기준갱신] [--자세히]
+// 기준은 docs/자국/화면-순한글-기준-<사이트>.json. 줄어들면 기준도 자동으로 낮아지므로 다시 늘릴 수 없다.
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { 재기 } from './순한글-금지어.mjs';
+const [폴더, 사이트] = process.argv.slice(2); const 뿌리 = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); const 자세히 = process.argv.includes('--자세히');
+if (!폴더 || !사이트) { console.error('사용 방법: node scripts/check-화면-순한글.mjs <HTML 폴더> <사이트 이름>'); process.exit(2); }
+export function 화면글(h) {
+  const 머리 = [...h.matchAll(/<title[^>]*>([^<]*)|(?:name="description"|property="og:(?:title|description)")[^>]*content="([^"]*)/g)].map((m) => m[1] || m[2]).join('\n');
+  const 몸 = h.replace(/<!--[\s\S]*?-->|<(script|style|noscript|template)\b[\s\S]*?<\/\1>/g, ' ').replace(/<\/?(?:p|h[1-6]|li|div|td|th|tr|summary|section|br|ul|table|dt|dd|button|a)\b[^>]*>/g, '\n').replace(/<[^>]+>/g, '');
+  return (머리 + '\n' + 몸).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/[ \t\r]+/g, ' ');
+}
+const 파일들 = []; const 훑다 = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) 훑다(p); else if (/\.html$/.test(e.name) && !/\.(en|zh|ja|es)\.html$/.test(e.name)) 파일들.push(p); } }; 훑다(폴더);
+const 셈 = {}, 보기 = {}, 본 = new Map();
+for (const f of 파일들) for (let 줄 of 화면글(fs.readFileSync(f, 'utf8')).split('\n')) {
+  줄 = 줄.trim(); if (줄.length < 2 || !/[가-힣]/.test(줄)) continue; const 뼈 = 줄.replace(/\d[\d,.]*/g, '0');
+  let r = 본.get(뼈); if (!r) { r = 재기(줄, { 샵은주석이아니다: true }).map((x) => x.말); r = Array.isArray(r) ? r : []; 본.set(뼈, r); }
+  for (const w of r) { 셈[w] = (셈[w] || 0) + 1; const b = (보기[w] ||= new Map()); const k = 뼈.slice(0, 120); const v = b.get(k) || { 수: 0, f: path.relative(폴더, f) }; v.수 += 1; b.set(k, v); }
+}
+const 합 = Object.values(셈).reduce((a, b) => a + b, 0); const 기준파일 = path.join(뿌리, 'docs/자국/화면-순한글-기준-' + 사이트 + '.json');
+console.log(`화면 순한글 검사 · ${사이트} · ${파일들.length}페이지 · 표현 ${Object.keys(셈).length}종 ${합}회`);
+if (자세히) for (const [w, n] of Object.entries(셈).sort((a, b) => b[1] - a[1])) { console.log(`■ ${w} ${n}회 · 문장 ${보기[w].size}종`); for (const [k, v] of [...보기[w]].sort((a, b) => b[1].수 - a[1].수).slice(0, 6)) console.log(`    ${v.수} ${k}  (${v.f})`); }
+const 앞 = fs.existsSync(기준파일) && !process.argv.includes('--기준갱신') ? JSON.parse(fs.readFileSync(기준파일, 'utf8')) : null;
+if (앞) {
+  const 는것 = Object.entries(셈).filter(([w, n]) => { const 전 = 앞.표현[w] || 0; return n > 전 * (파일들.length > 앞.페이지 ? 파일들.length / 앞.페이지 : 1) + 0.5; });
+  if (는것.length) { console.log('🔴 배포 중단: 순한글 표현이 늘었다. 현대 한국어로 고친 뒤 다시 배포한다.'); for (const [w, n] of 는것) { console.log(`   ${w}: ${앞.표현[w] || 0}회 → ${n}회`); for (const [k, v] of [...보기[w]].slice(0, 3)) console.log(`      ${k}  (${v.f})`); } process.exit(1); }
+}
+fs.writeFileSync(기준파일, JSON.stringify({ 날짜: new Date().toLocaleString('sv-SE'), 페이지: 파일들.length, 합, 표현: 셈 }, null, 1)); console.log('통과. 기준을 ' + 합 + '회로 저장했다.');

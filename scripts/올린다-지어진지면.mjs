@@ -114,6 +114,8 @@ async function 한다() {
     '찍은때(KST)=' + new Date().toLocaleString('sv-SE').replace('T', ' '),
     '',
   ].join('\n');
+  /* 2026-12-27 사장님 「강제 장치를 만들라고도 백번은 말했다」 — 화면에 순한글 금지 표현이 기준보다 늘면 올리지 않는다. 건너뛰는 옵션은 두지 않는다. */
+  { const 말 = spawnSync(process.execPath, ['scripts/check-화면-순한글.mjs', 'dist/100y', '백년지도'], { cwd: 뿌리, stdio: 'inherit', timeout: 600000 }); if (말.status !== 0) { console.log('🔴 순한글 표현이 있어 배포를 중단한다'); process.exit(1); } }
   fs.writeFileSync(path.join(뿌리, 'dist/deploy-stamp.txt'), 도장);
 
   const 장수 = Number(
