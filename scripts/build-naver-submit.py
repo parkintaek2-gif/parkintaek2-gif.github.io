@@ -79,7 +79,7 @@ for r in 검.get('한 줄에 문장 둘 이상',[])[2:]: 나눔[(r['C'],int(r['E
 for nm in('문장이 잘못 끊긴 곳','작은따옴표 안에서 끊긴 곳'):
     for r in 검.get(nm,[])[2:]:
         v=띄[r['C']+':'+r['E']]
-        if nm.startswith('작은') and not r['G'].startswith('’'): continue  # 가이드의 예외는 큰따옴표뿐이라 작은따옴표 안의 문장은 나눈 채로 둔다
+        if nm.startswith('작은') and not r['G'].startswith('’') and re.search(r'[다요오까]\.$',r['F']): continue  # 가이드의 예외는 큰따옴표뿐이라 작은따옴표 안의 문장은 나눈 채로 둔다
         if v in('',' '): 잇기[(r['C'],int(r['E']))]=v
 for r in 검.get('큰따옴표 안에서 나뉜 곳',[])[2:]:
     m=re.fullmatch(r'(\d+)~(\d+)',r['E'])
@@ -152,6 +152,32 @@ def 따옴표고침(i,b,cnt):
             z=y
         cnt['추가 나눔']+=z.count('\n\n'); o.append(z)
     return '\n\n'.join(o)
+# 2026-12-28 2차 검수. ND 추출기가 본문의 이메일을 기자 이메일로 보고 그 앞까지 지운 문장을 홈페이지 원문으로 되살린다
+복원={'1501643':'참여를 희망하는 경우 이메일(heepass@korea.kr) 또는 우편·방문(보은군 보은읍 군청길 38, 보은군청 행정운영과)으로 신청할 수 있다.',
+'1509488':'신청은 참여 신청서와 사업자등록증 사본 등 구비서류를 갖춰 보령시청 미래전략실TF를 방문하거나 전자우편(ehsgml114@korea.kr)으로 접수하면 된다.',
+'1509963':'참가를 원하는 희망자는 영동군청 홈페이지에서 서식을 받아 작성한 뒤 이메일(official@lightgarden.co.kr)로 제출하면 되며 자세한 사항은 영동군 산림녹지과로 문의하면 된다.',
+'1510485':'공단 홈페이지에서 신청양식을 내려받아 작성한 뒤 이메일(sjsj@djsiseol.or.kr)로 제출하면 된다.',
+'1515947':'주민과 이해관계인은 미래전략실을 방문하거나 전자우편(leeth236@korea.kr)으로 의견서를 내면 된다.',
+'1509004':'응모 희망자는 제천문화관광재단 누리집에서 지원서 등 제출서류를 내려받아 작성한 뒤 오는 17일 오후 6시까지 이메일(jujk25896@jccf.or.kr)로 제출하면 된다.',
+'1515058':'서울·수도권 업계 관계자는 6일과 7일 서울과 대전을 오가는 왕복 셔틀버스를 탈 수 있으며, 이용 방법은 해외 전시자 구역 방문, 비즈니스 상담과 함께 아시아와인트로피 아시아 디렉터(vinfriends1@gmail.com)에게 문의하면 된다.',
+'1516585':'11월 27일 오후 6시까지 이메일(gonirider@korea.kr)로 신청하면 된다.'}
+# 마침표가 문장 끝이 아닌 곳에서 끊긴 줄: (앞줄 끝, 뒷줄 시작, 사이 글자)
+붙임={'1501816':[('배방읍(장재.','세교.',''),('세교.','휴대리)',''),('선문대 법.','경찰학과','')],'1501859':[('\n\n1.','우리는',' ')]*4,'1502308':[('‘놀.','이.',''),('이.','터 프로젝트’','')],'1503025':[('보령시의회 전.','현직의원들','')],'1509405':[('시장과 시.','도의원','')],
+'1510287':[('전공 학.','부생들이',''),('‘아우성’의 선.','후배가','')],'1510342':[('이들 국.','지도가','')],'1510479':[('시리즈 Ⅱ.','춤추는 팬더',' '),('Sentiments: 가.','을.',''),('가.을.','감.',''),('을.감.','성.‘','')],'1514848':[('\n\n一.','밥에는',' '),('\n\n二.','식사시에는',' ')],'1514949':[('협약’을 맺고','다태아 조제분유',' ')],
+'1515566':[('리.','펄스가 미국',''),('리.','펄스는 기존',''),('리.','펄스는 이 과정','')],'1515959':[('BEAUTY와 FOOD.','A, FOOD.',''),('FOOD.A, FOOD.','B 등','')],'1516460':[('','’\n\n','')],'1516503':[('걸쳐 설.','추석명절을','')]}
+고칠글={'1501968':[('밝혀내야 한다고 주장. 이에','밝혀내야 한다”고 주장.\n\n이에'),('예비후보들은 ”법을','예비후보들은 “법을'),('엄단해 달라‘며','엄단해 달라”며')],'1509680':[('⚠️［실명·직책 확인 필요］ ','')],'1509872':[('⚠️충청','충청')],'1516501':[('(⚠)','')],'1516548':[('\n\n. 이어','\n\n이어')],'1509214':[('크다.\n\n.','크다.')],'1510339':[('말했다.\n\n.','말했다.')],'1509517':[('진행한다.\n\n다.\n\n','진행한다.\n\n')]}
+def 마무리(i,b,rm,cnt):
+    if i in 복원:
+        L=b.split('\n\n'); w=re.sub(r'\W','',복원[i]); nn=[re.sub(r'\W','',l) for l in L]; H=[k for k,x in enumerate(nn) if 5<len(x)<len(w) and any(w.startswith(x[:c]) and w.endswith(x[c:]) for c in range(len(x)+1))]; assert len(H)==1,(i,H); L[H[0]]=복원[i]; b='\n\n'.join(L); cnt['문장 복원']+=1
+    for x,y,z in 붙임.get(i,[]):
+        f=x+'\n\n'+y; assert f in b,(i,x,y); b=b.replace(f,x+z+y,1); cnt['끊긴 줄 연결']+=1
+    for f,t in 고칠글.get(i,[]): assert b.count(f)==1,(i,f,b.count(f)); b=b.replace(f,t); cnt['2차 수정']+=1
+    o=[]
+    for l in b.split('\n\n'):
+        why='데스킹 메모' if l.startswith('⚠') else '단락제목' if (i in('1516610','1516515') and l.startswith('▷') and len(l)<45) or (i=='1502163' and l.startswith('◇')) else '연락처' if i=='1517218' and l.startswith('(연락처') else '잘못 들어간 글자' if i=='1515338' and l=='리드를 끝까지 지키며 .' else None
+        if why: rm.append((i,why,l)); cnt['2차 뺀 줄']+=1
+        else: o.append(l)
+    return '\n\n'.join(o).replace('\u200b','').strip()
 if __name__=='__main__':
     종목={x[0]:x[2] for x in json.load(open(ND+'기사별분류.json',encoding='utf8'))}; W={m:rd(ND+f'전체기사_26{m}.xlsx')[1:] for m in('04','08','11')}; nz=lambda s:re.sub(r'\s+','',s)
     PC=[('K','L'),('M','N'),('O','P'),('Q','R'),('S','T')]; c=collections.defaultdict(collections.Counter)
@@ -166,7 +192,7 @@ if __name__=='__main__':
             i=re.search(r'idxno=(\d+)',r['E'])[1]; q={x:r.get(x,'') for x in 'BCDEFGHIJ'}; q['A']=k
             if r['F']=='스포츠일반': q['F']=종목[i]
             elif i in 종목: assert 종목[i]==r['F'],i
-            b=머리.sub(lambda g:(뗌.update([g[0].strip()]),'')[1],r['C']); b=꼬리.sub(lambda g:(뗌.update([g[0].strip()]),'')[1],b); s=join(b,log).strip(); assert nz(s)==nz(b) and s,i; n0=len(뺌); t=clean(i,s,뺌); assert t and collections.Counter(nz(t))+collections.Counter(nz(''.join(x[2] for x in 뺌[n0:])))==collections.Counter(nz(s)),i; n1=len(뺌); u=patch(i,t,뺌,반영); assert u and collections.Counter(nz(u))+collections.Counter(nz(''.join(x[2] for x in 뺌[n1:])))==collections.Counter(nz(t)),i; q['C']=v=따옴표고침(i,u,반영); 뺀=lambda t:re.sub(r'[“”‘’]','',nz(t)); assert 뺀(v)==뺀(u),i
+            b=머리.sub(lambda g:(뗌.update([g[0].strip()]),'')[1],r['C']); b=꼬리.sub(lambda g:(뗌.update([g[0].strip()]),'')[1],b); s=join(b,log).strip(); assert nz(s)==nz(b) and s,i; n0=len(뺌); t=clean(i,s,뺌); assert t and collections.Counter(nz(t))+collections.Counter(nz(''.join(x[2] for x in 뺌[n0:])))==collections.Counter(nz(s)),i; n1=len(뺌); u=patch(i,t,뺌,반영); assert u and collections.Counter(nz(u))+collections.Counter(nz(''.join(x[2] for x in 뺌[n1:])))==collections.Counter(nz(t)),i; q['C']=v=따옴표고침(i,u,반영); 뺀=lambda t:re.sub(r'[“”‘’]','',nz(t)); assert 뺀(v)==뺀(u),i; q['C']=마무리(i,v,뺌,반영); q['B']=q['B'].replace('\u200b','').strip(); assert q['C'] and all(짝맞나(l) for l in q['C'].split('\n\n')),i
             if i in 사진Y: q['J']='Y'; 반영['사진 Y']+=1
             if i in 기고: q.update(G='N'); r=dict(r,G='N',K='중부매일',L='jbnews3011@jbnews.com'); 반영['외부 기고']+=1
             P=[]
