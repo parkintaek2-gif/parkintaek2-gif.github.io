@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 import { 시트손 } from './lib/gs-type.mjs';
+import { 알린다 as 바이라인규칙 } from './lib/jb-byline-rule.mjs'; 바이라인규칙();
 
 const 시트id = '18rEcErHG_PyVPy94ycAqSFLwXcXxtl-FXCoJkQ9tWpA';
 const 시트gid = '1747466165';

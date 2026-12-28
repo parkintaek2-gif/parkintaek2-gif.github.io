@@ -4,6 +4,7 @@
  *  node scripts/중부매일-심사3개월-수집.mjs 목록 | 이력 */
 import fs from 'node:fs';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
+import { 알린다 as 바이라인규칙 } from './lib/jb-byline-rule.mjs'; 바이라인규칙();
 const 방 = 'docs/자국/중부매일-심사3개월-20261223/'; const 할것 = process.argv[2];
 const 쉰다 = (ms) => new Promise((r) => setTimeout(r, ms));
 const 월들 = [['04', 30], ['08', 31], ['11', 30]];
