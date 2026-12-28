@@ -1,4 +1,6 @@
 !/content/jang-damgeuneun-nal-2027-malnal-sonobneun-nal
+!/content/obangsaek-meaning-order-ohaeng-color-number-year-table
+!/my-color.html
 !/content/taekil-moving-2027-01
 !/content/taekil-moving-2027-02
 !/content/taekil-surgery-2027-03
