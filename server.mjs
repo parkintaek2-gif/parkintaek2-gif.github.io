@@ -588,10 +588,7 @@ const handle = async (req, res) => {
      *   socket.remoteAddress 는 전부 프록시 주소로 같게 나온다 —
      *   그걸로 분당 한도를 걸면 전 세계가 한 양동이에 담긴다.
      */
-    const 클라이언트IP =
-      (req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() ||
-      req.socket?.remoteAddress ||
-      '';
+    const 클라이언트IP = 보낸곳(req);   // 2026-12-28: 클라우드플레어 중간 서버가 아니라 실제 방문자 주소로 센다
     /*
      * POST 본문을 읽는다. 뉴스레터 접수(`/v1/subscribe`) 하나 때문이었다.
      *

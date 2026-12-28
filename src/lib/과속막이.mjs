@@ -16,6 +16,8 @@
  *   점검 도구가 불러다 쓸 수 있어야 하기 때문이다(server.mjs 를 그대로 부르면 서버가 뜬다).
  */
 
+import { 손님주소 } from './침입막기.mjs';
+
 const 과속표 = new Map();
 export const 과속창 = 60 * 1000;
 
@@ -42,10 +44,11 @@ export function 과속인가(열쇠, 한도, 이제 = Date.now(), 표 = 과속�
 }
 
 /** 요청을 보낸 아이피 — 프록시 뒤에 있으므로 X-Forwarded-For 를 먼저 본다 */
+/* 2026-12-28: 클라우드플레어로 옮긴 뒤(12-09) x-forwarded-for 맨 앞에는 매번 바뀌는 중간 서버 주소가 들어온다.
+   그 주소로 세어 100번을 연달아 불러도 막히지 않았고, 같은 중간 서버를 거친 다른 방문자와 횟수가 섞였다.
+   클라우드플레어가 넣어 주는 주소를 먼저 보는 침입막기의 함수를 같이 쓴다. */
 export function 보낸곳(req) {
-  const f = req?.headers?.['x-forwarded-for'];
-  if (typeof f === 'string' && f) return f.split(',')[0].trim();
-  return req?.socket?.remoteAddress || 'unknown';
+  return 손님주소(req) || 'unknown';
 }
 
 /** 오래된 것은 버린다 — 안 버리면 표가 끝없이 자란다 */
