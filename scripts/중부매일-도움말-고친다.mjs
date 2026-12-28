@@ -36,6 +36,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { 새탭에서, 자리잡기, 재기 } from './lib/cdp.mjs';
 
+/* 사장님 2026-12-28 「중부매일 운세 기사에 링크하지는 말아라」 — 심사 종료 뒤 지시가 있을 때까지 실행을 막는다(자체검사만 허용) */
+if (/중부매일-도움말-고친다\.mjs$/.test(decodeURIComponent(process.argv[1] || '')) && !process.argv.includes('--자체검사')) { console.log('중단: 네이버 심사 종료까지 운세 기사에 링크를 넣지 않는다(사장님 2026-12-28)'); process.exit(2); }
+
 const 여기 = path.dirname(fileURLToPath(import.meta.url));
 const 뿌리 = path.join(여기, '..');
 
