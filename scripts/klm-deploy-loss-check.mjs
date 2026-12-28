@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+// 배포하는 동안 비공개 확인 글에 시각을 계속 저장하고, 새 서버가 뜬 뒤 마지막 저장분이 남았는지 확인한다(2026-12-29). 사용: node scripts/klm-deploy-loss-check.mjs  (배포 스크립트와 동시에 실행)
+import fs from 'node:fs'; import { spawnSync } from 'node:child_process'; const K = 'C:/Users/User/Documents/GitHub/klifemap', f = 'C:/Users/User/Documents/GitHub/dataeconomics/docs/klm-0300-marker.json';
+const 실 = (...a) => { const r = spawnSync('node', a, { cwd: K, encoding: 'utf8', timeout: 60000, windowsHide: true }); return { s: r.status, t: (r.stdout || '') + (r.stderr || '') }; }; const 도장 = async () => { try { return (await (await fetch('https://klifemap.ai/deploy-stamp.txt?' + Date.now())).text()).split('\n')[0].trim(); } catch { return ''; } };
+const 번호 = (/^(\d+) \|/m.exec(실('tools/admin-posts.mjs', 'list', 'internal-restore-check').t) || [])[1]; const 전 = await 도장(); let 끝 = 0; const 한도 = Date.now() + 15 * 60000;
+while (Date.now() < 한도) { const d = await 도장(); if (d && d !== 전) break; const s = Date.now(); fs.writeFileSync(f, JSON.stringify({ slug: 'internal-restore-check', content: '시각 ' + s })); if (실('tools/admin-post-update.mjs', f).s === 0) 끝 = s; await new Promise((r) => setTimeout(r, 4000)); }
+await new Promise((r) => setTimeout(r, 8000)); const 남 = Number((/시각 (\d+)/.exec(실('tools/admin-posts.mjs', 'show', 번호).t) || [])[1] || 0); console.log(new Date().toLocaleString('sv-SE'), '새 서버', await 도장(), '· 마지막 저장', 끝, '· 남은 기록', 남, '· 유실', Math.round((끝 - 남) / 1000) + '초');
