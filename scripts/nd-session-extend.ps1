@@ -1,0 +1,35 @@
+﻿# ND소프트 고객센터 로그인 시간 연장 (사장님 지시 2026-12-28 「엔디 고객센터 자동로그아웃 안되게 해」)
+# 열려 있는 고객센터 탭의 「연장하기」 버튼만 누른다. 로그인·비밀번호·다른 탭의 내용은 다루지 않는다.
+# 다른 탭을 보고 계시면 키보드·마우스 입력이 15초 멈춘 때에 잠시 전환했다가 원래 탭으로 되돌린다.
+Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
+Add-Type @"
+using System; using System.Runtime.InteropServices;
+public static class KldIdle { [StructLayout(LayoutKind.Sequential)] struct L { public uint cb; public uint t; } [DllImport("user32.dll")] static extern bool GetLastInputInfo(ref L l);
+ public static double Sec(){ var l=new L(); l.cb=(uint)Marshal.SizeOf(l); GetLastInputInfo(ref l); return unchecked((uint)Environment.TickCount-l.t)/1000.0; } }
+"@
+$log = Join-Path (Split-Path $PSScriptRoot -Parent) 'docs\nd-session-extend.log'
+function Write-Line($m){ $s=(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')+' '+$m; Add-Content -Path $log -Value $s -Encoding UTF8; Write-Output $s }
+$AE=[System.Windows.Automation.AutomationElement]; $SC=[System.Windows.Automation.TreeScope]; $CT=[System.Windows.Automation.ControlType]
+$SI=[System.Windows.Automation.SelectionItemPattern]::Pattern; $IV=[System.Windows.Automation.InvokePattern]::Pattern; $VP=[System.Windows.Automation.ValuePattern]::Pattern
+function New-Cond($p,$v){ New-Object System.Windows.Automation.PropertyCondition($p,$v) }
+function Read-Left($doc){ foreach($x in $doc.FindAll($SC::Descendants,(New-Cond $AE::ControlTypeProperty $CT::Text))){ try{ if($x.Current.Name -match '^\d+분 \d+초$'){ return $x.Current.Name } }catch{} }; return '' }
+$found=$false
+foreach($w in $AE::RootElement.FindAll($SC::Children,(New-Cond $AE::ClassNameProperty 'Chrome_WidgetWin_1'))){
+  $tabs=@($w.FindAll($SC::Descendants,(New-Cond $AE::ControlTypeProperty $CT::TabItem)))
+  $t=$tabs | Where-Object { $_.Current.Name -match '^고객센터' } | Select-Object -First 1
+  if(!$t){ continue }
+  $found=$true; $old=$tabs | Where-Object { $_.GetCurrentPattern($SI).Current.IsSelected } | Select-Object -First 1
+  $switch=!$t.GetCurrentPattern($SI).Current.IsSelected
+  try {
+    if($switch){ $n=0; while([KldIdle]::Sec() -lt 15 -and $n -lt 120){ Start-Sleep 5; $n++ }; $t.GetCurrentPattern($SI).Select(); Start-Sleep 2 }
+    $doc=$w.FindFirst($SC::Descendants,(New-Cond $AE::ControlTypeProperty $CT::Document))
+    $url=$doc.GetCurrentPattern($VP).Current.Value
+    if($url -notmatch '^https://member\.ndsoft\.co\.kr/'){ Write-Line "건너뜀: 고객센터 화면이 아님"; continue }
+    $b=$doc.FindFirst($SC::Descendants,(New-Cond $AE::AutomationIdProperty 'extend-btn'))
+    if(!$b){ Write-Line '실패: 연장하기 버튼 없음(로그아웃 상태일 수 있음)'; continue }
+    $a=Read-Left $doc; $b.GetCurrentPattern($IV).Invoke(); Start-Sleep 3; $z=Read-Left $doc
+    if($z -match '^(59|60)분'){ Write-Line "연장 완료: $a -> $z" } else { Write-Line "실패: 연장 뒤 남은 시간 $z (전 $a)" }
+  } catch { Write-Line ('실패: '+$_.Exception.Message) }
+  finally { if($switch -and $old){ try{ $old.GetCurrentPattern($SI).Select() }catch{} } }
+}
+if(!$found){ Write-Line '고객센터 탭이 열려 있지 않음' }
