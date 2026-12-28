@@ -23,7 +23,16 @@ const 연다 = async (b, ctx) => {
     return null;
   } finally { await c.detach().catch(() => {}); }
 };
+// 2026-12-28: a popup of Chrome closing at the same moment made one call fail with "No target with given id" and the 09:20 collection was lost. Try again.
 export async function 프로필탭(b, 프로필) {
+  for (let i = 1; ; i++) {
+    try { return await 프로필탭한번(b, 프로필); } catch (e) {
+      if (i >= 4 || !/No target with given id|Target closed|Session closed|could not open a tab|no open window/.test(String(e?.message))) throw e;
+      await new Promise((r) => setTimeout(r, 2500 * i));
+    }
+  }
+}
+async function 프로필탭한번(b, 프로필) {
   { // one window open (사장님 2026-12-21: everything runs in the parkintaek2 profile) — there is nothing to choose between
     const c0 = await b.target().createCDPSession(); const { targetInfos: 전부 } = await c0.send('Target.getTargets'); await c0.detach().catch(() => {});
     if (new Set(전부.filter((t) => t.type === 'page').map((t) => t.browserContextId)).size <= 1) return await b.newPage();

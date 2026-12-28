@@ -32,8 +32,8 @@ const 적은쪽 = [...한곳당있는곳].sort((a, b) => a.한곳당 - b.한곳�
 const 많은쪽 = [...한곳당있는곳].sort((a, b) => b.한곳당 - a.한곳당).slice(0, 5);
 
 const desc =
-  `${자료.해}년 기준 전국 유치원 ${전국.곳.toLocaleString()}곳, 원아 ${전국.원아.toLocaleString()}명입니다. ` +
-  `시·군·구 ${자료.동네수}칸을 전부 실었습니다 — 우리 동네에 몇 곳인지 찾아보실 수 있습니다.`;
+  `${자료.해}년 전국 유치원은 ${전국.곳.toLocaleString()}곳, 원아는 ${전국.원아.toLocaleString()}명입니다. ` +
+  `시도와 ${자료.동네수}개 시군구의 유치원 수, 원아 수, 유치원당 원아 수를 표로 확인할 수 있습니다.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -48,34 +48,22 @@ const jsonLd = {
 };
 ---
 
-<HundredYear title={`우리 동네에 유치원이 몇 곳인가? — ${자료.해}년 전국 ${전국.곳.toLocaleString()}곳`} description={desc} jsonLd={jsonLd}>
-  <h1>우리 동네에 유치원이 몇 곳인가?</h1>
+<HundredYear title={`전국 유치원 수 ${자료.해}년 ${전국.곳.toLocaleString()}곳, 원아 ${전국.원아.toLocaleString()}명 — 시군구별 유치원 수와 원아 수`} description={desc} jsonLd={jsonLd}>
+  <h1>전국·시군구별 유치원 수와 원아 수</h1>
   <p class="sub">
-    {자료.해}년 기준 전국 <strong>{전국.곳.toLocaleString()}곳</strong>,
-    {' '}원아는 <strong>{전국.원아.toLocaleString()}명</strong>입니다.
-    {' '}시·군·구 <strong>{자료.동네수}칸을 전부</strong> 실었습니다.
+    {자료.해}년 전국 유치원은 <strong>{전국.곳.toLocaleString()}곳</strong>, 원아는 <strong>{전국.원아.toLocaleString()}명</strong>입니다.
+    {' '}유치원 한 곳의 평균 원아는 {전국.한곳당}명입니다.
   </p>
 
-  <div class="answer">
-    <p class="answer-label">{자료.해}년, 유치원 한 곳에 아이가</p>
-    <p class="answer-num">{전국.한곳당}명</p>
-    <p class="answer-sub">
-      전국 원아를 전국 유치원 수로 나눈 값입니다 — 반 크기가 아닙니다
-    </p>
-  </div>
-
-  <h2>우리 동네로 찾기</h2>
-  <p class="note">
-    시·군·구 이름을 넣어 보십시오. <strong>{자료.동네수}칸을 자르지 않고 다 실었습니다.</strong>
-  </p>
+  <h2>시군구별 유치원 수</h2>
   <p>
-    <label for="q">동네 </label>
+    <label for="q">지역 이름 </label>
     <input type="search" id="q" placeholder="예: 종로구 · 수원시 · 남해군" autocomplete="off" />
     <span id="cnt" class="note"></span>
   </p>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>시·군·구</th><th>유치원</th><th>원아</th><th>한 곳에</th></tr></thead>
+      <thead><tr><th>시군구</th><th>유치원</th><th>원아</th><th>유치원당 원아</th></tr></thead>
       <tbody id="동네몸">
         {동네.map((r) => (
           <tr data-name={r.이름}>
@@ -89,10 +77,10 @@ const jsonLd = {
     </table>
   </div>
 
-  <h2>시·도별로 보면</h2>
+  <h2>시도별 유치원 수</h2>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>시·도</th><th>유치원</th><th>원아</th><th>한 곳에</th></tr></thead>
+      <thead><tr><th>시도</th><th>유치원</th><th>원아</th><th>유치원당 원아</th></tr></thead>
       <tbody>
         {시도.map((r) => (
           <tr>
@@ -105,14 +93,11 @@ const jsonLd = {
       </tbody>
     </table>
   </div>
-  <p class="note">
-    시·도 열일곱을 더하면 {전국.곳.toLocaleString()}곳으로 표의 전국 값과 같습니다 — 저희가 맞춰 보았습니다.
-  </p>
 
-  <h2>한 곳에 몇 명인지는 동네마다 많이 다릅니다</h2>
+  <h2>유치원당 원아가 적은 지역과 많은 지역</h2>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>적은 쪽</th><th>한 곳에</th><th>많은 쪽</th><th>한 곳에</th></tr></thead>
+      <thead><tr><th>적은 지역</th><th>유치원당 원아</th><th>많은 지역</th><th>유치원당 원아</th></tr></thead>
       <tbody>
         {적은쪽.map((r, i) => (
           <tr>
@@ -125,38 +110,24 @@ const jsonLd = {
       </tbody>
     </table>
   </div>
-  <p class="note">
-    퍼진 모양을 보여드리는 것입니다. 적은 쪽이 더 좋고 많은 쪽이 더 나쁘다는 뜻이 아닙니다 —
-    {' '}동네마다 아이 수와 유치원이 선 자리가 다릅니다.
-  </p>
 
-  <h2>⚠ 이 자료로 말할 수 없는 것</h2>
+  <h2>자료를 읽을 때 유의할 점</h2>
   <ul>
-    {(자료['⚠ 이 자료가 못 가르는 것'] as string[]).map((s) => <li>{s}</li>)}
+    <li>유치원은 학교이고 어린이집은 보육시설입니다. 이 표에는 어린이집이 포함되지 않습니다.</li>
+    <li>유치원당 원아는 지역의 원아 수를 유치원 수로 나눈 값이며, 학급당 인원이 아닙니다.</li>
+    <li>국공립과 사립은 구분하지 않았습니다.</li>
   </ul>
   <p class="note">
-    출처 — {자료.출처.기관} 「{자료.출처.표}」, {자료.출처.창구}에서 받았습니다
-    {' '}({자료.출처.orgId} · {자료.출처.tblId}). 받은 날 {자료.만든날}.
-    {' '}<a href="/nursery">어린이집이 한 곳도 없는 지역 →</a>
+    출처: {자료.출처.기관} 「{자료.출처.표}」({자료.출처.창구} {자료.출처.tblId}). 수집일 {자료.만든날}.
   </p>
   <p class="note">
-    입학 나이는 만 나이로 셉니다 — <a href="https://klifemap.ai/man-nai.html?from=100y&at=body" target="_blank" rel="noopener">klifemap.ai의 만 나이 계산 페이지</a>에서
-    {' '}생년월일로 바로 확인할 수 있습니다.
+    <a href="/nursery">어린이집이 없는 지역</a> · <a href="/nursery-fill">어린이집 정원 충족률</a> ·
+    {' '}<a href="https://klifemap.ai/man-nai.html?from=100y&at=body" target="_blank" rel="noopener">만 나이 계산</a>
   </p>
 
-  {/* 🔴 2번 지시(06:2x) — 한 장에 들어온 손님이 그 한 장만 보고 나간다. 돌아오는 길을 낸다 */}
-  {/* 🔴 2번 11:2x — 밖에서 들어온 손님은 지면 하나로 떨어진다. 여기서 옆 문이 보여야 한다 */}
   <HundredAgeWalk 키="kindergarten" />
 
-  <p class="note">
-    <a href="/ages">← 나이로 보는 문 — 0세부터 100세까지 한 자리에</a>
-    <br />
-    {/* 🔴 2번 10:2x — 지면에서도 «방으로» 가게 한다. 한쪽만이면 손님이 옆 문을 못 본다 */}
-    <a href="/community">← 커뮤니티 — 「우리 동네 유치원을 찾는 사람」 방</a>
-    <br />
-    {/* 🔴 2번 10:2x — 방↔지면을 «양쪽으로» 오가게 한다. 한쪽만이면 손님이 방으로 못 돌아온다 */}
-    <a href="/community/0to5">← 0~5세 아이를 키우는 사람의 방 — 동네별 유치원·소아과·어린이집을 한 자리에</a>
-  </p>
+  <p class="note"><a href="/ages">0세부터 100세까지 나이별 페이지 목록</a></p>
 
   <NextQuestionBrief 모은것="유치원 자료" />
 </HundredYear>
@@ -202,7 +173,7 @@ const jsonLd = {
         tr.hidden = !맞나;
         if (맞나) n++;
       });
-      cnt.textContent = n ? '「' + v + '」 ' + n + '칸' : '「' + v + '」 로 찾은 곳이 없습니다';
+      cnt.textContent = n ? '「' + v + '」 ' + n + '개 지역' : '「' + v + '」에 해당하는 지역이 없습니다';
     });
   })();
 </script>
