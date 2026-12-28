@@ -9,4 +9,6 @@ echo == %date% %time% >> docs\naver-expose-daily.log
 node scripts\naver-as.mjs parkintaek >> docs\naver-expose-daily.log 2>&1
 if errorlevel 1 node scripts\naver-login-os-click.mjs parkintaek https://searchadvisor.naver.com/console/board >> docs\naver-expose-daily.log 2>&1
 node scripts\naver-expose-daily.mjs >> docs\naver-expose-daily.log 2>&1
+rem 2026-12-29: rank and snippet of the pages edited on 12-28, every day
+node scripts\naver-snippet-check.mjs >> docs\naver-expose-daily.log 2>&1
 exit /b %ERRORLEVEL%
