@@ -69,6 +69,8 @@ if (fs.existsSync(뉴스룸기록)) {
   }
   fs.writeFileSync(번호곳, JSON.stringify(번호표, null, 1));
 }
+/* 2026-12-29: 고친 뒤 게재본을 다시 측정해 기준을 충족한 기사는 미충족에서 뺀다(scripts/jb-remeasure-fixed.mjs) */
+const 고친뒤 = fs.existsSync(곳간 + '/고친뒤-측정.json') ? JSON.parse(fs.readFileSync(곳간 + '/고친뒤-측정.json', 'utf8')) : {}; for (const [k, s] of Object.entries(모음)) { for (const n of [...s]) if (고친뒤[n] && (고친뒤[n].비85 < 55 || 고친뒤[n].문장 < 4)) s.delete(n); if (!s.size) delete 모음[k]; }
 const 정리 = Object.fromEntries(Object.entries(모음).map(([k, s]) => [k, [...s].sort()]));
 console.log(달 + '월 1일~' + 전날글 + ' 자체기사 미충족', JSON.stringify(정리));
 if (탈.length) console.log('찾지 못한 것', 탈.join(' / '));
