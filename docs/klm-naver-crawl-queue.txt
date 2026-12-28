@@ -1,3 +1,4 @@
+!/unse/
 !/content/ipchundaegil-geonyangdagyeong-2027-time-meaning-print
 !/2027-ddi.html
 /content/2027-gonghyuil-daeche-seollal-yeonhyu-geunmuilsu
@@ -57,7 +58,6 @@
 /content/tti-2027-dak
 /content/tti-2027-gae
 /content/tti-2027-dwaeji
-/unse/
 /unse/horse.html
 /unse/ox.html
 /unse/rooster.html
