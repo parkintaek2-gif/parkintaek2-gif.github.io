@@ -15,11 +15,18 @@ const today = new Date().toLocaleDateString('sv-SE');
 const b = await puppeteer.connect({ browserURL: process.env.CDP_ROOT || 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 120000 });
 // 2026-12-26: with two profile windows open, newPage() lands in the parkintaek2 profile and reads the wrong account (0 titles for 4 hours)
 const { 프로필탭 } = await import('./chrome-profile-page.mjs');
-const p = await 프로필탭(b, 'Default');
+// 2026-12-28: a freshly opened tab can answer 403 while a claude.ai tab that is already open answers 200. Use the open one first, and never close it.
+let p = null, 빌린탭 = false;
+for (const x of await b.pages()) {
+  if (!/^https:\/\/claude\.ai\/(projects|recents|new)/.test(x.url())) continue;
+  const s = await Promise.race([x.evaluate(async () => (await fetch('/api/organizations')).status).catch(() => 0), new Promise((r) => setTimeout(() => r(0), 15000))]);
+  if (s === 200) { p = x; 빌린탭 = true; break; }
+}
+if (!p) p = await 프로필탭(b, 'Default');
 let out = { ok: false, articles: [] };
 try {
-  await p.goto('https://claude.ai/recents', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
-  await new Promise((r) => setTimeout(r, 5000));
+  if (!빌린탭) await p.goto('https://claude.ai/recents', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+  if (!빌린탭) await new Promise((r) => setTimeout(r, 5000));
   out = await p.evaluate(async (today) => {
     const res = await fetch('/api/organizations'); if (!res.ok) return { ok: false, why: 'organizations HTTP ' + res.status, articles: [] };
     const orgs = await res.json(); const found = [];
@@ -38,7 +45,7 @@ try {
     }
     return { ok: true, articles: found };
   }, today);
-} finally { await p.close().catch(() => {}); b.disconnect(); }
+} finally { if (!빌린탭) await p.close().catch(() => {}); b.disconnect(); }
 if (!out.ok) { console.log(JSON.stringify({ ok: false, why: out.why || 'could not read' })); process.exit(2); }
 // the same slot ("[자동 데스킹] 날짜 09시") is desked again after a rewrite: keep only the newest chat of each name, or one game is registered twice under two titles
 const 새대화 = new Map(); for (const a of out.articles) if (!새대화.has(a.name) || 새대화.get(a.name).at < a.at) 새대화.set(a.name, a);
