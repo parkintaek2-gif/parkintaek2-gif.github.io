@@ -62,7 +62,12 @@ export function 그자리에적는다(줄, 길 = path.join(뿌리, 이력길)) {
  * `아래` 는 그 문이 열리면 발견될 수 있는 지면 수다. 급한 차례를 이것으로 정한다.
  * ⛔ 낱장을 여기에 넣지 않는다. 문만 넣는다.
  */
+/* 2026-12-29: 운영을 중단한 K컬처와이어(사장님 2026-11-22)에 하루 요청이 3~6개씩 쓰이고 있었다. 이 도메인은 어느 목록에서 와도 뺀다. */
+export const 운영중단 = /kculturewire\.com/;
 export const 문들 = [
+  /* 2026-12-29: 케이라이프맵은 구글 28일 노출 1회다. 새해에 검색이 몰리는 페이지부터 요청한다. 앞에 세우려고 「아래」를 크게 적었다. */
+  ...['/2027-ddi.html', '/unse/', '/content/sonobneun-nal-2027-all-months', '/content/lunar-calendar-2027-umnyeok-dallyeok-holidays-solar-terms', '/content/12ganji-sibiji-order-ddi-hour-month-ohaeng-table', '/content/samjae-2027-pig-rabbit-goat-nal-samjae-birth-years', '/sinnyeon-unse.html', '/tojeong.html']
+    .map((길, i) => ({ 자원: 'sc-domain:klifemap.ai', 주소: 'https://klifemap.ai' + 길, 아래: 9000 - i })),
   { 자원: 'sc-domain:100yearmap.com', 주소: 'https://100yearmap.com/school', 아래: 2525 },
   { 자원: 'sc-domain:seoulmarkets.com', 주소: 'https://seoulmarkets.com/taiwan/companies', 아래: 1057 },
   { 자원: 'sc-domain:100yearmap.com', 주소: 'https://100yearmap.com/university', 아래: 420 },
@@ -74,12 +79,6 @@ export const 문들 = [
   { 자원: 'sc-domain:100yearmap.com', 주소: 'https://100yearmap.com/rankings', 아래: 60 },
   { 자원: 'sc-domain:100yearmap.com', 주소: 'https://100yearmap.com/all', 아래: 50 },
   { 자원: 'sc-domain:100yearmap.com', 주소: 'https://100yearmap.com/research', 아래: 40 },
-  /* 🔴 [2026-10-17] K Culture Wire — 기사 문이 2026-08-24 에 와서 보고 안 실렸다 */
-  { 자원: 'sc-domain:kculturewire.com', 주소: 'https://www.kculturewire.com/articles', 아래: 900 },
-  { 자원: 'sc-domain:kculturewire.com', 주소: 'https://www.kculturewire.com/person', 아래: 800 },
-  { 자원: 'sc-domain:kculturewire.com', 주소: 'https://www.kculturewire.com/actors', 아래: 300 },
-  { 자원: 'sc-domain:kculturewire.com', 주소: 'https://www.kculturewire.com/data', 아래: 120 },
-  { 자원: 'sc-domain:kculturewire.com', 주소: 'https://www.kculturewire.com/all-ten', 아래: 60 },
   /* 🔴 [2026-10-18] klifemap — /all 자체가 "URL is unknown to Google", 아래 1,295개 전부 잠김(2번, 10-17 13:19 제안) */
   { 자원: 'sc-domain:klifemap.ai', 주소: 'https://klifemap.ai/all', 아래: 1295 },
 ];
@@ -111,7 +110,7 @@ export function 오늘할것(진단, 이력 = [], 이제 = new Date(), 쉴날 = 
     }).map((x) => x.주소),
   );
   return (진단 ?? [])
-    .filter((x) => x && x.주소 && !x.색인됨 && !최근.has(x.주소))
+    .filter((x) => x && x.주소 && !운영중단.test(x.주소) && !x.색인됨 && !최근.has(x.주소))
     .map((x) => ({ ...x, 아래: Number(x.아래 ?? 0) }))
     .sort((a, b) => b.아래 - a.아래);
 }
@@ -419,7 +418,15 @@ if (나인가) {
     const q = path.join(뿌리, 되는화면길);
     if (fs.existsSync(q)) 되는것 = 되는화면읽기(fs.readFileSync(q, 'utf8'));
   } catch { /* 없으면 그냥 넘어간다 */ }
+  /* 2026-12-29: 12-28 에 요청할 것이 하나도 없었다. 네이버 30일 노출이 많은 케이라이프맵 페이지(사람이 실제로 찾는 것)를 다음 차례로 세운다. */
+  let 네이버수요 = [];
+  try {
+    const 칸 = path.join(뿌리, 'docs/자국/네이버노출'); const 끝 = fs.readdirSync(칸).filter((f) => /^케이라이프맵-\d{8}-30일\.json$/.test(f)).sort().pop();
+    네이버수요 = JSON.parse(fs.readFileSync(path.join(칸, 끝), 'utf8')).items[0].urls.sort((x, y) => y.exposeCount - x.exposeCount)
+      .map((x) => String(x.key || x.url)).filter((u) => /^https:\/\/klifemap\.ai\/./.test(u)).map((u, i) => ({ 자원: 'sc-domain:klifemap.ai', 주소: u, 아래: 50 - i / 10, 색인됨: false }));
+  } catch (e) { console.log('네이버 노출 자료를 읽지 못했다 — ' + String(e.message).slice(0, 80)); }
   const 할것 = 오늘할것([
+    ...네이버수요,
     ...진단,
     ...수요.map((x) => ({ ...x, 색인됨: false })),
     ...되는것.map((x) => ({ ...x, 색인됨: false })),
