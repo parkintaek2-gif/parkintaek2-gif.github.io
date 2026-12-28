@@ -79,6 +79,7 @@ for r in 검.get('한 줄에 문장 둘 이상',[])[2:]: 나눔[(r['C'],int(r['E
 for nm in('문장이 잘못 끊긴 곳','작은따옴표 안에서 끊긴 곳'):
     for r in 검.get(nm,[])[2:]:
         v=띄[r['C']+':'+r['E']]
+        if nm.startswith('작은') and not r['G'].startswith('’'): continue  # 가이드의 예외는 큰따옴표뿐이라 작은따옴표 안의 문장은 나눈 채로 둔다
         if v in('',' '): 잇기[(r['C'],int(r['E']))]=v
 for r in 검.get('큰따옴표 안에서 나뉜 곳',[])[2:]:
     m=re.fullmatch(r'(\d+)~(\d+)',r['E'])
@@ -114,6 +115,43 @@ def patch(i,b,rm,cnt):
         if a<=k<z: 이음=이음 if 이음 is not None else ('' if k<len(L) and L[k][:1] in '”' else ' ')
         if 이음 is not None: cnt['이음']+=1
     return '\n\n'.join(재나눔(x) if i in 따옴표오류 else x for x in o)
+# 2026-12-28 제미나이 검수: 큰따옴표가 어긋나면 여러 문장이 한 문장으로 묶인다. 엑셀에서만 따옴표를 바로잡는다(낱말은 바꾸지 않는다)
+따옴표={'1501670':[('재편하겠다는 파격적인','재편하겠다”는 파격적인')],'1501927':[('관심과 응원을 당부','관심과 응원”을 당부')],'1502046':[('후퇴시켰다고 강도','후퇴시켰다”고 강도')],'1502233':[('에도 3백자를','“에도 3백자를'),('실시하겠다“밝혔다','실시하겠다”밝혔다')],
+'1502401':[('기념 산행’이라고','기념 산행”이라고')],'1502699':[('이를 위해 선거 후','이를 위해 “선거 후')],'1502821':[('배우는 것.\n\n그것이 바로 인간이 된다는 뜻이다.','배우는 것. 그것이 바로 인간이 된다는 뜻이다.”')],'1502911':[('공천 과정에 대해 감정이','공천 과정에 대해 “감정이')],'1502920':[('‘공사 착공','“공사 착공')],
+'1503184':[('함께 하기로 했다“고','함께 하기로 했다고')],'1503207':[('이라며 앞으로도','이라며 “앞으로도')],'1503263':[('안 된다고 말했다','안 된다”고 말했다')],'1508750':[('주민“ 여론','주민 여론')],'1508819':[('의원은 가장 기본적인','의원은 “가장 기본적인')],'1508832':[('꼽힌다.”','꼽힌다.')],'1508932':[('며 군민과 함께하는','며 “군민과 함께하는')],
+'1508957':[('자연스럽게 ‘티쿤','자연스럽게 “‘티쿤'),('살겠다“고','살겠다”고')],'1509107':[('며 상승세를 이어가겠다“','며 “상승세를 이어가겠다”')],'1509212':[('한다“”고','한다”고')],'1509558':[('告白.”-','告白.’-')],'1509572':[('국장은 학자금대출','국장은 “학자금대출')],'1509825':[('만들어가겠다고 강조','만들어가겠다”고 강조')],'1509845':[('““이미','“이미')],
+'1514946':[('김 실장은 충무시설은 국가 사무','김 실장은 “충무시설은 국가 사무')],'1515571':[('노력하고 있다는 입장','노력하고 있다”는 입장')],'1515597':[('그러면서 인사혁신처','그러면서 “인사혁신처')],'1515724':[('생태길 관찰“을','생태길 관찰’을')],'1515785':[('통해 여려운','통해 “여려운'),('배분했다“고','배분했다”고')],'1516181':[('“”현장애서','“현장애서')],'1516235':[('며 경찰은 철저히','며 “경찰은 철저히')],'1516752':[('강화해야겠다“”고','강화해야겠다”고')],
+'1514853':[('“군민을 중심에 두고','‘군민을 중심에 두고'),('세운 것”이라고','세운 것’이라고')]}
+def 짝맞나(x):
+    d=0
+    for c in x:
+        if c=='“':
+            if d: return False
+            d=1
+        elif c=='”':
+            if not d: return False
+            d=0
+    return d==0
+def 따옴표고침(i,b,cnt):
+    for f,t in 따옴표.get(i,[]): assert b.count(f)==1,(i,f,b.count(f)); b=b.replace(f,t); cnt['따옴표 보완']+=1
+    o=[]
+    for x in b.split('\n\n'):
+        손댐=i in 따옴표
+        if not 짝맞나(x):
+            assert sum(c in '“”' for c in x)%2==0,(i,x); q=False; y=''
+            for c in x:
+                if c in '“”': q=not q; y+='“' if q else '”'
+                else: y+=c
+            x=y; 손댐=True; cnt['따옴표 방향']+=1; assert 짝맞나(x)
+        z=재나눔(x) if 손댐 else x
+        if i not in {'1502788','1509044','1509935','1510101'}:  # 작품·행사 이름과 괄호 안의 마침표는 문장 끝이 아니다
+            y='';q=False
+            for k,c in enumerate(z):
+                if c in '“”': q=c=='“'
+                y+='\n\n' if c==' ' and not q and re.search(r'[가-힣]\.$',z[:k]) else c
+            z=y
+        cnt['추가 나눔']+=z.count('\n\n'); o.append(z)
+    return '\n\n'.join(o)
 if __name__=='__main__':
     종목={x[0]:x[2] for x in json.load(open(ND+'기사별분류.json',encoding='utf8'))}; W={m:rd(ND+f'전체기사_26{m}.xlsx')[1:] for m in('04','08','11')}; nz=lambda s:re.sub(r'\s+','',s)
     PC=[('K','L'),('M','N'),('O','P'),('Q','R'),('S','T')]; c=collections.defaultdict(collections.Counter)
@@ -128,7 +166,7 @@ if __name__=='__main__':
             i=re.search(r'idxno=(\d+)',r['E'])[1]; q={x:r.get(x,'') for x in 'BCDEFGHIJ'}; q['A']=k
             if r['F']=='스포츠일반': q['F']=종목[i]
             elif i in 종목: assert 종목[i]==r['F'],i
-            b=머리.sub(lambda g:(뗌.update([g[0].strip()]),'')[1],r['C']); b=꼬리.sub(lambda g:(뗌.update([g[0].strip()]),'')[1],b); s=join(b,log).strip(); assert nz(s)==nz(b) and s,i; n0=len(뺌); t=clean(i,s,뺌); assert t and collections.Counter(nz(t))+collections.Counter(nz(''.join(x[2] for x in 뺌[n0:])))==collections.Counter(nz(s)),i; n1=len(뺌); u=patch(i,t,뺌,반영); assert u and collections.Counter(nz(u))+collections.Counter(nz(''.join(x[2] for x in 뺌[n1:])))==collections.Counter(nz(t)),i; q['C']=u
+            b=머리.sub(lambda g:(뗌.update([g[0].strip()]),'')[1],r['C']); b=꼬리.sub(lambda g:(뗌.update([g[0].strip()]),'')[1],b); s=join(b,log).strip(); assert nz(s)==nz(b) and s,i; n0=len(뺌); t=clean(i,s,뺌); assert t and collections.Counter(nz(t))+collections.Counter(nz(''.join(x[2] for x in 뺌[n0:])))==collections.Counter(nz(s)),i; n1=len(뺌); u=patch(i,t,뺌,반영); assert u and collections.Counter(nz(u))+collections.Counter(nz(''.join(x[2] for x in 뺌[n1:])))==collections.Counter(nz(t)),i; q['C']=v=따옴표고침(i,u,반영); 뺀=lambda t:re.sub(r'[“”‘’]','',nz(t)); assert 뺀(v)==뺀(u),i
             if i in 사진Y: q['J']='Y'; 반영['사진 Y']+=1
             if i in 기고: q.update(G='N'); r=dict(r,G='N',K='중부매일',L='jbnews3011@jbnews.com'); 반영['외부 기고']+=1
             P=[]
