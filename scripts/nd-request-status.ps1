@@ -13,7 +13,8 @@ $AE=[System.Windows.Automation.AutomationElement]; $SC=[System.Windows.Automatio
 $SI=[System.Windows.Automation.SelectionItemPattern]::Pattern; $IV=[System.Windows.Automation.InvokePattern]::Pattern; $VP=[System.Windows.Automation.ValuePattern]::Pattern
 function New-Cond($p,$v){ New-Object System.Windows.Automation.PropertyCondition($p,$v) }
 function Read-Left($doc){ foreach($x in $doc.FindAll($SC::Descendants,(New-Cond $AE::ControlTypeProperty $CT::Text))){ try{ if($x.Current.Name -match '^\d+분 \d+초$'){ return $x.Current.Name } }catch{} }; return '' }
-$hm=(Get-Date).ToString('HHmm'); if([int]$hm -lt 900 -or [int]$hm -gt 1830){ Write-Output '확인 시간(09:00~18:30)이 아니다'; exit 0 }
+# KLD_ND_NOW=1 : 사장님이 그 자리에서 확인을 지시하신 때에만 쓴다(2026-12-29)
+$hm=(Get-Date).ToString('HHmm'); if($env:KLD_ND_NOW -ne '1' -and ([int]$hm -lt 900 -or [int]$hm -gt 1830)){ Write-Output '확인 시간(09:00~18:30)이 아니다'; exit 0 }
 # 2026-12-29: 창이 다른 창에 완전히 가려지면 크롬이 화면 갱신을 멈춰 버튼이 눌리지 않았다(07:57~09:17 은 성공으로 잘못 기록됨). 입력이 멈춘 때에 창을 앞으로 가져온다.
 Add-Type @"
 using System; using System.Runtime.InteropServices;
