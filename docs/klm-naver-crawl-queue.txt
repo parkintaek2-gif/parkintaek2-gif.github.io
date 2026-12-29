@@ -1,6 +1,8 @@
+!/lunar-calculator.html
 !/sonnal.html
 !/man-nai.html
 !/content/sonobneun-nal-2027-january-moving-days-lunar-table
+!/ireum-gunghap.html
 !/content/sonobneun-nal-2027-all-months
 !/content/sonobneun-nal-2027-february-march-seollal-feb-7
 !/content/2027-january-calendar-printable-pdf-lunar-holidays-son-eomneun-nal
@@ -317,8 +319,6 @@
 /mingli-taekil.html
 /mingli-sungmyung.html
 /contents.html
-/lunar-calculator.html
-/ireum-gunghap.html
 /content/samjae-2027-pig-rabbit-goat-nal-samjae-birth-years
 /content/lunar-calendar-2027-umnyeok-dallyeok-holidays-solar-terms
 /content/tojeong-bigyeol-2027-jogyeonpyo-gwae-number-table
