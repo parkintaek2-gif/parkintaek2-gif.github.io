@@ -6,6 +6,7 @@ const s = 상품고르기(길);
 ---
 {s && (
   <aside class="klm-product" id="klmProduct" aria-label="KLifeMap.AI 유료 서비스">
+    {s.상담 && <p class="klm-help">힘든 마음이 들 때는 <a href="tel:109">자살예방 상담전화 109</a>에서 24시간 상담받을 수 있습니다.</p>}
     <p>{s.설명} <span>같은 회사가 운영하는 KLifeMap.AI의 유료 서비스입니다.</span></p>
     <a href={상품주소(s, 길)} rel="noopener">{s.이름} <b>{s.값.toLocaleString('ko-KR')}원</b> →</a>
   </aside>
@@ -22,6 +23,7 @@ const s = 상품고르기(길);
   .klm-product { margin: 12px 0 20px; padding: 16px; border: 2px solid #c9a24a; border-radius: 14px; background: rgba(224, 193, 104, .12); }
   .klm-product p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; }
   .klm-product p span { opacity: .75; font-size: .92em; }
-  .klm-product a, .klm-product a:visited { display: block; text-align: center; background: linear-gradient(135deg, #f0d27a, #c08d2e); color: #1a1300; font-weight: 800; border-radius: 10px; padding: 15px 14px; font-size: 17px; line-height: 1.4; text-decoration: none; }
+  .klm-product .klm-help a, .klm-product .klm-help a:visited { display: inline; background: none; color: inherit; padding: 0; text-decoration: underline; }
+  .klm-product > a, .klm-product > a:visited { display: block; text-align: center; background: linear-gradient(135deg, #f0d27a, #c08d2e); color: #1a1300; font-weight: 800; border-radius: 10px; padding: 15px 14px; font-size: 17px; line-height: 1.4; text-decoration: none; }
   .klm-product a b { white-space: nowrap; }
 </style>
