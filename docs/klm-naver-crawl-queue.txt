@@ -1,3 +1,7 @@
+!/sonnal.html
+!/content/sonobneun-nal-2027-january-moving-days-lunar-table
+!/content/sonobneun-nal-2027-all-months
+!/content/sonobneun-nal-2027-february-march-seollal-feb-7
 !/content/2027-january-calendar-printable-pdf-lunar-holidays-son-eomneun-nal
 !/content/2027-february-calendar-printable-pdf-lunar-holidays-son-eomneun-nal
 !/content/2027-march-calendar-printable-pdf-lunar-holidays-son-eomneun-nal
@@ -316,8 +320,6 @@
 /ireum-gunghap.html
 /content/samjae-2027-pig-rabbit-goat-nal-samjae-birth-years
 /content/lunar-calendar-2027-umnyeok-dallyeok-holidays-solar-terms
-/content/sonobneun-nal-2027-all-months
-/content/sonobneun-nal-2027-january-moving-days-lunar-table
 /content/tojeong-bigyeol-2027-jogyeonpyo-gwae-number-table
 /content/ddi-2027-jeongmi-year-12-ddi-jiji-relation-table
 /content/yundal-2027-none-lunar-month-start-dates-seollal-feb-7
@@ -383,7 +385,6 @@
 /self-saju/28-insugyeok.html
 /self-saju/29-eokbu-huiyong.html
 /self-saju/30-gyeokguk-huisang.html
-/content/sonobneun-nal-2027-february-march-seollal-feb-7
 /content/saju-iljin-2027-january-day-pillar-table-sohan-jan-5
 /content/saju-iljin-2027-february-ipchun-feb-4-year-month-pillar-change
 /content/saju-iljin-2027-july-soseo-jul-7-month-pillar-change
