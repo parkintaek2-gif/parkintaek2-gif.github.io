@@ -146,6 +146,7 @@ export function 승인읽기(답, 상품) {
   return {
     ok: true,
     결제번호: 잡힌것.id,
+    주문내용: 칸.custom_id || 잡힌것.custom_id || null,
     금액: 금액.value,
     산사람메일: 산사람.email_address || null,
     산사람이름,
@@ -179,6 +180,7 @@ export function 구독읽기(답, 상품) {
   return {
     ok: true,
     결제번호: 답.id || null,
+    주문내용: 답.custom_id || null,
     금액: 상품.usd,
     산사람메일: 구독자.email_address || null,
     산사람이름,
@@ -217,6 +219,17 @@ export async function 산주문인가(주문번호, 상품, 부르기 = fetch) {
   });
   const j = await r.json().catch(() => ({}));
   return 승인읽기(j, 상품);
+}
+
+/**
+ * 결제할 때 남긴 「상품:데이터세트」와 지금 요청한 것이 같은가. (2026-12-29 사장님 승인)
+ * 주소의 dataset 값만 바꿔 다른 데이터세트까지 받는 것을 막는다.
+ * 처음 판매한 날(2026-09-13)부터 모든 주문에 기록해 왔으므로 기록이 없으면 받지 않는다.
+ */
+export function 주문내용맞나(주문내용, 상품코드, 데이터셋코드 = null) {
+  if (!주문내용 || !상품코드) return false;
+  const [상품, 셋 = ''] = String(주문내용).split(':');
+  return 상품 === 상품코드 && (!데이터셋코드 || 셋 === 데이터셋코드);
 }
 
 /** '990.00' → 99000 . ⛔ 부동소수로 비교하지 않는다 */

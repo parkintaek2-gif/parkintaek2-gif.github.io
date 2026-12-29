@@ -857,6 +857,13 @@ const handle = async (req, res) => {
           return;
         }
         const 결과 = await 페이팔.승인확인(입력.orderID, 품);
+        if (결과.ok && !페이팔.주문내용맞나(결과.주문내용, 품.코드, 골라야하나(품.코드) && 골른것 ? 골른것.코드 : null)) {
+          /* 돈은 받은 뒤다. 주문한 것과 다른 것을 주지 않고, 산 것을 받는 길을 알린다 */
+          console.error('[pay] order content mismatch');
+          res.writeHead(409, 헤더);
+          res.end(JSON.stringify({ ok: false, error: 'This order was placed for a different dataset. Write to admin@klifedesign.net with your order id.' }));
+          return;
+        }
         if (!결과.ok) {
           console.error('[pay] capture rejected —', 결과.왜);
           res.writeHead(402, 헤더);
@@ -995,7 +1002,7 @@ const handle = async (req, res) => {
       }
       try {
         const 결과 = await 페이팔.구독확인(입력.subscriptionID, 품);
-        if (!결과.ok) {
+        if (!결과.ok || !페이팔.주문내용맞나(결과.주문내용, 품.코드, 골라야하나(품.코드) && 골른것 ? 골른것.코드 : null)) {
           console.error('[pay] subscription-confirm rejected —', 결과.왜);
           res.writeHead(402, 헤더);
           res.end(JSON.stringify({ ok: false, error: 'subscription not confirmed' }));
@@ -1085,6 +1092,13 @@ const handle = async (req, res) => {
       console.error('[download] refused —', 확인.왜);
       res.writeHead(402, { ...헤더, 'Content-Type': 'text/plain; charset=utf-8' })
         .end('This order is not paid, or the payment could not be confirmed.');
+      return;
+    }
+    const 요청셋 = parsed.searchParams.get('dataset') ? 데이터셋찾기(parsed.searchParams.get('dataset')) : null;
+    if (!페이팔.주문내용맞나(확인.주문내용, 품.코드, 골라야하나(품.코드) && 요청셋 ? 요청셋.코드 : null)) {
+      console.error('[download] order content mismatch');
+      res.writeHead(403, { ...헤더, 'Content-Type': 'text/plain; charset=utf-8' })
+        .end('This order was placed for a different dataset. Open the link in your order email, or write to admin@klifedesign.net with your order id.');
       return;
     }
     const 줄것 = 줄파일들(품.코드, parsed.searchParams.get('dataset'));
