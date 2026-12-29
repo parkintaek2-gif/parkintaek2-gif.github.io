@@ -160,7 +160,7 @@ function 낸다() {
   if (지운것.length) console.log(`  이레 지난 사본 ${지운것.length}일치 지웠다 — ${지운것.join(' ')}`);
   try {
     fs.appendFileSync(path.join(뿌리, 'docs', '대화기록-사본.log'),
-      `${이제()}  새로 ${떴다합} · 못 뜬 것 ${못떴다합}${지운것.length ? ` · 지운 날 ${지운것.length}` : ''}\n`, 'utf8');
+      `${이제()}  새로 ${떴다합} · 못 뜬 것 ${못떴다합}${지운것.length ? ` · 지운 날 ${지운것.length}` : ''} · 디스크 여유 ${(fs.statfsSync('C:/').bavail * fs.statfsSync('C:/').bsize / 1073741824).toFixed(1)}GB\n`, 'utf8');
   } catch { /* 로그를 못 남기는 것으로 사본을 멈추지 않는다 */ }
 
   /* ☁ 하루 한 번, 01시가 지난 뒤 그날 처음 도는 판에 원드라이브로도 뜬다 */
