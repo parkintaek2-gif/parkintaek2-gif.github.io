@@ -24,6 +24,8 @@ for (const s of data.slides) {
   sl.addText(s.title, { x: 0.5, y: 0.3, w: 12.3, h: 0.8, fontFace: FONT, fontSize: 28, bold: true, color: NAVY, valign: 'middle' });
   sl.addShape(p.ShapeType.line, { x: 0.5, y: 1.2, w: 12.3, h: 0, line: { color: GOLD, width: 2 } });
   let y = 1.4;
+  /* image: { path, w, h } — 방문자 추이 선 그래프처럼 그림을 가운데에 넣는다 (2026-12-29) */
+  if (s.image) { sl.addImage({ path: s.image.path, x: 0.5 + (12.3 - s.image.w) / 2, y, w: s.image.w, h: s.image.h }); y += s.image.h + 0.1; }
   if (s.table) {
     const rows = s.table.rows.map((r, i) => r.map((c) => ({ text: String(c), options: i === 0
       ? { bold: true, color: 'FFFFFF', fill: { color: NAVY }, fontFace: FONT, fontSize: 13, valign: 'middle' }
