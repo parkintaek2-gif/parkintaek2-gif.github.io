@@ -97,6 +97,9 @@ Known limits, stated up front:
 | Uptime SLA | None contractual. Sign-in, payment and download paths are checked automatically around the clock |
 | Support | Email in writing, one business day |
 | Security | Passwords and API keys stored as one-way hashes; TLS everywhere; secrets in the host's secret store; no raw IP addresses stored |
+| Written security policy | Information Security Policy and Incident Response Procedure, version 1.0, 29 December 2026. Sent on request |
+| Incident notice | Affected customers within 72 hours of our becoming aware of a personal data incident |
+| Penetration test | No outside test. Checks are done by our own team |
 | Business continuity | Source archives and builds are kept in object storage separate from the hosting provider |
 
 ## 9. Trial
