@@ -83,8 +83,9 @@ Known limits, stated up front:
 
 - Internal use and derived research by the licensee's organisation. No redistribution of the raw files.
 - Citation of SeoulMarkets when figures derived from the data are published.
-- Use of the data to train machine-learning models is not covered by the published terms; we agree it in writing case by case.
-- Public prices: one file 29 USD; single dataset 99 USD per month or 990 USD per year; all datasets 299 USD per month or 2,990 USD per year. Custom terms in writing on request.
+- Use of the data to train machine-learning models is not covered by the online licence; the institutional agreement covers internal models in writing.
+- Institutional licence (firm-wide, signed agreement, from 29 December 2026): single dataset 4,900 USD per year; all datasets 14,900 USD per year. Covers internal models including machine-learning models within the scope written in the agreement.
+- Online prices, for one person or a team of up to five: one file 29 USD; single dataset 99 USD per month or 990 USD per year; all datasets 299 USD per month or 2,990 USD per year. Custom terms in writing on request.
 
 ## 8. Delivery and operations
 

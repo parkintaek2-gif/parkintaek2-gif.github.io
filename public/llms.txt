@@ -17,7 +17,9 @@ as text.
 Markets live today: **Korea** (KOSPI 830, KOSDAQ 1,772, KONEX 107 — KRX / DART) and the
 **United Arab Emirates** (ADX 96, DFM 131). China A-shares, Hong Kong, India, Japan, Saudi
 Arabia and Taiwan are in build. Same schema, same licence, same price across markets.
-Licence: academic $79 one-time · one dataset $990/yr · everything $2,990/yr. Checkout is
+Licence: academic $79 one-time · one dataset $990/yr · everything $2,990/yr, for one person or a team of up to five.
+Institutional licence (firm-wide, signed agreement): one dataset $4,900/yr · everything $14,900/yr,
+https://seoulmarkets.com/pricing#institutional. Checkout for the online licences is
 on https://seoulmarkets.com/data — card or PayPal, no account needed.
 
 - [Asia & Gulf screener](https://seoulmarkets.com/data/screener): filter 2,834 listed companies across five markets (KOSPI, KOSDAQ, KONEX, Abu Dhabi, Dubai) on market cap, revenue, profit, PER, PBR, ROE and debt — in US dollars. It is the only screener we know of that separately counts the companies a filter removes *because the figure does not exist* rather than because they failed the test: a PER screen alone removes 1,246 of 2,834 that way, including every single Gulf listing.

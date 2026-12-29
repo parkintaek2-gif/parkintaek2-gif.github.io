@@ -52,6 +52,7 @@ const 상품들 = [
   ['taiwan', 'Taiwan — TWSE listings'],
   ['hongkong', 'Hong Kong — listings and financials'],
   ['all', 'Everything in the catalogue'],
+  ['institutional', 'Institutional licence — agreement and full-file evaluation'],
   ['other', 'Something else — I will describe it below'],
 ];
 ---
@@ -127,6 +128,9 @@ const 상품들 = [
   const f = document.getElementById('trialform');
   const 단추 = document.getElementById('t-send');
   const 말 = document.getElementById('t-note-out');
+  const 원함 = new URLSearchParams(location.search).get('want');
+  const 고름 = document.getElementById('t-want');
+  if (원함 && 고름 && [...고름.options].some((o) => o.value === 원함)) 고름.value = 원함;
   if (f && 단추 && 말) {
     f.addEventListener('submit', async (e) => {
       e.preventDefault();

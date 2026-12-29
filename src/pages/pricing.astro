@@ -11,10 +11,12 @@
  */
 import Base from '../layouts/Base.astro';
 import { 상품 } from '../data/licence-products.mjs';
+import { 기관용, 기관조건, 팀인원 } from '../data/institutional-licence.mjs';
 
 /* 값은 상품표 한 곳에서만 읽는다 — 화면에 따로 적으면 결제창의 값과 갈린다 */
 const 달러 = (코드) => '$' + Number(상품[코드].usd).toLocaleString('en-US');
 
+const 기관달러 = (n) => '$' + n.toLocaleString('en-US');
 const TITLE = 'Pricing';
 const DESC = 'What SeoulMarkets offers, market by market — Korea, Japan, Taiwan and the UAE now, more in build. '
   + 'The data is free to download; packaged value-added products are priced on the catalogue.';
@@ -74,7 +76,7 @@ const DESC = 'What SeoulMarkets offers, market by market — Korea, Japan, Taiwa
       <p class="fine rownote">Monthly plans renew each month until you cancel. Paying for the year costs less in total —
         the annual licences below have no automatic renewal.</p>
 
-      <h2 class="rowhead">Pay for the year</h2>
+      <h2 class="rowhead">Pay for the year — individuals and teams of up to {팀인원}</h2>
       <div class="tiers">
         <div class="tier">
           <p class="tname">Academic</p>
@@ -95,6 +97,25 @@ const DESC = 'What SeoulMarkets offers, market by market — Korea, Japan, Taiwa
           <a class="tbuy" href="/data#buy">Buy →</a>
         </div>
       </div>
+
+      <h2 class="rowhead" id="institutional">Institutional licence — funds, banks and firms</h2>
+      <div class="tiers">
+        <div class="tier best">
+          <p class="tname">Single dataset, firm-wide</p>
+          <p class="tprice">{기관달러(기관용.single)}<span>per year</span></p>
+          <p class="tnote">One dataset for the whole firm, under a signed agreement.</p>
+          <a class="tbuy" href="/trial?want=institutional">Request an agreement →</a>
+        </div>
+        <div class="tier">
+          <p class="tname">All datasets, firm-wide</p>
+          <p class="tprice">{기관달러(기관용.all)}<span>per year</span></p>
+          <p class="tnote">Every dataset in the catalogue for the whole firm.</p>
+          <a class="tbuy" href="/trial?want=institutional">Request an agreement →</a>
+        </div>
+      </div>
+      <ul class="insti">{기관조건.map((x) => <li>{x}</li>)}</ul>
+      <p class="fine rownote">Redistribution and display to your own customers are not included; we quote those in writing.
+        There is no contractual uptime or update-time guarantee.</p>
       {/* 🔴 [2026-09-28 · 5번] 한경에이셀과 나란히 놓고 보니 «값을 본 다음 자리»가
           우리에게만 없었다. 값 셋과 「Buy →」뿐이면, 카드부터 꺼내지 않는 기관 손님은
           여기서 조용히 떠난다. 그 손님을 잡는 문이 이것이다. ⛔ 결제 단추를 대신하지 않는다 —
@@ -156,6 +177,8 @@ const DESC = 'What SeoulMarkets offers, market by market — Korea, Japan, Taiwa
           border-radius: 8px; display: flex; flex-direction: column; }
   .rowhead { font-size: 1.05rem; margin: 1.1rem 0 .55rem; }
   .rownote { margin: 0 0 1.2rem; }
+  .insti { margin: 0 0 .7rem; padding-left: 1.1rem; font-size: .9rem; line-height: 1.6; }
+  .insti li { margin: 0 0 .25rem; }
   .tier.best { border-color: var(--accent, #b4884a); border-width: 2px; }
   .tname { margin: 0 0 .25rem; font-weight: 700; font-size: .95rem; }
   .tprice { margin: 0 0 .45rem; font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
