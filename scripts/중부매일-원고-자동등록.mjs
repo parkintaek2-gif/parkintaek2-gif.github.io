@@ -133,6 +133,8 @@ try {
     const 읽음 = spawnSync(process.execPath, [path.join(뿌리, 'scripts', '중부매일-기사-읽는다.mjs'), String(결과.번호)], { cwd: 뿌리, encoding: 'utf8', timeout: 120000, windowsHide: true });
     let 본 = null;
     try { 본 = JSON.parse(String(읽음.stdout).trim().split('\n').pop()); } catch { 본 = null; }
+    /* 2026-12-29: 수정 화면이 «E»로 읽혀 등록됐는데도 알림이 나가지 않았다(1519040). 공개 화면이 「검토중」이면 미승인으로 본다 */
+    if (본 && 본.승인 !== 'C') { try { const 공개 = await (await fetch('https://www.jbnews.com/news/articleView.html?idxno=' + 결과.번호, { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' } })).text(); if (공개.length < 600 && 공개.includes('검토중')) { 본.승인 = 'C'; 적는다('공개 화면이 검토중이라 미승인으로 확인했다'); } } catch { /* 아래 판정으로 간다 */ } }
     if (!본 || 본.승인 !== 'C' || !본.기자) { 적는다('🔴 다시 읽기에서 미승인·기자명을 확인하지 못했다 — 메일을 보내지 않는다 ' + JSON.stringify(본)); 상태[x.열쇠].상태 = '실패'; }
     else {
       const 글길 = path.join(마커, '중부매일-자동등록-메일.txt');
