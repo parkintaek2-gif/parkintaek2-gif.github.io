@@ -41,7 +41,16 @@ const foreign = new Map();
   for (const [date, host, country, u] of await run(['date', 'hostName', 'country'], days, notHeadless)) { if (country === 'South Korea' || country === 'Singapore') continue; users.set(date + '|' + host + '|' + country, u); }
   for (const [date, host, country, e] of await runM(['date', 'hostName', 'country'], days, notHeadless)) eng.set(date + '|' + host + '|' + country, e);
   for (const [k, u] of users) { const [date, host] = k.split('|'); const s = sites[host]; if (!s) continue; const kk = s + ' ' + date; foreign.set(kk, (foreign.get(kk) || 0) + Math.min(u, eng.get(k) || 0)); } }
-const real = new Map([...all.keys()].map((k) => [k, Math.max(0, (kr.get(k) || 0) - (own.get(k) || 0)) + (foreign.get(k) || 0)]));
+// 2026-12-29 (사장님 「실 방문자만? 우리 점검, 수집기 빼고」): 우리 점검은 화면 크기를 여러 가지로 바꿔 접속한다(1280x900, 390x844 등). 1366x768만 빼면 나머지가 남는다.
+// 한국 직접 접속은 실제로 읽은 세션(참여 세션) 수까지만 센다. 검색·챗GPT 등 경로가 있는 방문자는 그대로 센다.
+const noRef = { orGroup: { expressions: [eq('sessionSource', '(direct)'), eq('sessionSource', '(not set)'), { filter: { fieldName: 'sessionSource', emptyFilter: {} } }] } };
+const krDirect = { andGroup: { expressions: [eq('country', 'South Korea'), noRef] } };
+const krD = fold(await run(['date', 'hostName'], days, krDirect)), krDE = fold(await runM(['date', 'hostName'], days, krDirect));
+const krRef = fold(await run(['date', 'hostName'], days, { andGroup: { expressions: [eq('country', 'South Korea'), { notExpression: noRef }] } }));
+const krReal = (k) => Math.min(Math.max(0, (kr.get(k) || 0) - (own.get(k) || 0)), (krRef.get(k) || 0) + Math.min(krD.get(k) || 0, krDE.get(k) || 0));
+const before = new Map([...all.keys()].map((k) => [k, Math.max(0, (kr.get(k) || 0) - (own.get(k) || 0)) + (foreign.get(k) || 0)]));
+const real = new Map([...all.keys()].map((k) => [k, krReal(k) + (foreign.get(k) || 0)]));
+if (process.argv.includes('--비교')) for (const s of ['KLifeMap', 'SeoulMarkets', '100yearmap']) console.log(s, [...all.keys()].filter((k) => k.startsWith(s)).sort().slice(-7).map((k) => `${k.slice(-4)} 전체 ${all.get(k)} 이전 ${before.get(k)} 수정 ${real.get(k)} (한국 ${krReal(k)}, 해외 ${foreign.get(k) || 0})`).join('\n  '));
 const dates = [...new Set([...all.keys()].map((k) => k.split(' ')[1]))].sort();
 for (const s of ['KLifeMap', 'SeoulMarkets', '100yearmap']) {
   console.log('\n' + s + ' — week ending | all users/day | real users/day (Singapore collector and our own check browser removed)');
