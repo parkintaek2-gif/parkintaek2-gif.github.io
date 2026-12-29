@@ -26,6 +26,7 @@
  */
 import crypto from 'node:crypto';
 import * as store from './store.mjs';
+import { 손님주소 } from './침입막기.mjs';
 
 const 소금 = process.env.VISIT_SALT || 'klifedesign-visit-2026';
 const 저장주기ms = 60_000;
@@ -52,6 +53,8 @@ export function 지문(ip, 날짜) {
 
 /** 요청에서 방문자 IP를 꺼낸다. 프록시 뒤라 x-forwarded-for 맨 앞이 실제 주소다 */
 export function 주소뽑기(req) {
+  /* 2026-12-29: 클라우드플레어 연결 뒤 x-forwarded-for 맨 앞은 클라우드플레어 서버 주소다. 여러 방문자가 한 명으로 합쳐졌다 */
+  try { const 진짜 = 손님주소(req); if (진짜 && 진짜 !== 'unknown') return 진짜; } catch (e) { /* 아래 방법으로 읽는다 */ }
   const h = (req?.headers?.['x-forwarded-for'] ?? '').split(',')[0].trim();
   return h || req?.socket?.remoteAddress || '';
 }
@@ -301,6 +304,17 @@ export function 부속기록(host, ip, 날짜 = 오늘()) {
   return true;
 }
 
+/** 브라우저에서 화면이 열렸다는 확인 신호(/api/seen). 그림과 스크립트는 클라우드플레어가 대신 전달해 우리 서버에 기록이 남지 않는다.
+    한국에서 온 확인 신호는 따로 적어, 같은 기종의 휴대폰이 많아도 무리로 빼지 않는다 (2026-12-29) */
+export function 화면확인(req) {
+  const ip = 주소뽑기(req); const 날 = 오늘();
+  const 됨 = 부속기록(req.headers.host, ip, 날);
+  if (됨 && String(req.headers['cf-ipcountry'] || '').toUpperCase() === 'KR') {
+    집계표.get(날).get(사이트이름(req.headers.host)).지문들.get(지문(ip, 날)).국내확인 = 1;
+  }
+  return 됨;
+}
+
 /** 한 번 받아 간 것을 센다. **사람과 자동을 갈라서 센다** (2026-11-01)
     🔴 [2026-11-02 · 사장님 「조회수는 있는데 사는 사람이 없다는 게 말이 되니」]
       그 물음에 답하려면 «어느 지면을» 봤는지 알아야 한다. 주소를 함께 받는다. */
@@ -385,6 +399,7 @@ export function 집계(날짜 = 오늘()) {
     for (const 줄 of 것.지문들.values()) {
       if (줄.우리 || 줄.판별불가 || 줄.자동 || !줄.이름) continue;
       if (새자를쓰나 && !줄.부속) continue;
+      if (줄.국내확인) continue;
       const m = 이름몫.get(줄.이름) || { 주소수: 0, 조회: 0 };
       m.주소수 += 1; m.조회 += 줄.조회수;
       이름몫.set(줄.이름, m);
@@ -405,7 +420,7 @@ export function 집계(날짜 = 오늘()) {
       else if (줄.자동) { 자동 += 1; 자동조회수 += 줄.조회수; }
       else if (새자를쓰나 && !줄.부속) { 미분류방문자 += 1; 미분류조회수 += 줄.조회수; }
       /* 🔴 주소를 바꿔 가며 도는 한 대 — 사람 수에 안 넣고 제 칸으로 옮긴다 */
-      else if (무리이름.has(줄.이름)) {
+      else if (!줄.국내확인 && 무리이름.has(줄.이름)) {
         무리방문자 += 1; 무리조회수 += 줄.조회수;
         if (줄.부속) 부속받은사람 += 1;
       } else { 방문자 += 1; 조회수 += 줄.조회수; if (줄.부속) 부속받은사람 += 1; }
@@ -439,7 +454,7 @@ export async function 저장하기(날짜 = 오늘()) {
     몸.사이트[이름] = {
       /* 🔴 이름을 «함께» 적는다 — 이것이 없으면 판별 규칙을 고쳐도 그 날은 못 고친다 */
       줄들: [...것.지문들].map(([지, 줄]) => [지, 줄.이름, 줄.조회수, 줄.자동, 줄.판별불가,
-        줄.우리 ? 1 : 0, 줄.부속 ? 1 : 0]),
+        줄.우리 ? 1 : 0, 줄.부속 ? 1 : 0, 줄.국내확인 ? 1 : 0]),
       하루조회: 것.하루조회, 하루자동조회: 것.하루자동조회,
       이름표: Object.fromEntries([...것.이름표].sort((a, b) => b[1] - a[1]).slice(0, 40)),
       /* 🔴 지면도 함께 적는다 — 안 적으면 배포로 다시 뜰 때 그 날 것이 통째로 사라진다 */
@@ -478,9 +493,9 @@ export async function 불러오기(날짜 = 오늘()) {
 function 줄로푼다(것) {
   const 지문들 = new Map();
   if (Array.isArray(것.줄들)) {
-    for (const [지, 이, 조, 자, 불, 우, 부] of 것.줄들) {
+    for (const [지, 이, 조, 자, 불, 우, 부, 국] of 것.줄들) {
       지문들.set(지, { 이름: 이 ?? null, 조회수: Number(조 ?? 0), 자동: Number(자 ?? 0),
-        판별불가: Number(불 ?? 0), 우리: Number(우 ?? 0), 부속: Number(부 ?? 0) });
+        판별불가: Number(불 ?? 0), 우리: Number(우 ?? 0), 부속: Number(부 ?? 0), 국내확인: Number(국 ?? 0) });
     }
   } else {
     for (const 지 of 것.지문들 ?? []) 지문들.set(지, { 이름: null, 조회수: 1, 자동: 0, 판별불가: 1 });
@@ -717,6 +732,15 @@ export function 자가시험() {
     집계('2026-11-01')['seoulmarkets.com'].방문자 === 1);
   집계표.clear();
   시작일을바꾼다('2026-11-03');   /* ⛔ 시험이 바꿔 놓은 것을 되돌린다 */
+
+  /* 2026-12-29 클라우드플레어를 거친 방문자 30명은 30명이다. 확인 신호가 없으면 사람으로 세지 않는다 */
+  const 요청 = (ip) => ({ headers: { host: '100yearmap.com', 'cf-connecting-ip': ip, 'x-forwarded-for': '104.22.1.5', 'cf-ipcountry': 'KR' } });
+  for (let i = 1; i <= 30; i += 1) { 기록('100yearmap.com', 주소뽑기(요청('203.0.113.' + i)), 사람, undefined, '/'); 화면확인(요청('203.0.113.' + i)); }
+  기록('100yearmap.com', '198.51.100.9', 사람, undefined, '/');
+  const 클 = 집계()['100yearmap.com'];
+  T('클라우드플레어를 거친 국내 방문자 30명을 30명으로 센다', 클.방문자 === 30 && 클.무리방문자 === 0 && 클.미분류방문자 === 1);
+  T('화면을 받은 적 없는 주소는 신호만으로 사람이 되지 않는다', 화면확인(요청('198.51.100.77')) === false);
+  집계표.clear();
 
   const 깨짐 = 결.filter((x) => !x.참);
   결.forEach((x) => console.log((x.참 ? '  ✅ ' : '  ❌ ') + x.이름));

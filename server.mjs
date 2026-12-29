@@ -334,13 +334,19 @@ const handle = async (req, res) => {
     /* 🔴 [2026-11-26 · 5번] MCP 서버 — JSON-RPC 는 POST 다. 본문읽을경로는 `/v1/` 로 이미 든다 */
     || parsed.pathname === '/v1/mcp'
     /* [2026-11-30] the collector mark arrives by sendBeacon, which is a POST with no body */
-    || parsed.pathname === '/sig-seen'
+    || parsed.pathname === '/sig-seen' || parsed.pathname === '/api/seen'
     || parsed.pathname === '/api/pay/order' || parsed.pathname === '/api/pay/capture' || parsed.pathname === '/api/pay/subscription-confirm' || parsed.pathname === '/api/vote'
     || parsed.pathname === '/api/account/signup' || parsed.pathname === '/api/account/login'
     /* 🔴 [2026-10-31 · 1번] 칼럼 저장·삭제. 로그인 확인은 아래 /admin 분기가 먼저 한다 */
     || parsed.pathname === '/admin/column/save' || parsed.pathname === '/admin/column/delete');
   if (req.method !== 'GET' && req.method !== 'HEAD' && !POST허용) {
     res.writeHead(405, { ...BASE_HEADERS, Allow: 'GET, HEAD' }).end('Method Not Allowed');
+    return;
+  }
+  /* 2026-12-29: 화면이 열렸다는 확인 신호 — 방문자 집계에만 쓴다 */
+  if (req.method === 'POST' && parsed.pathname === '/api/seen') {
+    try { 방문.화면확인(req); } catch (e) { /* 집계 때문에 멈추지 않는다 */ }
+    res.writeHead(204, { ...BASE_HEADERS, 'Cache-Control': 'no-store' }).end();
     return;
   }
 
