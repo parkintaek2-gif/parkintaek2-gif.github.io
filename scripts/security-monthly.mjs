@@ -2,7 +2,9 @@
    쓰는 법: node --env-file=.env scripts/security-monthly.mjs [--보낸다] */
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync, spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'));
-const 저장소 = [['서울마켓츠·백년지도', '.'], ['케이라이프맵', '../klifemap']];
+/* 서울마켓츠·백년지도의 운영 서버는 외부 패키지를 부르지 않는다(2026-12-29 확인). 빌드할 때만 쓴다.
+   astro 7.5.4의 새 컴파일러는 한글 변수명 뒤의 나눗셈을 잘못 해석해 4개 파일에서 빌드가 멈춘다. 올리기 전에 빌드부터 시험한다. */
+const 저장소 = [['서울마켓츠·백년지도(빌드 도구)', '.'], ['케이라이프맵(운영 서버)', '../klifemap']];
 const 줄 = []; let 급함 = 0; let 실패 = 0;
 for (const [이름, 폴더] of 저장소) {
   const r = spawnSync('npm audit --omit=dev --json', { cwd: 폴더, shell: true, encoding: 'utf8', maxBuffer: 5e7 });
