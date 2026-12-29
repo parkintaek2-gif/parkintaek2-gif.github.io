@@ -1,3 +1,4 @@
+!/horoscope.html
 !/lunar-calculator.html
 !/date-calculator.html
 !/content/samjae-by-year-2022-2033-deul-nul-nal-ddi-table
