@@ -1,3 +1,5 @@
+!/2027-ddi.html
+!/content/jeongmi-2027-gapja-44th-hwangap-1967-sixty-cycle-table
 !/content/naming-sunurimal-names-meaning-list
 !/content/dohwasal-meaning-nyeonsal-12sinsal-find-by-ddi-table
 !/content/hwagaesal-meaning-12sinsal-find-by-ddi-table
@@ -5,7 +7,6 @@
 !/content/hongyeomsal-meaning-vs-dohwasal-not-in-japing-myeongri
 !/content/cheoneul-gwiin-meaning-not-in-japing-myeongri-why-famous
 !/content/hyeonchimsal-meaning-not-in-japing-myeongri-gap-sin-letter-shape
-!/2027-ddi.html
 !/content/age-table-2027-birth-year-1937-2027-ddi-man-nai-yeon-nai
 !/content/gukmin-yeongeum-suryeong-nai-birth-year-table
 !/content/ahopsu-meaning-age-2027-birth-year-man-nai
@@ -70,7 +71,6 @@
 !/content/taekil-moving-2027-05
 /unse/
 /content/ipchundaegil-geonyangdagyeong-2027-time-meaning-print
-/2027-ddi.html
 /content/12ganji-sibiji-order-ddi-hour-month-ohaeng-table
 /content/january-born-ddi-ipchun-saju-ddi-table-1970-2027
 /content/taekil-surgery-2027-01
@@ -309,7 +309,6 @@
 /lunar-calculator.html
 /ireum-gunghap.html
 /content/samjae-2027-pig-rabbit-goat-nal-samjae-birth-years
-/content/jeongmi-2027-gapja-44th-hwangap-1967-sixty-cycle-table
 /content/lunar-calendar-2027-umnyeok-dallyeok-holidays-solar-terms
 /content/sonobneun-nal-2027-all-months
 /content/sonobneun-nal-2027-january-moving-days-lunar-table
