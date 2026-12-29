@@ -79,6 +79,7 @@ const 스타일판 = (() => {
  *   사이트맵에 넣어 놓고 noindex 를 걸면 구글에 모순된 신호를 준다.
  */
 import { PUBLISHER, BYLINE_100Y } from '../consts';
+import KLifeMapProduct from '../components/KLifeMapProduct.astro';
 
 interface Props {
   title: string;
@@ -482,7 +483,7 @@ const 광고요청 =
 
     {/* 🔴 [2026-09-16 · 사장님] 「1칼럼을 2칼럼으로」 ·
         「케이컬쳐와이어와 백년지도에는 «자기 콘텐트로 가는 입구»를 만들어」
-        ⛔ 상품을 붙이지 않는다 — 여긴 학부모·수험생이 보는 자리다. 우리 지면으로만 보낸다.
+        (2026-12-29 사장님 지시로 본문 상단에 케이라이프맵 상품을 낸다. 이 옆 열은 우리 페이지로만 보낸다.)
         ⛔ 1,080px 아래에서는 열이 사라지고 본문이 온 폭을 쓴다(폰에서 본문 위에 안 쌓는다). */}
     <div class="wrap--crail">
       <div class="col-main">
@@ -497,6 +498,8 @@ const 광고요청 =
             h.insertAdjacentElement('afterend', b); b.classList.add('hy-byline--top');
           })();
         </script>
+        {/* 2026-12-29 사장님 「백년지도 콘텐트에도 케이라이프맵 상품입구도 눈에 잘 띄게 배치해」 */}
+        <KLifeMapProduct />
         <style>
           .hy-byline { margin: 14px 0 10px; font-size: 14px; color: #555; letter-spacing: 0; }
           .hy-byline--top { margin: 6px 0 14px; }
