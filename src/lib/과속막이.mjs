@@ -27,6 +27,7 @@ export const 과속창 = 60 * 1000;
  */
 export function 분당한도(pathname) {
   const p = String(pathname ?? '');
+  if (p === '/admin' || p.startsWith('/admin/')) return 60;   /* 2026-12-29: 비밀번호 대입과 서버 지연을 막는다 */
   if (p.startsWith('/api/pay/')) return 60;              /* 결제 — 넉넉히 */
   if (p === '/api/account/login' || p === '/api/account/signup') return 10;
   if (p === '/v1/keys' || p === '/v1/trial' || p === '/v1/subscribe') return 10;

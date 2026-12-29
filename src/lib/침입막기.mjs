@@ -193,7 +193,8 @@ export function 손님주소(req) {
   const h = (req && req.headers) || {};
   const 한줄 = (v) => String(v || '').split(',')[0].trim();
   const cf = 한줄(h['cf-connecting-ip']);
-  if (cf) return cf;
+  /* 2026-12-29: 내부 주소를 자칭하면 차단에서 제외되므로 받지 않는다 */
+  if (cf && !/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1$|::ffff:|unknown$)/i.test(cf)) return cf;
   const tc = 한줄(h['true-client-ip']);
   if (tc) return tc;
   /* 🔴 [2026-11-25] 앞단이 x-forwarded-for 를 «덮어쓸» 때는 손님이 가져온 원래 줄이
@@ -281,8 +282,9 @@ export function 헛디딤본다(ip, 상태, 주소, 이름 = '', 지금 = Date.n
      영영 못 돌아온다.** 손님이 새로고침만 거듭해도 하루가 끊긴다.
      ⛔ 우리가 만든 응답을 우리가 자국으로 세지 않는다. */
   if (끊겼나(ip, 지금)) return null;
-  if (세지않는이름.some((w) => String(이름).toLowerCase().includes(w))) return null;
   const n = Number(상태);
+  /* 2026-12-29: 검색엔진 이름은 누구나 쓸 수 있다. 없는 주소(404)만 세지 않고 인증 실패는 센다 */
+  if (n === 404 && 세지않는이름.some((w) => String(이름).toLowerCase().includes(w))) return null;
   if (n !== 404 && n !== 401 && n !== 403) return null;
 
   const 것 = 헛디딤.get(ip) || { 주소들: new Set(), 시작: 지금, 열쇠실패: 0, 열쇠시작: 지금 };

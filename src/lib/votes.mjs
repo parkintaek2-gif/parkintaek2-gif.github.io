@@ -76,6 +76,8 @@ export async function 던지기({ poll, choices, choice, honeypot, openedAt } = 
   if (honeypot) return { ok: false, code: 400, why: '봇으로 판정됨' };
   if (!poll || typeof poll !== 'string') return { ok: false, code: 400, why: 'poll이 없습니다' };
   if (!Array.isArray(choices) || choices.length < 2) return { ok: false, code: 400, why: 'choices가 없습니다(최소 2개)' };
+  /* 2026-12-29: 요청자가 항목을 계속 추가해 저장 파일을 키우지 못하게 개수와 길이를 제한한다 */
+  if (poll.length > 300 || choices.length > 10 || choices.some((c) => typeof c !== 'string' || !c || c.length > 64)) return { ok: false, code: 400, why: 'choices 형식이 올바르지 않습니다' };
   const 후보 = String(choice ?? '');
   if (!choices.includes(후보)) return { ok: false, code: 400, why: '알 수 없는 choice입니다' };
 
@@ -88,7 +90,8 @@ export async function 던지기({ poll, choices, choice, honeypot, openedAt } = 
 
   const 현재 = await 읽기(poll);
   const 집계 = { ...현재.counts };
-  for (const c of choices) if (!(c in 집계)) 집계[c] = 0; /* 첫 표 전에도 0으로 다 보인다 — 없던 후보를 조용히 빠뜨리지 않는다 */
+  if (현재.total > 0 && !Object.hasOwn(집계, 후보)) return { ok: false, code: 400, why: '알 수 없는 choice입니다' };
+  if (!(현재.total > 0)) for (const c of choices) if (!Object.hasOwn(집계, c)) 집계[c] = 0; /* 첫 표 전에도 0으로 다 보인다 — 없던 후보를 조용히 빠뜨리지 않는다 */
   집계[후보] = (집계[후보] ?? 0) + 1;
   const 총합 = Object.values(집계).reduce((a, b) => a + (Number(b) || 0), 0);
 

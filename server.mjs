@@ -9,6 +9,7 @@
  */
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
+import { pipeline } from 'node:stream';
 import { stat } from 'node:fs/promises';
 import { timingSafeEqual, scryptSync } from 'node:crypto';
 import { join, extname, normalize } from 'node:path';
@@ -295,7 +296,8 @@ function send(res, status, full, size, pathname, headOnly = false) {
     res.end();
     return;
   }
-  createReadStream(full).pipe(res);
+  /* 2026-12-29: 방문자가 내려받기를 중단해도 열린 파일을 닫는다. pipe 는 닫지 않아 계속 쌓였다 */
+  pipeline(createReadStream(full), res, () => {});
 }
 
 /**
@@ -356,7 +358,7 @@ const handle = async (req, res) => {
      호스트를 빼면 seoulmarkets 에서 쓴 횟수가 100yearmap·kculturewire 의 몫까지 깎는다
      (실측 — 백년지도·KCW 가 첫 번째 요청부터 429 를 맞았다). */
   const 호스트 = String(req.headers?.host || '');
-  if (한도 && 과속인가(보낸곳(req) + ' ' + 호스트 + ' ' + parsed.pathname, 한도)) {
+  if (한도 && 과속인가(보낸곳(req) + ' ' + 호스트 + ' ' + (/^\/admin(\/|$)/.test(parsed.pathname) ? '/admin' : parsed.pathname), 한도)) {
     res.writeHead(429, { ...BASE_HEADERS, 'content-type': 'application/json; charset=utf-8', 'retry-after': '60' })
       .end(JSON.stringify({ ok: false, error: 'Too many requests. Please try again in a minute.' }));
     return;
@@ -1121,7 +1123,7 @@ const handle = async (req, res) => {
   /* [2026-11-30] The same per-site, per-browser-name tally the admin page shows (/admin/visitors?json=1), readable from the office address.
      Nothing new is collected for this: it only opens a view of what 방문자집계 already keeps (no addresses in it). */
   if (pathname === '/sig-visitors' && 사무실인가(req)) {
-    const 날짜 = (parsed.searchParams.get('date') || '').match(/^d{4}-d{2}-d{2}$/) ? parsed.searchParams.get('date') : 방문.오늘();
+    const 날짜 = (parsed.searchParams.get('date') || '').match(/^\d{4}-\d{2}-\d{2}$/) ? parsed.searchParams.get('date') : 방문.오늘();
     let 표 = {};
     try { 표 = 날짜 === 방문.오늘() ? 방문.집계(날짜) : ((await 방문.지난날집계(날짜)) ?? {}); } catch (e) { 표 = { error: String(e?.message ?? e) }; }
     res.writeHead(200, { ...BASE_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
@@ -1204,7 +1206,7 @@ const handle = async (req, res) => {
       }
       const ㄴ = (x) => Number(x ?? 0).toLocaleString('ko-KR');
       const 줄 = Object.entries(표).sort((a, b) => b[1].방문자 - a[1].방문자)
-        .map(([이름, v]) => `<tr><td>${이름}</td><td class="n">${ㄴ(v.방문자)}</td>`
+        .map(([이름, v]) => `<tr><td>${String(이름).replace(/[<>&"']/g, '')}</td><td class="n">${ㄴ(v.방문자)}</td>`
           + `<td class="n">${ㄴ(v.조회수)}</td>`
           /* ⛔ 아무도 안 왔으면 0 이 아니라 '—' 다 — 나눌 것이 없는 것과 0 은 다르다 */
           + `<td class="n">${v.방문자 ? (v.조회수 / v.방문자).toFixed(1) : '—'}</td>`
@@ -1340,6 +1342,8 @@ ${줄 ? `<table><thead><tr><th>사이트</th><th class="n">방문자</th><th cla
      * 원인은 순서였다 — 접두사를 **붙인 뒤에** 정본을 만들었다. 뗀 값으로 보낸다. */
     let 보낼곳 = canonical;
     if (prefix && 보낼곳.startsWith(prefix)) 보낼곳 = 보낼곳.slice(prefix.length) || '/';
+    /* 2026-12-29: 「//다른주소」 형식이면 외부 사이트로 이동하므로 첫 빗금은 하나만 둔다 */
+    보낼곳 = 보낼곳.replace(/^[\/\\]+/, '/');
     res.writeHead(301, { ...BASE_HEADERS, Location: 보낼곳 || '/' }).end();
     return;
   }
@@ -1659,6 +1663,12 @@ const server = createServer((req, res) => {
      ⛔ 무엇에 걸렸는지 알려 주지 않는다 — 알려 주면 그것만 피해서 다시 온다.
      ⛔ 구글·손님은 안 끊는다(src/lib/침입막기.mjs 자가시험이 그것을 지킨다).
      🔴 탈이 나면 환경변수 `침입막기=끈다` 로 코드를 안 고치고 끌 수 있다. */
+  /* 2026-12-29: 매우 긴 주소는 정규식 검사만으로 서버를 지연시키므로 먼저 거절한다 */
+  if (String(req.url || '').length > 4096) {
+    res.writeHead(414, { ...BASE_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('URI Too Long');
+    return;
+  }
   if (침입을끊나(req)) {
     res.writeHead(403, { ...BASE_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
