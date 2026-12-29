@@ -79,13 +79,26 @@ const 유닛뿌리 = {
 const 오늘 = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
 const 이제 = () => new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).slice(0, 16);
 
+/** 2026-12-29: 날짜 폴더가 바뀔 때마다 끝난 대화 기록(4.7GB)까지 새로 복사해 PC 디스크가 0.8GB 만 남았다.
+ *  이전 날짜 폴더에 크기와 시각이 같은 사본이 있으면 복사하지 않고 오늘 폴더로 옮긴다. 가장 최근 사본 하나는 항상 남는다. */
+function 이전사본에서옮긴다(a, 사본, 이전들) {
+  for (const 이전 of 이전들) {
+    try {
+      const c = fs.statSync(이전); if (c.size !== a.size || Math.abs(c.mtimeMs - a.mtimeMs) >= 1000) continue;
+      fs.mkdirSync(path.dirname(사본), { recursive: true }); fs.renameSync(이전, 사본); return true;
+    } catch { /* 없으면 다음 날짜를 본다 */ }
+  }
+  return false;
+}
+
 /** 바뀐 것만 옮긴다 — 크기와 시각이 같으면 건너뛴다 */
-function 옮긴다(원본, 사본) {
+function 옮긴다(원본, 사본, 이전들 = []) {
   try {
     const a = fs.statSync(원본);
     let b = null;
     try { b = fs.statSync(사본); } catch { /* 없으면 새로 뜬다 */ }
     if (b && b.size === a.size && Math.abs(b.mtimeMs - a.mtimeMs) < 1000) return '같다';
+    if (!b && 이전사본에서옮긴다(a, 사본, 이전들)) return '같다';
     fs.mkdirSync(path.dirname(사본), { recursive: true });
     fs.copyFileSync(원본, 사본);
     fs.utimesSync(사본, a.atime, a.mtime);
@@ -97,6 +110,7 @@ function 옮긴다(원본, 사본) {
 
 export function 한번뜬다() {
   const 날 = 오늘();
+  const 이전날 = fs.existsSync(사본칸) ? fs.readdirSync(사본칸).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x) && x < 날).sort().reverse() : [];
   const 결과 = [];
   for (const [번호, 뿌리이름] of Object.entries(유닛뿌리)) {
     const pr = path.join(집, 뿌리이름, 'projects');
@@ -109,7 +123,7 @@ export function 한번뜬다() {
         const 원 = path.join(칸, e.name);
         if (e.isDirectory()) { 걷는다(원, path.join(아래, e.name)); continue; }
         if (!e.name.endsWith('.jsonl')) continue;
-        const r = 옮긴다(원, path.join(사본칸, 날, `u${번호}`, 아래, e.name));
+        const r = 옮긴다(원, path.join(사본칸, 날, `u${번호}`, 아래, e.name), 이전날.map((d) => path.join(사본칸, d, `u${번호}`, 아래, e.name)));
         if (r === '떴다') 떴다++; else if (r === '같다') 같다++; else 못떴다++;
       }
     };
@@ -319,6 +333,10 @@ function 자가시험() {
   본다(옮긴다(원, 사) === '떴다', '바뀐 것을 안 뜬다');
   본다(fs.readFileSync(사, 'utf8').includes('"y"'), '사본 내용이 원본과 다르다');
   본다(String(옮긴다(path.join(시험칸, '없다.jsonl'), 사)).startsWith('못 떴다'), '없는 원본을 「떴다」고 한다');
+  const 다음날 = path.join(시험칸, '사본2', 'a.jsonl');
+  본다(옮긴다(원, 다음날, [사]) === '같다' && fs.existsSync(다음날) && !fs.existsSync(사), '바뀌지 않은 파일을 다음 날 또 복사한다');
+  fs.writeFileSync(원, '{"z":3}\n{"y":2}\n{"w":1}\n');
+  본다(옮긴다(원, path.join(시험칸, '사본3', 'a.jsonl'), [다음날]) === '떴다' && fs.existsSync(다음날), '바뀐 파일인데 이전 사본을 가져간다');
 
   /* ③ 낡은것치운다() — 이레 안쪽은 남기고 밖은 지운다 */
   const 옛사본칸 = 사본칸;
