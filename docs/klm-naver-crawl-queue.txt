@@ -1,4 +1,5 @@
 !/sonnal.html
+!/man-nai.html
 !/content/sonobneun-nal-2027-january-moving-days-lunar-table
 !/content/sonobneun-nal-2027-all-months
 !/content/sonobneun-nal-2027-february-march-seollal-feb-7
