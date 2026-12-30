@@ -687,9 +687,11 @@ if (내가실행됐다) {
   /* ① 새 지시 */
   let 지시 = null;
   try {
-    const 글 = execFileSync('node', [path.join(뿌리, 'scripts/check-kcw-new-orders.mjs')], { cwd: 뿌리, encoding: 'utf8' });
-    const 수 = (글.match(/^\s+· /gm) ?? []).length;
-    지시 = { 됐나: true, 말: `메모 꼬리 ${수}줄 읽었다 — 나에게 온 것은 열어 본다` };
+    /* 2026-12-30 — check-kcw-new-orders.mjs 는 K Culture Wire 를 접으면서 삭제됐다. 메모를 직접 읽는다. */
+    const 온것 = fs.readFileSync(path.join(뿌리, 'docs/세션간-메모.md'), 'utf8').split(/\r?\n/)
+      .filter((l) => /^## \[[^\]]*→\s*5번\]/.test(l));
+    const 끝줄 = 온것.at(-1);
+    지시 = { 됐나: true, 말: `5번에게 온 메모 ${온것.length}건 — 마지막: ${끝줄 ? 끝줄.slice(3, 80) : '없음'}` };
   } catch { 지시 = null; }
   console.log(줄('①', '새 지시', 지시));
 

@@ -381,9 +381,11 @@ export async function 글표본뽑기(사이트맵주소, 몇개, { 깊이 = 0 }
 
 /* ─────────────────────────────── 본 일 ─────────────────────────────── */
 async function 잰다() {
+  /* 위에서 import 하면 --자가시험 때 그 파일의 시험이 대신 돈다. 측정할 때만 부른다 */
+  const { 멈췄나 } = await import('../src/lib/유닛자리표.mjs');
   const 고른것 = process.argv.includes('--사이트')
     ? { [process.argv[process.argv.indexOf('--사이트') + 1]]: 볼것[process.argv[process.argv.indexOf('--사이트') + 1]] }
-    : 볼것;
+    : Object.fromEntries(Object.entries(볼것).filter(([, 것]) => !(것?.주소?.[0] && 멈췄나(new URL(것.주소[0]).hostname))));   /* 접은 사이트는 재지 않는다 */
 
   /* 글 표본을 섞어 넣는다 — 도구 지면만 재던 눈을 넓힌다 */
   const 글표본자리 = process.argv.indexOf('--글표본');
@@ -406,11 +408,16 @@ async function 잰다() {
   const 낼것 = { 잰때: new Date().toLocaleString('ko-KR'), 사이트: {} };
   const 갈래셈 = {};
 
-  for (const [이름, { siteUrl, 주소 }] of Object.entries(고른것)) {
-    if (!siteUrl) continue;
-    console.log(`\n■ ${이름}  (${siteUrl})`);
-    const 줄 = [];
-    for (const u of 주소) {
+  /* 사이트끼리는 동시에, 한 사이트 안에서는 여섯 건씩 묻는다 (한도는 속성마다 따로다) */
+  await Promise.all(Object.entries(고른것).map(async ([이름, { siteUrl, 주소 }]) => {
+    if (!siteUrl) return;
+    낼것.사이트[이름] = [];   /* 순서를 고정한다 */
+    const 찍을것 = [`\n■ ${이름}  (${siteUrl})`];
+    const 줄 = new Array(주소.length);
+    const 글줄 = new Array(주소.length);
+    let 다음 = 0;
+    const 일꾼 = async () => { while (다음 < 주소.length) {
+      const n = 다음++, u = 주소[n];
       let i = null, 오류 = null;
       try {
         const r = await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
@@ -425,12 +432,15 @@ async function 잰다() {
 
       const d = 진단(i);
       갈래셈[d.갈래] = (갈래셈[d.갈래] || 0) + 1;
-      줄.push({ 주소: u, ...d, 마지막크롤: i?.lastCrawlTime || null, 덮개: i?.coverageState || null, 오류 });
-      console.log(`   ${d.빛} ${u.replace(/^https?:\/\//, '').padEnd(38)} ${d.말}${오류 ? ` (${오류})` : ''}`);
+      줄[n] = { 주소: u, ...d, 마지막크롤: i?.lastCrawlTime || null, 덮개: i?.coverageState || null, 오류 };
+      글줄[n] = (`   ${d.빛} ${u.replace(/^https?:\/\//, '').padEnd(38)} ${d.말}${오류 ? ` (${오류})` : ''}`);
       await 쉼(1100);
-    }
+    } };
+    await Promise.all(Array.from({ length: 6 }, 일꾼));
+    찍을것.push(...글줄);
     낼것.사이트[이름] = 줄;
-  }
+    console.log(찍을것.join('\n'));
+  }));
 
   /* 🔴 날마다 쌓는다 — 한 번 잰 수로는 「언제 나타나나」에 답할 수 없다 */
   try {

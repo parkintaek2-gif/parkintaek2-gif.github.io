@@ -1,5 +1,5 @@
 {
-  "잰때": "2026. 11. 16. 오전 7:15:13",
+  "잰때": "2026. 12. 30. 오후 2:03:54",
   "사이트": {
     "klifemap": [
       {
@@ -7,7 +7,7 @@
         "빛": "✅",
         "말": "색인됐다",
         "갈래": "색인됨",
-        "마지막크롤": "2026-11-14T02:09:38Z",
+        "마지막크롤": "2026-12-29T17:44:36Z",
         "덮개": "Submitted and indexed",
         "오류": null
       },
@@ -43,7 +43,7 @@
         "빛": "🔴",
         "말": "Crawled - currently not indexed",
         "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-10-18T01:10:26Z",
+        "마지막크롤": "2026-12-26T02:38:39Z",
         "덮개": "Crawled - currently not indexed",
         "오류": null
       },
@@ -61,7 +61,7 @@
         "빛": "🔴",
         "말": "Crawled - currently not indexed",
         "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-10-18T01:12:33Z",
+        "마지막크롤": "2026-11-28T20:00:11Z",
         "덮개": "Crawled - currently not indexed",
         "오류": null
       },
@@ -71,7 +71,7 @@
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
         "마지막크롤": null,
-        "덮개": "URL is unknown to Google",
+        "덮개": "Discovered - currently not indexed",
         "오류": null
       },
       {
@@ -79,7 +79,7 @@
         "빛": "🔴",
         "말": "Crawled - currently not indexed",
         "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-11-10T13:09:41Z",
+        "마지막크롤": "2026-12-26T02:15:13Z",
         "덮개": "Crawled - currently not indexed",
         "오류": null
       },
@@ -97,7 +97,7 @@
         "빛": "🔴",
         "말": "Crawled - currently not indexed",
         "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-10-29T03:46:52Z",
+        "마지막크롤": "2026-12-11T17:59:52Z",
         "덮개": "Crawled - currently not indexed",
         "오류": null
       },
@@ -106,12 +106,12 @@
         "빛": "🔴",
         "말": "Crawled - currently not indexed",
         "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-08-18T03:18:07Z",
+        "마지막크롤": "2026-12-11T12:57:20Z",
         "덮개": "Crawled - currently not indexed",
         "오류": null
       },
       {
-        "주소": "https://klifemap.ai/content/taekil-wedding-2027-05",
+        "주소": "https://klifemap.ai/content/born-1965-age-ddi",
         "빛": "🔴",
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
@@ -120,7 +120,7 @@
         "오류": null
       },
       {
-        "주소": "https://klifemap.ai/content/star-q21710247-saju-ja",
+        "주소": "https://klifemap.ai/content/star-q44260-saju-en",
         "빛": "🔴",
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
@@ -129,7 +129,7 @@
         "오류": null
       },
       {
-        "주소": "https://klifemap.ai/content/star-q16767600-saju-zh",
+        "주소": "https://klifemap.ai/content/sonobneun-nal-2027-february-march-seollal-feb-7",
         "빛": "🔴",
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
@@ -138,7 +138,7 @@
         "오류": null
       },
       {
-        "주소": "https://klifemap.ai/content/star-q596923-saju-en",
+        "주소": "https://klifemap.ai/content/star-q111537648-saju-ja",
         "빛": "🔴",
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
@@ -147,7 +147,7 @@
         "오류": null
       },
       {
-        "주소": "https://klifemap.ai/content/star-q26267642-saju",
+        "주소": "https://klifemap.ai/content/star-q4460516-saju-zh",
         "빛": "🔴",
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
@@ -156,16 +156,16 @@
         "오류": null
       },
       {
-        "주소": "https://klifemap.ai/content/gunghap-gan-byeong-im",
+        "주소": "https://klifemap.ai/content/star-q18388296-saju-en",
         "빛": "🔴",
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
         "마지막크롤": null,
-        "덮개": "URL is unknown to Google",
+        "덮개": "Discovered - currently not indexed",
         "오류": null
       },
       {
-        "주소": "https://klifemap.ai/content/star-lisa-samju-saju",
+        "주소": "https://klifemap.ai/content/ilju-byeong-sinji",
         "빛": "🔴",
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
@@ -180,7 +180,7 @@
         "빛": "✅",
         "말": "색인됐다",
         "갈래": "색인됨",
-        "마지막크롤": "2026-10-27T13:10:50Z",
+        "마지막크롤": "2026-12-07T20:24:40Z",
         "덮개": "Submitted and indexed",
         "오류": null
       },
@@ -189,7 +189,7 @@
         "빛": "✅",
         "말": "색인됐다",
         "갈래": "색인됨",
-        "마지막크롤": "2026-11-10T02:17:50Z",
+        "마지막크롤": "2026-12-26T23:03:30Z",
         "덮개": "Submitted and indexed",
         "오류": null
       },
@@ -207,7 +207,7 @@
         "빛": "✅",
         "말": "색인됐다",
         "갈래": "색인됨",
-        "마지막크롤": "2026-10-29T21:35:31Z",
+        "마지막크롤": "2026-12-21T16:17:25Z",
         "덮개": "Submitted and indexed",
         "오류": null
       },
@@ -261,7 +261,7 @@
         "빛": "✅",
         "말": "색인됐다",
         "갈래": "색인됨",
-        "마지막크롤": "2026-11-06T04:17:38Z",
+        "마지막크롤": "2026-12-21T12:17:15Z",
         "덮개": "Submitted and indexed",
         "오류": null
       },
@@ -275,7 +275,7 @@
         "오류": null
       },
       {
-        "주소": "https://seoulmarkets.com/tag/trade-partners",
+        "주소": "https://seoulmarkets.com/tag/taiwan-stock-exchange",
         "빛": "🔴",
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
@@ -293,11 +293,11 @@
         "오류": null
       },
       {
-        "주소": "https://seoulmarkets.com/japan/company/system-research",
+        "주소": "https://seoulmarkets.com/japan/company/gaiax-co",
         "빛": "✅",
         "말": "색인됐다",
         "갈래": "색인됨",
-        "마지막크롤": "2026-09-28T01:10:45Z",
+        "마지막크롤": "2026-12-09T08:31:11Z",
         "덮개": "Submitted and indexed",
         "오류": null
       },
@@ -306,17 +306,17 @@
         "빛": "✅",
         "말": "색인됐다",
         "갈래": "색인됨",
-        "마지막크롤": "2026-11-02T02:15:10Z",
+        "마지막크롤": "2026-11-30T12:38:32Z",
         "덮개": "Submitted and indexed",
         "오류": null
       },
       {
-        "주소": "https://seoulmarkets.com/taiwan/company/pttc",
+        "주소": "https://seoulmarkets.com/taiwan/company/sigurd",
         "빛": "🔴",
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
         "마지막크롤": null,
-        "덮개": "Discovered - currently not indexed",
+        "덮개": "URL is unknown to Google",
         "오류": null
       },
       {
@@ -329,140 +329,12 @@
         "오류": null
       },
       {
-        "주소": "https://seoulmarkets.com/article/kospi-sectors-week-october-19-22-2026-construction-up-chemicals-down",
-        "빛": "✅",
-        "말": "색인됐다",
-        "갈래": "색인됨",
-        "마지막크롤": "2026-10-29T22:29:51Z",
-        "덮개": "Submitted and indexed",
-        "오류": null
-      }
-    ],
-    "kcw": [
-      {
-        "주소": "https://www.kculturewire.com/",
-        "빛": "✅",
-        "말": "색인됐다",
-        "갈래": "색인됨",
-        "마지막크롤": "2026-11-15T10:51:58Z",
-        "덮개": "Submitted and indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/about",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-09-03T15:18:35Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/articles",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-11-01T15:21:07Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/actors",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-11-01T15:23:08Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/born-on",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-10-21T22:02:15Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/catalogue-reach",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-09-03T07:44:46Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/titles",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-09-04T02:28:03Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/born-on/09-07",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-08-22T16:19:21Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/tag/hanwha-life",
+        "주소": "https://seoulmarkets.com/article/lg-chem-market-cap-16-38-trillion-won-on-3-dec-15-5-since-27-aug-kospi-20-6",
         "빛": "🔴",
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
         "마지막크롤": null,
         "덮개": "Discovered - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/person/kim-sin-rock",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-08-25T18:57:17Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/person/cho-hyun-chul",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-09-04T11:28:27Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/title/hunt",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-09-04T08:48:08Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/week/2025-11-09",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-09-12T14:06:22Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://www.kculturewire.com/ko/review/kbo-po1-kia-samsung",
-        "빛": "🔴",
-        "말": "구글이 한 번도 안 왔다",
-        "갈래": "발견안됨",
-        "마지막크롤": null,
-        "덮개": "URL is unknown to Google",
         "오류": null
       }
     ],
@@ -472,7 +344,7 @@
         "빛": "✅",
         "말": "색인됐다",
         "갈래": "색인됨",
-        "마지막크롤": "2026-11-12T22:06:49Z",
+        "마지막크롤": "2026-12-27T07:25:56Z",
         "덮개": "Submitted and indexed",
         "오류": null
       },
@@ -490,7 +362,7 @@
         "빛": "🔴",
         "말": "Crawled - currently not indexed",
         "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-11-01T15:25:07Z",
+        "마지막크롤": "2026-12-22T23:35:15Z",
         "덮개": "Crawled - currently not indexed",
         "오류": null
       },
@@ -531,43 +403,16 @@
         "오류": null
       },
       {
-        "주소": "https://100yearmap.com/major/%EC%A0%84%EC%9E%90%EC%9D%91%EC%9A%A9%EA%B3%BC",
+        "주소": "https://100yearmap.com/major/%EA%B5%AD%EC%A0%9C%EA%B2%BD%EC%98%81%EA%B3%BC",
         "빛": "🔴",
         "말": "Crawled - currently not indexed",
         "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-09-25T13:03:05Z",
+        "마지막크롤": "2026-10-12T13:35:41Z",
         "덮개": "Crawled - currently not indexed",
         "오류": null
       },
       {
-        "주소": "https://100yearmap.com/college-major/%ED%83%9C%EA%B6%8C%EB%8F%84%ED%95%99%EA%B3%BC",
-        "빛": "🔴",
-        "말": "구글이 한 번도 안 왔다",
-        "갈래": "발견안됨",
-        "마지막크롤": null,
-        "덮개": "Discovered - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://100yearmap.com/college-major/%EC%A0%84%EA%B8%B0%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B3%BC",
-        "빛": "🔴",
-        "말": "Crawled - currently not indexed",
-        "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-08-08T17:16:47Z",
-        "덮개": "Crawled - currently not indexed",
-        "오류": null
-      },
-      {
-        "주소": "https://100yearmap.com/school/7531043",
-        "빛": "🔴",
-        "말": "색인 금지 — BLOCKED_BY_META_TAG",
-        "갈래": "우리가막음",
-        "마지막크롤": "2026-08-05T06:32:21Z",
-        "덮개": "Excluded by ‘noindex’ tag",
-        "오류": null
-      },
-      {
-        "주소": "https://100yearmap.com/school/7140307",
+        "주소": "https://100yearmap.com/college-major/%EC%83%9D%EB%AA%85%EA%B3%BC%ED%95%99%EA%B3%BC",
         "빛": "🔴",
         "말": "구글이 한 번도 안 왔다",
         "갈래": "발견안됨",
@@ -576,29 +421,55 @@
         "오류": null
       },
       {
-        "주소": "https://100yearmap.com/school/9010279",
+        "주소": "https://100yearmap.com/college-major/%EC%9A%B4%EB%8F%99%EC%B2%98%EB%B0%A9%ED%95%99%EA%B3%BC",
+        "빛": "🔴",
+        "말": "구글이 한 번도 안 왔다",
+        "갈래": "발견안됨",
+        "마지막크롤": null,
+        "덮개": "URL is unknown to Google",
+        "오류": null
+      },
+      {
+        "주소": "https://100yearmap.com/school/7010155",
         "빛": "🔴",
         "말": "Crawled - currently not indexed",
         "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-09-26T00:10:50Z",
+        "마지막크롤": "2026-10-20T00:32:46Z",
         "덮개": "Crawled - currently not indexed",
         "오류": null
       },
       {
-        "주소": "https://100yearmap.com/university/0000440",
+        "주소": "https://100yearmap.com/school/7801156",
         "빛": "🔴",
         "말": "Crawled - currently not indexed",
         "갈래": "왔는데색인안함",
-        "마지막크롤": "2026-10-06T00:02:26Z",
+        "마지막크롤": "2026-09-22T19:41:35Z",
+        "덮개": "Crawled - currently not indexed",
+        "오류": null
+      },
+      {
+        "주소": "https://100yearmap.com/school/7010114",
+        "빛": "🔴",
+        "말": "구글이 한 번도 안 왔다",
+        "갈래": "발견안됨",
+        "마지막크롤": null,
+        "덮개": "URL is unknown to Google",
+        "오류": null
+      },
+      {
+        "주소": "https://100yearmap.com/report/area/%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84-%EC%95%88%EB%8F%99%EC%8B%9C",
+        "빛": "🔴",
+        "말": "Crawled - currently not indexed",
+        "갈래": "왔는데색인안함",
+        "마지막크롤": "2026-11-04T01:22:26Z",
         "덮개": "Crawled - currently not indexed",
         "오류": null
       }
     ]
   },
   "갈래셈": {
-    "색인됨": 17,
-    "왔는데색인안함": 32,
-    "발견안됨": 15,
-    "우리가막음": 1
+    "색인됨": 15,
+    "왔는데색인안함": 21,
+    "발견안됨": 15
   }
 }
