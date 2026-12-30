@@ -56,7 +56,9 @@ export const 도메인 = {
  *   주는 쪽이 아니라 받는 쪽을 보는 까닭 — 수집을 끌어오는 것은 «받는 링크»다.
  * ⛔ 이 수를 내릴 때는 왜 내리는지 함께 적는다. 그냥 맞추지 않는다.
  */
-export const 못박은_받는수 = { klifemap: 4, '100y': 3, kcw: 0, seoulmarkets: 2 };   // 2026-11-22 K Culture Wire 를 접어 kcw 가 받는 링크와 kcw 가 주던 링크(서울마켓츠 1)가 없어졌다
+/* 2026-12-30 내림 — 사장님 2026-12-27 「더이상 여기에 다른 걸 추가하지마. 너무 난잡해」로 케이라이프맵·백년지도 하단의
+   다른 사이트 링크를 지웠다. 결함이 아니라 지시의 결과이므로 하단 링크를 되살리지 않는다. */
+export const 못박은_받는수 = { klifemap: 3, '100y': 2, kcw: 0, seoulmarkets: 0 };   // 2026-11-22 K Culture Wire 를 접어 kcw 가 받는 링크와 kcw 가 주던 링크(서울마켓츠 1)가 없어졌다
 
 /** `<a href>` 안에 그 도메인이 든 것만 센다 — 글자만 적힌 것은 링크가 아니다 */
 export function 링크수(글, 꼴) {
@@ -77,7 +79,7 @@ export function 받는수(줄들) {
  * 판정 — 못 박은 수보다 **줄면** 막는다.
  * ⛔ 못 잰 것(사이트를 못 받은 것)은 막지 않는다. 「못 쟀다」와 「깨졌다」는 다르다.
  */
-export function 판정(받음, 못잰곳 = []) {
+export function 판정(받음, 못잰곳 = [], 기준 = 못박은_받는수) {
   /* 🔴🔴 [2026-10-12 21:2x] **한 곳을 못 받으면 «나머지 셋»이 같이 빨간불이 된다.**
      ─────────────────────────────────────────────────────────────────────
      못 받은 곳이 «보내 줬을» 링크가 안 세어지기 때문이다. 받는 수는 네 곳이
@@ -91,11 +93,11 @@ export function 판정(받음, 못잰곳 = []) {
      ⇒ 못 잰 곳이 n 개면, 모자란 수가 n 이하인 것은 그 탓일 수 있다. 불을 안 켠다.
      ⭐ 다만 «숨기지는» 않는다 — ⚠ 에 그대로 적는다. 안 적으면 진짜 줄어든 날을 놓친다. */
   const 봐줄수 = 못잰곳.length;
-  const 모자란것 = Object.entries(못박은_받는수)
+  const 모자란것 = Object.entries(기준)
     .filter(([k]) => !못잰곳.includes(k))
     .filter(([k, v]) => (받음[k] ?? 0) < v)
     .map(([k, v]) => `${k} ${받음[k] ?? 0} < ${v}`);
-  const 줄은것 = Object.entries(못박은_받는수)
+  const 줄은것 = Object.entries(기준)
     .filter(([k]) => !못잰곳.includes(k))
     .filter(([k, v]) => v - (받음[k] ?? 0) > 봐줄수)
     .map(([k, v]) => `${k} ${받음[k] ?? 0} < ${v}`);
@@ -109,7 +111,7 @@ export function 판정(받음, 못잰곳 = []) {
           : ''),
     };
   }
-  const 늘은것 = Object.entries(못박은_받는수).filter(([k, v]) => (받음[k] ?? 0) > v);
+  const 늘은것 = Object.entries(기준).filter(([k, v]) => (받음[k] ?? 0) > v);
   if (늘은것.length) {
     return { 빛: '✅', 말: `늘었다 — ${늘은것.map(([k, v]) => `${k} ${받음[k]} > ${v}`).join(' · ')}. 못 박은 수를 올린다` };
   }
@@ -123,6 +125,7 @@ export function 자가시험() {
 
   console.log('\n■ 네 사이트가 서로 거나 — 자가시험\n');
 
+  const 옛기준 = { klifemap: 4, '100y': 3, kcw: 0, seoulmarkets: 2 };   /* 아래 옛 사례를 잰 때의 기준 */
   본다('🔴 <a href> 안에 든 것만 센다',
     링크수('<a href="https://klifemap.ai/">여기</a>', 도메인.klifemap) === 1);
   본다('⛔ 글자로만 적힌 것은 링크가 아니다 — 저장소 grep 이 47개를 셌던 자리다',
@@ -145,7 +148,7 @@ export function 자가시험() {
       { 이름: 'seoulmarkets', 셈: { klifemap: 0, '100y': 1, kcw: 1 } },
     ];
     본다('🔴 고치기 전에는 klifemap 이 2개만 받았다', 받는수(고치기전).klifemap === 2);
-    본다('🔴 그 상태면 막는다', 판정(받는수(고치기전)).빛 === '🔴');
+    본다('🔴 그 상태면 막는다', 판정(받는수(고치기전), [], 옛기준).빛 === '🔴');
 
     const 고친뒤 = [
       { 이름: 'klifemap', 셈: { '100y': 1, kcw: 1, seoulmarkets: 1 } },
@@ -154,15 +157,15 @@ export function 자가시험() {
       { 이름: 'seoulmarkets', 셈: { klifemap: 1, '100y': 1, kcw: 1 } },
     ];
     본다('고친 뒤에는 klifemap 이 4개를 받는다', 받는수(고친뒤).klifemap === 4);
-    본다('그 상태면 통과한다', 판정(받는수(고친뒤)).빛 === '✅');
+    본다('그 상태면 통과한다', 판정(받는수(고친뒤), [], 옛기준).빛 === '✅');
   }
 
   본다('⛔ 못 잰 곳은 막지 않는다 — 「못 쟀다」와 「깨졌다」는 다르다',
-    판정({ klifemap: 0, '100y': 3, kcw: 3, seoulmarkets: 3 }, ['klifemap']).빛 === '⚠');
+    판정({ klifemap: 0, '100y': 3, kcw: 3, seoulmarkets: 3 }, ['klifemap'], 옛기준).빛 === '⚠');
   본다('⛔ 하나만 줄어도 막는다',
-    판정({ klifemap: 4, '100y': 3, kcw: 3, seoulmarkets: 1 }).빛 === '🔴');
+    판정({ klifemap: 4, '100y': 3, kcw: 3, seoulmarkets: 1 }, [], 옛기준).빛 === '🔴');
   본다('늘면 못 박은 수를 올리라고 한다',
-    판정({ klifemap: 9, '100y': 3, kcw: 3, seoulmarkets: 3 }).말.includes('올린다'));
+    판정({ klifemap: 9, '100y': 3, kcw: 3, seoulmarkets: 3 }, [], 옛기준).말.includes('올린다'));
 
   /* ── 🔴🔴 [2026-10-12] 한 곳을 못 받으면 나머지 셋이 같이 깎인다 ──
      오늘 실제로 난 꼴 — klifemap 을 못 받자 셋이 똑같이 한 칸씩 모자랐다.
@@ -170,18 +173,22 @@ export function 자가시험() {
   {
     const 오늘난꼴 = { klifemap: 4, '100y': 2, kcw: 2, seoulmarkets: 2 };
     본다('⛔ 보내는 곳 하나를 못 받았을 때 «한 칸» 모자란 것으로 막지 않는다',
-      판정(오늘난꼴, ['klifemap']).빛 === '⚠');
+      판정(오늘난꼴, ['klifemap'], 옛기준).빛 === '⚠');
     본다('   그래도 모자란 곳을 ⚠ 에 그대로 적는다 — 숨기면 진짜 줄어든 날을 놓친다',
-      판정(오늘난꼴, ['klifemap']).말.includes('모자란 곳'));
+      판정(오늘난꼴, ['klifemap'], 옛기준).말.includes('모자란 곳'));
     본다('   왜 봐 주는지도 적는다',
-      판정(오늘난꼴, ['klifemap']).말.includes('못 잰 곳이 보냈을 링크일 수 있다'));
+      판정(오늘난꼴, ['klifemap'], 옛기준).말.includes('못 잰 곳이 보냈을 링크일 수 있다'));
     본다('🔴 못 잰 곳이 하나인데 «두 칸»이 모자라면 그건 막는다 — 봐 주는 데도 끝이 있다',
-      판정({ klifemap: 4, '100y': 1, kcw: 3, seoulmarkets: 3 }, ['klifemap']).빛 === '🔴');
+      판정({ klifemap: 4, '100y': 1, kcw: 3, seoulmarkets: 3 }, ['klifemap'], 옛기준).빛 === '🔴');
     본다('⛔ 못 잰 곳이 없으면 한 칸만 모자라도 막는다 — 봐 주기는 못 잰 곳이 있을 때만이다',
-      판정({ klifemap: 4, '100y': 2, kcw: 3, seoulmarkets: 3 }, []).빛 === '🔴');
+      판정({ klifemap: 4, '100y': 2, kcw: 3, seoulmarkets: 3 }, [], 옛기준).빛 === '🔴');
     본다('✅ 못 잰 곳이 있어도 모자란 데가 없으면 ⚠ 에 «모자란 곳»을 안 적는다',
-      !판정({ klifemap: 4, '100y': 3, kcw: 3, seoulmarkets: 3 }, ['klifemap']).말.includes('모자란 곳'));
+      !판정({ klifemap: 4, '100y': 3, kcw: 3, seoulmarkets: 3 }, ['klifemap'], 옛기준).말.includes('모자란 곳'));
   }
+
+  /* 2026-12-30 기준 — 하단 링크를 지운 뒤의 수 */
+  본다('지금 기준과 같으면 통과한다', 판정({ klifemap: 3, '100y': 2, kcw: 0, seoulmarkets: 0 }).빛 === '✅');
+  본다('⛔ 지금 기준에서 하나만 줄어도 막는다', 판정({ klifemap: 2, '100y': 2, kcw: 0, seoulmarkets: 0 }).빛 === '🔴');
 
   console.log(`\n  통과 ${통과} · 깨짐 ${깨짐}\n`);
   return 깨짐 === 0;
