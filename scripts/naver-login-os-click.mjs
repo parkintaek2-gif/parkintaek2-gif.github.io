@@ -27,18 +27,23 @@ try {
     const code = `
 Add-Type @"
 using System; using System.Runtime.InteropServices;
-public class W { [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n); [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, UIntPtr e); [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow(); }
+public class W { [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n); [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, UIntPtr e); [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32.dll")] public static extern void keybd_event(byte k, byte s, uint f, UIntPtr e); }
 "@
 $p = Get-Process chrome | Where-Object { $_.MainWindowTitle -like '*${mark}*' } | Select-Object -First 1
 if (-not $p) { 'window not found'; exit }
-[W]::ShowWindow($p.MainWindowHandle, 9) | Out-Null; [W]::SetForegroundWindow($p.MainWindowHandle) | Out-Null; Start-Sleep -Milliseconds 900
-'foreground=' + ([W]::GetForegroundWindow() -eq $p.MainWindowHandle)
+# 2026-12-31: a task started in the background may not bring a window to the front unless a key was just pressed (Alt), so press Alt first and try up to 4 times.
+# Without the front window the arrow and Enter keys would go to another program, so stop instead of typing.
+$fg = $false
+for ($i = 0; $i -lt 4 -and -not $fg; $i++) { [W]::keybd_event(0x12,0,0,[UIntPtr]::Zero); [W]::keybd_event(0x12,0,2,[UIntPtr]::Zero); if ($i -gt 0) { [W]::ShowWindow($p.MainWindowHandle, 6) | Out-Null; Start-Sleep -Milliseconds 400 }; [W]::ShowWindow($p.MainWindowHandle, 9) | Out-Null; [W]::SetForegroundWindow($p.MainWindowHandle) | Out-Null; Start-Sleep -Milliseconds 900; $fg = ([W]::GetForegroundWindow() -eq $p.MainWindowHandle) }
+'foreground=' + $fg
+if (-not $fg) { 'not in front'; exit }
 [W]::SetCursorPos(${pos.x}, ${pos.y}) | Out-Null; Start-Sleep -Milliseconds 300
 [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 80; [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 2500
 Add-Type -AssemblyName System.Windows.Forms
 [System.Windows.Forms.SendKeys]::SendWait('{DOWN}'); Start-Sleep -Milliseconds 600
 'clicked'`;
-    console.log(ps(code).stdout.trim().replace(/\s+/g, ' ').slice(0, 200));
+    const said = ps(code).stdout.trim().replace(/\s+/g, ' ').slice(0, 200); console.log(said);
+    if (!/clicked/.test(said)) { console.log('STOP the login window could not be put in front'); process.exitCode = 1; throw new Error('window not in front'); }
     let ok = false;
     for (let k = 1; k <= 4 && !ok; k++) {
       const s0 = await state();
