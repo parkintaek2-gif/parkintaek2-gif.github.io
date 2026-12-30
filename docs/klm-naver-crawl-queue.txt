@@ -1,6 +1,19 @@
 /content/2027-calendar-full-year-printable-pdf-excel-lunar-holidays
 !/2027-ddi.html
 !/sinnyeon-unse.html
+/content/jwi-ddi-nai-nyeonsaeng-2027
+/content/so-ddi-nai-nyeonsaeng-2027
+/content/horangi-ddi-nai-nyeonsaeng-2027
+/content/tokki-ddi-nai-nyeonsaeng-2027
+/content/yong-ddi-nai-nyeonsaeng-2027
+/content/baem-ddi-nai-nyeonsaeng-2027
+/content/mal-ddi-nai-nyeonsaeng-2027
+!/content/yang-ddi-birth-years-1919-2039-age-in-2027-ipchun-table
+/content/wonsungi-ddi-nai-nyeonsaeng-2027
+/content/dak-ddi-nai-nyeonsaeng-2027
+/content/gae-ddi-nai-nyeonsaeng-2027
+/content/dwaeji-ddi-nai-nyeonsaeng-2027
+!/content/age-table-2027-birth-year-1937-2027-ddi-man-nai-yeon-nai
 !/content/seollal-2027-feb-7-vs-ipchun-feb-4-lunar-ddi-saju-ddi-gap
 !/content/ipchun-2027-feb-4-1046-byeongo-or-jeongmi-ddi-by-birth-time
 !/content/jeongwol-daeboreum-2027-feb-21-sunday-lunar-1-15-table
@@ -131,7 +144,6 @@
 !/content/isa-banghyang-2027-daejanggun-samsal-direction-table
 /content/star-q24000262-saju
 /content/tti-2027-horangi
-/content/age-table-2027-birth-year-1937-2027-ddi-man-nai-yeon-nai
 /content/star-q494190-saju
 /content/gaemyeong-cost
 /content/seun-meaning-year-ganji-table-2026-2037-ipchun-year-minus-4-formula
