@@ -1,3 +1,4 @@
+!/unse/tomorrow
 !/horoscope.html
 !/lunar-calculator.html
 !/date-calculator.html
