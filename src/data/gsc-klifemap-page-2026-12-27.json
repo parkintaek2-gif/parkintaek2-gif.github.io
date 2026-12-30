@@ -1,0 +1,18 @@
+{
+  "site": "sc-domain:klifemap.ai",
+  "dimension": "page",
+  "window": {
+    "from": "2026-11-29",
+    "to": "2026-12-27",
+    "days": 28
+  },
+  "rowLimit": 25000,
+  "rows": [
+    {
+      "key": "https://klifemap.ai/",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    }
+  ]
+}

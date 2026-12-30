@@ -1,0 +1,24 @@
+{
+  "site": "sc-domain:100yearmap.com",
+  "dimension": "page",
+  "window": {
+    "from": "2026-11-29",
+    "to": "2026-12-27",
+    "days": 28
+  },
+  "rowLimit": 25000,
+  "rows": [
+    {
+      "key": "https://100yearmap.com/",
+      "impressions": 12,
+      "clicks": 0,
+      "position": 1.25
+    },
+    {
+      "key": "https://100yearmap.com/home",
+      "impressions": 5,
+      "clicks": 0,
+      "position": 2.4
+    }
+  ]
+}

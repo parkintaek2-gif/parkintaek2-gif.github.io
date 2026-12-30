@@ -1,0 +1,24 @@
+{
+  "site": "sc-domain:kculturewire.com",
+  "dimension": "page",
+  "window": {
+    "from": "2026-11-29",
+    "to": "2026-12-27",
+    "days": 28
+  },
+  "rowLimit": 25000,
+  "rows": [
+    {
+      "key": "https://www.kculturewire.com/born-on/03-16",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://www.kculturewire.com/born-on/06-30",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 5.5
+    }
+  ]
+}

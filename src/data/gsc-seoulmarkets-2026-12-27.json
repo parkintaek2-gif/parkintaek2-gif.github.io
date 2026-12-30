@@ -1,0 +1,174 @@
+{
+  "site": "sc-domain:seoulmarkets.com",
+  "dimension": "query",
+  "window": {
+    "from": "2026-11-29",
+    "to": "2026-12-27",
+    "days": 28
+  },
+  "rowLimit": 25000,
+  "rows": [
+    {
+      "key": "\"august 2026\" earnings calendar or \"earnings week\" healthcare or financials or \"consumer staples\"",
+      "impressions": 9,
+      "clicks": 0,
+      "position": 27.11111111111111
+    },
+    {
+      "key": "curiox share price",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 57
+    },
+    {
+      "key": "korea indices",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 63
+    },
+    {
+      "key": "korea market",
+      "impressions": 20,
+      "clicks": 0,
+      "position": 84.8
+    },
+    {
+      "key": "korea markets",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 68.5
+    },
+    {
+      "key": "korea oil price",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 79
+    },
+    {
+      "key": "korea pe ratio",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 77
+    },
+    {
+      "key": "korea stock exchange",
+      "impressions": 6,
+      "clicks": 0,
+      "position": 64.83333333333334
+    },
+    {
+      "key": "korean bonds",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 20
+    },
+    {
+      "key": "korean financial market",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 50
+    },
+    {
+      "key": "korean markets",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 80
+    },
+    {
+      "key": "korean stocks",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 74
+    },
+    {
+      "key": "kospi index constituents",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 46
+    },
+    {
+      "key": "kospi p/e ratio",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 73
+    },
+    {
+      "key": "kospi pe ratio",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 79
+    },
+    {
+      "key": "kospi samsung",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 66.66666666666667
+    },
+    {
+      "key": "ltd taiwan",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 69
+    },
+    {
+      "key": "samyang stock",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 71
+    },
+    {
+      "key": "seoul stock market today",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 75
+    },
+    {
+      "key": "shinwon corporation",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 74
+    },
+    {
+      "key": "south korea index",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 67
+    },
+    {
+      "key": "south korea market research",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 99
+    },
+    {
+      "key": "south korea time tracking software market",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 72
+    },
+    {
+      "key": "south korea trade surplus",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 82
+    },
+    {
+      "key": "taiwan stock exchange listed entity search",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 14
+    },
+    {
+      "key": "بورصة كوريا stock exchange official website",
+      "impressions": 5,
+      "clicks": 0,
+      "position": 5
+    },
+    {
+      "key": "삼영무역 002810 공시 2026-04 -site:quora.com -site:stockpile.com -site:goover.com",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 12
+    }
+  ]
+}

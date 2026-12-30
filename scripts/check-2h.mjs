@@ -1655,9 +1655,16 @@ if (내가실행됐다) {
   /* ④ 라이브 */
   let 라이브 = null;
   try {
-    const 코드 = execFileSync('curl', ['-s', '-o', process.platform === 'win32' ? 'NUL' : '/dev/null',
-      '-w', '%{http_code}', '--max-time', '20', 'https://www.kculturewire.com/'], { encoding: 'utf8' }).trim();
-    라이브 = { 됐나: 코드 === '200', 말: `홈 ${코드}` };
+    /* 2026-12-30: 접은 kculturewire.com 을 보고 있어 «홈 404» 오경보가 났다. 운영하는 세 사이트를 본다 */
+    const 홈들 = ['https://klifemap.ai/', 'https://100yearmap.com/', 'https://seoulmarkets.com/'].map((주소) => {
+      let 코드 = '응답 없음';
+      try {
+        코드 = execFileSync('curl', ['-s', '-o', process.platform === 'win32' ? 'NUL' : '/dev/null',
+          '-w', '%{http_code}', '--max-time', '15', 주소], { encoding: 'utf8' }).trim();
+      } catch { /* 응답 없음으로 둔다 */ }
+      return { 이름: new URL(주소).host, 코드 };
+    });
+    라이브 = { 됐나: 홈들.every((x) => x.코드 === '200'), 말: 홈들.map((x) => x.이름 + ' ' + x.코드).join(' · ') };
   } catch { 라이브 = null; }
   console.log(줄('④', '라이브', 라이브));
 

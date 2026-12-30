@@ -1,0 +1,714 @@
+{
+  "site": "sc-domain:seoulmarkets.com",
+  "dimension": "page",
+  "window": {
+    "from": "2026-11-29",
+    "to": "2026-12-27",
+    "days": 28
+  },
+  "rowLimit": 25000,
+  "rows": [
+    {
+      "key": "https://seoulmarkets.com/",
+      "impressions": 162,
+      "clicks": 1,
+      "position": 23.487654320987655
+    },
+    {
+      "key": "https://seoulmarkets.com/article/a-korean-controlling-shareholder-crossed-51-percent-in-one-filing",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 10
+    },
+    {
+      "key": "https://seoulmarkets.com/article/a-korean-reit-issued-two-convertible-bonds-the-same-day",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 3.6666666666666665
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-better-paying-firms-wider-gender-gap",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-convertible-dilution-discount",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 39
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-delinquency-corporate-not-household",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 99
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-female-workforce-share-by-sector",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-fund-factory-slowing",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 27
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-headcount-disclosure-has-no-total-row",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 2.5
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-largest-listed-companies",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-leading-index-climbs-coincident-flat",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-net-profit-concentration-2025-nine-companies-earned-half-of-all-profit",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-oil-exchange-two-prices",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 67
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-seoul-companies-lose-staff-fastest",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 72
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-tenure-is-partly-company-age",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 80
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-trade-surplus-four-partners-customs",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 82
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-treasury-curve-flattest-10-year-low-october-2026",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-won-14-month-high-two-months-after-peak",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 2
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korea-youth-unemployment-fell-since-2016",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korean-broker-research-gap-kosdaq-companies-foreign-investors-2026",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 66
+    },
+    {
+      "key": "https://seoulmarkets.com/article/korean-sectors-female-workforce",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 40
+    },
+    {
+      "key": "https://seoulmarkets.com/article/kospi-october-2026-fall-large-caps-small-caps-sectors",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 71
+    },
+    {
+      "key": "https://seoulmarkets.com/article/why-korean-market-data-arrives-a-day-late",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9
+    },
+    {
+      "key": "https://seoulmarkets.com/commodities",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 44.5
+    },
+    {
+      "key": "https://seoulmarkets.com/community",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 3.5
+    },
+    {
+      "key": "https://seoulmarkets.com/companies",
+      "impressions": 60,
+      "clicks": 0,
+      "position": 28.533333333333335
+    },
+    {
+      "key": "https://seoulmarkets.com/company/abion",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 10
+    },
+    {
+      "key": "https://seoulmarkets.com/company/ak-holdings",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 75
+    },
+    {
+      "key": "https://seoulmarkets.com/company/avatec",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2
+    },
+    {
+      "key": "https://seoulmarkets.com/company/cafe24",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 8
+    },
+    {
+      "key": "https://seoulmarkets.com/company/curiox-biosystems",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 33
+    },
+    {
+      "key": "https://seoulmarkets.com/company/db-securities",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6
+    },
+    {
+      "key": "https://seoulmarkets.com/company/e-mart",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2
+    },
+    {
+      "key": "https://seoulmarkets.com/company/eugene-investment-and-securities",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 73.33333333333333
+    },
+    {
+      "key": "https://seoulmarkets.com/company/exicon",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hankuk-paper-mfg",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 31
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hannong-chemicals",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 20
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hansol-iones",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hanwha-engine",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hanwool-and-jeju",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 35
+    },
+    {
+      "key": "https://seoulmarkets.com/company/harim",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hb-solution",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hbl",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hd-hyundai-marine-engine",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4
+    },
+    {
+      "key": "https://seoulmarkets.com/company/heungkuk-metaltech",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hite-jinro",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 5.5
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hk",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hpsp",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://seoulmarkets.com/company/huneed-technologies",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://seoulmarkets.com/company/hyundai-livart-furniture",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 36
+    },
+    {
+      "key": "https://seoulmarkets.com/company/intekplus",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5
+    },
+    {
+      "key": "https://seoulmarkets.com/company/k3i",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://seoulmarkets.com/company/kec",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 1.6666666666666665
+    },
+    {
+      "key": "https://seoulmarkets.com/company/korea-airport-service",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 33
+    },
+    {
+      "key": "https://seoulmarkets.com/company/kr-motors",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8
+    },
+    {
+      "key": "https://seoulmarkets.com/company/kz-precision",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8
+    },
+    {
+      "key": "https://seoulmarkets.com/company/lg-electronics",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 8.5
+    },
+    {
+      "key": "https://seoulmarkets.com/company/lunit",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4
+    },
+    {
+      "key": "https://seoulmarkets.com/company/medy-tox",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://seoulmarkets.com/company/mercury",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2
+    },
+    {
+      "key": "https://seoulmarkets.com/company/mohenz",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 7.333333333333333
+    },
+    {
+      "key": "https://seoulmarkets.com/company/namsung",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 8
+    },
+    {
+      "key": "https://seoulmarkets.com/company/orbitech",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2
+    },
+    {
+      "key": "https://seoulmarkets.com/company/ps-tec",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3
+    },
+    {
+      "key": "https://seoulmarkets.com/company/samyang-holdings",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 71
+    },
+    {
+      "key": "https://seoulmarkets.com/company/sc-engineering",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2
+    },
+    {
+      "key": "https://seoulmarkets.com/company/selvas-ai",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7
+    },
+    {
+      "key": "https://seoulmarkets.com/company/shinwon",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 71.5
+    },
+    {
+      "key": "https://seoulmarkets.com/company/sk",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7
+    },
+    {
+      "key": "https://seoulmarkets.com/company/the-asia-business-daily",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 21.5
+    },
+    {
+      "key": "https://seoulmarkets.com/company/tuksuconstruction",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://seoulmarkets.com/company/vitzro-tech",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 71
+    },
+    {
+      "key": "https://seoulmarkets.com/company/wooyang-hc",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3
+    },
+    {
+      "key": "https://seoulmarkets.com/company/wsi",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://seoulmarkets.com/data",
+      "impressions": 5,
+      "clicks": 0,
+      "position": 24.4
+    },
+    {
+      "key": "https://seoulmarkets.com/data/financials",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 6.333333333333333
+    },
+    {
+      "key": "https://seoulmarkets.com/data/indices",
+      "impressions": 4,
+      "clicks": 0,
+      "position": 49.5
+    },
+    {
+      "key": "https://seoulmarkets.com/data/kospi-weights",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 16.333333333333336
+    },
+    {
+      "key": "https://seoulmarkets.com/data/largest-companies",
+      "impressions": 4,
+      "clicks": 0,
+      "position": 16.25
+    },
+    {
+      "key": "https://seoulmarkets.com/data/valuation",
+      "impressions": 11,
+      "clicks": 0,
+      "position": 41.63636363636363
+    },
+    {
+      "key": "https://seoulmarkets.com/equities",
+      "impressions": 33,
+      "clicks": 0,
+      "position": 24.454545454545453
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/companies",
+      "impressions": 23,
+      "clicks": 0,
+      "position": 18.73913043478261
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/daieisangyo",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/global-kids-company",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/hamai-industries",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/hiday-hidaka",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/hitachi",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 9
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/itochu-enex",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 37
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/kaneso",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/lion",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 78
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/media-do",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/meiji-holdings",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/muscat-group",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 34
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/nagawa",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/nihon-enterprise",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 17
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/pasona-group",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/poplar",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 49
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/rkb-mainichi-holdings",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/sakai-holdings",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/sprix",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/step",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/taiyo-yuden",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 68
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/ts-tech",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/vrain-solution",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7
+    },
+    {
+      "key": "https://seoulmarkets.com/japan/company/wellness-communications",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4
+    },
+    {
+      "key": "https://seoulmarkets.com/newsletter",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 3.5
+    },
+    {
+      "key": "https://seoulmarkets.com/rankings",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5
+    },
+    {
+      "key": "https://seoulmarkets.com/rates",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 20
+    },
+    {
+      "key": "https://seoulmarkets.com/research",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8
+    },
+    {
+      "key": "https://seoulmarkets.com/revenue-concentration",
+      "impressions": 4,
+      "clicks": 0,
+      "position": 7.5
+    },
+    {
+      "key": "https://seoulmarkets.com/tag",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 6.5
+    },
+    {
+      "key": "https://seoulmarkets.com/tag/korea",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 3
+    },
+    {
+      "key": "https://seoulmarkets.com/tag/sectors",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4
+    },
+    {
+      "key": "https://seoulmarkets.com/tag/won",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3
+    },
+    {
+      "key": "https://seoulmarkets.com/taiwan/companies",
+      "impressions": 11,
+      "clicks": 0,
+      "position": 25.363636363636363
+    },
+    {
+      "key": "https://seoulmarkets.com/uae/company/commercial-bank-of-dubai",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2
+    },
+    {
+      "key": "https://seoulmarkets.com/video",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3
+    }
+  ]
+}
