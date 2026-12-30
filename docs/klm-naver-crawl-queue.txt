@@ -1,3 +1,4 @@
+!/unse/month
 /content/hwangap-chilsun-palsun-nai-2027
 /new-year-saju.html
 /new-year-astro.html
