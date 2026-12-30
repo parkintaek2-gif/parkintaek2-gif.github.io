@@ -41,7 +41,10 @@ foreach($w in $AE::RootElement.FindAll($SC::Children,(New-Cond $AE::ClassNamePro
     if($url -notmatch '^https://member\.ndsoft\.co\.kr/'){ Write-Line "건너뜀: 고객센터 화면이 아님"; continue }
     $b=$doc.FindFirst($SC::Descendants,(New-Cond $AE::AutomationIdProperty 'extend-btn'))
     if(!$b){ Write-Line '실패: 연장하기 버튼 없음(로그아웃 상태일 수 있음)'; continue }
-    $a=Read-Left $doc; $b.GetCurrentPattern($IV).Invoke(); Start-Sleep 3; $z=Read-Left $doc; Start-Sleep 3; $y=Read-Left $doc
+    $a=Read-Left $doc; $b.GetCurrentPattern($IV).Invoke(); Start-Sleep 3; $z=Read-Left $doc
+    # 2026-12-30: 연장 뒤 화면이 새로 열려 이전 문서에서 시간을 읽지 못했다. 문서를 다시 찾아 읽는다.
+    for($i=0; !$z -and $i -lt 6; $i++){ Start-Sleep 2; $d2=$w.FindFirst($SC::Descendants,(New-Cond $AE::ControlTypeProperty $CT::Document)); if($d2){ $doc=$d2; $z=Read-Left $doc } }
+    Start-Sleep 3; $y=Read-Left $doc
     if($z -match '^(59|60)분' -and $y -eq $z){ Write-Line "실패: 남은 시간이 움직이지 않음 $z (화면이 멈춘 상태)" } elseif($z -match '^(59|60)분'){ Write-Line "연장 완료: $a -> $z" } else { Write-Line "실패: 연장 뒤 남은 시간 $z (전 $a)" }
   } catch { Write-Line ('실패: '+$_.Exception.Message) }
   finally { if($switch -and $old){ try{ $old.GetCurrentPattern($SI).Select() }catch{} }; if($prev -and $prev -ne [IntPtr]$w.Current.NativeWindowHandle){ [KldFront]::Up($prev) } }
