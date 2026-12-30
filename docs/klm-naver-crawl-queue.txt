@@ -1,3 +1,4 @@
+!/content/2027-gonghyuil-daeche-seollal-yeonhyu-geunmuilsu
 !/content/sonobneun-nal-2027-january-moving-days-lunar-table
 !/content/sonobneun-nal-2027-february-march-seollal-feb-7
 !/content/sonobneun-nal-2027-all-months
@@ -192,7 +193,6 @@
 /content/taekil-opening-2027-06
 /content/star-q496314-saju
 /content/taekil-surgery-2027-06
-/content/2027-gonghyuil-daeche-seollal-yeonhyu-geunmuilsu
 /content/star-q623735-saju
 /content/data-single-syllable-names
 /content/star-q497785-saju
