@@ -1,4 +1,7 @@
 /content/2027-calendar-full-year-printable-pdf-excel-lunar-holidays
+!/2027-ddi.html
+!/sinnyeon-unse.html
+!/content/seollal-2027-feb-7-vs-ipchun-feb-4-lunar-ddi-saju-ddi-gap
 !/content/ipchun-2027-feb-4-1046-byeongo-or-jeongmi-ddi-by-birth-time
 !/content/jeongwol-daeboreum-2027-feb-21-sunday-lunar-1-15-table
 !/content/2027-gonghyuil-daeche-seollal-yeonhyu-geunmuilsu
@@ -7,11 +10,9 @@
 !/content/lunar-calendar-2027-umnyeok-dallyeok-holidays-solar-terms
 !/content/sonobneun-nal-2027-february-march-seollal-feb-7
 !/content/sonobneun-nal-2027-all-months
-!/2027-ddi.html
 !/content/samjae-2027-pig-rabbit-goat-nal-samjae-birth-years
 !/content/2027-january-calendar-printable-pdf-lunar-holidays-son-eomneun-nal
 !/content/2027-february-calendar-printable-pdf-lunar-holidays-son-eomneun-nal
-!/content/seollal-2027-feb-7-vs-ipchun-feb-4-lunar-ddi-saju-ddi-gap
 !/content/2027-march-calendar-printable-pdf-lunar-holidays-son-eomneun-nal
 !/unse/tomorrow
 !/horoscope.html
