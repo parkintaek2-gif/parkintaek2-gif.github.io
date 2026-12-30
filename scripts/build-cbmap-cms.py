@@ -64,7 +64,7 @@ BASE="var L='"+LIST.replace('&amp;','&')+"';\n"
 WIDE="var vp=document.querySelector('meta[name=viewport]');if(vp&&/^width=1180$/.test(vp.content))vp.content='width=1260';\n"
 home_js="<script>(function(){"+BASE+WIDE+core+"})();</script>"
 # 목록 상자: 충청 카테고리(1차 섹션 S1N32)에서만 연다. 주소의 # 뒤 값은 미리 만든 이름과 같을 때만 쓴다
-cat_js="<script>(function(){"+BASE+"""var box=document.querySelector('.cbm-cat');if(!box||new URLSearchParams(location.search).get('sc_section_code')!=='S1N32')return;box.style.display='';"""+WIDE+"""
+cat_js="<script>(function(){"+BASE+WIDE+"""var box=document.querySelector('.cbm-cat');if(!box||new URLSearchParams(location.search).get('sc_section_code')!=='S1N32')return;box.style.display='';
 function run(){"""+core+"""}
 var main=box.querySelector('[data-cbm-main]'),view=box.querySelector('.cbm-view');
 function part(k){var hit=null;Array.prototype.forEach.call(document.querySelectorAll('template[data-cbm-k]'),function(t){if(t.getAttribute('data-cbm-k')===k)hit=t;});return hit;}
@@ -115,3 +115,4 @@ for n,x in parts:
 flush()
 f=O+'3-충청목록-1.html'; h=open(f,encoding='utf-8').read().replace('\x00JS\x00',''); W('3-충청목록-1.html',h+cat_js)
 print('상자 수',k-1,'전체 gz',round(sum(len(gzip.compress(open(O+x,'rb').read())) for x in os.listdir(O) if x.startswith('3-'))/1024,1),'KB')
+W('4-PC기사화면-좌우간격.html','<script>(function(){'+WIDE.replace('\n','')+'})();</script>')
