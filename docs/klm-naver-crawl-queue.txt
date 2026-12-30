@@ -1,5 +1,7 @@
 !/content/2027-gonghyuil-daeche-seollal-yeonhyu-geunmuilsu
 !/content/sonobneun-nal-2027-january-moving-days-lunar-table
+!/content/chuseok-2027-sep-15-yeonhyu-daeche-gonghyuil-yeoncha
+!/content/lunar-calendar-2027-umnyeok-dallyeok-holidays-solar-terms
 !/content/sonobneun-nal-2027-february-march-seollal-feb-7
 !/content/sonobneun-nal-2027-all-months
 !/2027-ddi.html
@@ -262,7 +264,6 @@
 /mingli-sungmyung.html
 /contents.html
 /content/star-q12615380-saju
-/content/lunar-calendar-2027-umnyeok-dallyeok-holidays-solar-terms
 /content/tojeong-bigyeol-2027-jogyeonpyo-gwae-number-table
 /content/star-q391397-saju
 /content/ddi-2027-jeongmi-year-12-ddi-jiji-relation-table
