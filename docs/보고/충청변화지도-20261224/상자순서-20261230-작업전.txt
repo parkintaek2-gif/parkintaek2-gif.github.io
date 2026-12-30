@@ -1,0 +1,43 @@
+== MAIN
+1: 
+2: autobox196,html206
+3: autobox197,html393,ad381,html382
+4: 
+5: autobox198,autobox199
+6: 
+7: 
+8: 
+9: autobox203
+27: html349
+31: html200
+28: autobox204
+29: autobox205,ad222
+30: autobox225,html224
+10: html241,html228
+11: autobox226,autobox232
+12: 
+13: 
+14: 
+15: autobox227
+16: ad277
+17: 
+18: 
+19: 
+20: 
+21: 
+22: autobox237
+23: autobox238
+24: autobox239
+25: autobox240
+26: autobox350,autobox234,autobox231,autobox287,autobox236
+== MOBILE
+1: autobox247,autobox295,autobox249,ad324,autobox250,html351,html267,autobox264,autobox262,html263,autobox256,autobox352,ad308,autobox251,autobox296,autobox258
+== MOBILELIST
+1: html354
+2: 
+== PCLIST
+1: html212
+2: html399,html398,html397,html396,html395,html394,html213
+3: 
+4: ad214,html215,html218,html219,html220,html221
+5: 
