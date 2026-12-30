@@ -4,6 +4,7 @@
 // 사용  node scripts/jb-cms-html-box.cjs list <종류>
 //       node scripts/jb-cms-html-box.cjs add <종류> <판코드> <영역> <파일>
 //       node scripts/jb-cms-html-box.cjs after <종류> <상자번호> <기준상자번호>   (같은 영역에서 기준 상자 바로 아래로 옮긴다)
+//       node scripts/jb-cms-html-box.cjs set <종류> <판코드> <상자번호> <지금 파일> <새 파일>   (지금 내용이 파일과 같을 때만 바꾼다)
 //       node scripts/jb-cms-html-box.cjs del <종류> <상자번호> <파일>   (파일과 내용이 같은 상자만 지운다)
 const p = require('C:/Users/User/Documents/GitHub/klifemap/node_modules/puppeteer-core');
 const fs = require('fs');
@@ -42,6 +43,14 @@ const 다듬 = (s) => String(s).replace(/\r\n/g, '\n').replace(/&(amp|lt|gt|quot
       const 새순 = 순.filter((x) => x !== id); 새순.splice(새순.indexOf(기준) + 1, 0, id);
       const r = await 보낸다('/edit/ajax/adminEditMove.php', { jsondata: JSON.stringify(새순.map((x, i) => ({ idxno: Number(x), area: Number(칸.영역), step: i + 1 }))) });
       const 후 = (await 목록()).find((x) => x.영역 === 칸.영역).상자.map((y) => y.replace(/^[a-z]+/, '')); const 맞다 = 후.join() === 새순.join(); console.log('이동 응답 ' + r.t.slice(0, 80) + ' · 순서 ' + 후.join(',') + ' · ' + (맞다 ? '계획대로' : '다름')); if (!맞다) 끝 = 1;
+    }
+    if (일 === 'set') {
+      const [section, id, 옛, 새] = A; const 칸 = 전.find((x) => x.상자.includes('html' + id)); if (!칸) throw new Error('상자가 없다'); const 옛글 = fs.readFileSync(옛, 'utf8'), 새글 = fs.readFileSync(새, 'utf8'); execFileSync('node', [__dirname + '/check-jb-cms-html.mjs', 새], { stdio: 'inherit' });
+      if (다듬(await 내용(id)) !== 다듬(옛글)) throw new Error('기존 파일과 내용이 달라 바꾸지 않는다');
+      const o = await g.evaluate(async (i) => { const t = await (await fetch('/edit/iframe/adminHtmlWriteForm.html?mode=modify&idxno=' + i, { cache: 'no-store' })).text(); const f = new DOMParser().parseFromString(t, 'text/html').querySelector('textarea').closest('form'); return { act: f.getAttribute('action'), v: Object.fromEntries([...f.elements].filter((e) => e.name).map((e) => [e.name, e.value])) }; }, id);
+      if (String(o.v.idxno) !== id || !/adminHtmlWrite\.php/.test(o.act)) throw new Error('저장 화면이 다르다 ' + o.act + ' ' + o.v.idxno);
+      const r = await 보낸다('/edit/adminHtmlWrite.php', { ...o.v, section, area: 칸.영역, step: String(칸.상자.indexOf('html' + id) + 1), html: 새글 }); const 후 = await 목록(); const 같다 = 다듬(await 내용(id)) === 다듬(새글); const 배치 = JSON.stringify(전) === JSON.stringify(후);
+      console.log('응답 내용 ' + r.t.replace(/\s+/g, ' ')); console.log('교체 응답 ' + r.s + ' · ' + id + ' ' + (같다 ? '내용 같음' : '내용 다름') + ' · 배치 ' + (배치 ? '그대로' : '달라짐')); if (!같다 || !배치) 끝 = 1;
     }
     if (일 === 'del') {
       const [id, file] = A; if (다듬(await 내용(id)) !== 다듬(fs.readFileSync(file, 'utf8'))) throw new Error('파일과 내용이 달라 지우지 않는다');

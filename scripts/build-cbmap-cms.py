@@ -60,9 +60,11 @@ js=js.replace("  var base = '__BASE__';\n",'').replace("location.href = base + '
 i=js.index("  var each ="); core=js[i:js.rindex('})();')].replace('/* 충청 변화지도 - 중부매일 */','')
 core=re.sub(r'\n\s+','\n',core)
 BASE="var L='"+LIST.replace('&amp;','&')+"';\n"
-home_js="<script>(function(){"+BASE+core+"})();</script>"
+# 2026-12-30 사장님 「좌우」 여백: 휴대전화에서 PC용 화면을 열면 화면 폭(1180)과 본문 폭이 같아 여백이 0이다. 폭을 1260으로 넓혀 좌우 40씩 남긴다
+WIDE="var vp=document.querySelector('meta[name=viewport]');if(vp&&/^width=1180$/.test(vp.content))vp.content='width=1260';\n"
+home_js="<script>(function(){"+BASE+WIDE+core+"})();</script>"
 # 목록 상자: 충청 카테고리(1차 섹션 S1N32)에서만 연다. 주소의 # 뒤 값은 미리 만든 이름과 같을 때만 쓴다
-cat_js="<script>(function(){"+BASE+"""var box=document.querySelector('.cbm-cat');if(!box||new URLSearchParams(location.search).get('sc_section_code')!=='S1N32')return;box.style.display='';
+cat_js="<script>(function(){"+BASE+"""var box=document.querySelector('.cbm-cat');if(!box||new URLSearchParams(location.search).get('sc_section_code')!=='S1N32')return;box.style.display='';"""+WIDE+"""
 function run(){"""+core+"""}
 var main=box.querySelector('[data-cbm-main]'),view=box.querySelector('.cbm-view');
 function part(k){var hit=null;Array.prototype.forEach.call(document.querySelectorAll('template[data-cbm-k]'),function(t){if(t.getAttribute('data-cbm-k')===k)hit=t;});return hit;}
