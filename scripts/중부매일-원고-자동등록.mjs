@@ -119,7 +119,7 @@ try {
   /* ⚠ [2026-12-18] 지시문을 인자로 넘기면 cmd 를 거치며 한글 여러 줄이 깨져 엉뚱한 일을 했다 — 표준 입력으로 넘긴다 */
   const r = spawnSync('claude -p --permission-mode acceptEdits --allowedTools "Bash,Read,Write,Edit,Glob,Grep"', [], {
     input: 지시, cwd: 뿌리, encoding: 'utf8', timeout: 한건한도, shell: true, windowsHide: true,
-    env: { ...process.env, CLAUDE_SEAT: '5', CDP_ROOT: process.env.CDP_ROOT || 'http://127.0.0.1:9222' },
+    env: { ...process.env, CLAUDE_SEAT: '5', KLD_ONE_SHOT: '1', CDP_ROOT: process.env.CDP_ROOT || 'http://127.0.0.1:9222' },
   });
   fs.appendFileSync(기록, String(r.stdout || '').slice(-1500) + '\n', 'utf8');
   let 결과 = null;
