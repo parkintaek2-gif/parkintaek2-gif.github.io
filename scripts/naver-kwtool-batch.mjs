@@ -20,14 +20,21 @@ try {
   const step = Number(process.env.NKW_CHUNK || 5);
   for (let i = 0; i < list.length; i += step) {
     const chunk = list.slice(i, i + step);
-    const ta = await p.$('textarea'); if (!ta) { console.log('ERR no textarea'); break; }
-    await ta.click({ clickCount: 3 }); await p.keyboard.down('Control'); await p.keyboard.press('KeyA'); await p.keyboard.up('Control'); await p.keyboard.press('Backspace');
-    await p.keyboard.type(chunk.join('\n'), { delay: 10 }); await wait(600);
-    if (!(await clickExact('조회하기'))) { console.log('ERR no search button'); break; }
-    /* the table sometimes still shows the previous query: wait until a row for one of this chunk's keywords is there (20 s at most) */
-    const read = () => p.evaluate(() => [...document.querySelectorAll('tr')].map((tr) => [...tr.querySelectorAll('td')].map((td) => (td.innerText || '').replace(/\s+/g, ' ').trim())).filter((c) => c.length >= 6));
-    let rows = [];
-    for (let w = 0; w < 10; w++) { await wait(2000); rows = await read(); if (rows.some((c) => chunk.includes((c[1] || '').split(' ')[0]))) break; }
+    const ta = await p.evaluateHandle(() => [...document.querySelectorAll('textarea')].find((e) => !/질문/.test(e.placeholder || '')) || null).then((h) => h.asElement()); if (!ta) { console.log('ERR no textarea'); break; }
+    /* the assistant panel takes the focus after the first query, so the words are put into the box itself instead of being typed */
+    await ta.evaluate((e, v) => { Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(e, v); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }, chunk.join('\n')); await wait(600);
+    let j = null, why = '';
+    for (let t = 0; t < 3 && !j; t++) { /* a second query right after the first is sometimes not sent: wait and press again */
+      await wait(t ? 5000 : 1200);
+      const [res, pressed] = await Promise.all([
+        p.waitForResponse((r) => /\/keywordstool\?/.test(r.url()) && r.request().method() === 'GET', { timeout: 15000 }).catch(() => null),
+        p.evaluate(() => { const e = [...document.querySelectorAll('button')].find((x) => (x.innerText || '').trim() === '조회하기'); if (!e) return false; e.click(); return true; }),
+      ]);
+      why = !pressed ? 'no search button' : !res ? 'no request' : 'HTTP ' + res.status(); if (res && res.status() === 200) j = await res.json().catch(() => null);
+    }
+    if (!j) { console.log('ERR no answer: ' + why); break; }
+    const num = (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : String(v ?? ''));
+    const rows = (j.keywordList || []).map((k) => ['', k.relKeyword, num(k.monthlyPcQcCnt), num(k.monthlyMobileQcCnt), '', '', '', '', k.compIdx]);
     let related = 0;
     for (const c of rows) {
       const kw = (c[1] || '').replace(/ ?(S|일부노출)( |$)/g, ' ').trim().split(' ')[0];
